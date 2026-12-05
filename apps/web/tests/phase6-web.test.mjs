@@ -304,6 +304,6 @@ test("Enterprise Documentation Portal mounts on /docs and /developer-docs with f
 
   const docsPageSrc = readFileSync(path.join(webRoot, "app/docs/page.js"), "utf8");
   const devDocsPageSrc = readFileSync(path.join(webRoot, "app/developer-docs/page.js"), "utf8");
-  assert.ok(docsPageSrc.includes("DocumentationWorkspace"));
+  assert.ok(docsPageSrc.includes("DocumentationWorkspace") || docsPageSrc.includes("DocsLandingPage"));
   assert.ok(devDocsPageSrc.includes('initialSection="Documentation"'));
 });

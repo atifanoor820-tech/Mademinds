@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
+import { internalApiUrl } from "../../../../lib/internalApi.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || "http://127.0.0.1:4000").replace(/\/$/, "");
 
 async function proxyRequest(request, context) {
   const params = await context.params;
@@ -23,7 +23,7 @@ async function proxyRequest(request, context) {
     });
   }
 
-  const targetUrl = `${API_INTERNAL_URL}/api/v1/${pathSegments.join("/")}${request.nextUrl.search || ""}`;
+  const targetUrl = `${internalApiUrl()}/api/v1/${pathSegments.join("/")}${request.nextUrl.search || ""}`;
 
   const forwardHeaders = new Headers();
   for (const [key, value] of request.headers.entries()) {

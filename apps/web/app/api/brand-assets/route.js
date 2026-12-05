@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { internalApiUrl } from "../../../lib/internalApi.js";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -6,7 +7,6 @@ import path from "node:path";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const API_INTERNAL_URL = (process.env.API_INTERNAL_URL || "http://127.0.0.1:4000").replace(/\/$/, "");
 const STORAGE_ROOT = path.resolve(process.cwd(), ".brand-assets");
 const MAX_BYTES = 4 * 1024 * 1024;
 
@@ -47,7 +47,7 @@ function hasValidMagicBytes(buf, mime) {
 export async function POST(request) {
   try {
     const cookie = request.headers.get("cookie") || "";
-    const authRes = await fetch(`${API_INTERNAL_URL}/api/v1/auth/me`, {
+    const authRes = await fetch(`${internalApiUrl()}/api/v1/auth/me`, {
       method: "GET",
       headers: cookie ? { cookie } : {},
       cache: "no-store",
