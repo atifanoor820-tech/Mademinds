@@ -101,5 +101,7 @@ export async function middleware(request) {
 }
 
 export const config = {
+  // Vercel services don't support the Edge runtime, so run middleware on Node.js (stable in Next 15.5).
+  runtime: "nodejs",
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
