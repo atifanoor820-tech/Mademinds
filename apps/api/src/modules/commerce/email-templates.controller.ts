@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Post, Put } from "@nestjs/common";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { DatabaseService } from "../../db";
 import { emailTemplates } from "../../db/schema";

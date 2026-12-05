@@ -23,7 +23,7 @@ import {
 } from "@commerce-os/shared";
 import { AuditService } from "../../common/audit.service";
 import { CryptoService } from "../../common/crypto.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 import { DatabaseService } from "../../db";

@@ -22,7 +22,7 @@ import {
   productVariants,
   stores,
 } from "../../db/schema";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { buildStoreScopeCondition } from "../../common/tenant-scope";
 import { isRefundCompletedStatus } from "../orders/orders.controller";

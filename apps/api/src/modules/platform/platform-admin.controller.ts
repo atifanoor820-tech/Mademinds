@@ -13,7 +13,7 @@ import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { computeNextPeriodEnd, getPlanPriceMinor, getSaasPlan } from "@commerce-os/shared";
 import { AuditService } from "../../common/audit.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { DatabaseService } from "../../db";
 import {
   billingInvoices,

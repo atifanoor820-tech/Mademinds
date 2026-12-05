@@ -13,10 +13,13 @@
       "root": "apps/api",
       "framework": "nestjs",
       "buildCommand": "npm run build --workspace=@commerce-os/shared && npm run build"
-    },
+    }
+  },
+  "daemons": {
     "worker": {
-      "root": "apps/worker",
-      "runtime": "container"
+      "root": ".",
+      "entrypoint": "apps/worker/Dockerfile",
+      "instances": { "iad1": 1 }
     }
   },
   "rewrites": [

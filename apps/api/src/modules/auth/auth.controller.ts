@@ -40,7 +40,7 @@ import { RedisService } from "../../common/redis.service";
 import { AuditService } from "../../common/audit.service";
 import { QueuesService } from "../../common/queues.service";
 import { consumeRecoveryCode, verifyTotpCodeWithStep } from "../../common/totp";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute } from "../../common/decorators/permissions.decorator";
 import { SESSION_COOKIE_NAME } from "../../common/guards/auth-tenant.guard";
 

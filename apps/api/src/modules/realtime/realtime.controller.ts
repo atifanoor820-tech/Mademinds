@@ -1,7 +1,7 @@
 import { Controller, Get, Res } from "@nestjs/common";
 import { FastifyReply } from "fastify";
 import { RedisService } from "../../common/redis.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 
 /**
  * Authenticated Server-Sent Events (SSE) realtime stream scoped strictly to the

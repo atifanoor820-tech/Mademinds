@@ -19,7 +19,7 @@ import { storeIntegrations, stores } from "../../db/schema";
 import { CryptoService } from "../../common/crypto.service";
 import { QueuesService } from "../../common/queues.service";
 import { AuditService } from "../../common/audit.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 import { CommerceAdapterRegistry } from "./commerce-adapter.registry";

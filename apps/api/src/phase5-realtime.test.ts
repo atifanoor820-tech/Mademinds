@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { FastifyReply } from "fastify";
 import { RealtimeController } from "./modules/realtime/realtime.controller";
 import { RedisService } from "./common/redis.service";
-import { TenantContext } from "./common/decorators/current-tenant.decorator";
+import type { TenantContext } from "./common/decorators/current-tenant.decorator";
 
 function createFakeReply() {
   const emitter = new EventEmitter();

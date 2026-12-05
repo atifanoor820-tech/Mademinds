@@ -15,7 +15,7 @@ import {
 import { and, desc, eq, sql } from "drizzle-orm";
 import type { FastifyReply } from "fastify";
 import { z } from "zod";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { DatabaseService } from "../../db";
 import { blogPosts, categories, collections, products, storePages, stores, urlRedirects } from "../../db/schema";

@@ -1,7 +1,7 @@
 import { BadRequestException, Body, Controller, Post, Req } from "@nestjs/common";
 import { FastifyRequest } from "fastify";
 import { R2StorageService } from "../../common/r2-storage.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 
 @Controller("api/v1/uploads")

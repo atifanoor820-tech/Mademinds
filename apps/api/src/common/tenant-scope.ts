@@ -1,7 +1,7 @@
 import { ForbiddenException } from "@nestjs/common";
 import { and, eq, inArray, SQL, sql } from "drizzle-orm";
 import { AnyPgColumn } from "drizzle-orm/pg-core";
-import { TenantContext } from "./decorators/current-tenant.decorator";
+import type { TenantContext } from "./decorators/current-tenant.decorator";
 
 /**
  * Resolves the effective list of store IDs a request is authorized to read.

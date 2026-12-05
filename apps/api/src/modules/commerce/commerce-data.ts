@@ -4,7 +4,7 @@
 import { BadRequestException } from "@nestjs/common";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { getEnv } from "../../config/env";
-import { TenantContext } from "../../common/decorators/current-tenant.decorator";
+import type { TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { assertStoreAllowed } from "../../common/tenant-scope";
 import { DatabaseService } from "../../db";
 import {

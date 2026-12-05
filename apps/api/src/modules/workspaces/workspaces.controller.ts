@@ -49,7 +49,7 @@ import { computeOnboardingProgress } from "./onboarding-progress";
 import { CryptoService } from "../../common/crypto.service";
 import { AuditService } from "../../common/audit.service";
 import { QueuesService } from "../../common/queues.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 

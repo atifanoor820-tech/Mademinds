@@ -22,7 +22,7 @@ import {
   workspaces,
 } from "../../db/schema";
 import { CryptoService } from "../crypto.service";
-import { TenantContext } from "../decorators/current-tenant.decorator";
+import type { TenantContext } from "../decorators/current-tenant.decorator";
 import {
   IS_PUBLIC_ROUTE_KEY,
   PERMISSIONS_METADATA_KEY,

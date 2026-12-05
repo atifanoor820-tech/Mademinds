@@ -6,7 +6,7 @@ import { DatabaseService } from "../../db";
 import { installedPlugins, pixelEvents, stores, webhookDeliveries } from "../../db/schema";
 import { CryptoService } from "../../common/crypto.service";
 import { QueuesService } from "../../common/queues.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { buildStoreScopeCondition } from "../../common/tenant-scope";
 

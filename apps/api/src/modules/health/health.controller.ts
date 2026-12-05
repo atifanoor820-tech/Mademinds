@@ -6,7 +6,7 @@ import { RedisService } from "../../common/redis.service";
 import { R2StorageService } from "../../common/r2-storage.service";
 import { QueuesService } from "../../common/queues.service";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 
 @Controller("api/v1")
 export class HealthController {

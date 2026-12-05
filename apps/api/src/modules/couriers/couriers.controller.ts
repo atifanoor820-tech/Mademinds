@@ -37,7 +37,7 @@ import { CryptoService } from "../../common/crypto.service";
 import { QueuesService } from "../../common/queues.service";
 import { AuditService } from "../../common/audit.service";
 import { RedisService } from "../../common/redis.service";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 import { CourierAdapterRegistry } from "./courier-adapter.registry";

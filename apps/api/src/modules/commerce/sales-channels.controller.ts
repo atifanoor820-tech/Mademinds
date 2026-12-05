@@ -3,7 +3,7 @@ import { Body, Controller, ForbiddenException, Get, NotFoundException, Param, Pa
 import { and, eq, sql } from "drizzle-orm";
 import type { FastifyReply } from "fastify";
 import { z } from "zod";
-import { CurrentTenant, TenantContext } from "../../common/decorators/current-tenant.decorator";
+import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { getEnv } from "../../config/env";
 import { DatabaseService } from "../../db";
