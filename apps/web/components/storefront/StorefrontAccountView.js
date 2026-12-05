@@ -58,7 +58,7 @@ const S = {
     borderRadius: 10,
     border: "1px solid #d1d6e2",
     padding: "0 12px",
-    fontSize: 14,
+    fontSize: 16,
     color: "#11141c",
     background: "#ffffff",
     outline: "none",

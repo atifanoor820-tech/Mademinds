@@ -213,7 +213,7 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
                 }}
               >
                 <Flag code={currentLang.code} size={14} className="mm-lang-flag" />
-                <span>{currentLang.native}</span>
+                <span className="mm-lang-label">{currentLang.native}</span>
                 <ChevronDown
                   size={14}
                   style={{
@@ -253,7 +253,7 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 
             <Link href="/start" className="mm-pill mm-pill--cta">
               {h.launch}
-              <span style={{ marginInlineStart: 4 }}>{h.store}</span>
+              <span className="mm-cta-extra" style={{ marginInlineStart: 4 }}>{h.store}</span>
             </Link>
 
             <button

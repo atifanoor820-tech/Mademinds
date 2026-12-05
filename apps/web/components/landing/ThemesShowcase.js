@@ -12,7 +12,10 @@ import { THEMES, CATEGORIES, CAT_LABEL } from "./themesData";
 
 /* Interactive live store inside a laptop (desktop) or phone frame. */
 function LiveDemo({ theme, onClose }) {
-  const [device, setDevice] = useState("desktop");
+  // Phones open straight into the phone frame; a scaled-down laptop is unreadable there.
+  const [device, setDevice] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth < 768 ? "mobile" : "desktop",
+  );
   const boxRef = useRef(null);
   const [scale, setScale] = useState(1);
   const [loaded, setLoaded] = useState(false);

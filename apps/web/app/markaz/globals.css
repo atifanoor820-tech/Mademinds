@@ -2476,3 +2476,11 @@ html.js [data-reveal="scale"]:not([data-shown]) {
     height: calc(400px * var(--scale));
   }
 }
+
+/* Phones: slide side reveals up instead of in from the edge, so hidden elements never widen the page. */
+@media (max-width: 640px) {
+  html.js [data-reveal="left"]:not([data-shown]),
+  html.js [data-reveal="right"]:not([data-shown]) {
+    translate: 0 32px;
+  }
+}

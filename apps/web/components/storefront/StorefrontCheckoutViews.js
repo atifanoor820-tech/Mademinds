@@ -15,7 +15,7 @@ import { readCustomerToken } from "./StorefrontAccountView";
 const S = {
   card: { background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: 16, padding: 22 },
   label: { display: "grid", gap: 6, fontSize: 13, fontWeight: 600, color: "#2d3444" },
-  input: { height: 44, borderRadius: 10, border: "1px solid #d1d6e2", padding: "0 12px", fontSize: 14, color: "#11141c", background: "#fff", width: "100%", boxSizing: "border-box" },
+  input: { height: 44, borderRadius: 10, border: "1px solid #d1d6e2", padding: "0 12px", fontSize: 16, color: "#11141c", background: "#fff", width: "100%", boxSizing: "border-box" },
   error: { padding: "10px 12px", borderRadius: 10, background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: 13 },
   muted: { fontSize: 13, color: "#5a6376" },
   h2: { margin: "0 0 14px", fontSize: 16, fontWeight: 800, color: "#11141c" },
@@ -211,16 +211,17 @@ export function StorefrontCartView({ slug }) {
                 const server = preview?.lines?.find((p) => p.productId === l.productId && (p.variantId || null) === (l.variantId || null));
                 const unit = server ? server.unitPriceMinor : l.priceMinor;
                 return (
-                  <div key={`${l.productId}:${l.variantId || ""}`} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                  <div key={`${l.productId}:${l.variantId || ""}`} style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
                     <LineThumb src={l.image} alt={l.title} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    {/* Title takes the row; on narrow screens price + controls wrap underneath. */}
+                    <div style={{ flex: "1 1 150px", minWidth: 0 }}>
                       <Link href={`${base}/products/${encodeURIComponent(l.slug || "")}`} style={{ fontWeight: 700, color: "#11141c", textDecoration: "none", fontSize: 14.5 }}>
                         {l.title}
                       </Link>
                       {l.variantTitle && <div style={S.muted}>{l.variantTitle}</div>}
                       <div style={{ ...S.muted, marginTop: 2 }}>{m(unit)} each</div>
                     </div>
-                    <div style={{ display: "grid", gap: 6, justifyItems: "end" }}>
+                    <div style={{ display: "grid", gap: 6, justifyItems: "end", marginInlineStart: "auto" }}>
                       <strong style={{ fontSize: 14.5 }}>{m(unit * l.quantity)}</strong>
                       <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                         <QtyControl value={l.quantity} max={l.maxQty} onChange={(q) => cart.setQty(l, q)} />

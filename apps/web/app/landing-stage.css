@@ -3225,3 +3225,27 @@ body:has(.mm-landing[data-theme="light"]) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Phones: keep the whole header row (brand, language, CTA, menu) inside the viewport. */
+@media (max-width: 639px) {
+  .mm-header__actions {
+    gap: 6px;
+  }
+  .mm-pill--brand {
+    padding: 0 14px;
+  }
+  .mm-pill--lang {
+    padding: 0 11px;
+    gap: 5px;
+  }
+  .mm-lang-label,
+  .mm-cta-extra {
+    display: none;
+  }
+  .mm-pill--cta {
+    padding: 0 14px;
+  }
+  .mm-pill--menu {
+    width: 50px;
+  }
+}

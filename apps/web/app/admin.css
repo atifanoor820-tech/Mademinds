@@ -13560,7 +13560,7 @@ body>* {
 main, footer, .hero, .categoryShowcase, .story, .newsletter, .categoryPage, .productPage {
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 .nav:not(.navOpen) {
     display: none;
@@ -13572,7 +13572,7 @@ main, footer, .hero, .categoryShowcase, .story, .newsletter, .categoryPage, .pro
     max-width: 100vw;
   }
 main {
-    overflow: hidden;
+    overflow: clip;
   }
 .hero {
     min-height: min(33rem, calc(100svh - 74px));
@@ -13729,7 +13729,7 @@ html, body {
   }
 main, footer, .hero, .categoryShowcase, .story, .newsletter, .categoryPage, .productPage {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 .nav {
     position: fixed;
