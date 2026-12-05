@@ -1,0 +1,493 @@
+/* ==========================================================================
+   CommerceOS Brand Launchpad — React Bits Inspired Interactive Onboarding
+   (SpotlightCard + AnimatedList + ProgressRing + ShinyCTA)
+   ========================================================================== */
+
+@keyframes cosLaunchFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cosLaunchStageIn {
+  from {
+    opacity: 0;
+    transform: translateX(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cosLaunchPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 88, 42, 0.36);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(200, 88, 42, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 88, 42, 0);
+  }
+}
+
+@keyframes cosLaunchShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.cosLaunchCard {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid #eadfd3;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  box-shadow: 0 1px 3px rgba(31, 23, 20, 0.04), 0 10px 28px -12px rgba(31, 23, 20, 0.06);
+  overflow: hidden;
+  animation: cosLaunchFadeSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Header Bar */
+.cosLaunchHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eef1f5;
+  background: #ffffff;
+}
+
+.cosLaunchHead.isCollapsed {
+  border-bottom: none;
+}
+
+.cosLaunchHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Animated SVG Progress Ring */
+.cosLaunchRingWrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cosLaunchRingSvg {
+  transform: rotate(-90deg);
+}
+
+.cosLaunchRingTrack {
+  fill: none;
+  stroke: #eadfd3;
+  stroke-width: 3.5;
+}
+
+.cosLaunchRingFill {
+  fill: none;
+  stroke: #c8582a;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cosLaunchRingPct {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1f1714;
+  letter-spacing: -0.02em;
+}
+
+.cosLaunchTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cosLaunchTitle {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #1f1714;
+}
+
+.cosLaunchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #bbf7d0;
+}
+
+.cosLaunchSub {
+  font-size: 12.5px;
+  color: #74635a;
+  margin-top: 2px;
+}
+
+.cosLaunchHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cosLaunchGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #eadfd3;
+  background: #ffffff;
+  color: #4a3b34;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.cosLaunchGhostBtn:hover {
+  background: #fcf8f2;
+  border-color: #dccab8;
+}
+
+/* Split-Pane Master-Detail Body */
+.cosLaunchBody {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 280px;
+}
+
+/* Left AnimatedList Stepper */
+.cosLaunchList {
+  padding: 12px;
+  border-right: 1px solid #eef1f5;
+  background: #fbfcfd;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.cosLaunchStepBtn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  animation: cosLaunchFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cosLaunchStepBtn:hover {
+  background: #f4ede3;
+}
+
+.cosLaunchStepBtn.isSelected {
+  background: #ffffff;
+  border-color: #d1fae5;
+  box-shadow: 0 2px 8px rgba(31, 23, 20, 0.05);
+}
+
+.cosLaunchStepLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cosLaunchStepDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 750;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cosLaunchStepDot.isDone {
+  background: #c8582a;
+  color: #ffffff;
+}
+
+.cosLaunchStepDot.isNext {
+  background: #ecfdf5;
+  color: #c8582a;
+  border: 1.5px solid #c8582a;
+  animation: cosLaunchPulse 2.2s infinite;
+}
+
+.cosLaunchStepDot.isTodo {
+  background: #f4ede3;
+  color: #74635a;
+  border: 1px solid #dccab8;
+}
+
+.cosLaunchStepText {
+  min-width: 0;
+}
+
+.cosLaunchStepTitle {
+  font-size: 12.8px;
+  font-weight: 650;
+  color: #1f1714;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cosLaunchStepBtn.isDone .cosLaunchStepTitle {
+  color: #74635a;
+  text-decoration: line-through;
+}
+
+.cosLaunchStepTag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #74635a;
+}
+
+/* Right React-Bits SpotlightCard Stage */
+.cosLaunchSpotlight {
+  position: relative;
+  padding: 24px 26px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+}
+
+.cosLaunchSpotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(200, 88, 42, 0.085),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cosLaunchSpotlight:hover::before {
+  opacity: 1;
+}
+
+.cosLaunchStageInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  animation: cosLaunchStageIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cosLaunchStageTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cosLaunchStageEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #c8582a;
+}
+
+.cosLaunchStatusTag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.cosLaunchStatusTag.isDone {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #bbf7d0;
+}
+
+.cosLaunchStatusTag.isPending {
+  background: #fcf8f2;
+  color: #5c4b43;
+  border: 1px solid #eadfd3;
+}
+
+.cosLaunchStageTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: #1f1714;
+}
+
+.cosLaunchStageDesc {
+  margin: 0;
+  font-size: 13.8px;
+  color: #5c4b43;
+  line-height: 1.6;
+  max-width: 580px;
+}
+
+.cosLaunchImpactBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fcf8f2;
+  border: 1px solid #eadfd3;
+  font-size: 12.5px;
+  color: #4a3b34;
+}
+
+.cosLaunchStageActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* Shiny Animated CTA Button */
+.cosLaunchShinyBtn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: none;
+  background: #09090b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 14px rgba(9, 9, 11, 0.16);
+}
+
+.cosLaunchShinyBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.cosLaunchShinyBtn:hover {
+  background: #c8582a;
+  transform: translateY(-1px);
+}
+
+.cosLaunchShinyBtn:hover::after {
+  transform: translateX(260%);
+}
+
+/* Bottom Linear Progress Bar with Shimmer */
+.cosLaunchStageFooter {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #f4ede3;
+}
+
+.cosLaunchFooterMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #74635a;
+}
+
+.cosLaunchBarTrack {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: #eadfd3;
+  overflow: hidden;
+}
+
+.cosLaunchBarFill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c8582a 0%, #a9461f 100%);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.cosLaunchBarFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: cosLaunchShimmer 2.4s infinite;
+}
+
+@media (max-width: 900px) {
+  .cosLaunchBody {
+    grid-template-columns: 1fr;
+  }
+  .cosLaunchList {
+    border-right: none;
+    border-bottom: 1px solid #eef1f5;
+  }
+}

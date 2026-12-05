@@ -1,0 +1,75 @@
+/* Centred logo loader for landing-style pages (dark / light follow the landing theme) */
+.mmLoader {
+  --ld-bg: #030605;
+  --ld-glow: rgba(13, 103, 78, 0.55);
+  --ld-ring: #52e5ab;
+  --ld-track: rgba(255, 255, 255, 0.08);
+  --ld-text: rgba(236, 244, 240, 0.55);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  background:
+    radial-gradient(42% 38% at 50% 46%, var(--ld-glow), transparent 70%),
+    var(--ld-bg);
+}
+
+html[data-dash-theme="light"] .mmLoader {
+  --ld-bg: #f6f6f3;
+  --ld-glow: rgba(14, 159, 114, 0.14);
+  --ld-ring: #0e9f72;
+  --ld-track: rgba(11, 12, 12, 0.08);
+  --ld-text: rgba(11, 12, 12, 0.5);
+}
+
+html[data-dash-accent="ember"] .mmLoader { --ld-ring: #ff8a4c; }
+html[data-dash-accent="rose"] .mmLoader { --ld-ring: #ff6f9c; }
+html[data-dash-accent="sky"] .mmLoader { --ld-ring: #5c9dff; }
+html[data-dash-accent="graphite"] .mmLoader { --ld-ring: #cfcfcb; }
+
+.mmLoader__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+}
+
+.mmLoader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ld-track);
+  border-top-color: var(--ld-ring);
+  animation: mmLoaderSpin 0.9s linear infinite;
+}
+
+.mmLoader__img {
+  width: 58px;
+  height: auto;
+  animation: mmLoaderPulse 1.6s ease-in-out infinite;
+}
+
+.mmLoader__label {
+  font: 500 12px/1 var(--mm-font-sans, Inter, system-ui, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ld-text);
+}
+
+@keyframes mmLoaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mmLoaderPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.92); opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmLoader__ring,
+  .mmLoader__img { animation-duration: 2.4s; }
+}

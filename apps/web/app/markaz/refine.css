@@ -1,0 +1,359 @@
+/* ==========================================================
+   Refinement pass — calmer type, fewer ornaments (Shopify / Zid style)
+   Loaded last.
+   ========================================================== */
+
+/* Type: medium weights, slightly looser tracking */
+.hero__title {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.section__head h2,
+.langs h2,
+.faq__intro h2,
+.xb__copy h2,
+.cta h2 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+h3 {
+  font-weight: 600;
+}
+
+/* Section labels: plain text, no diamond, no all-caps */
+.eyebrow {
+  font: 600 14px/1.2 var(--font-b);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  display: none;
+}
+.eyebrow--light {
+  color: var(--peach);
+}
+
+/* ==========================================================
+   How it works — clean timeline, no boxes or icon tiles
+   ========================================================== */
+.steps__rail {
+  top: 19px;
+  left: 20px;
+}
+.step__node,
+.step.is-active .step__node {
+  width: 40px;
+  height: 40px;
+  font: 600 13px/1 var(--font-b);
+  box-shadow: none;
+  transform: none;
+}
+.step__node {
+  background: var(--cream);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink-55);
+}
+.step.is-active .step__node {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+.step__card,
+.step.is-active .step__card {
+  margin-top: 26px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.step__icon {
+  display: none;
+}
+.step h3 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  color: var(--ink-55);
+  transition: color 0.4s;
+}
+.step.is-active h3 {
+  color: var(--ink);
+}
+.step p {
+  font-size: 15.5px;
+  max-width: 260px;
+}
+
+/* ==========================================================
+   Pricing — single plan, everything included
+   ========================================================== */
+.plan {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.plan__card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.plan__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.plan__name {
+  font: 600 16px/1.2 var(--font-b);
+  color: var(--peach);
+}
+.plan__badge {
+  font: 600 12px/1 var(--font-b);
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgb(var(--peach-rgb) / 0.14);
+  color: var(--cream);
+}
+.plan__amount {
+  display: flex;
+  align-items: flex-end;
+  margin-top: 34px;
+  font-family: var(--font-d);
+  line-height: 0.85;
+}
+.plan__cur {
+  align-self: flex-start;
+  margin-top: 10px;
+  margin-right: 4px;
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--peach);
+}
+.plan__num {
+  font-size: clamp(96px, 10vw, 128px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  min-width: 1.15em;
+}
+.plan__once {
+  margin: 0 0 12px 12px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--peach);
+}
+.plan__sub {
+  margin: 18px 0 30px;
+  color: var(--cream-70);
+}
+.plan__card .btn {
+  margin-top: auto;
+}
+.plan__fine {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--cream-70);
+}
+.plan__features {
+  padding: 40px 44px;
+}
+.plan__ftitle {
+  font: 600 20px/1.2 var(--font-d);
+  letter-spacing: -0.02em;
+}
+.plan__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+  margin: 24px 0 30px;
+}
+.plan__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.plan__check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -1px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--brand-rgb) / 0.12);
+  color: var(--brand-dark);
+}
+.plan__callout {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.plan__callout p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-72);
+}
+.plan__callout strong {
+  color: var(--ink);
+}
+.plan__callout a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--brand-dark);
+}
+.plan__callout a .icon {
+  transition: transform 0.3s var(--ease);
+}
+.plan__callout a:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ==========================================================
+   Merchant stories — photo cards
+   ========================================================== */
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.story {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: var(--rv-t, opacity 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.story:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.story__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #ece6dc;
+}
+.story__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s var(--ease);
+}
+.story:hover .story__media img {
+  transform: scale(1.04);
+}
+.story__stat {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  font: 600 13px/1 var(--font-b);
+  color: var(--ink);
+}
+.story blockquote {
+  flex: 1;
+  margin: 0;
+  padding: 22px 24px 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.story figcaption {
+  padding: 18px 24px 22px;
+}
+.story figcaption strong {
+  display: block;
+  font: 600 15px/1.2 var(--font-b);
+}
+.story figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--ink-55);
+}
+.story figcaption i {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* ==========================================================
+   Comparison table — tighter rows
+   ========================================================== */
+.vs__table th,
+.vs__table td {
+  padding: 13px 16px;
+}
+.vs__table .vs__label {
+  white-space: normal;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 1080px) {
+  .stories {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stories .story:last-child {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .plan {
+    grid-template-columns: 1fr;
+  }
+  .plan__features {
+    padding: 32px 24px;
+  }
+  .steps__rail {
+    left: 19px;
+    top: 20px;
+  }
+  .step {
+    grid-template-columns: 40px 1fr;
+  }
+  .step__card,
+  .step.is-active .step__card {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 640px) {
+  .plan__card {
+    padding: 28px 22px;
+  }
+  .plan__list {
+    grid-template-columns: 1fr;
+  }
+  .stories {
+    grid-template-columns: 1fr;
+  }
+  .stories .story:last-child {
+    display: flex;
+  }
+}

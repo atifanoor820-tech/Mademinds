@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Markaz → Landing theme bridge
+   Inner marketing pages (pricing, stores, features, about, how-it-works,
+   integrations, start) reuse the Markaz components, but render inside the
+   landing shell. This remaps the Markaz cream tokens onto the landing
+   obsidian / daylight tokens so every page matches the home page, including
+   its light/dark toggle and accent colours.
+   ========================================================================== */
+
+.mm-landing.mz-bridge {
+  --cream: var(--mm-bg);
+  --white: var(--mm-card);
+  --ink: var(--mm-fg);
+  --ink-72: color-mix(in srgb, var(--mm-fg) 74%, transparent);
+  --ink-55: color-mix(in srgb, var(--mm-fg) 58%, transparent);
+  --line: var(--mm-border);
+  --line-strong: color-mix(in srgb, var(--mm-fg) 22%, transparent);
+  --brand: var(--mm-accent);
+  --brand-dark: var(--mm-ring);
+  --peach: var(--mm-accent-soft);
+  --peach-2: color-mix(in srgb, var(--mm-accent) 55%, transparent);
+  --tint: var(--mm-muted);
+  --wash-1: var(--mm-muted);
+  --wash-2: var(--mm-accent-soft);
+  --stage: var(--mm-muted);
+  --zgrey: var(--mm-muted);
+  --cream-70: color-mix(in srgb, var(--mm-bg) 72%, transparent);
+  --cream-line: color-mix(in srgb, var(--mm-bg) 16%, transparent);
+
+  --brand-rgb: 82 229 171;
+  --peach-rgb: 12 42 32;
+  --peach-2-rgb: 82 229 171;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 44px -18px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.3), 0 32px 64px -24px rgba(0, 0, 0, 0.75);
+
+  --font-d: var(--mm-font-sans);
+  --font-b: var(--mm-font-sans);
+
+  background: var(--mm-bg);
+  color: var(--mm-fg);
+  font-family: var(--mm-font-sans);
+}
+
+/* Accent RGB triplets for rgb(var(--brand-rgb) / a) expressions */
+.mm-landing.mz-bridge[data-theme="dark"][data-accent="ember"] { --brand-rgb: 255 138 76; --peach-2-rgb: 255 138 76; --peach-rgb: 44 24 13; }
+.mm-landing.mz-bridge[data-theme="dark"][data-accent="rose"] { --brand-rgb: 255 111 156; --peach-2-rgb: 255 111 156; --peach-rgb: 44 17 24; }
+.mm-landing.mz-bridge[data-theme="dark"][data-accent="sky"] { --brand-rgb: 92 157 255; --peach-2-rgb: 92 157 255; --peach-rgb: 14 27 48; }
+.mm-landing.mz-bridge[data-theme="dark"][data-accent="graphite"] { --brand-rgb: 207 207 203; --peach-2-rgb: 207 207 203; --peach-rgb: 34 34 33; }
+
+.mm-landing.mz-bridge[data-theme="light"] {
+  --brand-rgb: 14 159 114;
+  --peach-2-rgb: 14 159 114;
+  --peach-rgb: 223 245 236;
+  --shadow-sm: 0 1px 2px rgba(11, 12, 12, 0.06), 0 4px 14px -6px rgba(11, 12, 12, 0.12);
+  --shadow-md: 0 2px 4px rgba(11, 12, 12, 0.05), 0 18px 40px -18px rgba(11, 12, 12, 0.24);
+  --shadow-lg: 0 4px 10px rgba(11, 12, 12, 0.06), 0 30px 60px -24px rgba(11, 12, 12, 0.3);
+}
+.mm-landing.mz-bridge[data-theme="light"][data-accent="ember"] { --brand-rgb: 226 89 27; --peach-2-rgb: 226 89 27; }
+.mm-landing.mz-bridge[data-theme="light"][data-accent="rose"] { --brand-rgb: 226 58 110; --peach-2-rgb: 226 58 110; }
+.mm-landing.mz-bridge[data-theme="light"][data-accent="sky"] { --brand-rgb: 42 114 234; --peach-2-rgb: 42 114 234; }
+.mm-landing.mz-bridge[data-theme="light"][data-accent="graphite"] { --brand-rgb: 34 34 32; --peach-2-rgb: 34 34 32; }
+
+/* Page body behind the shell */
+body:has(.mz-bridge) {
+  background: #030605;
+}
+
+html[data-dash-theme="light"] body:has(.mz-bridge) {
+  background: #f6f6f3;
+}
+
+/* Headings & copy follow the landing type scale */
+.mz-bridge h1,
+.mz-bridge h2,
+.mz-bridge h3 {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.mz-bridge .btn {
+  border-radius: 9999px;
+  font-family: var(--mm-font-sans);
+}
+
+.mz-bridge .btn--primary {
+  --bg: var(--stage-ink);
+  --fg: var(--stage-floor);
+}
+
+.mz-bridge .btn--primary:hover {
+  --bg: var(--mm-accent);
+  --fg: var(--mm-accent-fg);
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--mm-accent) 60%, transparent);
+}
+
+/* Inner page hero (breadcrumb, title, lead) gets the landing stage glow */
+.mz-bridge .phero {
+  position: relative;
+  padding-top: clamp(128px, 16vh, 176px);
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.mz-bridge .phero .hero__wash {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 120%;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--stage-glow) 70%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 50% 30%, color-mix(in srgb, var(--stage-mid) 80%, transparent), transparent 75%) !important;
+  opacity: 0.9;
+}
+
+.mm-landing.mz-bridge[data-theme="light"] .phero .hero__wash {
+  opacity: 0.5;
+}
+
+.mz-bridge .phero__title {
+  background-image: linear-gradient(to right, var(--stage-ink) 35%, var(--stage-tint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--mm-font-sans);
+  font-weight: 400;
+  letter-spacing: -0.036em;
+}
+
+.mz-bridge .phero__lead {
+  color: color-mix(in srgb, var(--stage-ink) 80%, transparent);
+}
+
+/* Cards and panels: landing glass surfaces */
+.mz-bridge .section--ink {
+  background: var(--mm-card);
+  color: var(--mm-fg);
+}
+
+/* Images that were tuned for a cream page stay readable */
+.mz-bridge img {
+  color-scheme: normal;
+}
+
+/* Panels that hard-code white in the Markaz CSS → landing card surface */
+.mz-bridge .plan,
+.mz-bridge .acc,
+.mz-bridge .acc.is-open,
+.mz-bridge .vs__table td.vs__us,
+.mz-bridge .step__node,
+.mz-bridge .dtab,
+.mz-bridge .help-card,
+.mz-bridge .xpill,
+.mz-bridge .xship,
+.mz-bridge .pcard--next,
+.mz-bridge .mmLogos4__item,
+.mz-bridge .mmScrollCard,
+.mz-bridge .mmScrollCard__link,
+.mz-bridge .partner__icon,
+.mz-bridge .bicon {
+  background: var(--mm-card);
+  color: var(--mm-fg);
+}
+
+.mz-bridge .phero {
+  background: transparent;
+}
+
+.mz-bridge .sform__field input,
+.mz-bridge .sform__field select,
+.mz-bridge .sform__field textarea {
+  background: color-mix(in srgb, var(--mm-bg) 70%, transparent);
+  color: var(--mm-fg);
+  border-color: color-mix(in srgb, var(--mm-fg) 18%, transparent);
+}
+
+.mz-bridge .sform__field input:focus,
+.mz-bridge .sform__field select:focus,
+.mz-bridge .sform__field textarea:focus {
+  border-color: var(--mm-accent);
+}
+
+.mz-bridge .sform__field input::placeholder,
+.mz-bridge .sform__field textarea::placeholder {
+  color: color-mix(in srgb, var(--mm-fg) 40%, transparent);
+}
+
+.mz-bridge .zlogos {
+  color: color-mix(in srgb, var(--mm-fg) 60%, transparent);
+}
+
+/* Highlighted "us" column / featured plan keep an accent edge */
+.mz-bridge .vs__table td.vs__us,
+.mz-bridge .vs__table th.vs__us {
+  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--mm-accent) 45%, transparent),
+    inset -1px 0 0 color-mix(in srgb, var(--mm-accent) 45%, transparent);
+}

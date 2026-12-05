@@ -1,0 +1,722 @@
+/* ============================================================================
+   CommerceOS — Figma-Grade Split-Screen Auth Pages (/login & /signup)
+   Scoped `.cosAuth*` namespace — Pure White + Architectural Slate-Blue + Cobalt
+   ============================================================================ */
+
+.cosAuthRoot {
+  --bg: var(--dash-bg, #fffdf9);
+  --panel: var(--dash-surface-2, #faf5ec);
+  --ink: var(--dash-ink, #1f1714);
+  --ink-2: var(--dash-ink-2, #4a3b34);
+  --muted: var(--dash-muted, #74635a);
+  --muted-2: var(--dash-faint, #96847a);
+  --border: var(--dash-border, #eadfd3);
+  --border-strong: var(--dash-border-strong, #dccab8);
+  --brand: var(--dash-accent, #c8582a);
+  --brand-hover: var(--dash-accent-hover, #a9461f);
+  --brand-soft: var(--dash-accent-soft, #fdf3ee);
+  --brand-border: color-mix(in srgb, var(--brand) 42%, transparent);
+  --danger-bg: var(--dash-danger-bg, #fef2f2);
+  --danger-border: color-mix(in srgb, var(--danger-ink) 35%, transparent);
+  --danger-ink: var(--dash-danger, #b91c1c);
+  --font: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+  background:
+    radial-gradient(70% 45% at 0% 0%, color-mix(in srgb, var(--dash-accent, #52e5ab) 14%, transparent), transparent 70%),
+    var(--dash-rail, #070d0b);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cosAuthRoot *,
+.cosAuthRoot *::before,
+.cosAuthRoot *::after {
+  box-sizing: border-box;
+}
+
+/* --- Left rail: minimal progress stepper (signup) / welcome (login) --- */
+.cosAuthAside {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--dash-ink, #f2f4f3);
+  padding: 36px 40px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cosAuthAside .cosAuthBrand,
+.cosAuthAside .cosAuthBrandName {
+  color: var(--dash-ink, #f2f4f3);
+}
+
+.cosAuthBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+
+.cosAuthBrandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cosAuthBrandName {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.cosAuthBackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+.cosAuthBackLink:hover {
+  color: var(--ink);
+}
+
+.cosAuthAsideBody {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(40px, 9vh, 88px);
+}
+
+.cosAuthAsideTitle {
+  font-family: var(--font);
+  font-size: clamp(30px, 2.7vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--dash-ink, #f2f4f3);
+  margin: 0 0 10px;
+}
+
+.cosAuthAsideDesc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 62%, transparent);
+  margin: 0;
+  max-width: 30ch;
+}
+
+.cosAuthProgressText {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 62%, transparent);
+}
+
+.cosAuthProgressBar {
+  height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--dash-ink, #f2f4f3) 12%, transparent);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.cosAuthProgressBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--dash-accent, #52e5ab);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vertical stepper */
+.cosAuthStepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cosAuthStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding-bottom: 44px;
+}
+
+.cosAuthStep:last-child {
+  padding-bottom: 0;
+}
+
+/* connector line between dots */
+.cosAuthStep:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 32px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--dash-ink, #f2f4f3) 14%, transparent);
+}
+
+.cosAuthStep--done:not(:last-child)::before {
+  background: var(--dash-accent, #52e5ab);
+}
+
+.cosAuthStepDot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid color-mix(in srgb, var(--dash-ink, #f2f4f3) 28%, transparent);
+  color: var(--dash-accent-fg, #04120c);
+  transition: all 0.25s ease;
+}
+
+.cosAuthStep--active .cosAuthStepDot {
+  border-color: var(--dash-accent, #52e5ab);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dash-accent, #52e5ab) 16%, transparent);
+}
+
+.cosAuthStep--done .cosAuthStepDot {
+  border-color: var(--dash-accent, #52e5ab);
+  background: var(--dash-accent, #52e5ab);
+}
+
+.cosAuthStepText b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dash-ink, #f2f4f3);
+  line-height: 26px;
+}
+
+.cosAuthStepText span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 55%, transparent);
+}
+
+.cosAuthStep em {
+  font-style: normal;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 26px;
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 45%, transparent);
+}
+
+.cosAuthStep--todo .cosAuthStepText b {
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 62%, transparent);
+}
+
+.cosAuthStep--active em,
+.cosAuthStep--done em {
+  color: var(--dash-ink, #f2f4f3);
+}
+
+/* Bottom of the rail: faint globe + one line + back link */
+.cosAuthAsideFoot {
+  position: relative;
+  margin-top: auto;
+  display: grid;
+  gap: 14px;
+  padding-top: 24px;
+}
+
+.cosAuthGlobal {
+  position: absolute;
+  right: -46%;
+  bottom: -58%;
+  width: 118%;
+  aspect-ratio: 1;
+  opacity: 0.32;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+}
+
+.cosAuthGlobe {
+  position: absolute;
+  inset: 0;
+}
+
+.cosAuthGlobeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.cosAuthGlobalLine {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--dash-ink, #f2f4f3) 70%, transparent);
+}
+
+.cosAuthLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  animation: cosAuthPulse 2s infinite;
+}
+
+@keyframes cosAuthPulse {
+  70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.cosAuthAsideBack {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--dash-ink, #f2f4f3);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, gap 0.15s ease;
+}
+
+.cosAuthAsideBack:hover {
+  opacity: 1;
+  gap: 11px;
+}
+
+/* "Step 1 of 2" tag above the form heading */
+.cosAuthStepTag {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* Form section headers + password meter */
+.cosAuthSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.cosAuthSection::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.cosAuthSectionNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+}
+
+.cosAuthMeter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.cosAuthMeter span {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  transition: background 0.2s ease;
+}
+
+.cosAuthMeter .s1 { background: #ef4444; }
+.cosAuthMeter .s2 { background: #f59e0b; }
+.cosAuthMeter .s3 { background: #84cc16; }
+.cosAuthMeter .s4 { background: #16a34a; }
+
+@keyframes cosAuthRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosAuthLiveDot { animation: none; }
+  .cosAuthFormBox { animation: none; }
+}
+
+/* --- Right Form Column --- */
+.cosAuthMain {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 28px;
+  background: var(--bg);
+}
+
+@media (min-width: 961px) {
+  /* Form sits in a large rounded panel next to the rail */
+  .cosAuthMain {
+    margin: 12px 12px 12px 0;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.cosAuthMobileHeader {
+  display: none;
+  width: 100%;
+  max-width: 440px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.cosAuthFormBox {
+  width: 100%;
+  max-width: 480px;
+  animation: cosAuthRise 0.45s ease both;
+}
+
+.cosAuthSwitcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.cosAuthSwitchTab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.cosAuthSwitchTab:hover {
+  color: var(--ink);
+}
+
+.cosAuthSwitchTabActive {
+  background: var(--dash-surface, #ffffff);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(17, 20, 28, 0.08);
+}
+
+.cosAuthHeading {
+  font-family: var(--font);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.cosAuthSubheading {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.cosAuthForm {
+  display: grid;
+  gap: 15px;
+}
+
+.cosAuthGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cosAuthLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.cosAuthLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cosAuthInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cosAuthInput,
+.cosAuthSelect {
+  width: 100%;
+  height: 44px;
+  background: var(--dash-surface-2, #fffdfb);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 0 13px;
+  font-size: 14px;
+  color: var(--ink);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cosAuthInputWithBtn {
+  padding-right: 42px;
+}
+
+.cosAuthInput::placeholder {
+  color: var(--muted-2);
+}
+
+.cosAuthInput:hover,
+.cosAuthSelect:hover {
+  border-color: var(--brand-border);
+}
+
+.cosAuthInput:focus,
+.cosAuthSelect:focus {
+  background: var(--dash-surface, #ffffff);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+.cosAuthEyeBtn {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cosAuthEyeBtn:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.cosAuthPassHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.cosAuthPassOk {
+  display: inline-flex;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.cosAuthSubmit {
+  width: 100%;
+  height: 44px;
+  background: var(--brand);
+  color: #ffffff;
+  border: 1px solid var(--brand-hover);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px -8px color-mix(in srgb, var(--brand) 55%, transparent);
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.cosAuthSubmit:hover:not(:disabled) {
+  background: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+.cosAuthSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cosAuthBtnOutline {
+  width: 100%;
+  height: 42px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.cosAuthBtnOutline:hover {
+  background: var(--panel);
+  border-color: var(--brand-border);
+}
+
+.cosAuthLinkBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cosAuthLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.cosAuthError {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cosAuthNotice {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cosAuthSignedInCard {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.cosAuthFooterLine {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (min-width: 961px) {
+  .cosAuthRoot {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .cosAuthMain {
+    min-height: 0;
+    height: calc(100vh - 24px);
+    overflow-y: auto;
+    justify-content: safe center;
+  }
+}
+
+@media (max-width: 960px) {
+  .cosAuthRoot {
+    grid-template-columns: 1fr;
+  }
+
+  .cosAuthAside {
+    display: none;
+  }
+
+  .cosAuthMobileHeader {
+    display: flex;
+  }
+
+  .cosAuthMain {
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cosAuthGrid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cosAuthSelect option {
+  background: var(--dash-surface, #ffffff);
+  color: var(--ink);
+}

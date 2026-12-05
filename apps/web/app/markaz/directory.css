@@ -1,0 +1,295 @@
+/* ==========================================================
+   Store directory — industry tabs + store cards
+   ========================================================== */
+.dtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 32px;
+}
+.dtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-72);
+  font: 500 14px/1 var(--font-b);
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.4s var(--spring);
+}
+.dtab:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.dtab.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 10px 22px -14px rgba(31, 23, 20, 0.8);
+}
+.dtab__count {
+  font: 600 11.5px/1 var(--font-b);
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(31, 23, 20, 0.06);
+  color: var(--ink-55);
+  transition: background-color 0.25s, color 0.25s;
+}
+.dtab.is-on .dtab__count {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--cream);
+}
+
+.dgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.dcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: dcardIn 0.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 70ms);
+  transition: transform 0.5s var(--spring), box-shadow 0.5s var(--ease), border-color 0.3s;
+}
+@keyframes dcardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.dcard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(31, 23, 20, 0.16);
+}
+.dcard__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #efe6dc;
+}
+.dcard__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s var(--ease);
+}
+.dcard:hover .dcard__cover img {
+  transform: scale(1.05);
+}
+.dcard__live {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  font: 600 11.5px/1 var(--font-b);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.dcard__live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22a55b;
+  box-shadow: 0 0 0 3px rgba(34, 165, 91, 0.18);
+  animation: blink 2s ease-in-out infinite;
+}
+.dcard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 16px 16px;
+}
+.dcard__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dcard__logo {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 14px/1 var(--font-d);
+  letter-spacing: 0.02em;
+}
+.dcard__title {
+  min-width: 0;
+}
+.dcard__title h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 650 16px/1.25 var(--font-d);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+.dcard__title h3 span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dcard__verified {
+  flex: none;
+  color: #fff;
+  fill: #2f7de1;
+  stroke: #fff;
+}
+.dcard__title p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-55);
+}
+.dcard__cc {
+  font: 600 10px/1 var(--font-b);
+  letter-spacing: 0.05em;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-72);
+}
+.dcard__stats {
+  display: flex;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.dcard__stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dcard__stats b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.dcard__stats em {
+  font-style: normal;
+  color: var(--ink-55);
+}
+.dcard__star {
+  color: #e8a33d;
+  fill: #e8a33d;
+}
+.dcard__visit {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(31, 23, 20, 0.045);
+  font-size: 13px;
+  transition: background-color 0.25s, color 0.25s;
+}
+.dcard__visit:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.dcard__domain {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-55);
+  transition: color 0.25s;
+}
+.dcard__visit:hover .dcard__domain {
+  color: rgba(250, 245, 236, 0.65);
+}
+.dcard__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.dfoot {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border: 1px dashed var(--line-strong);
+}
+.dfoot p {
+  color: var(--ink-72);
+  font-size: 15px;
+}
+.dfoot strong {
+  font: 700 18px/1 var(--font-d);
+  color: var(--ink);
+  margin-inline-end: 4px;
+}
+
+@media (max-width: 1080px) {
+  .dgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .dtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .dtabs::-webkit-scrollbar {
+    display: none;
+  }
+  .dgrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 4px 16px 12px;
+  }
+  .dgrid::-webkit-scrollbar {
+    display: none;
+  }
+  .dcard {
+    scroll-snap-align: start;
+  }
+  .dfoot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

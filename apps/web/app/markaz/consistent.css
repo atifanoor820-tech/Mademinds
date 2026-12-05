@@ -1,0 +1,301 @@
+/* ==========================================================
+   Consistency pass — one rhythm, one card style, one radius
+   across every section and page. Loaded last.
+   ========================================================== */
+:root {
+  --r-card: 16px;
+  --r-panel: 20px;
+  --space-section: 96px;
+}
+
+/* One vertical rhythm */
+.section,
+.cta-wrap {
+  padding: var(--space-section) 0;
+}
+.zstats {
+  padding-bottom: 48px;
+}
+.zaud {
+  padding-top: 48px;
+}
+.section__head {
+  margin-bottom: 48px;
+}
+
+/* One card radius */
+.zstat,
+.zaud__media,
+.zstory,
+.dcard__cover,
+.igroup,
+.ifoot,
+.plan,
+.acc,
+.help-card,
+.vs,
+.theme__panel,
+.about__value,
+.sform-card,
+.sform-side,
+.partners__inner,
+.step__card,
+.zdiff__item,
+.story {
+  border-radius: var(--r-card);
+}
+.zfeat__panel,
+.lstage,
+.xb,
+.dash,
+.zhero__media {
+  border-radius: var(--r-panel);
+}
+
+/* How it works — grey cards like the rest of the site */
+.step__card,
+.step.is-active .step__card {
+  margin-top: 22px;
+  padding: 24px 22px 26px;
+  background: var(--zgrey);
+  border-radius: var(--r-card);
+  min-height: 190px;
+  transition: background-color 0.4s, transform 0.5s var(--ease);
+}
+.step.is-active .step__card {
+  background: var(--zgrey);
+}
+.step h3 {
+  color: var(--ink);
+}
+.step__node,
+.step.is-active .step__node {
+  border-color: transparent;
+}
+.step__node {
+  background: var(--zgrey);
+}
+.step.is-active .step__node {
+  background: var(--brand);
+  color: #fff;
+}
+.steps__fill {
+  background: var(--brand);
+}
+
+/* Languages — list + stage under a centered heading */
+.langs__grid {
+  align-items: center;
+}
+.langs__list {
+  margin-top: 0;
+}
+
+/* Brand colours — sample row under the palette, all centered */
+.theme {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  gap: 24px;
+}
+.theme__copy {
+  order: 2;
+  display: flex;
+  justify-content: center;
+}
+.theme__sample {
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* FAQ — single centered column, contact card at the end */
+.faq {
+  grid-template-columns: 1fr;
+  max-width: 860px;
+  gap: 20px;
+}
+.faq__intro {
+  order: 2;
+  position: static;
+}
+.help-card {
+  max-width: none;
+  margin-top: 8px;
+  background: #fff;
+}
+
+/* Buttons: one height scale */
+.btn--lg {
+  padding: 16px 26px;
+}
+.btn--sm {
+  padding: 10px 16px;
+}
+
+/* Consistent link colour for in-card links */
+.zfeat__link,
+.plan__callout a {
+  color: var(--brand-dark);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --space-section: 72px;
+  }
+  .step__card,
+  .step.is-active .step__card {
+    margin-top: 0;
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --space-section: 60px;
+  }
+}
+
+/* ==========================================================
+   Stores we've built — real project cards
+   ========================================================== */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-card);
+  transition: var(--rv-t, opacity 0s), transform 0.5s var(--ease);
+}
+.pcard__frame {
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--zgrey);
+  padding: 10px 10px 0;
+  transition: box-shadow 0.5s var(--ease);
+}
+.pcard:hover .pcard__frame {
+  box-shadow: 0 30px 60px -30px rgba(31, 23, 20, 0.35);
+}
+.pcard__chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.pcard__chrome > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(31, 23, 20, 0.14);
+}
+.pcard__chrome p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--ink-55);
+}
+.pcard__shot {
+  aspect-ratio: 800 / 480;
+  overflow: hidden;
+  background: #fff;
+}
+.pcard__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 1.2s var(--ease);
+}
+.pcard:hover .pcard__shot img {
+  transform: scale(1.03);
+}
+.pcard__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px 0;
+}
+.pcard__body h3 {
+  font: 700 22px/1.2 var(--font-d);
+  letter-spacing: -0.02em;
+}
+.pcard__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-55);
+}
+.pcard__meta i {
+  font-style: normal;
+  opacity: 0.6;
+}
+.pcard__visit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.pcard:hover .pcard__visit {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.pcard--next {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 380px;
+  padding: 40px 32px;
+  border: 2px dashed var(--line-strong);
+  background: #fff;
+}
+.pcard--next:hover {
+  border-color: var(--brand);
+}
+.pcard__plus {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--brand-rgb) / 0.12);
+  color: var(--brand);
+}
+.pcard--next h3 {
+  font: 700 24px/1.2 var(--font-d);
+  letter-spacing: -0.02em;
+}
+.pcard--next p {
+  max-width: 340px;
+  color: var(--ink-72);
+}
+.pcard--next .btn {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .pgrid {
+    grid-template-columns: 1fr;
+  }
+  .pcard--next {
+    min-height: 0;
+  }
+}

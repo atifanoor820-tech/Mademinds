@@ -1,0 +1,5214 @@
+/* ============================================================================
+   CommerceOS — Luminous Cobalt & Crisp Slate Workspace Design System
+   Highlighted, ultra-clean, high-craft multi-tenant commerce interface:
+     Top Chrome:   Frosted White · Search Bar: #f4ede3 · Border: #eadfd3
+     Sidebar Rail: #FFFFFF       · App Canvas: #faf5ec · Pure Card: #FFFFFF
+     Primary Ink:  #1f1714       · Secondary:  #4a3b34 · Muted:     #74635a
+     Primary Brand:#c8582a       · Indigo:     #a9461f · Soft Tint: #fdf3ee
+   ============================================================================ */
+
+:root {
+  --ink: #1f1714;
+  --cream: #faf5ec;
+  --sage: #fcf8f2;
+  --orange: #c8582a;
+  --line: #eadfd3;
+  --berry: #a9461f;
+  --forest: #c8582a;
+  --forest-dark: #a9461f;
+  --lime: #fdf3ee;
+  --muted: #74635a;
+  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bs-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #faf5ec;
+  color: #1f1714;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Workspace Shell ---------- */
+.adminShell {
+  --admin-ink: #1f1714;
+  --admin-muted: #74635a;
+  --admin-subtle: #fcf8f2;
+  --admin-line: #eadfd3;
+  --admin-surface: #ffffff;
+  --admin-brand: #c8582a;
+  --admin-brand-hover: #a9461f;
+  --admin-brand-soft: #fdf3ee;
+  --admin-brand-border: #e9a47f;
+  --admin-primary: #c8582a;
+  --admin-primary-hover: #a9461f;
+  --admin-danger: #dc2626;
+  --admin-warning: #d97706;
+  background: #faf5ec !important;
+  color: #1f1714;
+  font-family: var(--font-sans);
+  grid-template-columns: 244px minmax(0, 1fr) !important;
+}
+
+.adminMain {
+  min-width: 0 !important;
+  overflow-x: clip;
+}
+
+.adminShell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid rgba(200, 88, 42, 0.45) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- Clean Luminous White Sidebar (244px) ---------- */
+.adminSidebar {
+  width: 244px !important;
+  padding: 0 12px 14px !important;
+  background: #ffffff !important;
+  color: #4a3b34 !important;
+  border-right: 1px solid #eadfd3 !important;
+  box-shadow: 1px 0 0 rgba(31, 23, 20, 0.02) !important;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden !important;
+}
+
+.adminLogo {
+  height: 54px !important;
+  min-height: 54px !important;
+  margin: 0 -12px 8px !important;
+  padding: 0 16px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #eadfd3 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.adminLogo img {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.28) !important;
+  filter: none !important;
+}
+
+.adminLogo > span {
+  padding: 0 !important;
+  background: transparent !important;
+  color: #1f1714 !important;
+  font-family: var(--font-display) !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+.closeSidebar {
+  color: #5c4b43 !important;
+  background: #f4ede3 !important;
+  border: 1px solid #eadfd3 !important;
+  border-radius: 7px !important;
+}
+
+.adminSidebar nav {
+  padding: 4px 2px 12px !important;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dccab8 transparent;
+}
+
+.wsNavGroup {
+  display: grid;
+  gap: 2px;
+}
+
+.wsNavBranch {
+  display: grid;
+  gap: 2px;
+}
+
+.wsNavSectionLabel {
+  padding: 0 10px;
+  margin: 16px 0 5px;
+  color: #74635a;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.adminSidebar nav a {
+  height: 34px !important;
+  padding: 0 10px !important;
+  margin-bottom: 1px;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #4a3b34 !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  gap: 9px !important;
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.adminSidebar nav a svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: #74635a;
+  opacity: 1 !important;
+  flex-shrink: 0;
+  transition: color 0.14s ease;
+}
+
+.adminSidebar nav a:hover {
+  background: #f4ede3 !important;
+  color: #1f1714 !important;
+}
+
+.adminSidebar nav a:hover svg {
+  color: #c8582a;
+}
+
+.adminSidebar nav a.active {
+  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%) !important;
+  border-color: #e9a47f !important;
+  color: #a9461f !important;
+  font-weight: 650 !important;
+  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.1) !important;
+}
+
+.adminSidebar nav a.active svg {
+  color: #c8582a !important;
+}
+
+.adminSidebar nav a.hasActiveChild {
+  color: #a9461f !important;
+  font-weight: 650 !important;
+}
+
+.adminSidebar nav a.hasActiveChild svg {
+  color: #c8582a !important;
+}
+
+/* ---------- ReactBits-Style Branched Sidebar Menu ---------- */
+@keyframes wsBranchIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wsNavParentRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wsNavParentRow > a {
+  flex: 1;
+  min-width: 0;
+  padding-right: 30px !important;
+}
+
+.wsNavChevronBtn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #74635a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wsNavChevronBtn:hover {
+  background: rgba(200, 88, 42, 0.1);
+  color: #c8582a;
+}
+
+.wsNavChevronBtn.isExpanded {
+  transform: translateY(-50%) rotate(90deg);
+  color: #c8582a;
+}
+
+.wsNavChildren {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 8px 16px;
+  padding-left: 16px;
+  animation: wsBranchIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.adminSidebar nav a.wsNavSubLink {
+  position: relative;
+  height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #5c4b43 !important;
+  border-radius: 8px !important;
+  justify-content: space-between !important;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease, border-color 0.14s ease !important;
+}
+
+/* Vertical trunk segment for every child except last */
+.adminSidebar nav a.wsNavSubLink::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: #dccab8;
+  transition: background-color 0.14s ease;
+}
+
+.adminSidebar nav a.wsNavSubLink:last-child::before {
+  bottom: 50%;
+}
+
+/* Curved L-branch elbow connecting trunk to each sub-item */
+.adminSidebar nav a.wsNavSubLink::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: -2px;
+  width: 12px;
+  height: calc(50% + 2px);
+  border-left: 1.5px solid #dccab8;
+  border-bottom: 1.5px solid #dccab8;
+  border-bottom-left-radius: 9px;
+  pointer-events: none;
+  transition: border-color 0.14s ease;
+}
+
+.adminSidebar nav a.wsNavSubLink:hover {
+  background: #f4ede3 !important;
+  color: #1f1714 !important;
+  transform: translateX(2px);
+}
+
+.adminSidebar nav a.wsNavSubLink:hover::after {
+  border-color: #c8582a;
+}
+
+.adminSidebar nav a.wsNavSubLink.active {
+  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%) !important;
+  border-color: #e9a47f !important;
+  color: #a9461f !important;
+  font-weight: 650 !important;
+  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.12) !important;
+}
+
+.adminSidebar nav a.wsNavSubLink.active::after {
+  border-color: #c8582a;
+}
+
+.wsNavSubLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wsNavActiveNode {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #c8582a;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.18);
+  flex-shrink: 0;
+}
+
+.adminSidebar nav a.wsNavExternalLink {
+  color: #5c4b43 !important;
+}
+
+.adminSidebar nav a.wsNavExternalLink .wsNavExtIcon {
+  margin-left: auto;
+  width: 12px !important;
+  height: 12px !important;
+  opacity: 0 !important;
+  color: #74635a !important;
+  transition: opacity 0.14s ease;
+}
+
+.adminSidebar nav a.wsNavExternalLink:hover .wsNavExtIcon {
+  opacity: 1 !important;
+}
+
+/* ---------- Sidebar Footer: Pinned Settings + Workspace Switcher ---------- */
+.wsSidebarFooter {
+  position: relative;
+  border-top: 1px solid #eadfd3;
+  padding-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.wsSidebarSettingsLink {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #4a3b34;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.wsSidebarSettingsLink svg {
+  color: #74635a;
+}
+
+.wsSidebarSettingsLink:hover {
+  background: #f4ede3;
+  color: #1f1714;
+}
+
+.wsSidebarSettingsLink.active {
+  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%);
+  border-color: #e9a47f;
+  color: #a9461f;
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.1);
+}
+
+.wsSidebarSettingsLink.active svg {
+  color: #c8582a;
+}
+
+.adminStoreCard {
+  width: 100%;
+  padding: 8px 9px !important;
+  border: 1px solid #eadfd3 !important;
+  border-radius: 10px !important;
+  background: #fcf8f2 !important;
+  color: #1f1714 !important;
+  display: grid !important;
+  grid-template-columns: 30px minmax(0, 1fr) 15px !important;
+  align-items: center !important;
+  gap: 9px !important;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04);
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.adminStoreCard:hover {
+  border-color: #df8d61 !important;
+  background: #fdf3ee !important;
+  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.1) !important;
+}
+
+.adminStoreCard > div {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  color: #ffffff !important;
+  font-family: var(--font-display) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 2px 5px rgba(200, 88, 42, 0.25) !important;
+}
+
+.adminStoreCard span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12.5px !important;
+}
+
+.adminStoreCard b {
+  color: #1f1714 !important;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adminStoreCard small {
+  color: #74635a !important;
+  font-size: 11px !important;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adminStoreCard svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #74635a !important;
+}
+
+.wsSwitcherPopover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 16px 38px rgba(26, 26, 26, 0.12), 0 2px 6px rgba(26, 26, 26, 0.04);
+  z-index: 120;
+  display: grid;
+  gap: 8px;
+}
+
+.wsSwitcherLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  padding: 2px 6px;
+}
+
+.wsSwitcherList {
+  display: grid;
+  gap: 2px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.wsSwitcherItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #303030;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wsSwitcherItem:hover {
+  background: #f4ede3;
+}
+
+.wsSwitcherItem.isActive {
+  background: #fdf3ee;
+  border-color: #e9a47f;
+  color: #a9461f;
+  font-weight: 650;
+}
+
+.wsSwitcherDivider {
+  height: 1px;
+  background: #eadfd3;
+  margin: 2px 0;
+}
+
+.wsSwitcherActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wsSwitcherActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px solid #dccab8;
+  background: #ffffff;
+  color: #4a3b34;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wsSwitcherActionBtn:hover {
+  background: #fdf3ee;
+  border-color: #c8582a;
+  color: #a9461f;
+}
+
+/* ---------- 54px Crisp Frosted Command Topbar ---------- */
+.adminTopbar {
+  height: 54px !important;
+  min-height: 54px !important;
+  padding: 0 22px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #eadfd3 !important;
+  box-shadow: 0 1px 3px rgba(31, 23, 20, 0.03) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+}
+
+.wsTopbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.adminMenu {
+  border: 1px solid #dccab8 !important;
+  background: #fcf8f2 !important;
+  color: #4a3b34 !important;
+  border-radius: 8px !important;
+}
+
+.wsTopbarBreadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.wsBreadcrumbRoot {
+  color: #74635a;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+.wsBreadcrumbSep {
+  color: #9c8a80;
+  flex-shrink: 0;
+}
+
+.wsBreadcrumbCurrent {
+  color: #1f1714;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wsStoreContextChip {
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #e9a47f;
+  background: #fdf3ee;
+  color: #a9461f;
+  font-size: 11.5px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.wsStoreContextChip:hover {
+  border-color: #df8d61;
+  background: #f4e6dc;
+  color: #8b3716;
+}
+
+.wsLiveMiniDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.wsLiveMiniDot.isLive {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.wsLiveMiniDot.isSyncing {
+  background: #f59e0b;
+}
+
+.wsTopbarCommandSearch {
+  flex: 1 1 220px;
+  max-width: 420px;
+  min-width: 150px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #dccab8;
+  background: #fcf8f2;
+  color: #74635a;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.wsTopbarCommandSearch:hover {
+  background: #ffffff;
+  border-color: #c8582a;
+  color: #1f1714;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.1);
+}
+
+.wsTopbarCommandSearch span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wsTopbarCommandSearch kbd {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #dccab8;
+  color: #5c4b43;
+}
+
+.adminTopActions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+.wsTopbarBtn,
+.wsTopbarIconAction {
+  height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: 9px !important;
+  border: 1px solid #dccab8 !important;
+  background: #ffffff !important;
+  color: #4a3b34 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.wsTopbarBtn:hover,
+.wsTopbarIconAction:hover {
+  background: #fdf3ee !important;
+  border-color: #df8d61 !important;
+  color: #a9461f !important;
+}
+
+/* Account Menu Pill & Popover */
+.wsAccountMenuWrap {
+  position: relative;
+}
+
+.wsAccountTrigger {
+  height: 34px;
+  padding: 2px 10px 2px 4px;
+  border-radius: 9px;
+  border: 1px solid #dccab8;
+  background: #ffffff;
+  color: #1f1714;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.wsAccountTrigger:hover {
+  background: #fcf8f2;
+  border-color: #df8d61;
+}
+
+.wsAccountName {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #1f1714;
+}
+
+.adminAvatar {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 7px !important;
+  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 2px 5px rgba(200, 88, 42, 0.25) !important;
+}
+
+.wsAccountPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 232px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 18px 42px rgba(26, 26, 26, 0.12), 0 2px 6px rgba(26, 26, 26, 0.04);
+  z-index: 200;
+  display: grid;
+  gap: 3px;
+}
+
+.wsAccountPopoverHead {
+  padding: 6px 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.wsAccountPopoverHead b {
+  font-size: 13px;
+  color: #1a1a1a;
+}
+
+.wsAccountPopoverHead span {
+  font-size: 11.5px;
+  color: #616161;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wsAccountMenuItem {
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #303030;
+  font-size: 12.5px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.wsAccountMenuItem:hover {
+  background: #f3f3f3;
+  color: #1a1a1a;
+}
+
+.wsAccountMenuItem.isDanger {
+  color: #dc2626;
+}
+
+.wsAccountMenuItem.isDanger:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ---------- Executive Centered Content Canvas ---------- */
+.adminContent {
+  background: #f1f1f1;
+  padding: 24px 32px 48px !important;
+}
+
+.adminContent > * {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.adminErrorBanner {
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  color: #8e1f0b !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+}
+
+/* ---------- Refined Typography & Tabular Numerals ---------- */
+.shopifyKpiValue,
+.dashboardWorkspaceKpiValue,
+.adminTable td,
+.shopifyTable td,
+.shopifyOrderTable td {
+  font-variant-numeric: tabular-nums;
+}
+
+.shopifyOrdersHeader h1,
+.shopifyProductsHeader h1,
+.dashboardWorkspaceHeaderLeft h1 {
+  font-family: var(--font-display) !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: #1a1a1a !important;
+}
+
+.shopifyOrdersHeader p,
+.shopifyProductsHeader p,
+.dashboardWorkspaceHeaderLeft p {
+  font-size: 13px !important;
+  color: #616161 !important;
+}
+
+/* ---------- Highlighted Luminous Cobalt Primary Buttons ---------- */
+.shopifyBtnPrimary,
+.shopifyPrimaryButton,
+.dashboardPrimaryAction,
+.dashboardWorkspacePrimaryBtn,
+.emptyStateAction {
+  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #a9461f !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(200, 88, 42, 0.28) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+
+.shopifyBtnPrimary:hover:not(:disabled),
+.shopifyPrimaryButton:hover:not(:disabled),
+.dashboardPrimaryAction:hover:not(:disabled),
+.dashboardWorkspacePrimaryBtn:hover:not(:disabled),
+.emptyStateAction:hover:not(:disabled) {
+  background: linear-gradient(180deg, #a9461f 0%, #8b3716 100%) !important;
+  border-color: #8b3716 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(200, 88, 42, 0.35) !important;
+  transform: translateY(-0.5px);
+}
+
+.shopifyBtnSecondary,
+.shopifySecondaryButton,
+.shopifyRowBtn,
+.shopifyHeaderActionBtn,
+.dashboardRefresh {
+  background: #ffffff !important;
+  color: #382c26 !important;
+  border: 1px solid #dccab8 !important;
+  border-radius: 9px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.shopifyBtnSecondary:hover:not(:disabled),
+.shopifySecondaryButton:hover:not(:disabled),
+.shopifyRowBtn:hover:not(:disabled),
+.shopifyHeaderActionBtn:hover:not(:disabled),
+.dashboardRefresh:hover:not(:disabled) {
+  background: #fcf8f2 !important;
+  border-color: #9c8a80 !important;
+  color: #1f1714 !important;
+}
+
+.shopifyHeaderActionBtn.active,
+.shopifyRowBtn.primary {
+  background: #fdf3ee !important;
+  border-color: #e9a47f !important;
+  color: #a9461f !important;
+}
+
+.shopifyRowBtn.danger:hover:not(:disabled) {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+/* ---------- Inputs & Selects ---------- */
+.shopifyInput,
+.shopifySelect,
+.shopifyFinancePeriodSelect {
+  background: #ffffff;
+  color: #1f1714;
+  border: 1px solid #dccab8 !important;
+  border-radius: 9px !important;
+  font-size: 13px;
+}
+
+.shopifyInput:focus,
+.shopifySelect:focus,
+.shopifyFinancePeriodSelect:focus {
+  border-color: #c8582a !important;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.14) !important;
+  outline: none !important;
+}
+
+/* ---------- Elevated Clean Surface Cards & Highlighted KPI Strip ---------- */
+.adminCard,
+.shopifyCard,
+.shopifySectionCard,
+.shopifyOrdersCard,
+.shopifyKpiCard,
+.dashboardWorkspaceCard,
+.dashboardWorkspaceKpiCard,
+.dashboardWorkspaceActionCenter,
+.dashboardWorkspaceRecentOrders,
+.adminVisualCard {
+  background: #ffffff !important;
+  border: 1px solid #eadfd3 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 4px 16px -6px rgba(31, 23, 20, 0.06) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.shopifyKpiCard:hover,
+.dashboardWorkspaceKpiCard:hover {
+  border-color: #e9a47f !important;
+  box-shadow: 0 4px 14px -2px rgba(200, 88, 42, 0.12), 0 2px 6px rgba(31, 23, 20, 0.04) !important;
+  transform: translateY(-1px);
+}
+
+/* Crisp 3px highlighted top-accent bars on KPI cards */
+.dashboardWorkspaceKpiCard,
+.shopifyKpiCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboardWorkspaceKpiCard::before,
+.shopifyKpiCard::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c8582a, #a9461f);
+}
+
+.dashboardWorkspaceKpiCard.salesKpi::before { background: linear-gradient(90deg, #10b981, #059669); }
+.dashboardWorkspaceKpiCard.ordersKpi::before { background: linear-gradient(90deg, #d96b3d, #c8582a); }
+.dashboardWorkspaceKpiCard.aovKpi::before { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
+.dashboardWorkspaceKpiCard.cashKpi::before { background: linear-gradient(90deg, #06b6d4, #0284c7); }
+.dashboardWorkspaceKpiCard.receivableKpi::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+.shopifyKpiIconBadge,
+.dashboardWorkspaceKpiIcon {
+  background: #fdf3ee !important;
+  color: #c8582a !important;
+  border: 1px solid #f4e6dc !important;
+  border-radius: 10px !important;
+}
+
+.dashboardWorkspaceKpiIcon.sales {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+  border-color: #a7f3d0 !important;
+}
+
+.dashboardWorkspaceKpiIcon.orders {
+  background: #fdf3ee !important;
+  color: #c8582a !important;
+  border-color: #e9a47f !important;
+}
+
+.dashboardWorkspaceKpiIcon.aov {
+  background: #f5f3ff !important;
+  color: #7c3aed !important;
+  border-color: #ddd6fe !important;
+}
+
+.dashboardWorkspaceKpiIcon.cash {
+  background: #ecfeff !important;
+  color: #0891b2 !important;
+  border-color: #a5f3fc !important;
+}
+
+.dashboardWorkspaceKpiIcon.receivable {
+  background: #fffbeb !important;
+  color: #d97706 !important;
+  border-color: #fde68a !important;
+}
+
+.dashboardWorkspaceKpiLink {
+  color: #c8582a !important;
+  font-weight: 650 !important;
+}
+
+.dashboardWorkspaceBarFill {
+  background: linear-gradient(180deg, #d96b3d 0%, #c8582a 100%) !important;
+  border-radius: 5px 5px 0 0 !important;
+  max-width: 30px !important;
+  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.22) !important;
+  transition: height 0.25s ease, background 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.dashboardWorkspaceBarFill.isZero {
+  background: #eadfd3 !important;
+  box-shadow: none !important;
+}
+
+.dashboardWorkspaceBarCol:hover .dashboardWorkspaceBarFill:not(.isZero) {
+  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
+  box-shadow: 0 4px 12px rgba(200, 88, 42, 0.34) !important;
+  filter: none !important;
+}
+
+.dashboardWorkspaceBarChart {
+  border-bottom: 1px solid #eadfd3 !important;
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 39px,
+    #f4ede3 39px,
+    #f4ede3 40px
+  ) !important;
+  gap: 8px !important;
+}
+
+.dashboardWorkspaceBarTooltip {
+  background: #1f1714 !important;
+  border-radius: 7px !important;
+  box-shadow: 0 6px 16px rgba(31, 23, 20, 0.22) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.dashboardWorkspaceBarLabel {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #74635a !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.dashboardWorkspacePipelineTrack {
+  height: 9px !important;
+  border-radius: 999px !important;
+  background: #f4ede3 !important;
+  border: none !important;
+  gap: 2px !important;
+}
+
+.dashboardWorkspaceCityTrack {
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: #f4ede3 !important;
+}
+
+.dashboardWorkspaceCityFill {
+  background: linear-gradient(90deg, #d96b3d 0%, #c8582a 100%) !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- Crisp Luminous Data-Viz Primitives ---------- */
+.adminVisualCard {
+  padding: 20px 22px !important;
+}
+
+.adminVisualHead {
+  margin-bottom: 14px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #f4ede3 !important;
+}
+
+.adminVisualHead h3 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #1f1714 !important;
+  margin: 0 !important;
+}
+
+.adminVisualHead p {
+  font-size: 12px !important;
+  color: #74635a !important;
+  margin: 2px 0 0 !important;
+}
+
+.visualBarRow {
+  padding: 8px 6px !important;
+  gap: 6px !important;
+  border-radius: 8px !important;
+}
+
+.visualBarRow:not(:last-child) {
+  border-bottom: 1px solid #f4ede3 !important;
+}
+
+.barDot {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.barLabel {
+  color: #4a3b34 !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+}
+
+.barVal {
+  color: #1f1714 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.barPercent {
+  padding: 0 !important;
+  background: transparent !important;
+  color: #74635a !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.barTrack,
+.visualProgress > i {
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: #f4ede3 !important;
+}
+
+.barTrack i {
+  border-radius: 999px !important;
+  background: var(--bar-color) !important;
+  transition: width 0.35s ease !important;
+}
+
+.visualDonutWrap {
+  grid-template-columns: 156px minmax(0, 1fr) !important;
+  gap: 24px !important;
+  align-items: center !important;
+}
+
+.svgDonutContainer {
+  width: 156px !important;
+  height: 156px !important;
+}
+
+.donutGlow {
+  display: none !important;
+}
+
+.svgDonut {
+  filter: none !important;
+}
+
+.donutCenterValue {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #1a1a1a !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.donutCenterLabel {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: #737373 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.legendItem {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 6px !important;
+  border-radius: 6px !important;
+}
+
+.legendItem:not(:last-child) {
+  border-bottom: 1px solid #f2f2f2 !important;
+}
+
+.legendLabelGroup i {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.legendLabelGroup span {
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  color: #303030 !important;
+}
+
+.legendValueGroup {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.legendValueGroup b {
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  color: #1a1a1a !important;
+}
+
+.legendPercent {
+  padding: 0 !important;
+  background: transparent !important;
+  color: #737373 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  min-width: 32px;
+  text-align: right;
+}
+
+.legendMiniTrack {
+  display: none !important;
+}
+
+.eventsWorkspaceFunnelTrack {
+  height: 6px !important;
+  border-radius: 3px !important;
+  background: #ededed !important;
+}
+
+.eventsWorkspaceFunnelTrack i {
+  border-radius: 3px !important;
+}
+
+.dashboardWorkspaceTelemetryStrip {
+  background: #ffffff !important;
+  border: 1px solid #e3e3e3 !important;
+  border-radius: 12px !important;
+  color: #1a1a1a !important;
+}
+
+.dashboardWorkspaceTelemetryIcon {
+  background: #fdf3ee !important;
+  color: #c8582a !important;
+}
+
+.dashboardWorkspaceTelemetryBtn {
+  background: #303030 !important;
+  color: #ffffff !important;
+  border: 1px solid #303030 !important;
+  border-radius: 8px !important;
+}
+
+/* ---------- Polaris Segmented Tabs & Clean Table Toolbar ---------- */
+.shopifyTabsWrap {
+  padding: 10px 14px !important;
+  gap: 4px !important;
+  border-bottom: 1px solid #ededed !important;
+  background: #ffffff !important;
+}
+
+.shopifyTabBtn {
+  height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #616161 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.shopifyTabBtn:hover {
+  background: #f3f3f3 !important;
+  color: #1a1a1a !important;
+}
+
+.shopifyTabBtn.active {
+  background: #ebebeb !important;
+  border-color: #dcdcdc !important;
+  color: #1a1a1a !important;
+  font-weight: 650 !important;
+}
+
+.shopifyTabBadge {
+  background: rgba(26, 26, 26, 0.07) !important;
+  color: #4a4a4a !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+}
+
+.shopifyTabBtn.active .shopifyTabBadge {
+  background: #303030 !important;
+  color: #ffffff !important;
+}
+
+.shopifyOrdersToolbar {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #ededed !important;
+  background: #ffffff !important;
+}
+
+.shopifySearchWrap {
+  background: #f7f7f7 !important;
+  border: 1px solid #d1d1d1 !important;
+  border-radius: 8px !important;
+}
+
+.shopifySearchWrap:focus-within {
+  background: #ffffff !important;
+  border-color: #c8582a !important;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12) !important;
+}
+
+/* ---------- Ultra-Clean Index Tables ---------- */
+.wsScreenStack > *,
+.adminCard {
+  min-width: 0;
+}
+
+.adminTableWrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.adminTable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  white-space: normal !important;
+}
+
+.adminTable thead th,
+.dashboardWorkspaceTable thead th,
+.shopifyTable thead th,
+.shopifyOrderTable thead th {
+  background: #f7f7f7 !important;
+  color: #616161 !important;
+  border-bottom: 1px solid #e3e3e3 !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  padding: 10px 14px !important;
+  white-space: nowrap !important;
+  position: static !important;
+  box-shadow: none !important;
+}
+
+.adminTable tbody td,
+.shopifyTable tbody td,
+.shopifyOrderTable tbody td {
+  border-bottom: 1px solid #f0f0f0 !important;
+  border-top: none !important;
+  color: #1a1a1a;
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.adminTable th:last-child,
+.adminTable td:last-child {
+  position: static !important;
+  right: auto !important;
+  box-shadow: none !important;
+}
+
+.adminTable tbody tr:hover,
+.dashboardWorkspaceTableRow:hover,
+.shopifyTable tbody tr:hover,
+.shopifyOrderTable tbody tr:hover {
+  background: #f7f7f7 !important;
+}
+
+/* ---------- COD Confirmation Queue Clean Primitives (.cod*) ---------- */
+.codIndexCard {
+  padding: 0 !important;
+  overflow: hidden;
+  display: block !important;
+}
+
+.codToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ededed;
+  background: #ffffff;
+}
+
+.codTabRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.codTab {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #616161;
+  font-size: 12.5px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.codTab:hover {
+  background: #f3f3f3;
+  color: #1a1a1a;
+}
+
+.codTab.isActive {
+  background: #ebebeb;
+  color: #1a1a1a;
+  font-weight: 650;
+}
+
+.codTabCount {
+  font-size: 11px;
+  font-weight: 600;
+  color: #737373;
+  font-variant-numeric: tabular-nums;
+}
+
+.codTab.isActive .codTabCount {
+  color: #303030;
+}
+
+.codSearchWrap {
+  position: relative;
+  flex: 0 1 240px;
+  min-width: 180px;
+}
+
+.codSearchWrap svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a8a8a;
+  pointer-events: none;
+}
+
+.codSearchWrap input {
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px 0 30px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d1;
+  background: #f7f7f7;
+  color: #1a1a1a;
+  font-size: 12.5px;
+}
+
+.codSearchWrap input:focus {
+  background: #ffffff;
+  border-color: #c8582a;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.14);
+  outline: none;
+}
+
+.codCellPrimary {
+  font-size: 13px;
+  font-weight: 650;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+
+.codCellSub {
+  font-size: 11.5px;
+  color: #616161;
+  line-height: 1.35;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.codPhoneLink {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 550;
+  color: #c8582a;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+
+.codPhoneLink:hover {
+  text-decoration: underline;
+}
+
+.codRiskRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.codRiskPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.codRiskPill.isHigh {
+  background: #fee4e2;
+  color: #8e1f0b;
+}
+
+.codRiskPill.isMedium {
+  background: #fff1d6;
+  color: #5e4200;
+}
+
+.codRiskPill.isLow {
+  background: #cdfee1;
+  color: #0c5132;
+}
+
+.codDupTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 650;
+  background: #fee4e2;
+  color: #8e1f0b;
+  white-space: nowrap;
+}
+
+.codRowActions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.codConfirmBtn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid #c8582a;
+  background: #c8582a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.codConfirmBtn:hover:not(:disabled) {
+  background: #a9461f;
+  border-color: #a9461f;
+}
+
+.codConfirmBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.codIconBtn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  color: #303030;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.codIconBtn:hover:not(:disabled) {
+  background: #f3f3f3;
+  border-color: #b5b5b5;
+  color: #1a1a1a;
+}
+
+.codIconBtn.isWa {
+  color: #c8582a;
+  border-color: #e9a47f;
+}
+
+.codIconBtn.isWa:hover {
+  background: #fdf3ee;
+  border-color: #c8582a;
+}
+
+.codActionMenu {
+  position: fixed;
+  z-index: 400;
+  width: 196px;
+  background: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.06);
+  display: grid;
+  gap: 2px;
+}
+
+.codActionMenuItem {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #303030;
+  font-size: 12.5px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.codActionMenuItem:hover:not(:disabled) {
+  background: #f3f3f3;
+  color: #1a1a1a;
+}
+
+.codActionMenuItem.isDanger {
+  color: #c4320a;
+}
+
+.codActionMenuItem.isDanger:hover:not(:disabled) {
+  background: #fef2f2;
+  color: #8e1f0b;
+}
+
+.codActionMenuSep {
+  height: 1px;
+  background: #ededed;
+  margin: 3px 4px;
+}
+
+/* ---------- Calm Executive Status Pills ---------- */
+.shopifyPill {
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+  padding: 3px 9px !important;
+}
+
+/* ---------- Finance Overview Alignment ---------- */
+.fo-root {
+  --fo-ink: #1a1a1a;
+  --fo-muted: #616161;
+  --fo-line: #e3e3e3;
+  --fo-soft: #f1f1f1;
+  --fo-brand: #c8582a;
+  --fo-brand-2: #a9461f;
+  --fo-shadow: 0 1px 2px rgba(26, 26, 26, 0.03);
+}
+
+.fo-eyebrow {
+  background: #fdf3ee !important;
+  color: #c8582a !important;
+}
+
+.fo-linkBtn:hover {
+  background: #fdf3ee !important;
+  border-color: #e9a47f !important;
+}
+
+/* ---------- Command Palette & Loading Skeletons ---------- */
+.cmdPaletteRow:hover {
+  background: #f3f3f3 !important;
+}
+
+.adminLoadingSidebar {
+  width: 240px !important;
+  background: #ebebeb !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+.adminLoadingBrand {
+  height: 52px !important;
+  background: #1a1a1a !important;
+  margin: 0 -10px !important;
+  padding: 0 16px !important;
+}
+
+.adminLoadingSidebar .adminSkeleton {
+  background: linear-gradient(90deg, #dcdcdc 25%, #e8e8e8 50%, #dcdcdc 75%) !important;
+  background-size: 200% 100%;
+}
+
+.adminSkeleton {
+  background: linear-gradient(90deg, #e5e5e5 25%, #f2f2f2 50%, #e5e5e5 75%) !important;
+  background-size: 200% 100%;
+}
+
+/* ---------- Mobile Bottom Nav ---------- */
+.mobileBottomNav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top: 1px solid #e3e3e3 !important;
+}
+
+.mobileNavItem {
+  color: #616161 !important;
+}
+
+.mobileNavItem.active {
+  color: #c8582a !important;
+}
+
+/* ---------- Responsive Polish ---------- */
+@media (max-width: 1220px) {
+  .wsHideBelow1220 {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .adminShell {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+  .adminSidebar {
+    width: min(280px, 84vw) !important;
+  }
+  .closeSidebar {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute !important;
+    right: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .visualDonutWrap {
+    grid-template-columns: 1fr !important;
+    justify-items: center;
+  }
+  .visualLegend {
+    width: 100%;
+  }
+}
+
+@media (max-width: 960px) {
+  .adminTopbar {
+    padding: 0 14px !important;
+    gap: 10px !important;
+  }
+  .wsTopbarCommandSearch {
+    flex: 0 1 auto;
+    min-width: 34px;
+    width: auto;
+    padding: 0 10px;
+  }
+  .wsTopbarCommandSearch span,
+  .wsTopbarCommandSearch kbd {
+    display: none;
+  }
+  .adminContent {
+    padding: 16px 14px 80px !important;
+  }
+}
+
+
+/* ============================================================================
+   Unified Minimalist Inner-Screen Primitives (Polaris-Next / Linear / Stripe)
+   Applied across Settings, Orders, Products, Customers, Shipping, COD, RMA,
+   Analytics, Inventory, Categories, Finances, and Plugins.
+   ============================================================================ */
+
+.wsScreenStack {
+  display: grid;
+  gap: 20px;
+}
+
+.wsPageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.wsPageHeader > div:first-child {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.wsPageHeader h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.wsPageHeader p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #616161;
+}
+
+.wsPageActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.wsNoticeBanner {
+  background: #fdf3ee;
+  border: 1px solid #e9a47f;
+  color: #a9461f;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Minimalist Single-Card Divided KPI Strip (Better than Shopify) ---------- */
+.wsMetricStrip {
+  display: grid;
+  background: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.03);
+  overflow: hidden;
+}
+
+.wsMetricCols4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wsMetricCols5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wsMetricCell {
+  padding: 16px 20px;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  border-right: 1px solid #ededed;
+  transition: background-color 0.12s ease;
+}
+
+.wsMetricCell:last-child {
+  border-right: none;
+}
+
+.wsMetricCell.isClickable {
+  cursor: pointer;
+}
+
+.wsMetricCell.isClickable:hover {
+  background: #f7f7f7;
+}
+
+.wsMetricLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #616161;
+}
+
+.wsMetricValue {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.wsMetricValue.isAccent {
+  color: #c8582a;
+}
+
+.wsMetricValue.isAlert {
+  color: #b91c1c;
+}
+
+.wsMetricSub {
+  font-size: 11.5px;
+  color: #737373;
+}
+
+/* ---------- Clean Segmented Sub-Tab Bar ---------- */
+.wsSubTabBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e3e3e3;
+  padding-bottom: 10px;
+}
+
+.wsSubTab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #616161;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.wsSubTab:hover {
+  background: rgba(26, 26, 26, 0.04);
+  color: #1a1a1a;
+}
+
+.wsSubTab.isActive {
+  background: #ffffff;
+  border-color: #d1d1d1;
+  color: #1a1a1a;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.05);
+}
+
+.wsSubTab.isActive svg {
+  color: #c8582a;
+}
+
+/* ---------- 2-Column Linear / Shopify Settings & Reports Studio ---------- */
+.wsSettingsShell {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.wsSettingsRail {
+  position: sticky;
+  top: 68px;
+  display: grid;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.wsSettingsGroup {
+  display: grid;
+  gap: 2px;
+}
+
+.wsSettingsGroupLabel {
+  padding: 0 10px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.wsSettingsNavBtn {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #4a4a4a;
+  font-size: 13px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.wsSettingsNavBtn svg {
+  color: #737373;
+  flex-shrink: 0;
+}
+
+.wsSettingsNavBtn:hover {
+  background: rgba(26, 26, 26, 0.045);
+  color: #1a1a1a;
+}
+
+.wsSettingsNavBtn.isActive {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  color: #1a1a1a;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.05);
+}
+
+.wsSettingsNavBtn.isActive svg {
+  color: #c8582a;
+}
+
+.wsSettingsCanvas {
+  min-width: 0;
+  max-width: 100%;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.wsSettingsCanvas > *,
+.settingsStack,
+.settingsWideForm {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.adminTableWrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+/* ---------- Legacy Screen Unification (Inventory, Categories, Events, Plugins) ---------- */
+.adminTitle {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0 6px !important;
+  margin-bottom: 14px !important;
+  box-shadow: none !important;
+}
+
+.adminTitle p {
+  display: none !important;
+}
+
+.adminTitle h1 {
+  font-family: var(--font-display) !important;
+  font-size: 22px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.025em !important;
+  color: #1a1a1a !important;
+}
+
+.adminTitle span {
+  font-size: 13px !important;
+  color: #616161 !important;
+  max-width: 680px;
+}
+
+.miniMetricGrid article {
+  background: #ffffff !important;
+  border: 1px solid #e3e3e3 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.03) !important;
+  padding: 15px 18px !important;
+}
+
+.miniMetricGrid article svg {
+  color: #c8582a !important;
+  background: #f3f3f3 !important;
+  padding: 7px;
+  border-radius: 9px;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.inventoryAlert {
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  box-shadow: none !important;
+}
+
+.shopifyOrderDrawer {
+  background: #f1f1f1 !important;
+}
+
+.shopifyOrderDrawerHeader {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #e3e3e3 !important;
+  box-shadow: none !important;
+}
+
+.shopifyOrderStepperCard {
+  background: #ffffff !important;
+  border: 1px solid #e3e3e3 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.03) !important;
+}
+
+.shopifyFulfillmentAlert.delivered,
+.shopifyFulfillmentAlert.booked {
+  background: #f7f7f7 !important;
+  border-color: #e9a47f !important;
+}
+
+.shopifyFieldLabel {
+  color: #303030 !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+}
+
+/* ---------- Responsive Breakdown for Unified Screen Primitives ---------- */
+@media (max-width: 1080px) {
+  .wsMetricCols5,
+  .wsMetricCols4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wsMetricCell {
+    border-bottom: 1px solid #ededed;
+  }
+}
+
+@media (max-width: 880px) {
+  .wsSettingsShell {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .wsSettingsRail {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+  .wsSettingsGroup {
+    display: flex;
+    gap: 4px;
+  }
+  .wsSettingsGroupLabel {
+    display: none;
+  }
+  .wsSettingsNavBtn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .wsMetricCols5,
+  .wsMetricCols4 {
+    grid-template-columns: 1fr;
+  }
+  .wsMetricCell {
+    border-right: none;
+  }
+}
+
+
+/* ============================================================================
+   Shopify-Grade Minimalist Order Rows & Order Detail View
+   ============================================================================ */
+
+.wsOrderRow {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.wsOrderRow td {
+  padding: 13px 14px !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.compactTable .wsOrderRow td {
+  padding: 9px 12px !important;
+}
+
+.wsOrderRow:hover {
+  background: #f7f7f7 !important;
+}
+
+.wsOrderRow.isSelected {
+  background: #fdf3ee !important;
+}
+
+.wsOrderNumBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.12s ease;
+}
+
+.wsOrderNumBtn:hover {
+  color: #c8582a;
+}
+
+.wsOrderPrimaryText {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+
+.wsOrderMetaSub {
+  font-size: 11.5px;
+  color: #737373;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.wsOrderItemCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wsOrderThumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e3e3e3;
+  background: #f7f7f7;
+  flex-shrink: 0;
+}
+
+.wsOrderThumb.isFallback {
+  display: grid;
+  place-items: center;
+  color: #8a8a8a;
+}
+
+.wsOrderItemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wsOrderItemTitle {
+  font-size: 13px;
+  font-weight: 550;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.wsOrderTrackMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: #616161;
+  letter-spacing: 0.01em;
+}
+
+.wsOrderAmount {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm, Consistent Shopify Polaris Status Pills */
+.wsStatusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.wsStatusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.wsStatusPill.isPaid {
+  background: #cdfee1;
+  color: #0c5132;
+  border-color: #a8f5c7;
+}
+.wsStatusPill.isPaid .wsStatusDot { background: #0c5132; }
+
+.wsStatusPill.isInfo {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #bae6fd;
+}
+.wsStatusPill.isInfo .wsStatusDot { background: #0284c7; }
+
+.wsStatusPill.isWarn {
+  background: #fff1d6;
+  color: #5e4200;
+  border-color: #fce0a2;
+}
+.wsStatusPill.isWarn .wsStatusDot { background: #b26b00; }
+
+.wsStatusPill.isDanger {
+  background: #fee4e2;
+  color: #8e1f0b;
+  border-color: #fecac5;
+}
+.wsStatusPill.isDanger .wsStatusDot { background: #c4320a; }
+
+.wsStatusPill.isNeutral {
+  background: #ededed;
+  color: #303030;
+  border-color: #dcdcdc;
+}
+.wsStatusPill.isNeutral .wsStatusDot { background: #737373; }
+
+.wsOrderMiniVerify {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #e9a47f;
+  background: #fdf3ee;
+  color: #c8582a;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wsOrderMiniVerify:hover {
+  background: #c8582a;
+  color: #ffffff;
+}
+
+/* Quiet Right-Aligned Row Actions */
+.wsOrderRowActions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.wsOrderViewBtn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  color: #303030;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.wsOrderRow:hover .wsOrderViewBtn,
+.wsOrderViewBtn:hover {
+  background: #fdf3ee;
+  border-color: #e9a47f;
+  color: #c8582a;
+}
+
+.wsOrderGhostIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #616161;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+.wsOrderGhostIcon:hover {
+  background: #f3f3f3;
+  color: #1a1a1a;
+}
+
+.wsRevealOnRowHover {
+  opacity: 0;
+}
+
+.wsOrderRow:hover .wsRevealOnRowHover,
+.wsOrderRow:focus-within .wsRevealOnRowHover {
+  opacity: 1;
+}
+
+/* ---------- Shopify-Grade Order Detail View (Modal / Fullscreen Sheet) ---------- */
+.shopifyOrderModalOverlay {
+  background: rgba(26, 26, 26, 0.42) !important;
+  backdrop-filter: blur(4px) !important;
+  padding: 0 !important;
+}
+
+.shopifyOrderModalContainer {
+  background: #f1f1f1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  overflow-y: auto !important;
+  box-shadow: none !important;
+}
+
+.wsOrderViewHeader {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #e3e3e3 !important;
+  padding: 12px 24px !important;
+  box-shadow: none !important;
+}
+
+.wsOrderViewHeaderInner {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.shopifyOrderTopTitle {
+  font-family: var(--font-display) !important;
+  font-size: 19px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em !important;
+  color: #1a1a1a !important;
+  margin: 0 !important;
+}
+
+.wsOrderCopyChip {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #e3e3e3;
+  background: #f7f7f7;
+  color: #616161;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.wsOrderCopyChip:hover {
+  background: #ffffff;
+  border-color: #b5b5b5;
+  color: #1a1a1a;
+}
+
+.wsOrderTopMeta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #616161;
+  margin-top: 3px;
+}
+
+.wsOrderActionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wsOrderViewAlerts {
+  max-width: 1120px;
+  width: 100%;
+  margin: 14px auto 0;
+  padding: 0 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.shopifyOrderGrid {
+  max-width: 1120px !important;
+  width: 100% !important;
+  margin: 18px auto 48px !important;
+  padding: 0 24px !important;
+  gap: 20px !important;
+}
+
+.shopifySectionHeader {
+  padding: 14px 18px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  background: #ffffff !important;
+}
+
+.shopifySectionBody {
+  padding: 18px !important;
+  gap: 16px !important;
+}
+
+/* Clean Shopify Payment Ledger inside Order Detail */
+.wsOrderLedger {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.wsOrderLedgerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #4a4a4a;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsOrderLedgerRow.isTotal {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid #ededed;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.wsOrderLedgerRow.isDue {
+  padding: 10px 12px;
+  margin-top: 4px;
+  border-radius: 9px;
+  background: #f7f7f7;
+  border: 1px solid #ededed;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.wsOrderDisclosure {
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+
+.wsOrderDisclosure > summary {
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #303030;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+}
+
+.wsOrderDisclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wsOrderDisclosureMeta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c8582a;
+}
+
+.wsOrderDisclosureBody {
+  padding: 0 14px 14px;
+  border-top: 1px solid #ededed;
+  padding-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.shopifyCustomerAvatar {
+  background: #fdf3ee !important;
+  color: #c8582a !important;
+  border: 1px solid #e9a47f !important;
+  font-weight: 700 !important;
+}
+
+
+/* ============================================================================
+   Workspace Polish Layer — one coherent standard across every screen & tab
+   ----------------------------------------------------------------------------
+   • Single token set (ink / neutrals / cobalt / semantic) + radius & elevation
+   • Zero-specificity :where() baselines for raw inputs, tables, headings, so
+     any component class or inline style still wins (no visual regressions)
+   • Normalises legacy button, modal, dialog, badge & empty-state families
+   ============================================================================ */
+
+:root {
+  --ws-ink: #1f1714;
+  --ws-ink-2: #382c26;
+  --ws-ink-3: #5c4b43;
+  --ws-muted: #74635a;
+  --ws-faint: #9c8a80;
+  --ws-canvas: #faf5ec;
+  --ws-surface: #ffffff;
+  --ws-subtle: #fcf8f2;
+  --ws-hover: #f4ede3;
+  --ws-line: #eadfd3;
+  --ws-line-soft: #f4ede3;
+  --ws-line-strong: #dccab8;
+  --ws-line-hover: #9c8a80;
+  --ws-brand: #c8582a;
+  --ws-brand-hover: #a9461f;
+  --ws-brand-soft: #fdf3ee;
+  --ws-brand-line: #e9a47f;
+  --ws-primary: #c8582a;
+  --ws-primary-hover: #a9461f;
+  --ws-success: #047857;
+  --ws-success-soft: #ecfdf5;
+  --ws-success-line: #a7f3d0;
+  --ws-warning: #b45309;
+  --ws-warning-soft: #fffbeb;
+  --ws-warning-line: #fde68a;
+  --ws-danger: #be123c;
+  --ws-danger-strong: #dc2626;
+  --ws-danger-soft: #fff1f2;
+  --ws-danger-line: #fecdd3;
+  --ws-radius-xs: 6px;
+  --ws-radius-sm: 9px;
+  --ws-radius-md: 11px;
+  --ws-radius-lg: 14px;
+  --ws-radius-xl: 16px;
+  --ws-shadow-xs: 0 1px 2px rgba(31, 23, 20, 0.04);
+  --ws-shadow-sm: 0 1px 3px rgba(31, 23, 20, 0.06), 0 1px 2px rgba(31, 23, 20, 0.04);
+  --ws-shadow-md: 0 6px 18px -4px rgba(31, 23, 20, 0.09), 0 2px 6px rgba(31, 23, 20, 0.04);
+  --ws-shadow-lg: 0 24px 56px rgba(31, 23, 20, 0.16), 0 4px 12px rgba(31, 23, 20, 0.06);
+  --ws-ring: 0 0 0 3px rgba(200, 88, 42, 0.16);
+  --ws-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  accent-color: #c8582a;
+}
+
+/* ---------- Global Craft: selection, scrollbars, numerals ---------- */
+::selection {
+  background: rgba(200, 88, 42, 0.16);
+  color: inherit;
+}
+
+.adminShell * {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d1d1 transparent;
+}
+
+.adminShell *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.adminShell *::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.adminShell *::-webkit-scrollbar-thumb:hover {
+  background-color: #b5b5b5;
+}
+
+.adminShell *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.adminContent {
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Zero-Specificity Baselines (components & inline styles win) ---------- */
+:where(.adminContent, .wsModalScope) :where(h1, h2, h3, h4) {
+  color: var(--ws-ink);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+:where(.adminContent, .wsModalScope) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea) {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ws-ink);
+  background-color: var(--ws-surface);
+  border: 1px solid var(--ws-line-strong);
+  border-radius: var(--ws-radius-sm);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+:where(.adminContent, .wsModalScope) :where(input, select, textarea)::placeholder {
+  color: #8a8a8a;
+  opacity: 1;
+}
+
+:where(.adminContent, .wsModalScope) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):hover:not(:disabled):not(:focus) {
+  border-color: var(--ws-line-hover);
+}
+
+:where(.adminContent, .wsModalScope) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--ws-brand);
+  box-shadow: var(--ws-ring);
+}
+
+:where(.adminContent, .wsModalScope) :where(input, select, textarea):disabled {
+  background-color: var(--ws-subtle);
+  color: var(--ws-faint);
+  cursor: not-allowed;
+}
+
+:where(.adminContent, .wsModalScope) :where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--ws-brand);
+  cursor: pointer;
+}
+
+:where(.adminContent, .wsModalScope) :where(button) {
+  font-family: inherit;
+}
+
+:where(.adminContent, .wsModalScope) :where(button:disabled) {
+  cursor: not-allowed;
+}
+
+:where(.adminContent, .wsModalScope) :where(table) {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.adminContent, .wsModalScope) :where(a) {
+  text-underline-offset: 2px;
+}
+
+/* ---------- Form Labels & Field Stacks ---------- */
+.shopifyLabel,
+.shopifyFieldLabel,
+.cosAuthLabel {
+  font-weight: 600 !important;
+  color: var(--ws-ink-2) !important;
+  letter-spacing: 0 !important;
+}
+
+.shopifyLabelHint {
+  color: var(--ws-faint) !important;
+  font-weight: 500 !important;
+}
+
+.adminContent .formRow > label,
+.adminContent label.formRow {
+  color: var(--ws-ink-2);
+}
+
+.shopifyInput,
+.shopifySelect {
+  min-height: 36px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.shopifyInput:hover:not(:focus):not(:disabled),
+.shopifySelect:hover:not(:focus):not(:disabled) {
+  border-color: var(--ws-line-hover) !important;
+}
+
+textarea.shopifyInput {
+  min-height: 84px;
+  line-height: 1.5;
+}
+
+/* ---------- Unified Primary Buttons (legacy families -> Luminous Cobalt) ---------- */
+.shopifyPrimaryBtn,
+.shopifyModalSubmitBtn,
+.dialogSave,
+.inventorySystem .inventoryDialog .dialogSave,
+.financeSystem .adminTitle > button {
+  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #a9461f !important;
+  border-radius: var(--ws-radius-sm) !important;
+  font-weight: 650 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(200, 88, 42, 0.26) !important;
+  transform: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.shopifyPrimaryBtn:hover:not(:disabled),
+.shopifyModalSubmitBtn:hover:not(:disabled),
+.dialogSave:hover:not(:disabled),
+.financeSystem .adminTitle > button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #a9461f 0%, #8b3716 100%) !important;
+  border-color: #8b3716 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(200, 88, 42, 0.34) !important;
+}
+
+.shopifyBtnPrimary:active:not(:disabled),
+.shopifyPrimaryBtn:active:not(:disabled),
+.shopifyModalSubmitBtn:active:not(:disabled),
+.dashboardWorkspacePrimaryBtn:active:not(:disabled) {
+  transform: translateY(0.5px) !important;
+  box-shadow: inset 0 1px 2px rgba(26, 26, 26, 0.18) !important;
+}
+
+/* ---------- Unified Secondary / Quiet Buttons ---------- */
+.shopifySecondaryBtn,
+.shopifyActionBtn,
+.confirmCancelBtn,
+.eventsWorkspaceQuietButton,
+.eventsWorkspaceRefresh,
+.editProductButton {
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-2) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  border-radius: var(--ws-radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+
+.shopifySecondaryBtn:hover:not(:disabled),
+.shopifyActionBtn:hover:not(:disabled),
+.confirmCancelBtn:hover:not(:disabled),
+.eventsWorkspaceQuietButton:hover:not(:disabled),
+.eventsWorkspaceRefresh:hover:not(:disabled),
+.editProductButton:hover:not(:disabled) {
+  background: var(--ws-subtle) !important;
+  border-color: var(--ws-line-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+.shopifyIconBtn,
+.shopifyBackBtn {
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-3) !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+
+.shopifyIconBtn:hover:not(:disabled),
+.shopifyBackBtn:hover:not(:disabled) {
+  background: var(--ws-subtle) !important;
+  border-color: var(--ws-line-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+/* ---------- Destructive Buttons ---------- */
+.shopifyDangerBtn,
+.removeProductButton {
+  background: var(--ws-surface) !important;
+  color: var(--ws-danger) !important;
+  border: 1px solid var(--ws-danger-line) !important;
+  border-radius: var(--ws-radius-sm) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease !important;
+}
+
+.shopifyDangerBtn:hover:not(:disabled),
+.removeProductButton:hover:not(:disabled) {
+  background: var(--ws-danger-soft) !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+
+.shopifyRowBtn.danger {
+  color: var(--ws-danger) !important;
+}
+
+/* ---------- Segmented Controls & Filter Tabs ---------- */
+.shopifyCategoryTabBtn,
+.shopifySegmentBtn {
+  border-radius: var(--ws-radius-sm) !important;
+  font-weight: 600 !important;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease !important;
+}
+
+.shopifyCategoryTabBtn.active {
+  background: #fdf3ee !important;
+  border-color: #e9a47f !important;
+  color: #a9461f !important;
+}
+
+.shopifyCategoryTabBtn.active .shopifyCategoryTabCount {
+  background: #c8582a !important;
+  color: #ffffff !important;
+}
+
+.shopifyViewModeBtn.active {
+  box-shadow: var(--ws-shadow-sm) !important;
+  color: var(--ws-ink) !important;
+}
+
+.shopifyTabsWrap,
+.wsSubTabBar {
+  scrollbar-width: none;
+}
+
+.shopifyTabsWrap::-webkit-scrollbar,
+.wsSubTabBar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Overlays, Modals & Dialogs ---------- */
+.adminOverlay {
+  background: rgba(26, 26, 26, 0.42) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.confirmModalCard,
+.csvModalCard,
+.categoryDialog,
+.inventorySystem .inventoryDialog,
+.fin-modal {
+  border-radius: var(--ws-radius-xl) !important;
+  border: 1px solid var(--ws-line) !important;
+  box-shadow: var(--ws-shadow-lg) !important;
+}
+
+.confirmModalHead h3 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+.categoryDialog .dialogHead h2,
+.inventorySystem .inventoryDialog .dialogHead h2 {
+  font-family: var(--font-display) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.3 !important;
+}
+
+.categoryDialog .dialogHead button,
+.inventorySystem .inventoryDialog .dialogHead button,
+.productDrawerHeader > button {
+  border-radius: var(--ws-radius-sm) !important;
+  border-color: var(--ws-line) !important;
+}
+
+.inventorySystem .inventoryDialog > button:not(.dialogSave) {
+  border: 1px dashed var(--ws-line-strong) !important;
+  border-radius: var(--ws-radius-md) !important;
+  background: var(--ws-subtle) !important;
+  color: var(--ws-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.inventorySystem .inventoryDialog > button:not(.dialogSave):hover {
+  border-color: var(--ws-brand) !important;
+  color: var(--ws-brand) !important;
+  background: var(--ws-brand-soft) !important;
+}
+
+.inventorySystem .inventoryDialog .dialogSave {
+  min-height: 42px !important;
+  font-size: 13px !important;
+}
+
+/* ---------- Surfaces: generic management cards & panels ---------- */
+.managementCard,
+.eventsWorkspacePanel,
+.pluginsWorkspaceMetricCard,
+.shopifyCategoryStatCard,
+.shopifyCategoryCard,
+.orderExpandedCard,
+.fin-card {
+  border-color: var(--ws-line) !important;
+  border-radius: var(--ws-radius-lg) !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.financeSystem .adminCard {
+  border-radius: var(--ws-radius-lg) !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.fin-shell {
+  --fin-radius: 12px;
+  --fin-radius-sm: 8px;
+}
+
+.fin-btn {
+  height: 34px;
+}
+
+.fin-btn-sm {
+  height: 30px;
+}
+
+/* ---------- Status Badges (legacy .statusBadge → calm pill) ---------- */
+.statusBadge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px;
+  min-height: 22px;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+}
+
+.trackingNumber {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Empty States ---------- */
+.unifiedEmptyState,
+.inventoryEmpty {
+  border: 1px dashed var(--ws-line-strong) !important;
+  border-radius: var(--ws-radius-lg) !important;
+  background: var(--ws-surface) !important;
+}
+
+.unifiedEmptyState h3 {
+  font-size: 15px !important;
+  font-weight: 650 !important;
+}
+
+.emptyStateIcon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: var(--ws-radius-lg) !important;
+  background: var(--ws-brand-soft) !important;
+  color: var(--ws-brand) !important;
+}
+
+.emptyStateIcon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* ---------- Alerts & Banners ---------- */
+.inventoryAlert,
+.materialAlert,
+.wsNoticeBanner,
+.fin-banner,
+.fin-callout {
+  border-radius: var(--ws-radius-md) !important;
+}
+
+.adminErrorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Table polish: sticky header, quiet empty cells ---------- */
+.adminTableWrap {
+  border-radius: inherit;
+}
+
+.adminTable thead th:first-child,
+.shopifyTable thead th:first-child,
+.shopifyOrderTable thead th:first-child {
+  padding-left: 16px !important;
+}
+
+.adminTable tbody td:first-child,
+.shopifyTable tbody td:first-child,
+.shopifyOrderTable tbody td:first-child {
+  padding-left: 16px !important;
+}
+
+.adminTable tbody tr:last-child td,
+.shopifyTable tbody tr:last-child td,
+.shopifyOrderTable tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.emptyFinanceCell,
+.fin-emptyCell {
+  color: var(--ws-faint) !important;
+  text-align: center;
+  padding: 28px 16px !important;
+}
+
+/* ---------- Bulk action bar ---------- */
+.orderBulkBar {
+  background: var(--ws-ink) !important;
+  border-radius: var(--ws-radius-lg) !important;
+  box-shadow: var(--ws-shadow-md) !important;
+}
+
+/* ---------- Loading spinners ---------- */
+.animate-spin,
+.fin-spin,
+.isSpinning {
+  animation-timing-function: linear;
+}
+
+/* ---------- Command palette & drawers ---------- */
+.cmdPaletteRow {
+  border-radius: var(--ws-radius-sm);
+}
+
+.shopifyOrderDrawer,
+.orderDetailDrawer,
+.productDrawer {
+  box-shadow: var(--ws-shadow-lg) !important;
+}
+
+/* ---------- Page rhythm: consistent vertical spacing between blocks ---------- */
+.adminContent > .adminTitle + *,
+.wsPageHeader + * {
+  margin-top: 0;
+}
+
+.adminCard > h2:first-child,
+.adminCard > h3:first-child,
+.shopifyCardTitle {
+  font-size: 14.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--ws-ink) !important;
+}
+
+.shopifyCardSubtitle {
+  color: var(--ws-muted) !important;
+  font-size: 12.5px !important;
+}
+
+/* ============================================================================
+   Screen-by-Screen & Tab-by-Tab Design Standard Unification
+   Ensures Dashboard, Orders, Products, Categories, Inventory, Events,
+   Plugins, Finances, and Legacy Panels share identical visual grammar.
+   ============================================================================ */
+
+/* ---------- Shared Search Input Helper ---------- */
+.wsSearchBox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.wsSearchBox > svg {
+  position: absolute;
+  left: 10px;
+  color: var(--ws-faint);
+  pointer-events: none;
+}
+
+.wsSearchBox > input {
+  padding-left: 32px !important;
+  height: 34px;
+  min-height: 34px;
+}
+
+/* ---------- 1. Dashboard Screen ---------- */
+.dashboardWorkspace {
+  display: grid !important;
+  gap: 20px !important;
+}
+
+.dashboardWorkspaceHeader {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+}
+
+.dashboardWorkspaceHeaderLeft h1 {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.dashboardWorkspaceHeaderLeft p {
+  margin: 4px 0 0 !important;
+}
+
+.dashboardWorkspacePeriodTabs {
+  background: var(--ws-hover) !important;
+  border: 1px solid var(--ws-line) !important;
+  border-radius: var(--ws-radius-md) !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+
+.dashboardWorkspacePeriodTab {
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ws-muted) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease !important;
+}
+
+.dashboardWorkspacePeriodTab:hover:not(.isActive) {
+  color: var(--ws-ink) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.dashboardWorkspacePeriodTab.isActive {
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink) !important;
+  border-color: var(--ws-line) !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.dashboardWorkspaceRefreshBtn {
+  height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.dashboardWorkspaceRefreshBtn:hover:not(:disabled) {
+  background: var(--ws-subtle) !important;
+  border-color: var(--ws-line-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+.dashboardWorkspacePrimaryBtn {
+  height: 34px !important;
+  padding: 0 14px !important;
+}
+
+.dashboardWorkspaceActionCard {
+  border-radius: var(--ws-radius-md) !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+.dashboardWorkspaceActionCard:hover {
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+/* ---------- 2. Orders & Categories Screens ---------- */
+.shopifyOrdersWorkspace {
+  display: grid !important;
+  gap: 20px !important;
+}
+
+.shopifyOrdersHeader {
+  align-items: flex-end !important;
+  gap: 14px !important;
+}
+
+.shopifyBulkBar {
+  background: var(--ws-ink) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 10px 16px !important;
+}
+
+.shopifyBulkBtn {
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: var(--ws-radius-xs) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.shopifyCategoryWorkspace {
+  display: grid;
+  gap: 20px;
+}
+
+.shopifyCategoryHeader {
+  margin-bottom: 0 !important;
+  align-items: flex-end !important;
+}
+
+.shopifyCategoryHeader h1 {
+  margin: 0 !important;
+  font-family: var(--font-display) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ws-ink) !important;
+  line-height: 1.2 !important;
+}
+
+.shopifyCategoryHeader p {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--ws-muted) !important;
+}
+
+.shopifyCategoryStatsGrid {
+  margin-bottom: 0 !important;
+  gap: 14px !important;
+}
+
+.shopifyCategoryStatIcon {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 9px !important;
+  background: var(--ws-hover) !important;
+  color: var(--ws-brand) !important;
+}
+
+.shopifyCategoryToolbar {
+  margin-bottom: 0 !important;
+  padding: 12px 14px !important;
+}
+
+.shopifyCategoryTabBtn {
+  height: 32px !important;
+  padding: 0 11px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ws-muted) !important;
+  font-size: 12.5px !important;
+}
+
+.shopifyCategoryTabBtn:hover:not(.active) {
+  background: var(--ws-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+/* ---------- 3. Inventory Screen & Tabs ---------- */
+.inventorySystem {
+  display: grid;
+  gap: 18px;
+}
+
+.inventorySystem .inventoryTabs {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 0 10px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-wrap: wrap !important;
+}
+
+.inventorySystem .inventoryTabs button {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ws-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease !important;
+}
+
+.inventorySystem .inventoryTabs button:hover:not(.active) {
+  background: rgba(26, 26, 26, 0.04) !important;
+  color: var(--ws-ink) !important;
+}
+
+.inventorySystem .inventoryTabs button.active {
+  background: var(--ws-surface) !important;
+  border-color: var(--ws-line-strong) !important;
+  color: var(--ws-ink) !important;
+  font-weight: 650 !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.inventorySystem .inventoryViewBar {
+  padding: 10px 14px !important;
+  gap: 4px !important;
+  border-bottom: 1px solid var(--ws-line-soft) !important;
+  background: var(--ws-surface) !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+}
+
+.inventorySystem .inventoryViewBar button {
+  height: 30px !important;
+  padding: 0 11px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ws-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.inventorySystem .inventoryViewBar button:hover:not(.active) {
+  background: var(--ws-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+.inventorySystem .inventoryViewBar button.active {
+  background: var(--ws-brand-soft) !important;
+  border-color: var(--ws-brand-line) !important;
+  color: var(--ws-brand) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 4. Events & Pixel Diagnostics Screen ---------- */
+.eventsWorkspace {
+  display: grid;
+  gap: 20px;
+  padding: 0 0 40px !important;
+}
+
+.eventsWorkspaceHeader {
+  margin-bottom: 0 !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+}
+
+.eventsWorkspaceHeaderCopy h1 {
+  margin: 6px 0 0 !important;
+  font-family: var(--font-display) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ws-ink) !important;
+  line-height: 1.2 !important;
+}
+
+.eventsWorkspaceHeaderCopy p {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--ws-muted) !important;
+}
+
+.eventsWorkspaceLive {
+  background: var(--ws-surface) !important;
+  border: 1px solid var(--ws-line) !important;
+  color: var(--ws-ink-2) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+.eventsWorkspacePeriod {
+  background: var(--ws-hover) !important;
+  border: 1px solid var(--ws-line) !important;
+  border-radius: var(--ws-radius-md) !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+
+.eventsWorkspacePeriod button {
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ws-muted) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.eventsWorkspacePeriod button.isActive {
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink) !important;
+  border-color: var(--ws-line) !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.eventsWorkspaceTabs {
+  border-bottom: 1px solid var(--ws-line) !important;
+  padding-bottom: 10px !important;
+  gap: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+}
+
+.eventsWorkspaceTabs > button:not(.eventsWorkspaceSettingsTab) {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ws-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  gap: 6px !important;
+}
+
+.eventsWorkspaceTabs > button:not(.eventsWorkspaceSettingsTab):hover:not(.isActive) {
+  background: rgba(26, 26, 26, 0.04) !important;
+  color: var(--ws-ink) !important;
+}
+
+.eventsWorkspaceTabs > button.isActive {
+  background: var(--ws-surface) !important;
+  border-color: var(--ws-line-strong) !important;
+  color: var(--ws-ink) !important;
+  font-weight: 650 !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.eventsWorkspaceTabs > button.isActive svg {
+  color: var(--ws-brand) !important;
+}
+
+.eventsWorkspaceTabs > button > span:last-child:not(:first-of-type) {
+  background: var(--ws-brand-soft) !important;
+  color: var(--ws-brand) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  padding: 1px 6px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+}
+
+.eventsWorkspaceTabs > button > span:first-of-type {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-width: 0 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+.eventsWorkspaceTabs .eventsWorkspaceSettingsTab {
+  margin-left: auto !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.eventsWorkspaceTabs .eventsWorkspaceSettingsTab:hover {
+  background: var(--ws-brand-soft) !important;
+  border-color: var(--ws-brand-line) !important;
+  color: var(--ws-brand) !important;
+}
+
+/* ---------- 5. Apps & Plugins Screen ---------- */
+.pluginsWorkspace {
+  gap: 20px !important;
+}
+
+.pluginsWorkspaceHeader {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+}
+
+.pluginsWorkspaceBadge {
+  display: none !important;
+}
+
+.pluginsWorkspaceHeaderLeft h1 {
+  margin: 0 !important;
+  font-family: var(--font-display) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ws-ink) !important;
+  line-height: 1.2 !important;
+}
+
+.pluginsWorkspaceHeaderLeft p {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--ws-muted) !important;
+}
+
+.pluginsWorkspacePrimaryBtn {
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  background: var(--ws-brand) !important;
+  border: 1px solid var(--ws-brand) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(26, 26, 26, 0.08) !important;
+  transform: none !important;
+}
+
+.pluginsWorkspacePrimaryBtn:hover:not(:disabled) {
+  background: var(--ws-brand-hover) !important;
+  border-color: var(--ws-brand-hover) !important;
+  transform: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(200, 88, 42, 0.2) !important;
+}
+
+.pluginsWorkspaceSecondaryBtn {
+  height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: var(--ws-radius-sm) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.pluginsWorkspaceSecondaryBtn:hover:not(:disabled) {
+  background: var(--ws-subtle) !important;
+  border-color: var(--ws-line-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+.pluginsWorkspaceTabs {
+  background: var(--ws-hover) !important;
+  border: 1px solid var(--ws-line) !important;
+  border-radius: var(--ws-radius-md) !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+
+.pluginsWorkspaceTab {
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ws-muted) !important;
+  border: 1px solid transparent !important;
+}
+
+.pluginsWorkspaceTab.isActive {
+  background: var(--ws-surface) !important;
+  border-color: var(--ws-line) !important;
+  color: var(--ws-ink) !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.pluginsWorkspaceMetricCard strong {
+  font-family: var(--font-display) !important;
+  font-size: 21px !important;
+  letter-spacing: -0.025em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ---------- 6. Finance Screen Alignment ---------- */
+.fin-shell {
+  gap: 20px;
+}
+
+.fin-header {
+  align-items: flex-end;
+}
+
+.fin-headerLeft h1 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.fin-kpi {
+  border-radius: var(--ws-radius-lg);
+  border-color: var(--ws-line);
+  box-shadow: var(--ws-shadow-xs);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.fin-kpi:hover {
+  border-color: var(--ws-line-strong);
+  box-shadow: var(--ws-shadow-sm);
+}
+
+/* ---------- 7. Legacy Courier & Shared Form/Alert Safeguards ---------- */
+.financeMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.adminContent .formRow,
+.wsModalScope .formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .adminContent .formRow,
+  .wsModalScope .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.adminContent .formRow > label,
+.wsModalScope .formRow > label,
+.sourceFormCard > label,
+.inventoryDialog form > label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ws-ink-2);
+}
+
+.adminContent .formRow > label :is(input, select, textarea),
+.wsModalScope .formRow > label :is(input, select, textarea),
+.sourceFormCard > label :is(input, select, textarea),
+.inventoryDialog form > label :is(input, select, textarea) {
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: var(--ws-radius-sm);
+  border: 1px solid var(--ws-line-strong);
+  background: var(--ws-surface);
+  color: var(--ws-ink);
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+}
+
+.sourceFormCard {
+  padding: 18px !important;
+  display: grid !important;
+  gap: 12px !important;
+  align-content: start;
+}
+
+.inventoryAlert {
+  padding: 12px 16px !important;
+  border-radius: var(--ws-radius-md) !important;
+  border: 1px solid var(--ws-line) !important;
+  background: var(--ws-surface) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  box-shadow: var(--ws-shadow-xs) !important;
+}
+
+.inventoryAlert > svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--ws-brand);
+  flex-shrink: 0;
+}
+
+.inventoryAlert > div:first-of-type {
+  flex: 1 1 240px;
+  display: grid;
+  gap: 2px;
+}
+
+.inventoryAlert > div:first-of-type b {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ws-ink);
+}
+
+.inventoryAlert > div:first-of-type span {
+  font-size: 12px;
+  color: var(--ws-muted);
+}
+
+.inventoryListHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ws-line-soft);
+}
+
+.inventoryListHead h2 {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 650 !important;
+  color: var(--ws-ink) !important;
+}
+
+.inventoryListHead span {
+  font-size: 12px;
+  color: var(--ws-muted);
+}
+
+.adjustStockButton,
+.materialQtyActions button {
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: var(--ws-radius-xs) !important;
+  border: 1px solid var(--ws-line-strong) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  cursor: pointer;
+}
+
+.adjustStockButton:hover:not(:disabled),
+.materialQtyActions button:hover:not(:disabled) {
+  background: var(--ws-subtle) !important;
+  border-color: var(--ws-line-hover) !important;
+  color: var(--ws-ink) !important;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tagList > span {
+  font-size: 11px;
+  font-weight: 550;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ws-hover);
+  color: var(--ws-ink-3);
+  border: 1px solid var(--ws-line);
+}
+
+.switchLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--ws-ink-2);
+  cursor: pointer;
+}
+
+/* ---------- 8. Margin Calculator Studio (.mc*) ---------- */
+.mcRoot {
+  display: grid;
+  gap: 16px;
+  color: #1a1a1a;
+}
+
+.mcTemplateBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mcTemplateLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #616161;
+}
+
+.mcTemplatePills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mcTemplatePill {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  color: #4a4a4a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.mcTemplatePill:hover {
+  background: #f7f7f7;
+  border-color: #b5b5b5;
+  color: #1a1a1a;
+}
+
+.mcTemplatePill.isActive {
+  background: #fdf3ee;
+  border-color: #e9a47f;
+  color: #c8582a;
+}
+
+.mcLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .mcLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mcSheet {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.mcProductBar {
+  padding: 16px 18px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #e3e3e3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .mcProductBar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mcField {
+  display: grid;
+  gap: 5px;
+}
+
+.mcField > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #303030;
+}
+
+.mcGroup {
+  padding: 14px 18px;
+  border-bottom: 1px solid #ededed;
+  display: grid;
+  gap: 8px;
+}
+
+.mcGroup:last-child {
+  border-bottom: none;
+}
+
+.mcGroupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mcGroupTitle {
+  font-size: 13px;
+  font-weight: 650;
+  color: #1a1a1a;
+}
+
+.mcGroupHint {
+  margin-left: 8px;
+  font-size: 11.5px;
+  color: #8a8a8a;
+}
+
+.mcGroupSubtotal {
+  font-size: 13px;
+  font-weight: 650;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcFabricTable {
+  display: grid;
+  gap: 6px;
+}
+
+.mcFabricHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px 106px 92px 26px;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a8a8a;
+}
+
+.mcFabricRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px 106px 92px 26px;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .mcFabricHeader {
+    display: none;
+  }
+  .mcFabricRow {
+    grid-template-columns: 1fr 1fr;
+    padding: 8px;
+    background: #f7f7f7;
+    border-radius: 8px;
+  }
+}
+
+.mcLineList {
+  display: grid;
+  gap: 6px;
+}
+
+.mcLineRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px 26px;
+  gap: 8px;
+  align-items: center;
+}
+
+.mcLabelInput {
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #e3e3e3;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12.5px;
+  color: #1a1a1a;
+  width: 100%;
+}
+
+.mcLabelInput:hover {
+  border-color: #b5b5b5;
+}
+
+.mcLabelInput:focus {
+  outline: none;
+  border-color: #c8582a;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12);
+}
+
+.mcQtyField,
+.mcMoneyField {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 7px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mcQtyField:focus-within,
+.mcMoneyField:focus-within {
+  border-color: #c8582a;
+  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12);
+}
+
+.mcQtyField span,
+.mcMoneyField span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a8a8a;
+  user-select: none;
+}
+
+.mcQtyField input,
+.mcMoneyField input {
+  width: 100%;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.mcLineAmount {
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #303030;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcRemoveBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #8a8a8a;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mcRemoveBtn:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.mcAddBtn {
+  justify-self: start;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c8582a;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.mcAddBtn:hover {
+  background: #fdf3ee;
+}
+
+.mcAside {
+  position: sticky;
+  top: 74px;
+}
+
+.mcSummaryCard {
+  padding: 18px !important;
+  display: grid;
+  gap: 14px;
+}
+
+.mcSummaryTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mcSummaryTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+}
+
+.mcTonePill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.mcSegmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f3f3f3;
+  border: 1px solid #e3e3e3;
+}
+
+.mcSegmented button {
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #616161;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mcSegmented button.isActive {
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06);
+}
+
+.mcControlBlock {
+  display: grid;
+  gap: 8px;
+}
+
+.mcControlHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #4a4a4a;
+}
+
+.mcControlHeader b {
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcRange {
+  width: 100%;
+  height: 5px;
+  cursor: pointer;
+  accent-color: #c8582a;
+}
+
+.mcQuickPills {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.mcQuickPills button {
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #e3e3e3;
+  background: #ffffff;
+  color: #616161;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mcQuickPills button:hover {
+  border-color: #b5b5b5;
+  color: #1a1a1a;
+}
+
+.mcQuickPills button.isActive {
+  background: #fdf3ee;
+  border-color: #e9a47f;
+  color: #c8582a;
+}
+
+.mcOptionsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.mcCheckbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.mcDiscountSelect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #616161;
+}
+
+.mcDiscountSelect select {
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.mcPriceBox {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  border: 1px solid #e3e3e3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mcPriceCaption {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #616161;
+  margin-bottom: 2px;
+}
+
+.mcPriceValue {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: #1a1a1a;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcCompareReadout {
+  text-align: right;
+}
+
+.mcCompareReadout span {
+  display: block;
+  font-size: 10.5px;
+  color: #8a8a8a;
+}
+
+.mcCompareReadout del {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a8a8a;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcLedger {
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.mcLedgerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #4a4a4a;
+  font-variant-numeric: tabular-nums;
+}
+
+.mcLedgerRow.isStrong {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.mcDivider {
+  height: 1px;
+  background: #ededed;
+  margin: 2px 0;
+}
+
+.mcActions {
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+/* ---------- Accessibility & motion ---------- */
+.adminShell :is(button, [role="button"], a, summary):focus-visible {
+  outline: 2px solid rgba(200, 88, 42, 0.5) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--ws-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adminShell *,
+  .adminShell *::before,
+  .adminShell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .wsPageHeader h1,
+  .adminTitle h1,
+  .shopifyOrdersHeader h1,
+  .shopifyProductsHeader h1,
+  .dashboardWorkspaceHeaderLeft h1 {
+    font-size: 19px !important;
+  }
+
+  .confirmModalCard,
+  .csvModalCard {
+    padding: 18px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .wsMetricCell {
+    padding: 14px 16px;
+  }
+}
+
+
+/* ============================================================================
+   MadeMinds Profile & Interactive 3D Lanyard Badge (.mmLanyard*, .mmProfile*)
+   ============================================================================ */
+.mmProfileWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mmProfileHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mmProfileHeader h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f1714;
+  letter-spacing: -0.025em;
+}
+
+.mmProfileHeader p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #74635a;
+}
+
+.mmProfileHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mmProfileHeaderActions .shopifyBtnPrimary,
+.mmProfileHeaderActions .shopifyBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+}
+
+.mmProfileGrid {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.mmLanyardPanel {
+  padding: 0 20px 22px !important;
+  background: radial-gradient(circle at 50% 20%, #fdf3ee 0%, #fffdf9 68%) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.mmLanyardTip {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #74635a;
+  max-width: 300px;
+  line-height: 1.45;
+}
+
+.mmLanyardStage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 12px;
+  user-select: none;
+}
+
+.mmLanyardRig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mmLanyardStrap {
+  width: 34px;
+  height: 62px;
+  background: linear-gradient(90deg, #a9461f 0%, #c8582a 50%, #a9461f 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(31, 23, 20, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+}
+
+.mmLanyardStrapText {
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: rgba(255, 253, 249, 0.85);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.mmLanyardHardware {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+  z-index: 2;
+}
+
+.mmLanyardRing {
+  width: 16px;
+  height: 10px;
+  border: 2.5px solid #b9b0a6;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.mmLanyardClasp {
+  width: 22px;
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 5px 5px 7px 7px;
+  background: linear-gradient(180deg, #e7e1d8 0%, #b7aea4 100%);
+  border: 1px solid #968c82;
+  box-shadow: 0 2px 5px rgba(31, 23, 20, 0.2);
+}
+
+.mmLanyardCardWrap {
+  position: relative;
+  width: 292px;
+  height: 416px;
+  margin-top: -4px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.mmLanyardFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  background: #fffdf9;
+  border: 1px solid #dccab8;
+  box-shadow:
+    0 20px 44px -16px rgba(31, 23, 20, 0.28),
+    0 4px 12px rgba(31, 23, 20, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mmLanyardFace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(200, 88, 42, 0.06) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.mmLanyardBack {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #fffdf9 0%, #faf5ec 100%);
+}
+
+.mmLanyardSlot {
+  width: 52px;
+  height: 7px;
+  border-radius: 999px;
+  background: #eadfd3;
+  border: 1px solid #d4c2af;
+  margin: 0 auto 14px;
+  box-shadow: inset 0 1px 2px rgba(31, 23, 20, 0.14);
+}
+
+.mmLanyardHeader,
+.mmLanyardBackTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mmLanyardBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mmLanyardBrand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.mmLanyardBrand span {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #1f1714;
+  letter-spacing: -0.02em;
+}
+
+.mmLanyardVerified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.mmLanyardIdentity {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.mmLanyardAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%);
+  color: #fffdf9;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px rgba(200, 88, 42, 0.28);
+}
+
+.mmLanyardName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 750;
+  color: #1f1714;
+  letter-spacing: -0.02em;
+}
+
+.mmLanyardRole {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c8582a;
+}
+
+.mmLanyardEmail {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: #74635a;
+}
+
+.mmLanyardMetaGrid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mmLanyardMetaBox {
+  background: #faf5ec;
+  border: 1px solid #eadfd3;
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mmLanyardMetaBox span {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #74635a;
+}
+
+.mmLanyardMetaBox b {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f1714;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mmLanyardFooterHint {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #dccab8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #74635a;
+}
+
+.mmLanyardCodeTag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a9461f;
+  background: #fdf3ee;
+  border: 1px solid #e9a47f;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mmLanyardQrBox {
+  margin: 18px auto 14px;
+  width: 184px;
+  height: 184px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fffdf9;
+  border: 1px solid #dccab8;
+  box-shadow: 0 8px 20px rgba(31, 23, 20, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.mmLanyardQrImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.mmLanyardQrPlaceholder {
+  font-size: 12px;
+  color: #74635a;
+}
+
+.mmLanyardBackStore {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.mmLanyardBackStore b {
+  font-size: 14.5px;
+  font-weight: 750;
+  color: #1f1714;
+}
+
+.mmLanyardBackStore span {
+  font-size: 11.5px;
+  color: #74635a;
+}
+
+/* Profile Details & Share Cards */
+.mmProfileSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mmProfileDetailsCard,
+.mmProfileShareCard {
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mmProfileSectionHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c8582a;
+}
+
+.mmProfileSectionHead h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f1714;
+}
+
+.mmProfileInfoList {
+  display: grid;
+  gap: 10px;
+}
+
+.mmProfileInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f4ede3;
+  font-size: 13px;
+}
+
+.mmProfileInfoRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mmProfileInfoRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #74635a;
+  font-weight: 500;
+}
+
+.mmProfileInfoRow b {
+  color: #1f1714;
+  font-weight: 650;
+  text-align: right;
+}
+
+.mmProfileInfoRow code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fdf3ee;
+  border: 1px solid #e9a47f;
+  color: #a9461f;
+  font-weight: 700;
+}
+
+.mmProfileShareDesc {
+  margin: 0;
+  font-size: 13px;
+  color: #74635a;
+  line-height: 1.5;
+}
+
+.mmProfileShareUrlBox {
+  display: flex;
+  gap: 8px;
+}
+
+.mmProfileShareUrlBox .shopifyInput {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.mmProfileShareUrlBox .shopifyBtnSecondary,
+.mmProfileShareBtns .shopifyBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+}
+
+.mmProfileShareBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .mmProfileGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Public /card verification page */
+.mmPublicCardPage {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #fdf3ee 0%, #faf5ec 60%);
+  padding: 28px 18px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.mmPublicCardTop {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mmPublicCardBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a3b34;
+}
+
+.mmPublicCardBack:hover {
+  color: #c8582a;
+}
+
+
+/* ============================================================================
+   MadeMinds Dashboard ReactBits Graphics & Data-Viz Enhancements
+   ============================================================================ */
+.spotlight-card.mmSpotKpi {
+  padding: 18px 20px !important;
+  border-radius: 14px !important;
+  background-color: #fffdf9 !important;
+  border: 1px solid #eadfd3 !important;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 4px 16px -6px rgba(31, 23, 20, 0.06) !important;
+}
+
+.spotlight-card.mmSpotPanel {
+  padding: 20px 22px !important;
+  border-radius: 16px !important;
+  background-color: #fffdf9 !important;
+  border: 1px solid #eadfd3 !important;
+  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 6px 20px -8px rgba(31, 23, 20, 0.07) !important;
+}
+
+.mmChartModeToggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: #faf5ec;
+  border: 1px solid #eadfd3;
+  gap: 2px;
+}
+
+.mmChartModeToggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #74635a;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mmChartModeToggle button.isActive {
+  background: #fffdf9;
+  color: #c8582a;
+  box-shadow: 0 1px 3px rgba(31, 23, 20, 0.08);
+}
+
+.mmAreaChartWrap {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.mmAreaChartSvg {
+  width: 100%;
+  height: 210px;
+  display: block;
+  overflow: visible;
+}
+
+.mmAreaChartTooltip {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  background: #1f1714;
+  color: #fffdf9;
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(31, 23, 20, 0.24);
+  z-index: 4;
+  white-space: nowrap;
+}
+
+.mmAreaChartTooltip span {
+  font-size: 10px;
+  color: rgba(255, 253, 249, 0.72);
+}
+
+.mmAreaChartTooltip strong {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mmFulfilmentSummary {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.mmDonutWrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto;
+}
+
+.mmDonutSvg {
+  display: block;
+}
+
+.mmDonutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mmDonutCenter strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 750;
+  color: #1f1714;
+  line-height: 1.1;
+}
+
+.mmDonutCenter span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #74635a;
+}
+
+.mmFulfilmentRight {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.animated-list__item .mmAnimProdRow {
+  width: 100%;
+  border: none !important;
+  padding: 4px 2px !important;
+  background: transparent !important;
+}
+
+.dashboardWorkspaceRankBadge.isGold {
+  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  color: #fffdf9 !important;
+  border-color: #a9461f !important;
+}
+
+@media (max-width: 680px) {
+  .mmFulfilmentSummary {
+    grid-template-columns: 1fr;
+  }
+}

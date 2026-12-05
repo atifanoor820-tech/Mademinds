@@ -1,0 +1,216 @@
+/* ==========================================================================
+   /docs — documentation inside the landing chrome.
+   Re-maps the docs palette onto the landing tokens (--mm-*, --stage-*), so the
+   page follows the landing dark/light theme and accent picker.
+   ========================================================================== */
+
+/* --- Hero --- */
+.dl-hero {
+  padding-bottom: 40px;
+}
+
+.dl-quick {
+  margin-top: 44px;
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  text-align: start;
+}
+
+.dl-quick__card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 18px 20px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--mm-fg) 10%, transparent);
+  background: color-mix(in srgb, var(--mm-fg) 4%, transparent);
+  color: var(--mm-fg);
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.dl-quick__card:hover {
+  border-color: color-mix(in srgb, var(--mm-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--mm-accent) 8%, transparent);
+  transform: translateY(-2px);
+}
+
+.dl-quick__card strong {
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.dl-quick__card > span:not(.dl-quick__icon) {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mm-muted-fg);
+}
+
+.dl-quick__icon {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  background: color-mix(in srgb, var(--mm-accent) 16%, transparent);
+  color: var(--mm-accent);
+}
+
+.dl-quick__arrow {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 16px;
+  color: var(--mm-muted-fg);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.dl-quick__card:hover .dl-quick__arrow {
+  color: var(--mm-accent);
+  transform: translateX(3px);
+}
+
+@media (max-width: 960px) {
+  .dl-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dl-quick {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Docs body --- */
+.dl-docs {
+  scroll-margin-top: 90px;
+  padding: 0 clamp(12px, 3vw, 40px) 80px;
+}
+
+.cosDocsRoot.isLanding {
+  --docs-bg: transparent;
+  --docs-surface: color-mix(in srgb, var(--mm-fg) 4%, transparent);
+  --docs-surface-2: color-mix(in srgb, var(--mm-fg) 7%, transparent);
+  --docs-border: color-mix(in srgb, var(--mm-fg) 11%, transparent);
+  --docs-border-soft: color-mix(in srgb, var(--mm-fg) 7%, transparent);
+  --docs-text: var(--mm-fg);
+  --docs-text-secondary: color-mix(in srgb, var(--mm-fg) 74%, transparent);
+  --docs-text-muted: var(--mm-muted-fg);
+  --docs-accent: var(--mm-accent);
+  --docs-accent-soft: color-mix(in srgb, var(--mm-accent) 13%, transparent);
+  --docs-accent-border: color-mix(in srgb, var(--mm-accent) 35%, transparent);
+  --docs-code-bg: color-mix(in srgb, #05070a 88%, var(--mm-accent));
+  --docs-code-header: color-mix(in srgb, #0b0e13 92%, var(--mm-accent));
+  --docs-code-border: color-mix(in srgb, var(--mm-fg) 10%, transparent);
+
+  min-height: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  font-family: inherit;
+  border: 1px solid color-mix(in srgb, var(--mm-fg) 9%, transparent);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--mm-fg) 2.5%, var(--mm-bg));
+  box-shadow: 0 40px 120px -40px color-mix(in srgb, var(--stage-glow) 55%, transparent);
+  overflow: clip;
+}
+
+/* toolbar (the site header above already carries brand + login) */
+.cosDocsRoot.isLanding .cosDocsHeader {
+  top: 0;
+  position: relative;
+  background: color-mix(in srgb, var(--mm-fg) 3%, transparent);
+  border-bottom-color: var(--docs-border);
+  backdrop-filter: none;
+}
+
+.cosDocsRoot.isLanding .cosDocsBrandLogo,
+.cosDocsRoot.isLanding .cosDocsStepNum {
+  background: var(--mm-accent);
+  color: var(--mm-accent-fg, #fff);
+}
+
+.cosDocsRoot.isLanding .cosDocsSearchInput:focus {
+  background: var(--docs-surface-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mm-accent) 20%, transparent);
+}
+
+.cosDocsRoot.isLanding .cosDocsSearchKbd,
+.cosDocsRoot.isLanding .cosDocsHeaderBtn,
+.cosDocsRoot.isLanding .cosDocsMobileToggle,
+.cosDocsRoot.isLanding .cosDocsCard,
+.cosDocsRoot.isLanding .cosDocsFlowStep,
+.cosDocsRoot.isLanding .cosDocsPagerBtn,
+.cosDocsRoot.isLanding .cosDocsKeyPill {
+  background: var(--docs-surface);
+}
+
+.cosDocsRoot.isLanding .cosDocsCard:hover {
+  border-color: var(--docs-accent-border);
+}
+
+/* sticky columns scroll under the floating site header */
+.cosDocsRoot.isLanding .cosDocsSidebar,
+.cosDocsRoot.isLanding .cosDocsRightRail {
+  top: 84px;
+  height: auto;
+  max-height: calc(100vh - 100px);
+}
+
+.cosDocsRoot.isLanding .cosDocsTitle {
+  letter-spacing: -0.02em;
+}
+
+/* callouts & HTTP method chips in theme colours */
+.cosDocsRoot.isLanding .cosDocsCallout.info {
+  background: var(--docs-surface);
+  border-color: var(--docs-border);
+  color: var(--docs-text-secondary);
+}
+.cosDocsRoot.isLanding .cosDocsCallout.tip {
+  background: color-mix(in srgb, #10b981 12%, transparent);
+  border-color: color-mix(in srgb, #10b981 35%, transparent);
+  color: color-mix(in srgb, #10b981 55%, var(--mm-fg));
+}
+.cosDocsRoot.isLanding .cosDocsCallout.warning {
+  background: color-mix(in srgb, #f59e0b 12%, transparent);
+  border-color: color-mix(in srgb, #f59e0b 35%, transparent);
+  color: color-mix(in srgb, #f59e0b 55%, var(--mm-fg));
+}
+.cosDocsRoot.isLanding .cosDocsMethod.GET {
+  background: color-mix(in srgb, #3b82f6 18%, transparent);
+  color: color-mix(in srgb, #3b82f6 70%, var(--mm-fg));
+}
+.cosDocsRoot.isLanding .cosDocsMethod.POST {
+  background: color-mix(in srgb, #22c55e 18%, transparent);
+  color: color-mix(in srgb, #22c55e 70%, var(--mm-fg));
+}
+.cosDocsRoot.isLanding .cosDocsMethod.PUT {
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  color: color-mix(in srgb, #f59e0b 70%, var(--mm-fg));
+}
+.cosDocsRoot.isLanding .cosDocsMethod.DELETE {
+  background: color-mix(in srgb, #ef4444 18%, transparent);
+  color: color-mix(in srgb, #ef4444 70%, var(--mm-fg));
+}
+
+.cosDocsRoot.isLanding .cosDocsCodeCard {
+  box-shadow: none;
+}
+
+@media (max-width: 820px) {
+  .cosDocsRoot.isLanding {
+    border-radius: 20px;
+  }
+  .cosDocsRoot.isLanding .cosDocsSidebar {
+    top: 76px;
+    max-height: none;
+    background: var(--mm-bg);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+  }
+}

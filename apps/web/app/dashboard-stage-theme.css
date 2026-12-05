@@ -1,0 +1,1334 @@
+/* ============================================================================
+   MadeMinds CommerceOS — Unified Obsidian-Jade & Daylight Dashboard Theme
+   Matches the exact visual language of the MadeMinds landing page:
+     - Dark (default): #030605 floor, translucent obsidian glass cards, #52e5ab jade glow
+     - Light:          #f6f6f3 warm-paper floor, #ffffff cards, #0e9f72 jade accent
+     - 5 Accents:      jade | ember | rose | sky | graphite
+   ============================================================================ */
+
+/* Theme Tokens on :root / html[data-dash-theme] + .adminShell */
+.adminShell,
+.cosAuthRoot,
+.adminOverlay,
+.pcModalOverlay,
+.shopifyOrderModalOverlay,
+.cmdPaletteOverlay,
+html[data-dash-theme] {
+  --dash-floor: #030605;
+  --dash-bg: #030605;
+  --dash-rail: #070d0b;
+  --dash-surface: #0b1210;
+  --dash-surface-2: #101916;
+  --dash-hover: rgba(255, 255, 255, 0.055);
+  --dash-border: rgba(255, 255, 255, 0.09);
+  --dash-border-strong: rgba(255, 255, 255, 0.16);
+  --dash-ink: #f2f4f3;
+  --dash-ink-2: #cfd6d2;
+  --dash-muted: #8f9994;
+  --dash-faint: #68736e;
+  --dash-accent: #52e5ab;
+  --dash-accent-hover: #6ff0c2;
+  --dash-accent-soft: #0c2a20;
+  --dash-accent-ink: #7eedc2;
+  --dash-accent-fg: #04100b;
+  --dash-glow: #0d674e;
+  --dash-mid: #073526;
+  --dash-danger: #f87171;
+  --dash-danger-bg: rgba(239, 68, 68, 0.14);
+  --dash-warn: #fbbf24;
+  --dash-warn-bg: rgba(245, 158, 11, 0.14);
+  --dash-shadow: 0 28px 72px -34px rgba(0, 0, 0, 0.72);
+  --dash-topbar-bg: rgba(4, 9, 7, 0.78);
+
+  /* Bridge legacy --ws-* / --admin-* / --fin-* variables cleanly */
+  --ws-bg: var(--dash-bg);
+  --ws-surface: var(--dash-surface);
+  --ws-subtle: var(--dash-surface-2);
+  --ws-hover: var(--dash-hover);
+  --ws-line: var(--dash-border);
+  --ws-line-soft: var(--dash-border);
+  --ws-line-strong: var(--dash-border-strong);
+  --ws-line-hover: var(--dash-border-strong);
+  --ws-ink: var(--dash-ink);
+  --ws-ink-2: var(--dash-ink-2);
+  --ws-ink-3: var(--dash-muted);
+  --ws-muted: var(--dash-muted);
+  --ws-faint: var(--dash-faint);
+  --ws-brand: var(--dash-accent);
+  --ws-brand-soft: var(--dash-accent-soft);
+  --ws-brand-line: color-mix(in srgb, var(--dash-accent) 42%, transparent);
+  --ws-primary: var(--dash-accent);
+  --ws-success: var(--dash-accent);
+  --ws-danger-strong: var(--dash-danger);
+  --ws-radius-sm: 10px;
+  --ws-radius-md: 14px;
+  --ws-radius-lg: 20px;
+  --ws-shadow-lg: var(--dash-shadow);
+  --ws-ring: 0 0 0 2px color-mix(in srgb, var(--dash-accent) 32%, transparent);
+
+  --admin-ink: var(--dash-ink);
+  --admin-muted: var(--dash-muted);
+  --admin-subtle: var(--dash-surface-2);
+  --admin-line: var(--dash-border);
+  --admin-surface: var(--dash-surface);
+  --admin-brand: var(--dash-accent);
+  --admin-brand-hover: var(--dash-accent-hover);
+  --admin-brand-soft: var(--dash-accent-soft);
+  --admin-brand-border: color-mix(in srgb, var(--dash-accent) 42%, transparent);
+  --admin-primary: var(--dash-accent);
+  --admin-primary-hover: var(--dash-accent-hover);
+  --admin-danger: var(--dash-danger);
+  --admin-warning: var(--dash-warn);
+}
+
+/* Dark Accent Variants */
+html[data-dash-accent="ember"],
+.adminShell[data-accent="ember"] {
+  --dash-floor: #060403;
+  --dash-bg: #060403;
+  --dash-rail: #0d0806;
+  --dash-surface: #130d0a;
+  --dash-surface-2: #1b120e;
+  --dash-accent: #ff8a4c;
+  --dash-accent-hover: #ffa876;
+  --dash-accent-soft: #2c180d;
+  --dash-accent-ink: #ffab7d;
+  --dash-accent-fg: #120804;
+  --dash-glow: #8a3a12;
+  --dash-mid: #3b1707;
+  --dash-topbar-bg: rgba(8, 5, 4, 0.8);
+}
+
+html[data-dash-accent="rose"],
+.adminShell[data-accent="rose"] {
+  --dash-floor: #060304;
+  --dash-bg: #060304;
+  --dash-rail: #0d0709;
+  --dash-surface: #140b0e;
+  --dash-surface-2: #1c1014;
+  --dash-accent: #ff6f9c;
+  --dash-accent-hover: #ff94b6;
+  --dash-accent-soft: #2c1118;
+  --dash-accent-ink: #ff9ab8;
+  --dash-accent-fg: #14050a;
+  --dash-glow: #8a1c45;
+  --dash-mid: #3b0a1c;
+  --dash-topbar-bg: rgba(8, 4, 5, 0.8);
+}
+
+html[data-dash-accent="sky"],
+.adminShell[data-accent="sky"] {
+  --dash-floor: #02040a;
+  --dash-bg: #02040a;
+  --dash-rail: #060b16;
+  --dash-surface: #0a1120;
+  --dash-surface-2: #10192d;
+  --dash-accent: #5c9dff;
+  --dash-accent-hover: #82b5ff;
+  --dash-accent-soft: #0e1b30;
+  --dash-accent-ink: #8ab8ff;
+  --dash-accent-fg: #040b18;
+  --dash-glow: #164aa6;
+  --dash-mid: #08204f;
+  --dash-topbar-bg: rgba(3, 6, 14, 0.8);
+}
+
+html[data-dash-accent="graphite"],
+.adminShell[data-accent="graphite"] {
+  --dash-floor: #050505;
+  --dash-bg: #050505;
+  --dash-rail: #0b0b0b;
+  --dash-surface: #111111;
+  --dash-surface-2: #181818;
+  --dash-accent: #e4e4e0;
+  --dash-accent-hover: #ffffff;
+  --dash-accent-soft: #222221;
+  --dash-accent-ink: #f2f4f3;
+  --dash-accent-fg: #090909;
+  --dash-glow: #565656;
+  --dash-mid: #212121;
+  --dash-topbar-bg: rgba(7, 7, 7, 0.8);
+}
+
+/* Light Theme (Warm Paper matching Landing Page Daylight Mode) */
+html[data-dash-theme="light"],
+.adminShell[data-theme="light"] {
+  color-scheme: light;
+  --dash-floor: #f6f6f3;
+  --dash-bg: #f6f6f3;
+  --dash-rail: #ffffff;
+  --dash-surface: #ffffff;
+  --dash-surface-2: #ecece8;
+  --dash-hover: rgba(11, 12, 12, 0.045);
+  --dash-border: #e2e2dd;
+  --dash-border-strong: #d0d0c9;
+  --dash-ink: #0b0c0c;
+  --dash-ink-2: #2f312e;
+  --dash-muted: #5f615b;
+  --dash-faint: #84877f;
+  --dash-accent: #0e9f72;
+  --dash-accent-hover: #0a7f5b;
+  --dash-accent-soft: #dff5ec;
+  --dash-accent-ink: #0a6e4f;
+  --dash-accent-fg: #ffffff;
+  --dash-glow: #84d6b6;
+  --dash-mid: #c6ead9;
+  --dash-danger: #dc2626;
+  --dash-danger-bg: #fef2f2;
+  --dash-warn: #b45309;
+  --dash-warn-bg: #fffbeb;
+  --dash-shadow: 0 24px 56px -34px rgba(11, 12, 12, 0.16);
+  --dash-topbar-bg: rgba(246, 246, 243, 0.84);
+}
+
+html[data-dash-theme="light"][data-dash-accent="ember"],
+.adminShell[data-theme="light"][data-accent="ember"] {
+  --dash-accent: #e2591b;
+  --dash-accent-hover: #c24912;
+  --dash-accent-soft: #fdebdf;
+  --dash-accent-ink: #a83e0c;
+  --dash-glow: #f5ae84;
+  --dash-mid: #f9d8c2;
+}
+html[data-dash-theme="light"][data-dash-accent="rose"],
+.adminShell[data-theme="light"][data-accent="rose"] {
+  --dash-accent: #e23a6e;
+  --dash-accent-hover: #c22858;
+  --dash-accent-soft: #fde6ed;
+  --dash-accent-ink: #a81f4b;
+  --dash-glow: #f59fb9;
+  --dash-mid: #fad3de;
+}
+html[data-dash-theme="light"][data-dash-accent="sky"],
+.adminShell[data-theme="light"][data-accent="sky"] {
+  --dash-accent: #2a72ea;
+  --dash-accent-hover: #1d5bc7;
+  --dash-accent-soft: #e4eeff;
+  --dash-accent-ink: #1650b8;
+  --dash-glow: #96b9f6;
+  --dash-mid: #cfdffb;
+}
+html[data-dash-theme="light"][data-dash-accent="graphite"],
+.adminShell[data-theme="light"][data-accent="graphite"] {
+  --dash-accent: #222220;
+  --dash-accent-hover: #0b0c0c;
+  --dash-accent-soft: #e8e8e5;
+  --dash-accent-ink: #222220;
+  --dash-glow: #b9b9b5;
+  --dash-mid: #dededb;
+}
+
+/* Body background sync when inside dashboard */
+body:has(.adminShell),
+body:has(.cosAuthRoot) {
+  background: var(--dash-bg) !important;
+  color: var(--dash-ink) !important;
+}
+
+/* ============================================================================
+   Core Workspace Shell + Subtle Top Aurora Wash
+   ============================================================================ */
+
+.adminShell {
+  background: var(--dash-bg) !important;
+  color: var(--dash-ink) !important;
+  position: relative;
+}
+
+.adminShell .adminMain {
+  background:
+    radial-gradient(
+      ellipse 70% 340px at 52% -80px,
+      color-mix(in srgb, var(--dash-glow) 22%, transparent),
+      color-mix(in srgb, var(--dash-mid) 10%, transparent) 46%,
+      transparent 78%
+    ),
+    var(--dash-bg) !important;
+  color: var(--dash-ink) !important;
+  min-height: 100vh;
+}
+
+.adminShell[data-theme="light"] .adminMain {
+  background:
+    radial-gradient(
+      ellipse 70% 320px at 52% -90px,
+      color-mix(in srgb, var(--dash-mid) 45%, transparent),
+      transparent 74%
+    ),
+    var(--dash-bg) !important;
+}
+
+.adminShell :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dash-accent) 60%, transparent) !important;
+  outline-offset: 2px;
+}
+
+.adminShell .adminContent,
+.adminShell .dashboardWorkspace,
+.adminShell .shopifyOrdersWorkspace,
+.adminShell .shopifyCategoryWorkspace,
+.adminShell .eventsWorkspace,
+.adminShell .pluginsWorkspace,
+.adminShell .wsScreenStack {
+  background: transparent !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .adminErrorBanner {
+  background: var(--dash-danger-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--dash-danger) 35%, transparent) !important;
+  color: var(--dash-danger) !important;
+}
+
+.adminShell .wsNoticeBanner,
+.adminShell .materialAlert,
+.adminShell .inventoryAlert,
+.adminShell .fin-banner,
+.adminShell .fin-callout {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+  border-radius: 14px !important;
+}
+
+/* Remove loud 3px rainbow stripes on KPI cards — keep only clean hairline accent glow */
+.adminShell .dashboardWorkspaceKpiCard::before,
+.adminShell .shopifyKpiCard::before,
+.adminShell .dashboardWorkspaceKpiCard.salesKpi::before,
+.adminShell .dashboardWorkspaceKpiCard.ordersKpi::before,
+.adminShell .dashboardWorkspaceKpiCard.aovKpi::before,
+.adminShell .dashboardWorkspaceKpiCard.cashKpi::before,
+.adminShell .dashboardWorkspaceKpiCard.receivableKpi::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* ============================================================================
+   Brand Launchpad Card (.cosLaunch*) — 100% Synced Dark / Light
+   ============================================================================ */
+
+.adminShell .cosLaunchCard {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .cosLaunchHead {
+  background: transparent !important;
+  border-bottom-color: var(--dash-border) !important;
+}
+
+.adminShell .cosLaunchRingTrack {
+  stroke: var(--dash-border-strong) !important;
+}
+
+.adminShell .cosLaunchRingFill {
+  stroke: var(--dash-accent) !important;
+}
+
+.adminShell .cosLaunchRingPct,
+.adminShell .cosLaunchTitle,
+.adminShell .cosLaunchStepTitle,
+.adminShell .cosLaunchStageTitle {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .cosLaunchSub,
+.adminShell .cosLaunchStepTag,
+.adminShell .cosLaunchStageDesc,
+.adminShell .cosLaunchFooterMeta {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .cosLaunchPill,
+.adminShell .cosLaunchStatusTag.isDone {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+  border: 1px solid color-mix(in srgb, var(--dash-accent) 32%, transparent) !important;
+}
+
+.adminShell .cosLaunchStatusTag.isPending {
+  background: var(--dash-surface-2) !important;
+  color: var(--dash-muted) !important;
+  border-color: var(--dash-border) !important;
+}
+
+.adminShell .cosLaunchGhostBtn {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 9999px !important;
+}
+
+.adminShell .cosLaunchGhostBtn:hover {
+  background: var(--dash-hover) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 40%, transparent) !important;
+}
+
+.adminShell .cosLaunchList {
+  background: var(--dash-rail) !important;
+  border-right-color: var(--dash-border) !important;
+  border-bottom-color: var(--dash-border) !important;
+}
+
+.adminShell .cosLaunchStepBtn:hover {
+  background: var(--dash-hover) !important;
+}
+
+.adminShell .cosLaunchStepBtn.isSelected {
+  background: var(--dash-surface) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 34%, transparent) !important;
+  box-shadow: none !important;
+}
+
+.adminShell .cosLaunchStepDot.isDone {
+  background: var(--dash-accent) !important;
+  color: var(--dash-accent-fg) !important;
+}
+
+.adminShell .cosLaunchStepDot.isNext {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+  border-color: var(--dash-accent) !important;
+}
+
+.adminShell .cosLaunchStepDot.isTodo {
+  background: var(--dash-surface-2) !important;
+  color: var(--dash-muted) !important;
+  border-color: var(--dash-border-strong) !important;
+}
+
+.adminShell .cosLaunchSpotlight {
+  background: var(--dash-surface) !important;
+}
+
+.adminShell .cosLaunchSpotlight::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--dash-accent) 12%, transparent),
+    transparent 65%
+  ) !important;
+}
+
+.adminShell .cosLaunchStageEyebrow {
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell .cosLaunchImpactBox {
+  background: var(--dash-surface-2) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+}
+
+.adminShell .cosLaunchShinyBtn {
+  background: var(--dash-accent) !important;
+  color: var(--dash-accent-fg) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+.adminShell .cosLaunchShinyBtn:hover {
+  background: var(--dash-accent-hover) !important;
+}
+
+.adminShell .cosLaunchStageFooter {
+  border-top-color: var(--dash-border) !important;
+}
+
+.adminShell .cosLaunchBarTrack {
+  background: var(--dash-surface-2) !important;
+}
+
+.adminShell .cosLaunchBarFill {
+  background: var(--dash-accent) !important;
+}
+
+/* ============================================================================
+   Obsidian / Paper Sidebar Rail
+   ============================================================================ */
+
+.adminShell .adminSidebar {
+  background: var(--dash-rail) !important;
+  color: var(--dash-ink-2) !important;
+  border-right: 1px solid var(--dash-border) !important;
+  box-shadow: none !important;
+}
+
+.adminShell .adminLogo {
+  background: transparent !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  height: 58px !important;
+  min-height: 58px !important;
+}
+
+.adminShell .adminLogo img.mmDashLogoMarkOnly {
+  height: 28px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: 28px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.adminShell .adminLogo > span {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .closeSidebar {
+  background: var(--dash-surface-2) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsNavSectionLabel {
+  color: var(--dash-faint) !important;
+}
+
+.adminShell .adminSidebar nav {
+  scrollbar-color: var(--dash-border-strong) transparent;
+}
+
+.adminShell .adminSidebar nav a {
+  color: var(--dash-muted) !important;
+  border-radius: 10px !important;
+}
+
+.adminShell .adminSidebar nav a svg {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .adminSidebar nav a:hover {
+  background: var(--dash-hover) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .adminSidebar nav a:hover svg {
+  color: var(--dash-accent) !important;
+}
+
+.adminShell .adminSidebar nav a.active,
+.adminShell .wsSidebarSettingsLink.active {
+  background: var(--dash-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 32%, transparent) !important;
+  color: var(--dash-accent-ink) !important;
+  box-shadow: none !important;
+}
+
+.adminShell .adminSidebar nav a.active svg,
+.adminShell .wsSidebarSettingsLink.active svg {
+  color: var(--dash-accent) !important;
+}
+
+.adminShell .wsSidebarFooter {
+  border-top-color: var(--dash-border) !important;
+}
+
+.adminShell .wsSidebarSettingsLink {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .wsSidebarSettingsLink:hover {
+  background: var(--dash-hover) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .adminStoreCard {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 14px !important;
+}
+
+.adminShell .adminStoreCard:hover {
+  border-color: color-mix(in srgb, var(--dash-accent) 40%, transparent) !important;
+  background: var(--dash-surface-2) !important;
+}
+
+.adminShell .adminStoreCard > div {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+  border: 1px solid color-mix(in srgb, var(--dash-accent) 32%, transparent) !important;
+}
+
+.adminShell .adminStoreCard b {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .adminStoreCard small {
+  color: var(--dash-muted) !important;
+}
+
+/* Switcher & Account Popovers */
+.adminShell .wsSwitcherPopover,
+.adminShell .wsAccountPopover,
+.adminShell .wsDashAccentPopover {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border-strong) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--dash-shadow) !important;
+}
+
+.adminShell .wsSwitcherLabel,
+.adminShell .wsAccountPopoverHead span {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .wsAccountPopoverHead b {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsSwitcherDivider {
+  background: var(--dash-border) !important;
+}
+
+.adminShell .wsSwitcherItem,
+.adminShell .wsAccountMenuItem {
+  color: var(--dash-ink-2) !important;
+  border-radius: 10px !important;
+}
+
+.adminShell .wsSwitcherItem:hover,
+.adminShell .wsAccountMenuItem:hover {
+  background: var(--dash-hover) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsSwitcherItem.isActive {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell .wsSwitcherActionBtn {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsSwitcherActionBtn:hover {
+  border-color: var(--dash-accent) !important;
+  color: var(--dash-accent-ink) !important;
+}
+
+/* ============================================================================
+   Frosted Glass Executive Topbar & Theme/Accent Pills
+   ============================================================================ */
+
+.adminShell .adminTopbar {
+  background: var(--dash-topbar-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  box-shadow: none !important;
+}
+
+.adminShell .adminMenu {
+  background: var(--dash-surface) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsBreadcrumbRoot,
+.adminShell .wsBreadcrumbSep {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .wsBreadcrumbCurrent {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsStoreContextChip,
+.adminShell .wsTopbarCommandSearch,
+.adminShell .wsTopbarBtn,
+.adminShell .wsTopbarIconAction,
+.adminShell .wsAccountTrigger,
+.adminShell .wsDashThemeBtn {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+.adminShell .wsStoreContextChip:hover,
+.adminShell .wsTopbarCommandSearch:hover,
+.adminShell .wsTopbarBtn:hover,
+.adminShell .wsTopbarIconAction:hover,
+.adminShell .wsAccountTrigger:hover,
+.adminShell .wsDashThemeBtn:hover {
+  background: var(--dash-surface-2) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 42%, transparent) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsTopbarCommandSearch span {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .wsTopbarCommandSearch kbd {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-muted) !important;
+  border-radius: 9999px !important;
+}
+
+.adminShell .wsLiveMiniDot.isLive {
+  background: var(--dash-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 22%, transparent) !important;
+}
+
+.adminShell .adminAvatar {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+  border: 1px solid color-mix(in srgb, var(--dash-accent) 35%, transparent) !important;
+}
+
+.adminShell .wsAccountName {
+  color: var(--dash-ink) !important;
+}
+
+.wsDashThemeControls {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wsDashThemeBtn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.wsDashAccentPopover {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 210px;
+  padding: 8px;
+  z-index: 90;
+}
+
+.wsDashAccentOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--dash-ink);
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.15s ease;
+}
+
+.wsDashAccentOption:hover,
+.wsDashAccentOption.isActive {
+  background: var(--dash-hover);
+}
+
+.wsDashAccentDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   Cards, KPI Panels, Charts & Elevated Surfaces (Landing-Grade Craft)
+   ============================================================================ */
+
+.adminShell :is(
+  .adminCard,
+  .shopifyCard,
+  .shopifySectionCard,
+  .shopifyOrdersCard,
+  .shopifyKpiCard,
+  .dashboardWorkspaceCard,
+  .dashboardWorkspaceKpiCard,
+  .dashboardWorkspaceActionCenter,
+  .dashboardWorkspaceRecentOrders,
+  .dashboardWorkspaceActionCard,
+  .dashboardWorkspaceTelemetryStrip,
+  .adminVisualCard,
+  .managementCard,
+  .eventsWorkspacePanel,
+  .pluginsWorkspaceMetricCard,
+  .shopifyCategoryStatCard,
+  .shopifyCategoryCard,
+  .orderExpandedCard,
+  .fin-card,
+  .fin-kpi,
+  .pcCard,
+  .pcStat,
+  .codIndexCard,
+  .wsMetricStrip,
+  .wsMetricCell,
+  .wsSettingsRail,
+  .wsSettingsCanvas,
+  .sourceFormCard,
+  .mcSheet,
+  .mcSummaryCard,
+  .mcTemplateBar,
+  .mmLanyardPanel,
+  .mmProfileDetailsCard,
+  .mmProfileShareCard,
+  .spotlight-card,
+  .shopifyOrderStepperCard
+) {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+
+/* Signature hairline top accent light on featured KPI / Dashboard cards */
+.adminShell :is(
+  .dashboardWorkspaceKpiCard,
+  .dashboardWorkspaceCard,
+  .shopifyKpiCard,
+  .fin-kpi,
+  .mcSummaryCard
+) {
+  position: relative;
+  overflow: hidden;
+}
+
+.adminShell :is(
+  .dashboardWorkspaceKpiCard,
+  .dashboardWorkspaceCard,
+  .shopifyKpiCard,
+  .fin-kpi
+)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--dash-accent) 62%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.adminShell .dashboardWorkspaceKpiCard:hover,
+.adminShell .shopifyKpiCard:hover,
+.adminShell .wsMetricCell.isClickable:hover {
+  border-color: color-mix(in srgb, var(--dash-accent) 36%, transparent) !important;
+}
+
+/* Typography & Muted Labels Inside Workspace */
+.adminShell :is(h1, h2, h3, h4, .adminTitle, .shopifyCardTitle, .dashboardWorkspaceKpiValue, .shopifyKpiValue, .wsMetricValue, .wsOrderPrimaryText, .codCellPrimary, .mcPriceValue) {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell :is(
+  .dashboardWorkspaceSubtext,
+  .dashboardWorkspaceKpiTitle,
+  .dashboardWorkspaceKpiHint,
+  .shopifyCardSubtitle,
+  .wsMetricLabel,
+  .wsMetricSub,
+  .wsOrderMetaSub,
+  .codCellSub,
+  .shopifyLabelHint,
+  .mcGroupHint,
+  .mcPriceCaption,
+  .mmProfileShareDesc
+) {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .dashboardWorkspaceKpiValue small {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .dashboardWorkspaceKpiIcon,
+.adminShell .shopifyKpiIconBadge,
+.adminShell .shopifyCategoryStatIcon,
+.adminShell .dashboardWorkspaceTelemetryIcon {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+  border: 1px solid color-mix(in srgb, var(--dash-accent) 28%, transparent) !important;
+}
+
+.adminShell .dashboardWorkspaceKpiLink,
+.adminShell .fo-linkBtn,
+.adminShell .wsOrderNumBtn {
+  color: var(--dash-accent-ink) !important;
+}
+
+/* Charts & Progress Bars */
+.adminShell .dashboardWorkspaceBarFill,
+.adminShell .dashboardWorkspaceCityFill,
+.adminShell .visualProgress {
+  background: linear-gradient(
+    180deg,
+    var(--dash-accent) 0%,
+    color-mix(in srgb, var(--dash-accent) 55%, transparent) 100%
+  ) !important;
+}
+
+.adminShell .dashboardWorkspacePipelineTrack,
+.adminShell .dashboardWorkspaceCityTrack,
+.adminShell .barTrack,
+.adminShell .legendMiniTrack,
+.adminShell .eventsWorkspaceFunnelTrack {
+  background: var(--dash-surface-2) !important;
+}
+
+.adminShell .mmAreaChartTooltip {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border-strong) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .mmAreaChartTooltip span {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .mmAreaChartTooltip strong,
+.adminShell .mmDonutCenter strong {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .animated-list__item,
+.adminShell .mmAnimProdRow {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 14px !important;
+}
+
+/* ============================================================================
+   Buttons, Tabs, Period Pills & Inputs
+   ============================================================================ */
+
+.adminShell :is(
+  .shopifyBtnPrimary,
+  .shopifyPrimaryButton,
+  .shopifyPrimaryBtn,
+  .shopifyModalSubmitBtn,
+  .dashboardPrimaryAction,
+  .dashboardWorkspacePrimaryBtn,
+  .pluginsWorkspacePrimaryBtn,
+  .emptyStateAction,
+  .dialogSave,
+  .fin-btn-primary,
+  .codConfirmBtn
+) {
+  background: var(--dash-accent) !important;
+  border-color: var(--dash-accent) !important;
+  color: var(--dash-accent-fg) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.adminShell :is(
+  .shopifyBtnPrimary,
+  .shopifyPrimaryButton,
+  .shopifyPrimaryBtn,
+  .shopifyModalSubmitBtn,
+  .dashboardPrimaryAction,
+  .dashboardWorkspacePrimaryBtn,
+  .pluginsWorkspacePrimaryBtn,
+  .emptyStateAction,
+  .dialogSave,
+  .fin-btn-primary,
+  .codConfirmBtn
+):hover:not(:disabled) {
+  background: var(--dash-accent-hover) !important;
+  border-color: var(--dash-accent-hover) !important;
+}
+
+.adminShell :is(
+  .shopifyBtnSecondary,
+  .shopifySecondaryButton,
+  .shopifySecondaryBtn,
+  .shopifyRowBtn,
+  .shopifyHeaderActionBtn,
+  .shopifyActionBtn,
+  .shopifyIconBtn,
+  .shopifyBackBtn,
+  .dashboardRefresh,
+  .dashboardWorkspaceRefreshBtn,
+  .pluginsWorkspaceSecondaryBtn,
+  .eventsWorkspaceQuietButton,
+  .eventsWorkspaceRefresh,
+  .confirmCancelBtn,
+  .fin-btn:not(.fin-btn-primary):not(.fin-btn-danger),
+  .wsOrderViewBtn,
+  .wsOrderGhostIcon,
+  .codIconBtn,
+  .adjustStockButton
+) {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+.adminShell :is(
+  .shopifyBtnSecondary,
+  .shopifySecondaryButton,
+  .shopifySecondaryBtn,
+  .shopifyRowBtn,
+  .shopifyHeaderActionBtn,
+  .shopifyActionBtn,
+  .shopifyIconBtn,
+  .shopifyBackBtn,
+  .dashboardRefresh,
+  .dashboardWorkspaceRefreshBtn,
+  .pluginsWorkspaceSecondaryBtn,
+  .eventsWorkspaceQuietButton,
+  .eventsWorkspaceRefresh,
+  .confirmCancelBtn,
+  .fin-btn:not(.fin-btn-primary):not(.fin-btn-danger),
+  .wsOrderViewBtn,
+  .wsOrderGhostIcon,
+  .codIconBtn
+):hover:not(:disabled) {
+  background: var(--dash-hover) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 40%, transparent) !important;
+  color: var(--dash-ink) !important;
+}
+
+/* Period Tabs, Segment Controls, Filter Tabs */
+.adminShell :is(
+  .dashboardWorkspacePeriodTabs,
+  .shopifyTabsWrap,
+  .wsSubTabBar,
+  .codTabRow,
+  .pluginsWorkspaceTabs,
+  .eventsWorkspaceTabs,
+  .mcSegmented,
+  .mmChartModeToggle
+) {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  border-radius: 9999px !important;
+  padding: 3px !important;
+}
+
+.adminShell :is(
+  .dashboardWorkspacePeriodTab,
+  .shopifyTabBtn,
+  .wsSubTab,
+  .codTab,
+  .pluginsWorkspaceTab,
+  .shopifyCategoryTabBtn,
+  .shopifySegmentBtn,
+  .mcTemplatePill
+) {
+  color: var(--dash-muted) !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.adminShell :is(
+  .dashboardWorkspacePeriodTab.isActive,
+  .dashboardWorkspacePeriodTab.active,
+  .shopifyTabBtn.active,
+  .shopifyTabBtn.isActive,
+  .wsSubTab.isActive,
+  .wsSubTab.active,
+  .codTab.isActive,
+  .codTab.active,
+  .pluginsWorkspaceTab.active,
+  .shopifyCategoryTabBtn.active,
+  .shopifySegmentBtn.active,
+  .mcTemplatePill.isActive
+) {
+  background: var(--dash-ink) !important;
+  color: var(--dash-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Inputs, Selects & Search Wraps */
+.adminShell :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  select,
+  textarea,
+  .shopifyInput,
+  .shopifySelect,
+  .shopifyFinancePeriodSelect,
+  .wsSearchBox
+) {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 12px !important;
+}
+
+.adminShell :is(input, select, textarea)::placeholder {
+  color: var(--dash-faint) !important;
+}
+
+.adminShell :is(input, select, textarea):focus {
+  border-color: var(--dash-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dash-accent) 18%, transparent) !important;
+}
+
+/* ============================================================================
+   Tables, Rows, Status Pills & Skeletons
+   ============================================================================ */
+
+.adminShell :is(.adminTableWrap, .shopifyOrdersCard, .codIndexCard) {
+  border-color: var(--dash-border) !important;
+}
+
+.adminShell table {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell table thead th {
+  background: var(--dash-surface-2) !important;
+  color: var(--dash-muted) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+}
+
+.adminShell table tbody td {
+  border-bottom: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+}
+
+.adminShell table tbody tr:hover td {
+  background: var(--dash-hover) !important;
+}
+
+.adminShell .wsStatusPill,
+.adminShell .shopifyPill,
+.adminShell .statusBadge {
+  background: var(--dash-surface-2) !important;
+  border: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+  border-radius: 9999px !important;
+}
+
+.adminShell .wsStatusPill.isPaid,
+.adminShell .dashboardWorkspaceTrendBadge.trendUp {
+  background: var(--dash-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--dash-accent) 30%, transparent) !important;
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell .wsStatusPill.isWarn {
+  background: var(--dash-warn-bg) !important;
+  color: var(--dash-warn) !important;
+}
+
+.adminShell .dashboardWorkspaceTrendBadge.neutral {
+  background: var(--dash-surface-2) !important;
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .adminSkeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dash-surface-2) 25%,
+    color-mix(in srgb, var(--dash-ink) 7%, var(--dash-surface-2)) 50%,
+    var(--dash-surface-2) 75%
+  ) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ============================================================================
+   Finance Workspace (.fin-shell) Token Sync
+   ============================================================================ */
+
+.adminShell .fin-shell {
+  --fin-bg: var(--dash-bg);
+  --fin-surface: var(--dash-surface);
+  --fin-soft: var(--dash-surface-2);
+  --fin-line: var(--dash-border);
+  --fin-line-strong: var(--dash-border-strong);
+  --fin-ink: var(--dash-ink);
+  --fin-ink-2: var(--dash-ink-2);
+  --fin-muted: var(--dash-muted);
+  --fin-brand: var(--dash-accent);
+  --fin-brand-hover: var(--dash-accent-hover);
+  --fin-brand-soft: var(--dash-accent-soft);
+  --fin-primary: var(--dash-accent);
+  --fin-primary-hover: var(--dash-accent-hover);
+  --fin-good: var(--dash-accent);
+  --fin-good-bg: var(--dash-accent-soft);
+  --fin-good-line: color-mix(in srgb, var(--dash-accent) 32%, transparent);
+  --fin-warn: var(--dash-warn);
+  --fin-warn-bg: var(--dash-warn-bg);
+  --fin-warn-line: color-mix(in srgb, var(--dash-warn) 32%, transparent);
+  --fin-bad: var(--dash-danger);
+  --fin-bad-bg: var(--dash-danger-bg);
+  --fin-bad-line: color-mix(in srgb, var(--dash-danger) 32%, transparent);
+  color: var(--dash-ink) !important;
+}
+
+/* ============================================================================
+   Modals, Drawers, Settings Rail, Command Palette & Mobile Nav
+   ============================================================================ */
+
+.adminOverlay,
+.pcModalOverlay,
+.shopifyOrderModalOverlay,
+.cmdPaletteOverlay {
+  background: rgba(0, 0, 0, 0.64) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+:is(
+  .confirmModalCard,
+  .csvModalCard,
+  .categoryDialog,
+  .fin-modal,
+  .pcModal,
+  .shopifyOrderModalContainer,
+  .shopifyOrderDrawer,
+  .orderDetailDrawer,
+  .productDrawer,
+  .inventoryDialog,
+  .cmdPaletteDialog,
+  .codActionMenu
+) {
+  background: var(--dash-surface) !important;
+  border: 1px solid var(--dash-border-strong) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--dash-shadow) !important;
+}
+
+:is(.dialogHead, .confirmModalHead, .productDrawerHeader, .shopifyOrderDrawerHeader, .wsOrderViewHeader, .pcModalHead) {
+  background: var(--dash-surface) !important;
+  border-bottom: 1px solid var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+}
+
+.pcModalFoot {
+  background: var(--dash-surface-2) !important;
+  border-top: 1px solid var(--dash-border) !important;
+}
+
+.adminShell .wsSettingsNavBtn {
+  color: var(--dash-muted) !important;
+  border-radius: 10px !important;
+}
+
+.adminShell .wsSettingsNavBtn:hover {
+  background: var(--dash-hover) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell .wsSettingsNavBtn.isActive,
+.adminShell .wsSettingsNavBtn.active {
+  background: var(--dash-accent-soft) !important;
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell .mobileBottomNav {
+  background: var(--dash-topbar-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  border-top: 1px solid var(--dash-border) !important;
+}
+
+.adminShell .mobileNavItem {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell .mobileNavItem.active {
+  color: var(--dash-accent) !important;
+}
+
+/* ============================================================================
+   Login / Signup Auth Portal (.cosAuthRoot) Matching Landing Theme
+   ============================================================================ */
+
+.cosAuthRoot {
+  --bg: var(--dash-bg);
+  --panel: var(--dash-rail);
+  --ink: var(--dash-ink);
+  --ink-2: var(--dash-ink-2);
+  --muted: var(--dash-muted);
+  --muted-2: var(--dash-faint);
+  --border: var(--dash-border);
+  --border-strong: var(--dash-border-strong);
+  --brand: var(--dash-accent);
+  --brand-hover: var(--dash-accent-hover);
+  --brand-soft: var(--dash-accent-soft);
+  --brand-border: color-mix(in srgb, var(--dash-accent) 42%, transparent);
+  /* Rail colour fills the page; the form sits in a rounded panel on top */
+  background:
+    radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, var(--dash-glow) 30%, transparent), transparent 70%),
+    var(--dash-rail) !important;
+  color: var(--dash-ink) !important;
+}
+
+.cosAuthRoot .cosAuthAside {
+  background: transparent !important;
+}
+
+.cosAuthRoot .cosAuthMain {
+  background: var(--dash-bg) !important;
+  border-color: var(--dash-border) !important;
+}
+
+.cosAuthRoot .cosAuthSpecCard {
+  background: var(--dash-surface) !important;
+  border-color: var(--dash-border) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+
+.cosAuthRoot .cosAuthSwitcher {
+  background: var(--dash-surface-2) !important;
+  border-color: var(--dash-border) !important;
+  border-radius: 9999px !important;
+}
+
+.cosAuthRoot .cosAuthSwitchTab {
+  border-radius: 9999px !important;
+}
+
+.cosAuthRoot .cosAuthSwitchTabActive {
+  background: var(--dash-ink) !important;
+  color: var(--dash-bg) !important;
+  box-shadow: none !important;
+}
+
+.cosAuthRoot input {
+  background: var(--dash-surface-2) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+  border-radius: 12px !important;
+}
+
+.cosAuthRoot .cosAuthPrimaryBtn,
+.cosAuthRoot button[type="submit"] {
+  background: var(--dash-accent) !important;
+  color: var(--dash-accent-fg) !important;
+  border-color: var(--dash-accent) !important;
+  border-radius: 9999px !important;
+}
