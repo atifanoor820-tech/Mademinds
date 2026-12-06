@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertTriangle,
   Bell,
@@ -30,6 +31,21 @@ export default function NotificationsAndSecurityDrawer() {
   const [notice, setNotice] = useState("");
   const [liveToast, setLiveToast] = useState(null);
   const toastTimerRef = useRef(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  // Close on Escape and lock background scroll while the drawer is open.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   // Custom team notification composer
   const [noteTitle, setNoteTitle] = useState("");
@@ -282,7 +298,7 @@ export default function NotificationsAndSecurityDrawer() {
       </button>
 
       {/* Live SSE Notification Toast */}
-      {liveToast && (
+      {liveToast && mounted && createPortal(
         <div
           role="status"
           aria-live="polite"
@@ -334,12 +350,17 @@ export default function NotificationsAndSecurityDrawer() {
           >
             <X size={14} />
           </button>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {/* Slide-Over Drawer */}
-      {open && (
+      {/* Slide-Over Drawer — portaled to <body> so the topbar's backdrop-filter
+          (which creates a containing block for position:fixed) can't clip it. */}
+      {open && mounted && createPortal(
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Notifications, onboarding and security"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
@@ -456,7 +477,7 @@ export default function NotificationsAndSecurityDrawer() {
                 ))}
 
                 {notifications.length === 0 && liveAlerts.length === 0 && (
-                  <div style={{ padding: "24px", textAlign: "center", color: "#6b7488", background: "#f7f7f7", borderRadius: "8px", fontSize: "13px" }}>
+                  <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #6b7488)", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "8px", fontSize: "13px" }}>
                     All caught up! Zero unread alerts.
                   </div>
                 )}
@@ -502,18 +523,18 @@ export default function NotificationsAndSecurityDrawer() {
 
             {/* TAB 2: ONBOARDING CHECKLIST */}
             {activeTab === "onboarding" && !onboarding && (
-              <div style={{ padding: "24px", textAlign: "center", color: "#5b6478", background: "#f3f5fa", borderRadius: "10px", fontSize: "13px" }}>
+              <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #5b6478)", background: "var(--dash-surface-2, #f3f5fa)", borderRadius: "10px", fontSize: "13px" }}>
                 Loading workspace setup progress...
               </div>
             )}
             {activeTab === "onboarding" && onboarding && (
               <div style={{ display: "grid", gap: "12px" }}>
-                <div style={{ padding: "14px", background: "#f3f5fa", borderRadius: "10px", border: "1px solid #e3e3e3" }}>
+                <div style={{ padding: "14px", background: "var(--dash-surface-2, #f3f5fa)", borderRadius: "10px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: "13.5px" }}>
                     <span>Workspace Setup Progress</span>
                     <span>{onboarding.completedSteps} / {onboarding.totalSteps} ({onboarding.completionPct}%)</span>
                   </div>
-                  <div style={{ height: "8px", background: "#e3e3e3", borderRadius: "999px", marginTop: "8px", overflow: "hidden" }}>
+                  <div style={{ height: "8px", background: "var(--dash-border, #e3e3e3)", borderRadius: "999px", marginTop: "8px", overflow: "hidden" }}>
                     <div style={{ width: `${onboarding.completionPct}%`, height: "100%", background: "#008060", transition: "width 0.25s ease" }} />
                   </div>
                 </div>
@@ -528,8 +549,8 @@ export default function NotificationsAndSecurityDrawer() {
                       color: "inherit",
                       padding: "12px",
                       borderRadius: "8px",
-                      border: step.completed ? "1px solid #bfe5d9" : "1px solid #e3e3e3",
-                      background: step.completed ? "#f3f6ff" : "#ffffff",
+                      border: step.completed ? "1px solid color-mix(in srgb, var(--dash-accent, #008060) 36%, transparent)" : "1px solid var(--dash-border, #e3e3e3)",
+                      background: step.completed ? "var(--dash-accent-soft, #ecf6f3)" : "var(--dash-surface-2, #ffffff)",
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
@@ -539,7 +560,7 @@ export default function NotificationsAndSecurityDrawer() {
                       <CheckCircle2 size={16} color={step.completed ? "#008060" : "#9aa3b5"} />
                       {step.title}
                     </div>
-                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "#008060" : "#5b6478" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "var(--dash-accent-ink, #008060)" : "var(--dash-muted, #5b6478)" }}>
                       {step.completed ? "Done" : "Open ->"}
                     </span>
                   </a>
@@ -632,7 +653,8 @@ export default function NotificationsAndSecurityDrawer() {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
