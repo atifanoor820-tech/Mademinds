@@ -1,4 +1,5 @@
 import { apiFetch, extractApiError } from "./apiClient";
+import { compressImageForUpload, readJsonSafe } from "./imageUpload";
 
 const R2_MIMES = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp", "image/avif"]);
 
@@ -9,6 +10,7 @@ const R2_MIMES = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp", 
  */
 export async function uploadBrandImage(file) {
   if (!file) throw new Error("Select an image file to upload.");
+  file = await compressImageForUpload(file);
   const mime = String(file.type || "").toLowerCase();
 
   if (R2_MIMES.has(mime)) {
@@ -22,7 +24,7 @@ export async function uploadBrandImage(file) {
       const json = await r2Res.json().catch(() => ({}));
       if (json?.url || json?.urls?.[0]) return json.url || json.urls[0];
     } else if (r2Res.status !== 503) {
-      const errJson = await r2Res.json().catch(() => ({}));
+      const errJson = await readJsonSafe(r2Res);
       throw new Error(extractApiError(errJson, "Unable to upload image."));
     }
   }
@@ -34,7 +36,7 @@ export async function uploadBrandImage(file) {
     credentials: "include",
     body: localForm,
   });
-  const localJson = await localRes.json().catch(() => ({}));
+  const localJson = await readJsonSafe(localRes);
   if (!localRes.ok || !localJson?.url) {
     throw new Error(extractApiError(localJson, "Unable to upload image."));
   }

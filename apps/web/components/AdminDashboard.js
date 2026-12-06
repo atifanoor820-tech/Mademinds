@@ -47,6 +47,7 @@ import AdminLoadingShell from "./AdminLoadingShell";
 import AdminLogin from "./AdminLogin";
 import { ConfirmModal } from "./shared/AdminSharedUi";
 import { apiFetch, extractApiError, setActiveTenantHeaders } from "../lib/apiClient";
+import { compressImageForUpload, readJsonSafe } from "../lib/imageUpload";
 import { getCurrencySymbol } from "../lib/formatCurrency";
 import { useTenant } from "../lib/tenantContext";
 
@@ -1243,9 +1244,9 @@ export default function AdminDashboard({ initialSection = "" }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
+        const data = await readJsonSafe(res);
         if (!res.ok) {
-          throw new Error(data?.error?.message || data?.message || "Jev AI color detection failed.");
+          throw new Error(extractApiError(data, `Jev AI color detection failed (HTTP ${res.status}).`));
         }
         latestResult = data;
         if (!data.configured || !data.ok) break;
@@ -1375,19 +1376,24 @@ export default function AdminDashboard({ initialSection = "" }) {
 
   async function uploadProductMedia() {
     if (!productMedia.length) return { urls: [], items: [] };
-    const form = new FormData();
     const uploadItems = productMedia.filter((item) => item.file);
-    uploadItems.forEach((item) => form.append("files", item.file, item.name));
 
-    let uploadedUrls = [];
-    if (uploadItems.length) {
+    // One photo per request (compressed first) so no single request exceeds the
+    // hosting platform's 4.5 MB body limit, which otherwise returns a plain-text 413.
+    const uploadedUrls = [];
+    for (const item of uploadItems) {
+      const file = await compressImageForUpload(item.file);
+      const form = new FormData();
+      form.append("files", file, file.name || item.name);
       const response = await apiFetch("/api/v1/uploads/images", {
         method: "POST",
         body: form,
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(extractApiError(result, "Unable to upload product photos."));
-      uploadedUrls = [...(result.urls || [])];
+      const result = await readJsonSafe(response);
+      if (!response.ok) {
+        throw new Error(extractApiError(result, `Unable to upload ${item.name || "product photo"}.`));
+      }
+      uploadedUrls.push(result.url || (result.urls || [])[0]);
     }
 
     const finalItems = productMedia.map((item) => ({
