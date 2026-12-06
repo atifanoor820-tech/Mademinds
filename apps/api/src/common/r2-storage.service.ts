@@ -93,15 +93,33 @@ export class R2StorageService {
     const ext = this.validateImageBuffer(params.buffer, params.mimeType);
     const key = this.buildTenantObjectKey(params.workspaceId, params.storeId, params.folder, ext);
 
-    await this.client.send(
-      new PutObjectCommand({
-        Bucket: this.bucket,
-        Key: key,
-        Body: params.buffer,
-        ContentType: params.mimeType,
-        CacheControl: "public, max-age=31536000, immutable",
-      }),
-    );
+    try {
+      await this.client.send(
+        new PutObjectCommand({
+          Bucket: this.bucket,
+          Key: key,
+          Body: params.buffer,
+          ContentType: params.mimeType,
+          CacheControl: "public, max-age=31536000, immutable",
+        }),
+      );
+    } catch (err: unknown) {
+      const name = (err as { name?: string })?.name || "";
+      if (name === "AccessDenied") {
+        throw new ServiceUnavailableException(
+          `Cloudflare R2 refused the upload (Access Denied). The R2 API token needs "Object Read & Write" permission on bucket "${this.bucket}".`,
+        );
+      }
+      if (name === "InvalidAccessKeyId" || name === "SignatureDoesNotMatch") {
+        throw new ServiceUnavailableException(
+          "Cloudflare R2 rejected the credentials. Check R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY.",
+        );
+      }
+      if (name === "NoSuchBucket") {
+        throw new ServiceUnavailableException(`Cloudflare R2 bucket "${this.bucket}" does not exist. Check R2_BUCKET_NAME.`);
+      }
+      throw err;
+    }
 
     const url = this.publicBaseUrl ? `${this.publicBaseUrl}/${key}` : `/${key}`;
     return { key, url };
