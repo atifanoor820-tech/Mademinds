@@ -5,6 +5,26 @@ import { SESSION_COOKIE_NAME } from "./auth-tenant.guard";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
+/** Adds the www / apex twin of every origin so "mademinds.site" also allows "www.mademinds.site". */
+export function expandOriginVariants(origins: string[]): string[] {
+  const out = new Set<string>();
+  for (const raw of origins) {
+    const o = String(raw || "").trim().replace(/\/$/, "");
+    if (!o) continue;
+    out.add(o);
+    try {
+      const u = new URL(o);
+      const isIp = /^[\d.]+$/.test(u.hostname) || u.hostname.includes(":");
+      if (u.hostname === "localhost" || isIp) continue;
+      const twin = u.hostname.startsWith("www.") ? u.hostname.slice(4) : `www.${u.hostname}`;
+      out.add(`${u.protocol}//${twin}${u.port ? `:${u.port}` : ""}`);
+    } catch {
+      // not a URL — keep as given
+    }
+  }
+  return [...out];
+}
+
 function extractOriginFromReferer(referer: string): string {
   try {
     return new URL(referer).origin.replace(/\/$/, "");
@@ -24,10 +44,9 @@ export class CsrfGuard implements CanActivate {
 
   constructor() {
     const env = getEnv();
-    const list = [env.APP_BASE_URL, ...env.CORS_ALLOWED_ORIGINS.split(",")]
-      .map((s) => s.trim().replace(/\/$/, ""))
-      .filter(Boolean);
-    this.allowedOrigins = new Set(list);
+    this.allowedOrigins = new Set(
+      expandOriginVariants([env.APP_BASE_URL, ...env.CORS_ALLOWED_ORIGINS.split(",")]),
+    );
   }
 
   canActivate(context: ExecutionContext): boolean {
@@ -48,6 +67,11 @@ export class CsrfGuard implements CanActivate {
     if (secFetchSite === "cross-site") {
       throw new ForbiddenException("Cross-site state mutation blocked (CSRF).");
     }
+
+    // The browser sets Sec-Fetch-Site itself (page JS cannot forge it). "same-origin" means the
+    // request came from the very page serving the dashboard (e.g. www.mademinds.site calling its
+    // own /api/v1 proxy), so it is not a cross-site forgery whichever domain the admin is on.
+    if (secFetchSite === "same-origin") return true;
 
     const origin = String(req.headers.origin || "").replace(/\/$/, "");
     if (origin) {

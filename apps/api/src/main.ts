@@ -11,6 +11,7 @@ import pino from "pino";
 import { createErrorReporter } from "@commerce-os/shared";
 import { AppModule } from "./app.module";
 import { getEnv } from "./config/env";
+import { expandOriginVariants } from "./common/guards/csrf.guard";
 
 const REQUEST_ID_RX = /^[a-zA-Z0-9._-]{1,64}$/;
 
@@ -127,9 +128,7 @@ async function bootstrap() {
     secret: env.AUTH_SECRET,
   });
 
-  const origins = env.CORS_ALLOWED_ORIGINS.split(",")
-    .map((o) => o.trim())
-    .filter(Boolean);
+  const origins = expandOriginVariants([env.APP_BASE_URL, ...env.CORS_ALLOWED_ORIGINS.split(",")]);
 
   await app.register(fastifyCors, {
     delegator: (req, callback) => {
