@@ -1332,3 +1332,47 @@ body:has(.cosAuthRoot) {
   border-color: var(--dash-accent) !important;
   border-radius: 9999px !important;
 }
+
+/* ---------- Product form: one consistent field style + SKU generator ---------- */
+#shopify-product-form .shopifyField :is(input.shopifyInput:not(.shopifyTitleInput), select.shopifySelect) {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+#shopify-product-form .shopifyField select.shopifySelect {
+  padding-right: 36px;
+}
+
+#shopify-product-form .shopifySkuRow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+#shopify-product-form .shopifySkuRow .shopifyInput {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+#shopify-product-form .shopifySkuRegen {
+  flex: 0 0 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid var(--dash-border, #d1d1d1);
+  background: var(--dash-surface-2, #f7f7f7);
+  color: var(--dash-muted, #5b6478);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+#shopify-product-form .shopifySkuRegen:hover {
+  color: var(--dash-accent-ink, #008060);
+  border-color: var(--dash-accent, #008060);
+}

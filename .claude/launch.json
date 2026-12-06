@@ -19,6 +19,19 @@
         "dev:web"
       ],
       "port": 3000
+    },
+    {
+      "name": "web-3001",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--workspace=@commerce-os/web",
+        "--",
+        "-p",
+        "3001"
+      ],
+      "port": 3001
     }
   ]
 }

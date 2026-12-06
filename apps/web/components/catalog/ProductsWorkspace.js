@@ -15,6 +15,7 @@ import {
   Loader2,
   Package,
   Plus,
+  RefreshCw,
   Search,
   Sparkles,
   Star,
@@ -71,6 +72,92 @@ function extractOrderItems(order) {
     productId: item.product_id || item.productId || "",
     quantity: Math.max(1, Number(item.quantity || item.qty || 1)),
   }));
+}
+
+// Unambiguous characters only (no 0/O, 1/I/L) so SKUs are easy to read off a label.
+const SKU_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+
+function randomSkuSuffix(length = 4) {
+  let out = "";
+  const bytes = typeof window !== "undefined" && window.crypto?.getRandomValues
+    ? window.crypto.getRandomValues(new Uint8Array(length))
+    : Array.from({ length }, () => Math.floor(Math.random() * 256));
+  for (const b of bytes) out += SKU_ALPHABET[b % SKU_ALPHABET.length];
+  return out;
+}
+
+/** "Black Cotton Kurti" + "7Q4M" -> "BCK-7Q4M"; no title -> "SKU-7Q4M". */
+function buildSku(title, suffix) {
+  const words = String(title || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  const prefix = words.length === 0
+    ? "SKU"
+    : words.length === 1
+      ? words[0].slice(0, 3)
+      : words.slice(0, 3).map((w) => w[0]).join("");
+  return `${prefix}-${suffix}`;
+}
+
+/**
+ * SKU input that auto-generates a code for new products (following the title as it is
+ * typed) and stays fully editable. Once the merchant types their own SKU it is never
+ * overwritten; the refresh button generates a fresh one on demand.
+ */
+function SkuField({ initialSku, isNew }) {
+  const [suffix, setSuffix] = useState(() => randomSkuSuffix());
+  const [title, setTitle] = useState("");
+  const [value, setValue] = useState(() => initialSku || (isNew ? buildSku("", suffix) : ""));
+  const touchedRef = useRef(Boolean(initialSku) || !isNew);
+
+  useEffect(() => {
+    if (!isNew) return undefined;
+    const titleInput = document.querySelector('#shopify-product-form input[name="name"]');
+    if (!titleInput) return undefined;
+    const onInput = () => setTitle(titleInput.value);
+    titleInput.addEventListener("input", onInput);
+    return () => titleInput.removeEventListener("input", onInput);
+  }, [isNew]);
+
+  useEffect(() => {
+    if (!touchedRef.current) setValue(buildSku(title, suffix));
+  }, [title, suffix]);
+
+  function regenerate() {
+    const titleInput = document.querySelector('#shopify-product-form input[name="name"]');
+    const next = randomSkuSuffix();
+    touchedRef.current = false;
+    setSuffix(next);
+    setValue(buildSku(titleInput?.value || title, next));
+  }
+
+  return (
+    <div className="shopifySkuRow">
+      <input
+        className="shopifyInput"
+        name="sku"
+        value={value}
+        onChange={(e) => {
+          touchedRef.current = true;
+          setValue(e.target.value.toUpperCase());
+        }}
+        placeholder="SKU-001"
+        autoComplete="off"
+        spellCheck={false}
+      />
+      <button
+        type="button"
+        className="shopifySkuRegen"
+        onClick={regenerate}
+        title="Generate a new SKU"
+        aria-label="Generate a new SKU"
+      >
+        <RefreshCw size={14} />
+      </button>
+    </div>
+  );
 }
 
 export default function ProductsWorkspace({
@@ -1600,6 +1687,7 @@ export function ProductEditorModal({
                   <div className="shopifyField">
                     <label className="shopifyLabel">Available stock quantity</label>
                     <input
+                      className="shopifyInput"
                       name="stock"
                       required
                       type="number"
@@ -1611,12 +1699,11 @@ export function ProductEditorModal({
                   <div className="shopifyField">
                     <label className="shopifyLabel">
                       SKU (Stock Keeping Unit)
-                      <span className="shopifyLabelHint">Auto-created if empty</span>
+                      <span className="shopifyLabelHint">Auto-generated · editable</span>
                     </label>
-                    <input
-                      name="sku"
-                      defaultValue={editingProduct?.sku || editingProduct?.articleNumber || ""}
-                      placeholder="SKU-001"
+                    <SkuField
+                      initialSku={editingProduct?.sku || editingProduct?.articleNumber || ""}
+                      isNew={!editingProduct?.id}
                     />
                   </div>
                 </div>
@@ -1633,6 +1720,7 @@ export function ProductEditorModal({
                   <div className="shopifyField">
                     <label className="shopifyLabel">Brand / Manufacturer</label>
                     <input
+                      className="shopifyInput"
                       name="brand"
                       defaultValue={editingProduct?.brand || ""}
                       placeholder="e.g. Acme Studio"
@@ -1643,6 +1731,7 @@ export function ProductEditorModal({
                   <div className="shopifyField">
                     <label className="shopifyLabel">Barcode (UPC / EAN / GTIN)</label>
                     <input
+                      className="shopifyInput"
                       name="barcode"
                       defaultValue={editingProduct?.barcode || ""}
                       placeholder="Optional barcode"
@@ -1651,6 +1740,7 @@ export function ProductEditorModal({
                   <div className="shopifyField">
                     <label className="shopifyLabel">Weight (grams)</label>
                     <input
+                      className="shopifyInput"
                       name="weightGrams"
                       type="number"
                       min="0"
