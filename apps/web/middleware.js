@@ -62,7 +62,9 @@ const PLATFORM_HOSTS = new Set([
   ...hostList(process.env.PLATFORM_HOSTS),
 ]);
 // Store subdomains: <slug>.<root>. "localhost" lets you test with nikey.localhost:3000.
-const ROOT_DOMAINS = ["localhost", ...hostList(process.env.STORE_ROOT_DOMAIN)];
+// Falls back to the platform's own domain so mademinds.site / www.mademinds.site never get
+// treated as a merchant's custom domain when the env var is missing on the deployment.
+const ROOT_DOMAINS = ["localhost", ...hostList(process.env.STORE_ROOT_DOMAIN || "mademinds.site")];
 const RESERVED_SUBDOMAINS = new Set(["www", "app", "admin", "api", "dashboard"]);
 // Paths that stay global on every host (tracking, returns, payment links, assets).
 const PASS_THROUGH = [/^\/api\//, /^\/_next\//, /^\/store\//, /^\/(track|returns|pay|payment)(\/|$)/, /\.[a-z0-9]{2,5}$/i];
