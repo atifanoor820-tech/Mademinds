@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine — Virtual 3D Store</title>
+  <meta name="description" content="Walk-in 3D virtual boutique featuring a brass clothing rail, backlit cap pegboard, floating shoe and bag walls, live colour swatches, and interactive bag." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:ital,wght@1,800;1,900&display=swap" />
+  <script type="module" crossorigin src="/theme-runtime/vitrine/assets/index-M5Svs5fz.js"></script>
+  <link rel="stylesheet" crossorigin href="/theme-runtime/vitrine/assets/index-DeX2sqLK.css">
+</head>
+<body>
+  <main id="vs-store" class="vs is-store">
+    <canvas class="vs-canvas" role="img" aria-label="A virtual 3D store you can look around" data-canvas></canvas>
+    <div class="vs-vignette" aria-hidden="true"></div>
+    <p class="vs-loading" aria-hidden="true">Opening the store</p>
+
+    <div class="vs-mast">
+      <b data-brand-name>Vitrine</b>
+      <span data-brand-sub>Virtual store</span>
+    </div>
+
+    <button type="button" class="vs-cart-btn" aria-label="Open bag" data-cart-open>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 8h12l-1 12H7L6 8Z" />
+        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+      </svg>
+      <span class="vs-cart-label">Bag</span>
+      <span class="vs-cart-count" data-cart-count hidden>0</span>
+    </button>
+
+    <p class="vs-caption" aria-hidden="true" data-caption></p>
+    <p class="vs-hint" aria-hidden="true">Drag to look around · pick a section below</p>
+
+    <nav class="vs-menu" aria-label="Store sections" data-menu>
+      <button type="button" data-go="store" aria-current="true">Store</button>
+      <button type="button" data-go="clothing" aria-current="false">Clothing</button>
+      <button type="button" data-go="caps" aria-current="false">Caps</button>
+      <button type="button" data-go="bags" aria-current="false">Bags</button>
+      <button type="button" data-go="shoes" aria-current="false">Shoes</button>
+    </nav>
+
+    <div class="vs-flat" data-flat></div>
+    <ul class="vs-list" aria-label="All products" data-list></ul>
+
+    <!-- Frosted-glass product panel -->
+    <aside class="vs-panel" aria-live="polite" data-panel inert>
+      <span class="vs-grab" aria-hidden="true"></span>
+      <div class="vs-top">
+        <div class="vs-pager" data-pager>
+          <button type="button" aria-label="Previous" data-step="-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+          </button>
+          <span data-p-count></span>
+          <button type="button" aria-label="Next" data-step="1">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+          </button>
+        </div>
+        <button type="button" class="vs-x" aria-label="Close" data-x>
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+        </button>
+      </div>
+
+      <div class="vs-pi">
+        <p class="vs-cat" data-p-cat></p>
+        <h2 class="vs-name" data-p-name></h2>
+        <p class="vs-price"><span data-p-price></span><s data-p-was hidden></s></p>
+        <p class="vs-colour" data-p-colour></p>
+        <a class="vs-more" href="#details" data-p-link>Full details <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="vs-gal" role="list" aria-label="Photos" data-p-gal></div>
+      <div data-p-opts></div>
+
+      <label class="vs-plan" data-p-plan-row hidden>
+        <span>Purchase options</span>
+        <select data-p-plan></select>
+      </label>
+
+      <div class="vs-buy">
+        <div class="vs-qty">
+          <span>Quantity</span>
+          <div class="vs-step">
+            <button type="button" data-q="-1" aria-label="One less">−</button>
+            <input type="number" inputmode="numeric" value="1" min="1" data-p-qty aria-label="Quantity" />
+            <button type="button" data-q="1" aria-label="One more">+</button>
+          </div>
+        </div>
+        <button type="button" class="vs-add" data-p-add>Add to Cart</button>
+      </div>
+      <a class="vs-view" href="#cart" data-p-view>View cart →</a>
+    </aside>
+
+    <!-- Slide-over Bag Drawer -->
+    <div class="vs-drawer-bg" data-drawer-backdrop></div>
+    <aside class="vs-drawer" aria-label="Shopping bag" data-drawer inert>
+      <div class="vs-drawer-head">
+        <div>
+          <h3 style="display:inline">Your Bag</h3>
+          <span data-drawer-count>0 items</span>
+        </div>
+        <button type="button" class="vs-x" aria-label="Close bag" data-drawer-close>
+          <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+        </button>
+      </div>
+      <div class="vs-drawer-list" data-drawer-list></div>
+      <div class="vs-drawer-foot">
+        <div class="vs-drawer-sub">
+          <span>Subtotal</span>
+          <span data-drawer-total>$0.00</span>
+        </div>
+        <button type="button" class="vs-drawer-checkout" data-drawer-checkout disabled>Checkout</button>
+      </div>
+    </aside>
+
+    <div class="vs-toast" role="status" data-toast></div>
+
+    <!-- Photo Zoom Lightbox -->
+    <div class="vs-zoom" data-zoom hidden>
+      <img alt="" width="900" height="1200" data-zi />
+      <button type="button" class="vs-zb vs-zx" aria-label="Close" data-zx>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+      </button>
+      <button type="button" class="vs-zb vs-zp" aria-label="Previous" data-zs="-1">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <button type="button" class="vs-zb vs-zn" aria-label="Next" data-zs="1">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <p class="vs-zc" data-zc></p>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+Photos: Pexels (https://www.pexels.com) under the Pexels License — free for commercial use, credit optional.
+Originals are in raw/ ; the .webp files are square 640px crops used by the store (hero.webp is 1400x900).
+Brazil nuts have no photo and use the drawn SVG art.
+Source URLs:
+almond-kaghzi: https://images.pexels.com/photos/39344120/pexels-photo-39344120/free-photo-of-close-up-of-raw-almonds-with-natural-texture.jpeg
+almond-mamra: https://images.pexels.com/photos/11996700/pexels-photo-11996700.jpeg
+cashew: https://images.pexels.com/photos/18876240/pexels-photo-18876240/free-photo-of-stack-of-cashew-nuts.jpeg
+pistachio: https://images.pexels.com/photos/4931455/pexels-photo-4931455.jpeg
+walnut-kernel: https://images.pexels.com/photos/36346273/pexels-photo-36346273/free-photo-of-close-up-of-raw-walnuts-for-culinary-uses.jpeg
+walnut-shell: https://images.pexels.com/photos/14264449/pexels-photo-14264449.jpeg
+chilgoza: https://images.pexels.com/photos/7132722/pexels-photo-7132722.png
+peanut: https://images.pexels.com/photos/33501329/pexels-photo-33501329/free-photo-of-close-up-of-raw-peanuts-in-shells.jpeg
+hazelnut: https://images.pexels.com/photos/6316669/pexels-photo-6316669.jpeg
+pecan: https://images.pexels.com/photos/4753638/pexels-photo-4753638.jpeg
+macadamia: https://images.pexels.com/photos/8162043/pexels-photo-8162043.jpeg
+raisin-green: https://images.pexels.com/photos/32567875/pexels-photo-32567875/free-photo-of-organic-mixed-raisins-in-white-bowl.jpeg
+munakka: https://images.pexels.com/photos/12945019/pexels-photo-12945019.jpeg
+raisin-golden: https://images.pexels.com/photos/31508567/pexels-photo-31508567/free-photo-of-close-up-of-dried-golden-raisins-fruit-background.jpeg
+anjeer: https://images.pexels.com/photos/10112716/pexels-photo-10112716.jpeg
+khubani: https://images.pexels.com/photos/10111994/pexels-photo-10111994.jpeg
+aloo-bukhara: https://images.pexels.com/photos/40582409/pexels-photo-40582409/free-photo-of-assorted-dried-fruits-in-black-bowls-close-up.jpeg
+cranberry: https://images.pexels.com/photos/32282191/pexels-photo-32282191/free-photo-of-assorted-dried-fruits-and-nuts-in-bowls.jpeg
+shahtoot: https://images.pexels.com/photos/5425023/pexels-photo-5425023.jpeg
+cherry: https://images.pexels.com/photos/31724778/pexels-photo-31724778/free-photo-of-dried-cherries-on-floral-plate-in-hand.jpeg
+blueberry: https://images.pexels.com/photos/38999469/pexels-photo-38999469/free-photo-of-fresh-blueberries-with-water-droplets-close-up.jpeg
+khopra: https://images.pexels.com/photos/3986706/pexels-photo-3986706.jpeg
+makhana: https://images.pexels.com/photos/7051132/pexels-photo-7051132.jpeg
+mango: https://images.pexels.com/photos/4499212/pexels-photo-4499212.jpeg
+kiwi: https://images.pexels.com/photos/31717505/pexels-photo-31717505/free-photo-of-close-up-of-sugar-coated-kiwi-slices.jpeg
+pineapple: https://images.pexels.com/photos/10323354/pexels-photo-10323354.jpeg
+ajwa: https://images.pexels.com/photos/20632745/pexels-photo-20632745/free-photo-of-close-up-of-a-bowl-of-dried-dates-and-a-brown-necklace.jpeg
+medjool: https://images.pexels.com/photos/15913421/pexels-photo-15913421/free-photo-of-close-up-of-dates.jpeg
+aseel: https://images.pexels.com/photos/41113023/pexels-photo-41113023/free-photo-of-platter-of-fresh-dates-in-sunlight.jpeg
+kalmi: https://images.pexels.com/photos/15913423/pexels-photo-15913423/free-photo-of-dried-dates-in-close-up.jpeg
+pumpkin-seed: https://images.pexels.com/photos/5988201/pexels-photo-5988201.jpeg
+sunflower-seed: https://images.pexels.com/photos/34313442/pexels-photo-34313442/free-photo-of-close-up-of-sunflower-seeds-in-bulk.jpeg
+magaz: https://images.pexels.com/photos/7420424/pexels-photo-7420424.jpeg
+chia: https://images.pexels.com/photos/3682192/pexels-photo-3682192.jpeg
+flax: https://images.pexels.com/photos/691175/pexels-photo-691175.jpeg
+char-magaz: https://images.pexels.com/photos/39808530/pexels-photo-39808530/free-photo-of-close-up-of-raw-pumpkin-seeds-for-culinary-use.jpeg
+mewa-mix: https://images.pexels.com/photos/35339143/pexels-photo-35339143/free-photo-of-close-up-of-mixed-nuts-and-seeds.jpeg
+trail-mix: https://images.pexels.com/photos/14122549/pexels-photo-14122549.jpeg
+panjiri-mix: https://images.pexels.com/photos/4491391/pexels-photo-4491391.jpeg
+hero: https://images.pexels.com/photos/11350074/pexels-photo-11350074.jpeg

@@ -1,0 +1,7 @@
+{
+  "installCommand": "if [ -d hero ]; then cd hero; fi; npm ci",
+  "buildCommand": "if [ -d hero ]; then npm run build; else cd .. && npm run build && rm -rf hero/dist && cp -r dist hero/dist; fi",
+  "outputDirectory": "dist",
+  "framework": null,
+  "cleanUrls": true
+}

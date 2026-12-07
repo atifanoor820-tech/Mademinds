@@ -1,0 +1,104 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "bustaniya",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "bustaniya",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "vitrine",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "vitrine",
+        "--port",
+        "5175",
+        "--strictPort"
+      ],
+      "port": 5175
+    },
+    {
+      "name": "holey-donuts",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "../holey-donuts",
+        "--port",
+        "5179",
+        "--strictPort"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "tamr-dates",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "../tamr-dates",
+        "--port",
+        "5176",
+        "--strictPort"
+      ],
+      "port": 5176
+    },
+    {
+      "name": "cocoa-atelier",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "../cocoa-atelier",
+        "--port",
+        "5177",
+        "--strictPort"
+      ],
+      "port": 5177
+    },
+    {
+      "name": "meva-dry-fruits",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "../meva-dry-fruits",
+        "--port",
+        "5178",
+        "--strictPort"
+      ],
+      "port": 5178
+    },
+    {
+      "name": "all-stores",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--outDir",
+        "../dist",
+        "--port",
+        "5179",
+        "--strictPort"
+      ],
+      "port": 5179
+    }
+  ]
+}

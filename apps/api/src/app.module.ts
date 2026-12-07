@@ -35,6 +35,7 @@ import { BillingController } from "./modules/billing/billing.controller";
 import { PlatformAdminController } from "./modules/platform/platform-admin.controller";
 import { StorefrontController } from "./modules/storefront/storefront.controller";
 import { CustomerAccountsController } from "./modules/storefront/customer-accounts.controller";
+import { MediaController } from "./modules/storefront/media.controller";
 import { PaymentsController } from "./modules/payments/payments.controller";
 import { PaymentsService } from "./modules/payments/payments.service";
 import { OrderExpiryService } from "./modules/payments/order-expiry.service";
@@ -58,6 +59,7 @@ import { EmailTemplatesService } from "./modules/commerce/email-templates.servic
   imports: [CoreModule],
   controllers: [
     CustomerAccountsController,
+    MediaController,
     PaymentsController,
     AuthController,
     WorkspacesController,

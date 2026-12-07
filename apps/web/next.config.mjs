@@ -41,6 +41,11 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Store themes are embedded by the storefront home page (same origin only); a later match wins.
+      {
+        source: "/theme-runtime/:path*",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
     ];
   },
   async redirects() {

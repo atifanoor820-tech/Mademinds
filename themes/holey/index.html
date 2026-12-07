@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holey — donuts by the half dozen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="hero" aria-label="Build your box">
+      <header class="topbar">
+        <a href="#" class="logo">Holey<span class="logo-ring" aria-hidden="true"></span></a>
+        <div class="topbar-right">
+          <span class="open-pill" id="openPill"></span>
+          <a href="#slip" class="btn btn-yellow">Order ahead</a>
+        </div>
+      </header>
+
+      <p class="eyebrow" id="eyebrow">Fried fresh · every morning from 7</p>
+      <h1 class="title">Pick <span>six.</span></h1>
+
+      <div class="stage">
+        <!-- MENU -->
+        <div class="menu-wrap">
+          <div class="menu" role="group" aria-label="Donuts and extras" id="menu"></div>
+          <p class="hint" id="hint">Tap to add · tap the box to take one out</p>
+        </div>
+
+        <!-- BOX -->
+        <div class="box-wrap">
+          <div class="counter" aria-live="polite">
+            <span class="dots" id="dots"></span>
+            <span id="countText">0 of 6</span>
+          </div>
+          <div class="box" id="box">
+            <div class="paper"></div>
+            <div class="slots" id="slots"></div>
+            <div class="lid" aria-hidden="true">
+              <div class="lid-flap"></div>
+              <div class="sticker"><span class="st-logo">Holey</span><span class="st-no" id="stickerNo">n° 000</span></div>
+            </div>
+            <div class="box-lid-label"><span>Holey</span><span id="boxNo">n° 000</span></div>
+          </div>
+          <div class="fresh-tag" id="freshTag"></div>
+        </div>
+
+        <!-- SLIP -->
+        <aside class="slip-col" aria-label="Your order" id="slip">
+          <div class="slip">
+            <div class="slip-head">
+              <span class="slip-title">Order slip</span>
+              <span class="mono muted" id="slipNo">n° 000</span>
+            </div>
+            <div class="slip-meta mono">
+              <div><span>Ordered</span><b id="orderedAt">—</b></div>
+            </div>
+
+            <div class="slip-section">
+              <div class="slip-label mono">Pickup day</div>
+              <div class="days" id="days" role="radiogroup" aria-label="Pickup day"></div>
+            </div>
+            <div class="slip-section">
+              <div class="slip-label mono">Pickup time</div>
+              <div class="times" id="times" role="radiogroup" aria-label="Pickup time"></div>
+            </div>
+
+            <ul class="lines" id="lines"></ul>
+            <p class="empty-note mono" id="emptyNote">Box is empty. Pick something.</p>
+
+            <div class="sub mono" id="dealRow" hidden><span>Half-dozen deal</span><span id="dealAmt">−$0.00</span></div>
+            <div class="total">
+              <span class="mono">Total</span>
+              <span class="total-amt" id="total">$0.00</span>
+            </div>
+            <div class="slip-foot mono" id="slipFoot"></div>
+          </div>
+          <div class="slip-actions">
+            <button class="btn btn-main" id="checkout" type="button" disabled>Pick 6 more</button>
+            <button class="btn btn-ghost" id="emptyBtn" type="button">Empty it</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- WEEK -->
+    <section class="week" aria-labelledby="weekTitle">
+      <div class="section-head">
+        <p class="eyebrow dark">The fryer calendar</p>
+        <h2 id="weekTitle">This week <span>at Holey.</span></h2>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- INFO -->
+    <section class="info">
+      <div class="info-card">
+        <div class="info-num">07:00</div>
+        <h3>First batch</h3>
+        <p>Dough proofs overnight, the fryer is hot by six. Every box is filled the morning you pick it up.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-num">24h</div>
+        <h3>Best within a day</h3>
+        <p>Glazes set, crumbs soften. Eat them on pickup day, or warm 8 seconds in the microwave on day two.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-num">−$2</div>
+        <h3>Half-dozen deal</h3>
+        <p>Fill all six spots and two dollars come off. Mix any flavours, coffee counts too.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="logo">Holey<span class="logo-ring" aria-hidden="true"></span></div>
+      <div class="mono" id="hoursFoot">Tue–Sun 7:00–14:00 · Mondays closed</div>
+      <div class="mono muted" id="year"></div>
+    </footer>
+  </main>
+
+  <dialog class="done" id="doneDialog" aria-label="Order placed">
+    <div class="done-inner">
+      <div class="mono muted" id="doneNo">Order n° 000</div>
+      <h2 class="done-title">Boxed <span>up.</span></h2>
+      <p id="doneText"></p>
+      <div class="ticket mono" id="doneTicket"></div>
+      <div class="done-actions">
+        <button class="btn btn-main" id="again" type="button">Fill another</button>
+        <button class="btn btn-ghost dark" id="closeDone" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

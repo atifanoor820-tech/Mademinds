@@ -11,6 +11,7 @@ import {
   LayoutTemplate,
   Loader2,
   Newspaper,
+  Palette,
   Plus,
   Search,
   Sparkles,
@@ -20,6 +21,7 @@ import {
 import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
 import LandingPageEditorPanel from "./LandingPageEditorPanel";
+import StoreThemesPanel from "./StoreThemesPanel";
 import {
   api,
   Badge,
@@ -542,7 +544,7 @@ function RedirectsPanel() {
 }
 
 export default function OnlineStoreWorkspace() {
-  const [tab, setTab] = useState("landing");
+  const [tab, setTab] = useState("themes");
   const { data: seoData, error: seoError, reload: reloadSeo } = useApiResource("seo/settings");
   const { data: info } = useApiResource("storefront/info");
   const publicSlug = info?.storefront?.publicSlug || info?.storefront?.slug || "";
@@ -551,7 +553,7 @@ export default function OnlineStoreWorkspace() {
 
   return (
     <div className="wsScreenStack">
-      <PageHeader title="Online store" subtitle="Landing page builder, blog, store pages & FAQs, SEO status, and URL redirects.">
+      <PageHeader title="Online store" subtitle="Themes & colours, landing page builder, blog, store pages & FAQs, SEO status, and URL redirects.">
         {viewStoreHref && (
           <a className="shopifyRowBtn" href={viewStoreHref} target="_blank" rel="noreferrer"><Globe size={14} /> View store</a>
         )}
@@ -561,6 +563,7 @@ export default function OnlineStoreWorkspace() {
         active={tab}
         onChange={setTab}
         tabs={[
+          { id: "themes", label: "Themes", icon: Palette },
           { id: "landing", label: "Landing page", icon: LayoutTemplate },
           { id: "blog", label: "Blog posts", icon: Newspaper },
           { id: "pages", label: "Pages & FAQs", icon: FileText },
@@ -572,6 +575,7 @@ export default function OnlineStoreWorkspace() {
           { id: "redirects", label: "URL redirects", icon: ArrowRightLeft },
         ]}
       />
+      {tab === "themes" && <StoreThemesPanel publicSlug={publicSlug} brandName={info?.storefront?.branding?.brandName || info?.storefront?.name} />}
       {tab === "landing" && <LandingPageEditorPanel publicSlug={publicSlug} />}
       {tab === "blog" && <ContentList key="blog" kind="blog" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}
       {tab === "pages" && <ContentList key="pages" kind="pages" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}

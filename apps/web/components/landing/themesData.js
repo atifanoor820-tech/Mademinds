@@ -12,6 +12,7 @@ export const THEMES = [
     blurb: "Hanging-rail hero, shop-the-look pins, a 3D sneaker wheel and editorial sliders.",
     tags: ["Hanging rail", "Shop the look", "3D wheel"],
     swatches: ["#111111", "#f2f2f2", "#e4371f"],
+    palette: { background: "#ffffff", text: "#111111", accent: "#111111" },
   },
   {
     id: "bustaniya",
@@ -22,6 +23,7 @@ export const THEMES = [
     blurb: "Elegant kurti storefront with colour variants, lookbook gallery and quick-view cart.",
     tags: ["Colour variants", "Lookbook", "COD checkout"],
     swatches: ["#2c2420", "#efe6da", "#b8875a"],
+    palette: { background: "#fcfaf5", text: "#183d29", accent: "#d81b60" },
   },
   {
     id: "vitrine",
@@ -32,6 +34,7 @@ export const THEMES = [
     blurb: "A walk-in virtual 3D boutique — drag to look around and shop straight off the rail.",
     tags: ["Virtual 3D store", "Drag to explore", "Spotlights"],
     swatches: ["#2d2c22", "#c9a46a", "#f5f1ea"],
+    palette: { background: "#e8e1d6", text: "#111111", accent: "#111111" },
   },
   {
     id: "holey",
@@ -42,6 +45,7 @@ export const THEMES = [
     blurb: "Playful bakery theme — build a box of six, pick a pickup slot and order ahead.",
     tags: ["Build-a-box", "Pickup slots", "Order ahead"],
     swatches: ["#2f3fe0", "#ffd23f", "#fff6e3"],
+    palette: { background: "#2c3ce6", text: "#ffffff", accent: "#ffd23f" },
   },
   {
     id: "meva",
@@ -52,7 +56,16 @@ export const THEMES = [
     blurb: "Dry-fruit house — weight variants, a build-your-own gift box and pack-date freshness labels.",
     tags: ["Gift box builder", "Weight variants", "Freshness dates"],
     swatches: ["#1c1b19", "#c0532d", "#f3eee5"],
+    palette: { background: "#f3eee5", text: "#171614", accent: "#c4532d" },
   },
+];
+
+/* `palette` = each theme's own CSS colours (Original). Custom colours override them on the live store. */
+/* Editable colour roles for a store theme (Online store → Themes). */
+export const PALETTE_ROLES = [
+  { key: "background", label: "Background", hint: "Page and section backgrounds" },
+  { key: "text", label: "Text", hint: "Headings, body copy and icons" },
+  { key: "accent", label: "Accent / buttons", hint: "Buttons, links, badges and the announcement bar" },
 ];
 
 export const CATEGORIES = [

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meva — Dry fruits, packed the day you order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="strip"><div class="strip-track" id="strip"></div></div>
+
+  <header class="top">
+    <a class="logo" href="#"><i class="logo-dot"></i>Meva<em>dry fruit house</em></a>
+    <nav class="nav">
+      <a href="#gift"><span>01</span>Gift box</a>
+      <a href="#shop"><span>02</span>Pantry</a>
+      <a href="#fresh"><span>03</span>Freshness</a>
+      <a href="#faq"><span>04</span>FAQ</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">Bag <b id="cartCount">0</b></button>
+  </header>
+
+  <!-- ===== INTRO ===== -->
+  <section class="intro">
+    <div class="intro-copy">
+      <p class="kicker" id="eyebrow"></p>
+      <h1>Dry fruits,<br /><em>honestly</em> fresh.</h1>
+      <p class="lead">Forty kinds of nuts, dried fruits, dates and seeds — weighed and sealed the day you order, with the pack date and best-before printed on every bag.</p>
+      <div class="intro-cta">
+        <a class="btn-main" href="#shop">Shop the pantry</a>
+        <a class="btn-line" href="#gift">Build a gift box →</a>
+      </div>
+      <dl class="stats">
+        <div><dt id="statItems">40</dt><dd>dry fruits</dd></div>
+        <div><dt>2 pm</dt><dd>same-day packing</dd></div>
+        <div><dt>12</dt><dd>cities, COD</dd></div>
+      </dl>
+    </div>
+    <div class="intro-art">
+      <div class="jar"><img src="img/hero.webp" alt="A jar of mixed nuts and raisins from above" /></div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
+          <text><textPath href="#circ">BADAM · KAJU · PISTA · AKHROT · ANJEER · KHUBANI · KHAJOOR · CHILGOZA · </textPath></text></svg>
+      </div>
+      <span class="tag t1">Ajwa · Madinah</span>
+      <span class="tag t2">Chilgoza · Waziristan</span>
+      <span class="tag t3">Khubani · Hunza</span>
+    </div>
+  </section>
+
+  <!-- ===== GIFT BOX ===== -->
+  <section class="gift" id="gift">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>A box of <em>nine</em></h2>
+      <p>Choose nine 250 g packs. We close the lid, press a seal with your box number and the pack date, and take <b>Rs. 500</b> off.</p>
+    </div>
+    <div class="gift-grid">
+      <div class="picker" id="picker"></div>
+      <div class="box-col">
+        <div class="counter"><span id="countText">0 / 9</span><span class="dots" id="dots"></span></div>
+        <div class="box" id="box">
+          <div class="slots" id="slots"></div>
+          <div class="lid" aria-hidden="true">
+            <div class="lid-lines"></div>
+            <div class="seal"><span class="st-logo">Meva</span><span class="st-no" id="stickerNo">n° 000</span><span class="st-date" id="stickerDate"></span></div>
+          </div>
+        </div>
+        <p class="hint" id="hint">Tap a dry fruit to drop a 250 g pack in the box.</p>
+        <div class="box-total">
+          <div><small>Box total</small><b id="boxTotal">Rs. 0</b><s id="boxWas"></s></div>
+          <button class="btn-main" id="boxBtn" disabled>Pick 9 more</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <section class="shop" id="shop">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>The <em>pantry</em></h2>
+      <p><span id="itemCount"></span> dry fruits, priced by the kilo. Pick 250 g, 500 g or a full kilo.</p>
+    </div>
+    <div class="shop-bar">
+      <div class="tabs" id="tabs"></div>
+      <div class="tools">
+        <input type="search" id="search" placeholder="Search — badam, kaju, anjeer…" />
+        <select id="sort">
+          <option value="pop">Popular</option>
+          <option value="low">Price ↑</option>
+          <option value="high">Price ↓</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that search. Try “badam” or “dates”.</p>
+  </section>
+
+  <!-- ===== FRESHNESS ===== -->
+  <section class="fresh" id="fresh">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2>Dates on <em>every</em> pack</h2>
+      <p>Dry fruit goes stale quietly. So we write down when yours was packed, and when it’s best by.</p>
+    </div>
+    <div class="fresh-grid">
+      <div class="fcard"><span class="fnum">i.</span><h3>Packed on order day</h3><p id="packNote"></p></div>
+      <div class="fcard"><span class="fnum">ii.</span><h3>Best-before printed</h3><p>4 months for roasted peanuts, up to 18 months for chia. Your order slip shows the earliest date in your bag.</p></div>
+      <div class="fcard"><span class="fnum">iii.</span><h3>Delivery by city</h3><p id="cityNote"></p></div>
+    </div>
+    <div class="cal-wrap">
+      <h3 class="cal-title">Crop calendar <span><i class="k-in"></i>in stock <i class="k-crop"></i>new crop</span></h3>
+      <div class="calendar" id="calendar"></div>
+    </div>
+    <div class="tips">
+      <div><b>Cool &amp; dry</b><span>Airtight jar, out of the sun. Nuts keep longest in the fridge.</span></div>
+      <div><b>Walnuts &amp; chilgoza</b><span>Rich in oil — into the fridge once opened.</span></div>
+      <div><b>Dates &amp; figs</b><span>Fridge keeps them soft. White sugar spots on dates are normal.</span></div>
+      <div><b>Seeds</b><span>Chia and flax keep over a year sealed. Grind flax just before use.</span></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>Good <em>questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>Do you deliver all over Pakistan?</summary><p>Yes. Karachi next day, big cities in 2–3 days, the rest in about 4 working days. No deliveries on Sunday.</p></details>
+      <details><summary>How do I pay?</summary><p>Cash on delivery, bank transfer or JazzCash / Easypaisa. For transfers we send the account details on WhatsApp after you order.</p></details>
+      <details><summary>Is delivery free?</summary><p>Free on orders over Rs. 5,000. Otherwise a flat Rs. 250.</p></details>
+      <details><summary>What if something arrives stale?</summary><p>Send us a photo within 3 days and we replace it.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-logo">Meva<em>.</em></div>
+    <p>Nuts, dried fruits, dates &amp; seeds · packed in Karachi · <span id="year"></span></p>
+    <p class="small">Demo store — no real payments are taken. Photos: Pexels.</p>
+  </footer>
+
+  <!-- ===== CART ===== -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Bag">
+    <div class="drawer-head"><h3>Your bag</h3><button class="x" id="closeCart" aria-label="Close">×</button></div>
+    <div class="free-bar"><span id="freeText"></span><i><b id="freeFill"></b></i></div>
+    <ul class="lines" id="lines"></ul>
+    <p class="empty-cart" id="emptyCart">Your bag is empty. Start with a gift box or a kilo of almonds.</p>
+    <div class="drawer-foot">
+      <div class="row"><span>Subtotal</span><b id="subTotal">Rs. 0</b></div>
+      <div class="row"><span>Delivery</span><b id="delTotal">Rs. 0</b></div>
+      <div class="row big"><span>Total</span><b id="grandTotal">Rs. 0</b></div>
+      <button class="btn-main wide" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== CHECKOUT ===== -->
+  <dialog class="dlg" id="checkout">
+    <form id="coForm" method="dialog">
+      <div class="dlg-head"><h3>Checkout</h3><button type="button" class="x" id="closeCo" aria-label="Close">×</button></div>
+      <div class="fields">
+        <label>Full name<input name="name" required autocomplete="name" /></label>
+        <label>Phone<input name="phone" required inputmode="tel" pattern="[0-9+ \-]{10,15}" placeholder="03xx xxxxxxx" autocomplete="tel" /></label>
+        <label>City<select name="city" id="citySel" required></select></label>
+        <label class="full">Address<textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+      </div>
+      <p class="fl">Delivery day</p>
+      <div class="days" id="days"></div>
+      <p class="fl">Payment</p>
+      <div class="pay">
+        <label><input type="radio" name="pay" value="Cash on delivery" checked /><span>Cash on delivery</span></label>
+        <label><input type="radio" name="pay" value="Bank transfer" /><span>Bank transfer</span></label>
+        <label><input type="radio" name="pay" value="JazzCash / Easypaisa" /><span>JazzCash / Easypaisa</span></label>
+      </div>
+      <div class="co-sum" id="coSum"></div>
+      <button class="btn-main wide" type="submit">Place order</button>
+    </form>
+  </dialog>
+
+  <!-- ===== CONFIRMATION ===== -->
+  <dialog class="dlg slip" id="done">
+    <p class="kicker">Order placed</p>
+    <h3 class="done-title">Shukriya, <em id="doneName"></em>.</h3>
+    <dl class="slip-rows" id="slipRows"></dl>
+    <ul class="slip-items" id="slipItems"></ul>
+    <button class="btn-main wide" id="doneBtn">Keep shopping</button>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

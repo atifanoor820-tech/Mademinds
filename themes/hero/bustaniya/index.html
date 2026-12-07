@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bustaniya — Aylin Kurti in Eight Colours</title>
+    <meta name="description" content="Pure Pakistani cotton kurtis & co-ord sets. Rooted in grace, crafted in Pakistan." />
+    <link rel="icon" href="/assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="announce"><div class="announce__track" id="announce"></div></div>
+
+    <header class="header" id="header">
+      <nav class="header__nav" id="nav"></nav>
+      <a href="#top" class="header__logo" aria-label="Bustaniya home"><img src="/assets/logo.png" alt="Bustaniya" /></a>
+      <div class="header__actions">
+        <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+        <button class="icon-btn" aria-label="Cart" data-open-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 12H6L5 8Z" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn menu-btn" aria-label="Menu" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu"></div>
+
+    <main id="top">
+      <!-- HERO: curved hanging rail -->
+      <section class="scene" id="rail">
+        <div class="scene__head">
+          <p class="eyebrow"><b>Aylin Kurti</b><i></i><span>Eight colours · Season ’26</span></p>
+          <h1 class="split">One kurti. <em>Eight moods.</em></h1>
+        </div>
+        <div class="scene__stage" id="sceneStage">
+          <svg class="scene__rail" id="sceneRail" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="railGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f3e3c4"/>
+                <stop offset=".4" stop-color="#c9a46a"/>
+                <stop offset=".75" stop-color="#8a6a3a"/>
+                <stop offset="1" stop-color="#d8bd8c"/>
+              </linearGradient>
+              <filter id="railShadow" x="-5%" y="-50%" width="110%" height="300%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-opacity=".18"/></filter>
+            </defs>
+            <path id="railPath" fill="none" stroke="url(#railGrad)" stroke-width="14" stroke-linecap="round" filter="url(#railShadow)"/>
+          </svg>
+          <div class="scene__items" id="sceneItems"></div>
+        </div>
+        <div class="scene__footer">
+          <div class="scene__hint">
+            <span class="hint-desktop">Hover a kurti · click to look closer</span>
+            <span class="hint-mobile">Tap a kurti to turn it · tap again to look closer</span>
+            <div class="scene__progress"><span id="sceneProgress"></span></div>
+          </div>
+          <div class="scene__cta">
+            <p>Pure Pakistani cotton.<br />Hand-finished lace. Made to last.</p>
+            <a href="#colours" class="link-arrow">Choose your colour <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLOUR WHEEL -->
+      <section class="orbit" id="colours">
+        <div class="orbit__title"><p class="eyebrow"><b>Colour Story</b><i></i><span>Drag the wheel</span></p></div>
+        <div class="orbit__rings"><i></i><i></i></div>
+        <div class="orbit__wheel" id="orbitWheel"></div>
+        <div class="orbit__info">
+          <span class="orbit__count"><b id="orbitIdx">01</b> / <span id="orbitTotal">08</span></span>
+          <small>Aylin Kurti</small>
+          <h3 id="orbitName">Firoza</h3>
+          <p id="orbitPrice"></p>
+          <div class="orbit__swatches" id="orbitSwatches"></div>
+          <button class="link-under" id="orbitDetails">View details</button>
+        </div>
+        <div class="orbit__bottom">
+          <div class="orbit__drag"><span>01</span><div class="orbit__bar"><i id="orbitBar"></i></div><span>Drag the wheel</span><span id="orbitLast">08</span></div>
+          <div class="orbit__sizes" id="orbitSizes"></div>
+        </div>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="quote">
+        <img src="/assets/logo.png" alt="" class="quote__mark" />
+        <h2 class="split-chars">Rooted in grace,</h2>
+        <h2 class="split-chars"><em>crafted in Pakistan.</em></h2>
+        <p class="fade-up">Breathable cotton, honest stitching and lace finished by hand — kurtis made for long Lahore summers and every beautiful moment in between.</p>
+      </section>
+
+      <!-- CO-ORD SETS (pinned horizontal 3D gallery) -->
+      <section class="coords" id="coords">
+        <div class="coords__head">
+          <div>
+            <p class="eyebrow eyebrow--left"><b>Co-ord Sets</b><i></i><span id="coordCount"></span></p>
+            <h2 class="split">Complete <em>the look.</em></h2>
+          </div>
+          <div class="coords__bar"><i id="coordBar"></i></div>
+        </div>
+        <div class="coords__track" id="coordTrack"></div>
+      </section>
+
+      <!-- STRAIGHT RACK -->
+      <section class="rack" id="rack">
+        <p class="eyebrow"><b>New Arrivals</b><i></i><span>Hang on the rail</span></p>
+        <div class="rack__rail" data-rack="kurtis"></div>
+        <div class="rack__cta">
+          <p>Every colour, the same soft cotton and hand-finished lace.</p>
+          <a href="#colours" class="btn-pill">Shop all colours</a>
+        </div>
+      </section>
+
+      <!-- WEBGL SLIDER -->
+      <section class="lumina" id="lumina">
+        <canvas id="luminaCanvas"></canvas>
+        <div class="lumina__content">
+          <h2 id="luminaTitle">Season ’26</h2>
+          <p id="luminaText">Pure Pakistani cotton kurtis &amp; co-ord sets, now live.</p>
+          <a href="#coords" class="lumina__link">Shop now</a>
+        </div>
+        <div class="lumina__bottom">
+          <div class="lumina__progress" id="luminaProgress"></div>
+          <div class="lumina__count"><b id="luminaIdx">01</b> / <span id="luminaTotal">02</span></div>
+        </div>
+      </section>
+
+      <!-- INSTAGRAM -->
+      <section class="insta">
+        <div class="insta__head">
+          <p class="eyebrow eyebrow--left"><b>@bustaniya_</b><i></i><span>Follow us</span></p>
+          <a href="https://www.instagram.com/bustaniya_/" target="_blank" rel="noopener" class="link-arrow">View on Instagram <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <div class="insta__track" id="instaTrack"></div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter">
+        <p class="eyebrow"><b>Stay in the loop</b></p>
+        <h2 class="split">A little beauty, <em>delivered.</em></h2>
+        <p>New collections, styling inspiration and 10% off your first order.</p>
+        <form class="newsletter__form" onsubmit="event.preventDefault(); this.classList.add('is-done')">
+          <input type="email" placeholder="Your email address" required aria-label="Email" />
+          <button type="submit">Subscribe</button>
+          <span class="newsletter__done">Thank you — welcome to Bustaniya.</span>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <h2 class="footer__big split-chars">Bustaniya</h2>
+        <div class="footer__row"><span>© 2026 Bustaniya</span><span>Crafted for every beautiful moment.</span><a href="https://bustaniya.com">bustaniya.com</a></div>
+      </footer>
+    </main>
+
+    <!-- QUICK VIEW -->
+    <div class="qv" id="qv" aria-hidden="true">
+      <div class="qv__backdrop" data-close></div>
+      <div class="qv__card">
+        <button class="qv__close" data-close aria-label="Close">×</button>
+        <div class="qv__media"><img id="qvImg" alt="" /><div class="qv__thumbs" id="qvThumbs"></div></div>
+        <div class="qv__info">
+          <span class="qv__vendor">Bustaniya</span>
+          <h3 id="qvName"></h3>
+          <p id="qvPrice"></p>
+          <div class="qv__sizes" id="qvSizes"></div>
+          <button class="btn-dark" id="qvAdd">Add to bag</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+    <div class="cart" id="cart" aria-hidden="true">
+      <div class="cart__backdrop" data-close-cart></div>
+      <aside class="cart__panel">
+        <div class="cart__head"><h3>Your bag</h3><button data-close-cart aria-label="Close">×</button></div>
+        <div class="cart__items" id="cartItems"></div>
+        <div class="cart__foot"><div><span>Subtotal</span><b id="cartTotal">Rs. 0</b></div><a class="btn-dark" href="https://bustaniya.com" target="_blank" rel="noopener">Checkout on bustaniya.com</a></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

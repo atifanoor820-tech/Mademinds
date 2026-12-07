@@ -399,6 +399,22 @@ export async function resolvePublicStoreByKey(dbService: DatabaseService, rawKey
   });
 }
 
+const HEX_COLOR_RX = /^#[0-9a-fA-F]{6}$/;
+
+/** Theme picked in Online store → Themes; only well-formed hex colours reach the storefront. */
+function publicStoreTheme(raw: unknown): { id: string; colors: Record<string, string> } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const t = raw as Record<string, any>;
+  const id = String(t.id || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+  if (!id) return null;
+  const colors: Record<string, string> = {};
+  for (const key of ["background", "text", "accent"]) {
+    const value = String(t.colors?.[key] || "");
+    if (HEX_COLOR_RX.test(value)) colors[key] = value.toLowerCase();
+  }
+  return { id, colors };
+}
+
 const INTERNAL_PRODUCT_ATTRIBUTE_KEYS = new Set([
   "cost_breakdown",
   "costTotal",
@@ -1054,6 +1070,7 @@ export class StorefrontController {
         faviconUrl: resolveMediaUrl(String(brandingCfg.faviconUrl || "")),
         hidePoweredBy: Boolean(brandingCfg.hidePoweredBy),
       },
+      theme: publicStoreTheme(settings.storeTheme),
       shipping: {
         standardShippingMinor,
         standardShipping: fromMinorUnits(standardShippingMinor, currencyCode),

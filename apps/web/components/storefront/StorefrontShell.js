@@ -7,6 +7,12 @@ import { resolveRealAssetUrl } from "../../lib/brandHelpers";
 import { useStoreBase } from "./StoreBase";
 import { useStoreCart } from "./storeCart";
 
+/** Black or white, whichever reads better on the accent colour. */
+function accentForeground(hexColor) {
+  const [r, g, b] = [1, 3, 5].map((k) => parseInt(hexColor.slice(k, k + 2), 16) / 255);
+  return 0.299 * r + 0.587 * g + 0.114 * b > 0.62 ? "#111111" : "#ffffff";
+}
+
 export function StorefrontSkeleton() {
   return (
     <div style={{ minHeight: "100vh", background: "#fafafc", padding: "0 0 64px" }} aria-busy="true">
@@ -43,6 +49,17 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
   const brandName = brand.brandName || store?.name || "Storefront";
   const tagline = brand.tagline || "";
   const accent = /^#[0-9a-fA-F]{6}$/.test(brand.accentColor || "") ? brand.accentColor : "#008060";
+  // Colours from Online store → Themes (falls back to the default light design).
+  const themeColors = store?.theme?.colors || {};
+  const hex = (v) => (/^#[0-9a-fA-F]{6}$/.test(v || "") ? v : "");
+  const themed = Boolean(hex(themeColors.background) || hex(themeColors.text));
+  const pageBg = hex(themeColors.background) || "#fafafc";
+  const ink = hex(themeColors.text) || "#11141c";
+  const surface = themed ? pageBg : "#ffffff";
+  const line = themed ? `color-mix(in srgb, ${ink} 14%, transparent)` : "#e5e8f0";
+  const navInk = themed ? ink : "#2d3444";
+  const mutedInk = themed ? `color-mix(in srgb, ${ink} 68%, ${pageBg})` : "#5a6376";
+  const accentInk = accentForeground(accent);
   const realLogo = resolveRealAssetUrl(store?.logoUrl);
   const realFavicon = resolveRealAssetUrl(brand.faviconUrl);
   const hidePoweredBy = Boolean(brand.hidePoweredBy);
@@ -81,8 +98,8 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        background: "#fafafc",
-        color: "#11141c",
+        background: pageBg,
+        color: ink,
         fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
@@ -90,7 +107,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
         <div
           style={{
             background: accent,
-            color: "#ffffff",
+            color: accentInk,
             textAlign: "center",
             padding: "8px 16px",
             fontSize: "12.5px",
@@ -103,8 +120,8 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
 
       <header
         style={{
-          background: "#ffffff",
-          borderBottom: "1px solid #e5e8f0",
+          background: surface,
+          borderBottom: `1px solid ${line}`,
           position: "sticky",
           top: 0,
           zIndex: 40,
@@ -133,7 +150,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
                   borderRadius: 10,
                   objectFit: "contain",
                   background: "#ffffff",
-                  border: "1px solid #e5e8f0",
+                  border: `1px solid ${line}`,
                   padding: "3px",
                 }}
               />
@@ -144,7 +161,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
                   height: 38,
                   borderRadius: 10,
                   background: "#f4f6fb",
-                  border: "1px solid #e5e8f0",
+                  border: `1px solid ${line}`,
                   color: accent,
                   display: "grid",
                   placeItems: "center",
@@ -156,49 +173,49 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
               </div>
             )}
             <div>
-              <div style={{ fontSize: "16px", fontWeight: 750, color: "#11141c", letterSpacing: "-0.02em" }}>
+              <div style={{ fontSize: "16px", fontWeight: 750, color: ink, letterSpacing: "-0.02em" }}>
                 {brandName}
               </div>
               {tagline && (
-                <div style={{ fontSize: "12px", color: "#5a6376" }}>{tagline}</div>
+                <div style={{ fontSize: "12px", color: mutedInk }}>{tagline}</div>
               )}
             </div>
           </Link>
 
           <nav style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap", fontSize: "13.5px", fontWeight: 600 }}>
-            <Link href={baseHref ? `${baseHref}#catalog` : "/#catalog"} style={{ color: "#2d3444", textDecoration: "none" }}>
+            <Link href={baseHref ? `${baseHref}#catalog` : "/#catalog"} style={{ color: navInk, textDecoration: "none" }}>
               Shop
             </Link>
-            <Link href={`${baseHref}/blog`} style={{ color: "#2d3444", textDecoration: "none" }}>
+            <Link href={`${baseHref}/blog`} style={{ color: navInk, textDecoration: "none" }}>
               Blog
             </Link>
             {aboutPage && (
-              <Link href={`${baseHref}/pages/${aboutPage.handle}`} style={{ color: "#2d3444", textDecoration: "none" }}>
+              <Link href={`${baseHref}/pages/${aboutPage.handle}`} style={{ color: navInk, textDecoration: "none" }}>
                 {aboutPage.title}
               </Link>
             )}
             {faqPage && (
-              <Link href={`${baseHref}/pages/${faqPage.handle}`} style={{ color: "#2d3444", textDecoration: "none" }}>
+              <Link href={`${baseHref}/pages/${faqPage.handle}`} style={{ color: navInk, textDecoration: "none" }}>
                 FAQs
               </Link>
             )}
-            <Link href="/track" style={{ color: "#5a6376", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+            <Link href="/track" style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
               <MapPin size={14} /> Track Order
             </Link>
-            <Link href={`${baseHref}/account`} style={{ color: "#5a6376", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+            <Link href={`${baseHref}/account`} style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
               <User size={14} /> Account
             </Link>
-            <Link href="/returns" style={{ color: "#5a6376", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+            <Link href="/returns" style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
               <RotateCcw size={14} /> Returns
             </Link>
             <Link
               href={`${baseHref}/cart`}
               aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
-              style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "999px", background: accent, color: "#ffffff", textDecoration: "none" }}
+              style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "999px", background: accent, color: accentInk, textDecoration: "none" }}
             >
               <ShoppingBag size={15} /> Cart
               {cartCount > 0 && (
-                <span style={{ minWidth: 20, height: 20, padding: "0 6px", borderRadius: 999, background: "#ffffff", color: accent, fontSize: 11.5, fontWeight: 800, display: "inline-grid", placeItems: "center" }}>
+                <span style={{ minWidth: 20, height: 20, padding: "0 6px", borderRadius: 999, background: accentInk, color: accent, fontSize: 11.5, fontWeight: 800, display: "inline-grid", placeItems: "center" }}>
                   {cartCount}
                 </span>
               )}
@@ -209,7 +226,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
 
       <main style={{ flex: 1 }}>{children}</main>
 
-      <footer style={{ background: "#ffffff", borderTop: "1px solid #e5e8f0", marginTop: "64px" }}>
+      <footer style={{ background: surface, borderTop: `1px solid ${line}`, marginTop: "64px" }}>
         <div
           style={{
             maxWidth: 1180,
@@ -221,42 +238,42 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
           }}
         >
           <div style={{ display: "grid", gap: "8px", alignContent: "start" }}>
-            <strong style={{ fontSize: "15px", color: "#11141c" }}>{brandName}</strong>
-            {tagline && <p style={{ margin: 0, fontSize: "13px", color: "#5a6376", lineHeight: 1.5 }}>{tagline}</p>}
+            <strong style={{ fontSize: "15px", color: ink }}>{brandName}</strong>
+            {tagline && <p style={{ margin: 0, fontSize: "13px", color: mutedInk, lineHeight: 1.5 }}>{tagline}</p>}
             {store?.supportEmail && (
-              <span style={{ fontSize: "12.5px", color: "#5a6376" }}>{store.supportEmail}</span>
+              <span style={{ fontSize: "12.5px", color: mutedInk }}>{store.supportEmail}</span>
             )}
           </div>
 
           <div style={{ display: "grid", gap: "8px", alignContent: "start" }}>
-            <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5a6376" }}>
+            <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: mutedInk }}>
               Storefront
             </strong>
-            <Link href={baseHref || "/"} style={{ fontSize: "13px", color: "#2d3444", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link href={baseHref || "/"} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <ShoppingBag size={13} /> Featured Catalog
             </Link>
-            <Link href={`${baseHref}/blog`} style={{ fontSize: "13px", color: "#2d3444", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link href={`${baseHref}/blog`} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <BookOpen size={13} /> Journal &amp; Blog
             </Link>
           </div>
 
           <div style={{ display: "grid", gap: "8px", alignContent: "start" }}>
-            <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: "#5a6376" }}>
+            <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: mutedInk }}>
               Pages &amp; Support
             </strong>
             {publishedPages.map((pg) => (
               <Link
                 key={pg.id || pg.handle}
                 href={`${baseHref}/pages/${pg.handle}`}
-                style={{ fontSize: "13px", color: "#2d3444", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}
               >
                 <FileText size={13} /> {pg.title}
               </Link>
             ))}
-            <Link href="/track" style={{ fontSize: "13px", color: "#2d3444", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link href="/track" style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <ArrowRight size={13} /> Track Order
             </Link>
-            <Link href="/returns" style={{ fontSize: "13px", color: "#2d3444", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link href="/returns" style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <ArrowRight size={13} /> Self-Service Returns
             </Link>
           </div>
@@ -264,7 +281,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
 
         <div
           style={{
-            borderTop: "1px solid #eef1f7",
+            borderTop: `1px solid ${line}`,
             padding: "14px 24px",
             maxWidth: 1180,
             margin: "0 auto",
@@ -274,7 +291,7 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
             flexWrap: "wrap",
             gap: "12px",
             fontSize: "12px",
-            color: "#6b7488",
+            color: mutedInk,
           }}
         >
           <span>© {new Date().getFullYear()} {brandName}. All rights reserved.</span>
@@ -286,9 +303,9 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
                 gap: "5px",
                 padding: "3px 10px",
                 borderRadius: "999px",
-                border: "1px solid #e5e8f0",
-                background: "#fafafc",
-                color: "#5a6376",
+                border: `1px solid ${line}`,
+                background: pageBg,
+                color: mutedInk,
                 fontWeight: 600,
               }}
             >

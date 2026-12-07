@@ -24,9 +24,11 @@ import {
   Store,
   Tags,
   Trash2,
+  UploadCloud,
   X,
 } from "lucide-react";
 import { slugifyCategory } from "../../data/store";
+import { uploadBrandImage } from "../../lib/brandUpload";
 
 export default function CategoriesWorkspace({
   categories = [],
@@ -996,6 +998,33 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
   const [seoTitle, setSeoTitle] = useState(category?.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(category?.seoDescription || "");
   const [imageTestError, setImageTestError] = useState("");
+  const [imageUploading, setImageUploading] = useState(false);
+  const [imageDragOver, setImageDragOver] = useState(false);
+
+  async function handleCoverUpload(file) {
+    if (!file) return;
+    if (!/^image\/(png|jpe?g|webp|avif)$/i.test(file.type || "")) {
+      setImageTestError("Please choose a PNG, JPG, WEBP or AVIF image.");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setImageTestError("Image is larger than 10MB.");
+      return;
+    }
+    setImageUploading(true);
+    setImageTestError("");
+    try {
+      const url = await uploadBrandImage(file);
+      setImage(url);
+      if (!imageAlt.trim()) {
+        setImageAlt((name || file.name.replace(/\.[a-z0-9]+$/i, "")).trim());
+      }
+    } catch (err) {
+      setImageTestError(err?.message || "Upload failed. Please try again.");
+    } finally {
+      setImageUploading(false);
+    }
+  }
 
   // Auto-slugify when name changes (unless slug is manually customized)
   function handleNameChange(e) {
@@ -1141,8 +1170,48 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
           {/* Section 2: Visuals & Cover Image */}
           <div className="shopifyFormSection">
             <span className="shopifyFormSectionTitle">Cover Image</span>
+            <label
+              className={`categoryCoverDrop${imageDragOver ? " isDragOver" : ""}${imageUploading ? " isBusy" : ""}`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setImageDragOver(true);
+              }}
+              onDragLeave={() => setImageDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setImageDragOver(false);
+                void handleCoverUpload(e.dataTransfer.files?.[0]);
+              }}
+            >
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/avif"
+                hidden
+                disabled={imageUploading}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  void handleCoverUpload(file);
+                }}
+              />
+              {imageUploading ? <Loader2 size={20} className="spin" /> : <UploadCloud size={20} />}
+              <span className="categoryCoverDropText">
+                {imageUploading ? (
+                  "Uploading image…"
+                ) : (
+                  <>
+                    <b>Click to upload</b> or drag &amp; drop
+                  </>
+                )}
+              </span>
+              <span className="categoryCoverDropHint">PNG, JPG, WEBP or AVIF · up to 10MB</span>
+            </label>
+            {!image && imageTestError && (
+              <span className="categoryCoverDropError">{imageTestError}</span>
+            )}
+
             <label>
-              Image URL
+              Or paste an image URL
               <div style={{ display: "flex", gap: 8 }}>
                 <input
                   type="text"

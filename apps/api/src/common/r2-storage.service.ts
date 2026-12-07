@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { BadRequestException, Injectable, ServiceUnavailableException } from "@nestjs/common";
-import { S3Client, PutObjectCommand, HeadBucketCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, HeadBucketCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getEnv } from "../config/env";
 
@@ -163,6 +163,25 @@ export class R2StorageService {
     );
     const publicUrl = this.publicBaseUrl ? `${this.publicBaseUrl}/${key}` : `/${key}`;
     return { uploadUrl, key, publicUrl, expiresInSeconds };
+  }
+
+  /**
+   * Reads an uploaded image back from the bucket. Used to serve `/workspaces/...` media when the
+   * bucket has no public URL (R2_PUBLIC_BASE_URL empty). Only tenant image keys are readable.
+   */
+  async getImage(key: string): Promise<{ body: Buffer; contentType: string } | null> {
+    if (!this.client) return null;
+    if (!/^workspaces\/[0-9a-f-]{36}\/stores\/[0-9a-f-]{36}\/[a-z0-9_-]{1,40}\/[\w.-]+\.(jpg|png|webp|avif)$/i.test(key)) return null;
+    try {
+      const res = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+      if (!res.Body) return null;
+      const bytes = await res.Body.transformToByteArray();
+      return { body: Buffer.from(bytes), contentType: res.ContentType || "application/octet-stream" };
+    } catch (err: unknown) {
+      const name = (err as { name?: string })?.name || "";
+      if (name === "NoSuchKey" || name === "NotFound") return null;
+      throw err;
+    }
   }
 
   async healthCheck(): Promise<{ configured: boolean; ok: boolean; error?: string }> {

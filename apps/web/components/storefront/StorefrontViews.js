@@ -22,6 +22,9 @@ import { formatTenantMoney } from "../../lib/formatCurrency";
 import { getRealProductImages, isSampleProduct, resolveRealAssetUrl } from "../../lib/brandHelpers";
 import StorefrontShell, { StorefrontSkeleton } from "./StorefrontShell";
 import { useStoreCart } from "./storeCart";
+import { THEMES } from "../landing/themesData";
+
+const THEME_IDS = new Set(THEMES.map((t) => t.id));
 
 export function useStorefrontBootstrap(slug) {
   const [data, setData] = useState(null);
@@ -236,6 +239,21 @@ export function StorefrontHomeView({ slug }) {
           <Link href="/" className="shopifyBtnPrimary" style={{ textDecoration: "none" }}>Back to MadeMinds</Link>
         </div>
       </main>
+    );
+  }
+
+  // Theme picked in Online store → Themes: the home page is that theme, filled with this store's products.
+  const themeId = data.store.theme?.id;
+  if (THEME_IDS.has(themeId)) {
+    const src = `/theme-runtime/${themeId}/${encodeURIComponent(data.store.publicSlug || slug)}?base=${encodeURIComponent(base)}`;
+    return (
+      <iframe
+        key={src}
+        src={src}
+        title={data.store.branding?.brandName || data.store.name || "Store"}
+        style={{ position: "fixed", inset: 0, width: "100%", height: "100%", border: 0, display: "block", background: "#ffffff" }}
+        allow="fullscreen"
+      />
     );
   }
 
