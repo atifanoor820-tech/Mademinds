@@ -110,4 +110,6 @@ export const LOOKS = MM
   ? DEMO_LOOKS.map((look, i) => ({ ...look, pieces: look.pieces.map((pc, j) => ({ ...asItem(MM.pick(i * 3 + j)), thumb: MM.pick(i * 3 + j).images[0], kind: pc.kind, pin: pc.pin })) }))
   : DEMO_LOOKS;
 
+// Store data (names, photos, sizes...) is plain text: always pass it through esc() before it goes into HTML.
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 export const money = (n) => (MM ? MM.money(n) : `$${n.toFixed(2)}`);

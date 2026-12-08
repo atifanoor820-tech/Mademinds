@@ -22,6 +22,11 @@
 @media (min-width: 700px) { .sfGrid:not([data-cols="2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .sfGrid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .sfMore { justify-self: center; }
+/* The merchant's own product card. Nothing in one made with HTML can leave its box. */
+.sfOwnCard { --mm-accent: var(--sf-accent); --mm-on-accent: var(--sf-on-accent); display: block; min-width: 0; color: inherit; text-decoration: none; }
+.sfOwnCard > div { height: 100%; }
+.sfOwnCard[data-code] { contain: layout paint; overflow-clip-margin: 24px; }
+.sfOwnCard:focus-visible { outline: 2px solid var(--sf-accent); outline-offset: 3px; }
 
 .sfBtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--sf-accent); border-radius: var(--sf-radius, 12px); background: var(--sf-accent); color: var(--sf-on-accent); font: inherit; font-size: 14.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .sfBtn--line { border-color: var(--sf-ink); background: none; color: var(--sf-ink); }

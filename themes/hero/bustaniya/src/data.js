@@ -7,6 +7,8 @@ export const img = (file) => (/^(https?:)?\/\//.test(file) || String(file).start
 
 // Running as a merchant storefront (MadeMinds): window.MM holds the real store and products.
 const MM = typeof window !== 'undefined' && window.MM && window.MM.hasProducts ? window.MM : null;
+// Store data (names, photos, sizes...) is plain text: always pass it through esc() before it goes into HTML.
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 export const money = (n) => (MM ? MM.money(n) : `Rs. ${n.toLocaleString('en-PK')}`);
 export const BRAND = MM ? MM.store.name : 'Bustaniya';
 const SWATCHES = ['#3fc1d0', '#d9628c', '#d9b43c', '#78c46a', '#9f8bd6', '#e3714d', '#2b46a8', '#6f8a3a'];

@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   LayoutTemplate,
   Link2,
+  IdCard,
   Megaphone,
   MousePointer2,
   Palette,
@@ -31,6 +32,7 @@ import {
 } from "lucide-react";
 import { BUTTON_SHAPES, contrast, FONTS, themeDesign } from "../../lib/storeDesign";
 import { blankValues, draftPatch, goLivePatch, isBlankHome, previewStore, publishPatch, storeDrafts, valuesFromSettings } from "../../lib/storeDraft";
+import { hasOwnCard } from "../../lib/storeCard";
 import { STORE_PAGE_BY_ID, STORE_PAGES } from "../../lib/storePages";
 import { PALETTE_ROLES, THEMES } from "../landing/themesData";
 import { api } from "./commerceUi";
@@ -38,6 +40,7 @@ import { createSection, newSectionId, placeSection, SECTION_BY_TYPE, SECTION_GRO
 import { ColourField, ImageField, ItemsField, LinkField, LinksField, SectionField, SelectField, TextField, Toggle } from "./StoreEditorFields";
 import StoreAiDialog from "./StoreAiDialog";
 import StoreCanvas from "./StoreCanvas";
+import StoreCardDesigner from "./StoreCardDesigner";
 import StoreDragLayer from "./StoreDragLayer";
 import { DeviceSwitch, JumpTo, MenuButton, PlayPreview } from "./StoreEditorChrome";
 
@@ -81,12 +84,13 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
   const [draft, setDraft] = useState(null); // { id, name } of a theme that is not the live one
   const [page, setPage] = useState("home"); // "home" or an id of STORE_PAGES
   const [panel, setPanel] = useState({ id: "home" });
-  const [device, setDevice] = useState("desktop");
+  const compact = useCompact();
+  const [device, setDevice] = useState(compact ? "phone" : "desktop");
   const [frameKey, setFrameKey] = useState(0);
   const [hand, setHand] = useState(false);
   const [play, setPlay] = useState(""); // id of the page shown at full size
-  const compact = useCompact();
   const [ai, setAi] = useState(start === "ai");
+  const [cardMode, setCardMode] = useState(""); // "draw" or "code" while the product card designer is open
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState(null); // { tone, text }
   const [undoCount, setUndoCount] = useState(0);
@@ -388,6 +392,7 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
     if (moved && placeSection(sections, moved, before) !== sections) setSections((list) => placeSection(list, moved, before));
   };
 
+  const cardKind = hasOwnCard(values.storeCard) ? values.storeCard.mode : "";
   const colours = theme ? { ...theme.palette, ...values.storeTheme.colors } : null;
   const panels = {
     theme: {
@@ -461,6 +466,29 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
           </>
         );
       },
+    },
+    card: {
+      title: "Product cards",
+      body: () => (
+        <>
+          <p className="seHint">How one product looks in your product lists.</p>
+          <div className="seKinds">
+            <button type="button" aria-pressed={!cardKind} onClick={() => cardKind && update((v) => ({ storeCard: { ...v.storeCard, mode: "" } }))}>
+              <b>Standard card</b>
+              <span>Photo, name and price in your store colours</span>
+            </button>
+            <button type="button" aria-pressed={cardKind === "draw"} onClick={() => setCardMode("draw")}>
+              <b>Draw my own</b>
+              <span>Brush, shapes, colours and text, like in Paint</span>
+            </button>
+            <button type="button" aria-pressed={cardKind === "code"} onClick={() => setCardMode("code")}>
+              <b>HTML code</b>
+              <span>Paste or write the card&apos;s HTML and CSS</span>
+            </button>
+          </div>
+          {theme && <p className="seHint">Used on the products page, in related products and in product sections. The product displays built into {theme.name} keep their own look.</p>}
+        </>
+      ),
     },
     menu: {
       title: "Menus",
@@ -571,7 +599,7 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
           ))}
           {themeSlots.images.length > 0 && <h4>Photos</h4>}
           {themeSlots.images.map((s) => (
-            <div key={s.key} id={`se-slot-${s.key}`}>
+            <div key={s.key} id={`se-slot-${s.key}`} onFocus={() => show("slot", s.key)}>
               <ImageField label={s.label} value={content.images[s.key] || ""} onChange={(v) => setSlot("images", s, v)} />
             </div>
           ))}
@@ -627,6 +655,7 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
   const nav = [
     { id: "theme", label: "Theme & colours", note: theme?.name || "Default", icon: Palette },
     { id: "fonts", label: "Fonts & buttons", icon: Type },
+    { id: "card", label: "Product cards", note: { draw: "Drawn", code: "HTML" }[cardKind] || "Standard", icon: IdCard },
     { id: "menu", label: "Menus", icon: Link2 },
     { id: "announcement", label: "Announcement bar", note: values.announcementEnabled ? "On" : "Off", icon: Megaphone },
     ...(pageInfo ? [] : [{ id: "hero", label: "Top of the page", icon: ImageIcon }]),
@@ -875,6 +904,22 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
       />
 
       {play && <PlayPreview pages={boards} start={play} device={device} onClose={() => setPlay("")} />}
+      {cardMode && (
+        <StoreCardDesigner
+          card={values.storeCard}
+          mode={cardMode}
+          products={bootstrap.products || []}
+          currency={bootstrap.store?.currencyCode}
+          onSave={(storeCard) => {
+            update({ storeCard });
+            setCardMode("");
+            choosePage("products");
+            setPanel({ id: "card" });
+            canvas.current.go("products");
+          }}
+          onClose={() => setCardMode("")}
+        />
+      )}
       {ai && <StoreAiDialog bootstrap={bootstrap} slots={slots} currentTheme={theme?.id || ""} onResult={applyAi} onClose={() => setAi(false)} />}
     </div>,
     document.body,

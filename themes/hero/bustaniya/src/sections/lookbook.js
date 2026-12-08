@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { COORDS, img, money } from '../data.js';
+import { COORDS, esc, img, money } from '../data.js';
 import { quickView } from '../lib/shop.js';
 
 // Co-ord sets: the section pins while you scroll and the cards slide sideways,
@@ -12,10 +12,10 @@ export function initLookbook() {
 
   track.innerHTML = COORDS.map((c, i) => `
     <article class="look" data-i="${i}">
-      <div class="look__media"><img src="${img(c.img)}" alt="${c.name}" loading="lazy" draggable="false"></div>
+      <div class="look__media"><img src="${esc(img(c.img))}" alt="${esc(c.name)}" loading="lazy" draggable="false"></div>
       <div class="look__info">
         <span>${String(i + 1).padStart(2, '0')}</span>
-        <h3>${c.name}</h3>
+        <h3>${esc(c.name)}</h3>
         <p>${money(c.price)}${c.compare ? ` <s>${money(c.compare)}</s>` : ''}</p>
       </div>
       ${c.compare ? `<b class="look__badge">${Math.round((1 - c.price / c.compare) * 100)}% off</b>` : ''}

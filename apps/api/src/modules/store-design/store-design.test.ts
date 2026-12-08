@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "./store-content";
+import { publicStoreCard, publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "./store-content";
 import { SubscribeSchema } from "../commerce/reviews.controller";
 import { StoreAiRequestSchema, StoreAiService } from "./store-ai.service";
 
@@ -81,4 +81,27 @@ test("AI store builder: refusals, cut-off answers and API errors become clear me
   await assert.rejects(StoreAiService.createForTest(reply(message('{"themeId":"me', "max_tokens"))).design(request), /incomplete/);
   const error = { type: "error", error: { type: "rate_limit_error", message: "slow down" } };
   await assert.rejects(StoreAiService.createForTest(reply(error, 429)).design(request), /busy/);
+});
+
+test("own product card: only known parts and plain values get out", () => {
+  const url = (u: string) => `https://cdn${u}`;
+  for (const none of [null, "x", {}, { mode: "" , html: "<b>x</b>" }, { mode: "code", html: "  " }]) assert.equal(publicStoreCard(none, url), null);
+  assert.deepEqual(publicStoreCard({ mode: "code", html: "<b>{{name}}</b>", css: 3, draw: { h: 1 } }, url), { mode: "code", html: "<b>{{name}}</b>", css: "" });
+  const card = publicStoreCard(
+    { mode: "draw", html: "x", draw: { h: 400, bg: "red;}", border: "#EEEEEE", layers: [null, { type: "script" }, { id: "a", type: "picture", x: 1, y: "2", src: "/a.png", color: "#000000", evil: 1 }, { type: "draw", points: [0, "x", 10] }] } },
+    url,
+  );
+  assert.deepEqual(card, {
+    mode: "draw",
+    draw: {
+      h: 400,
+      bg: "",
+      border: "#EEEEEE",
+      shadow: false,
+      layers: [
+        { type: "picture", x: 1, color: "#000000", fill: "", src: "https://cdn/a.png" },
+        { type: "draw", color: "", fill: "", points: [0, 10] },
+      ],
+    },
+  });
 });

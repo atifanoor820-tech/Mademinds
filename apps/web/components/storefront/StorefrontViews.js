@@ -20,8 +20,10 @@ import { getRealProductImages, isSampleProduct, resolveRealAssetUrl } from "../.
 import StorefrontShell, { StorefrontSkeleton, resolveStoreLink } from "./StorefrontShell";
 import StoreCodeFrame from "./StoreCodeFrame";
 import StoreComponent from "./StoreComponent";
+import StoreOwnCard from "./StoreOwnCard";
 import { THEMES } from "../landing/themesData";
 import { withPreview } from "../../lib/storeDraft";
+import { hasOwnCard } from "../../lib/storeCard";
 
 const FULL_SCREEN = { position: "fixed", inset: 0, width: "100%", height: "100%" };
 const THEME_IDS = new Set(THEMES.map((t) => t.id));
@@ -128,8 +130,14 @@ export function useStorefrontPage(slug, preview = false) {
 
 const CARD_SHAPES = { portrait: "3 / 4", square: "1 / 1", landscape: "4 / 3" };
 
-export function ProductCard({ product, slug, currency, accent, shape = "landscape", showStock = true }) {
-  const base = useStoreBase(slug);
+/** `card`: the merchant's own design (store.card), shown instead of the standard card. */
+export function ProductCard({ card, ...props }) {
+  const base = useStoreBase(props.slug);
+  const standard = <StandardCard {...props} base={base} />;
+  return hasOwnCard(card) ? <StoreOwnCard card={card} product={props.product} base={base} currency={props.product.currencyCode || props.currency} fallback={standard} /> : standard;
+}
+
+function StandardCard({ product, base, currency, accent, shape = "landscape", showStock = true }) {
   const images = getRealProductImages(product);
   const img = images[0] || "";
   const hasStock = Boolean(product.inStock) && Number(product.availableStock || 0) > 0;
@@ -486,7 +494,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 ) : (
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "18px" }}>
                     {filteredProducts.slice(0, limit).map((p) => (
-                      <ProductCard key={p.id} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
+                      <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
                     ))}
                   </div>
                 )}
@@ -673,7 +681,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "18px" }}>
               {filteredProducts.map((p) => (
-                <ProductCard key={p.id} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
+                <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
               ))}
             </div>
           </section>

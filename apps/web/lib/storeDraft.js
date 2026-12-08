@@ -43,6 +43,7 @@ export function valuesFromSettings(settings = {}) {
     storeMenu: { header: links(s.storeMenu?.header), footer: links(s.storeMenu?.footer) },
     themeContent: s.themeContent && typeof s.themeContent === "object" ? s.themeContent : {},
     storePages: s.storePages && typeof s.storePages === "object" ? s.storePages : {},
+    storeCard: s.storeCard && typeof s.storeCard === "object" ? s.storeCard : null, // own product card, see storeCard.js
   };
   for (const k of HERO_KEYS) values[k] = str(s[k]);
   return values;
@@ -54,6 +55,7 @@ export function blankValues(values) {
     ...values,
     storeTheme: null,
     storeDesign: { headingFont: "", bodyFont: "", buttonShape: "" },
+    storeCard: null,
     announcementEnabled: false,
     heroEnabled: false,
     homeAuto: false,
@@ -132,6 +134,7 @@ export function previewStore(values) {
     homepageSections: values.homepageSections,
     homeAuto: values.homeAuto,
     storePages: values.storePages,
+    card: values.storeCard,
   };
 }
 

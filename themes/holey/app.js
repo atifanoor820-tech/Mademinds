@@ -34,6 +34,8 @@
 
   // ---------- HELPERS ----------
   const $ = s => document.querySelector(s);
+  // Store data (names, photos, sizes...) is plain text: always pass it through esc() before it goes into HTML.
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const money = n => (MM ? MM.money(n) : "$" + n.toFixed(2));
   const pad = n => String(n).padStart(2, "0");
   const fmtTime = (h, m) => `${h}:${pad(m)}`;
@@ -85,7 +87,7 @@
   }
 
   function art(item) {
-    if (PHOTOS[item.id]) return `<img class="art photo" src="${PHOTOS[item.id]}" alt="" draggable="false">`;
+    if (PHOTOS[item.id]) return `<img class="art photo" src="${esc(PHOTOS[item.id])}" alt="" draggable="false">`;
     const r = rng(item.id);
     const DOUGH = "#d9913f", DOUGH_LIGHT = "#f0b464";
     let g = "";
@@ -191,7 +193,7 @@
     menu.innerHTML = ITEMS.map(item => `<button class="item" type="button" data-id="${item.id}">
         <span class="tag" hidden></span><span class="badge"></span>
         ${art(item)}
-        <span class="name">${item.name}</span>
+        <span class="name">${esc(item.name)}</span>
         <span class="price"></span>
       </button>`).join("");
   }
@@ -286,8 +288,8 @@
     state.box.forEach(id => (groups[id] = (groups[id] || 0) + 1));
     $("#lines").innerHTML = Object.entries(groups).map(([id, q]) => {
       const it = BY_ID[id];
-      return `<li class="${shownLines.has(id) ? "" : "new"}"><span>${it.name} <span class="qty">${q > 1 ? "×" + q : ""}</span></span>
-        <button class="minus" type="button" data-id="${id}" aria-label="Take out one ${it.name}" ${state.closed ? "disabled" : ""}>−</button>
+      return `<li class="${shownLines.has(id) ? "" : "new"}"><span>${esc(it.name)} <span class="qty">${q > 1 ? "×" + q : ""}</span></span>
+        <button class="minus" type="button" data-id="${id}" aria-label="Take out one ${esc(it.name)}" ${state.closed ? "disabled" : ""}>−</button>
         <span>${money(priceOf(it) * q)}</span></li>`;
     }).join("");
     shownLines = new Set(Object.keys(groups));
@@ -436,7 +438,7 @@
         <span class="dnum">${d.getDate()}</span>
         <span class="wd">${d.toLocaleDateString("en-GB", { month: "long" })}</span>
         <span class="hrs">${closed ? "Closed — fryer's resting" : `${fmtTime(OPEN_HOUR, 0)}–${fmtTime(CLOSE_HOUR, 0)}`}</span>
-        ${closed ? "" : `<span class="sp">${art(it)}<span>${it.name}<small>${sp ? "special · −50¢" : "featured"}${extra.length ? " · + " + extra.join(", ") : ""}</small></span></span>`}
+        ${closed ? "" : `<span class="sp">${art(it)}<span>${esc(it.name)}<small>${sp ? "special · −50¢" : "featured"}${extra.length ? " · + " + esc(extra.join(", ")) : ""}</small></span></span>`}
       </div>`;
     }).join("");
   }

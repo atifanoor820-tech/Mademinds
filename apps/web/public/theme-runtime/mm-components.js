@@ -4,12 +4,14 @@
  *
  *   MMComponents.mount(host, sections, ctx)   renders the sections into host; unchanged ones keep their node
  *   MMComponents.types                        names of all components
+ *   MMComponents.fillCard(host, p, card, money)   the merchant's own product card (drawn or HTML) for product p
  *
  *   ctx.products   [{ id, name, price, compare, images[], url, raw }]
  *   ctx.money(n)   formats a price        ctx.link(a, href)   points a link at what the merchant typed
  *   ctx.slug       store key for API calls ctx.countryCode     ctx.preview   inside the store editor
+ *   ctx.card       the merchant's own product card, or null for the standard one
  *
- * Merchant text is only ever written as text nodes. Styles: mm-sections.css (--mm-* variables).
+ * Merchant text is only ever written as text nodes; the HTML of a product card is rebuilt from an allow-list. Styles: mm-sections.css (--mm-* variables).
  * To add a component: RENDER entry here, styles in mm-sections.css, fields in
  * apps/web/components/commerce/storeSections.js. See themes/README.md.
  */
@@ -101,10 +103,213 @@
     s.setAttribute("aria-label", count + " out of 5");
     return s;
   }
+
+  // ---------------------------------------------------------------- the merchant's own product card
+  // card: { mode: "draw", draw: { h, bg, radius, border, shadow, layers } } or { mode: "code", html, css }, made in
+  // StoreCardDesigner.js. Drawn cards are 300 units wide and scale with their column. Both kinds live in a shadow root:
+  // their CSS cannot reach the page, and .mm-own--code (.sfOwnCard in the default design) keeps "position: fixed" inside the card.
+  var CARD_WIDTH = 300;
+  var SVG = "http://www.w3.org/2000/svg";
+  var CARD_TEXT = { name: 1, price: 1, oldPrice: 1, category: 1, stock: 1, text: 1 };
+  var CARD_CSS =
+    ":host{display:block;height:100%}*{box-sizing:border-box}.mm-fit{container-type:inline-size}" +
+    ".mm-draw{position:relative;overflow:hidden}.mm-draw>*{position:absolute}.mm-draw img{display:block;width:100%;height:100%}" +
+    ".mm-draw svg{overflow:visible}.mm-t{line-height:1.25}.mm-t span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}" +
+    ".mm-b{display:flex;align-items:center;justify-content:center;line-height:1.1;white-space:nowrap;overflow:hidden}";
+  // The card is one link, so links and buttons inside it are only for looks.
+  var CODE_CSS = ":host{display:block;height:100%}*,*::before,*::after{box-sizing:border-box}img{max-width:100%}a,button{pointer-events:none}\n";
+
+  function colour(v, none) {
+    return /^#[0-9a-f]{6}$/i.test(v || "") ? v : none;
+  }
+  function num(v, low, high, other) {
+    var n = Number(v);
+    return isFinite(n) && v !== "" && v !== null ? Math.min(high, Math.max(low, n)) : other;
+  }
+  function unit(n) {
+    return (n / CARD_WIDTH) * 100 + "cqw";
+  }
+  function cardValues(p, money) {
+    var raw = p.raw || {};
+    var off = p.compare > p.price ? Math.round((1 - p.price / p.compare) * 100) : 0;
+    return {
+      name: p.name || "",
+      price: money(p.price),
+      old_price: p.compare ? money(p.compare) : "",
+      discount: off ? off + "%" : "",
+      image: imageUrl(p.images[0]),
+      image2: imageUrl(p.images[1]) || imageUrl(p.images[0]),
+      category: raw.category || "",
+      description: String(raw.description || "").slice(0, 300),
+      stock: raw.inStock === false ? "Out of stock" : "In stock",
+    };
+  }
+  function drawLayer(l, v, h, kept) {
+    var type = String(l.type);
+    var w = num(l.w, 1, 900, 60), lh = num(l.h, 1, 900, 20);
+    var size = num(l.size, 6, 90, 14);
+    var line = num(l.line, 0, 60, 0);
+    var n;
+    if (type === "photo" || type === "picture") {
+      var src = type === "photo" ? v.image : imageUrl(l.src);
+      n = el("div");
+      n.style.overflow = "hidden";
+      n.style.borderRadius = unit(num(l.round, 0, 450, 0));
+      if (src) {
+        var old = (kept[src] || []).pop(); // already loaded: no flicker while the designer redraws
+        var img = add(n, old || picture(src, "")).firstChild;
+        img.style.objectFit = l.fit === "contain" ? "contain" : "cover";
+      } else n.style.background = "rgb(128 128 128 / .18)";
+    } else if (CARD_TEXT[type]) {
+      var text = { name: v.name, price: v.price, oldPrice: v.old_price, category: v.category, stock: v.stock, text: String(l.text || "") }[type];
+      if (!text) return null;
+      n = el("div", "mm-t");
+      var span = add(n, el("span", "", text)).firstChild;
+      span.dir = "auto";
+      span.style.webkitLineClamp = String(Math.max(1, Math.floor(lh / (size * 1.25) + 0.05)));
+      if (type === "text") span.style.whiteSpace = "pre-line";
+      if (type === "oldPrice") n.style.textDecoration = "line-through";
+      n.style.textAlign = /^(left|center|right)$/.test(l.align) ? l.align : "left";
+    } else if (type === "badge" || type === "button") {
+      if (type === "badge" && !v.discount) return null;
+      n = el("div", "mm-b", type === "badge" ? String(l.text || "-{n}%").replace("{n}", parseInt(v.discount, 10)) : String(l.text || "View"));
+      n.style.background = colour(l.fill, "transparent");
+      n.style.borderRadius = unit(num(l.round, 0, 450, 0));
+    } else if (type === "rect" || type === "ellipse") {
+      n = el("div");
+      n.style.background = colour(l.fill, "transparent");
+      if (line) n.style.border = unit(line) + " solid " + colour(l.color, "#111111");
+      n.style.borderRadius = type === "ellipse" ? "50%" : unit(num(l.round, 0, 450, 0));
+    } else if (type === "line" || type === "draw") {
+      var pts = (Array.isArray(l.points) ? l.points : []).map(function (x) { return num(x, 0, 1000, 0); });
+      if (pts.length < 2) return null;
+      n = document.createElementNS(SVG, "svg");
+      n.setAttribute("viewBox", "0 0 " + w + " " + lh);
+      n.setAttribute("preserveAspectRatio", "none");
+      var d = "";
+      for (var i = 0; i + 1 < pts.length; i += 2) d += (i ? "L" : "M") + ((pts[i] * w) / 1000).toFixed(1) + " " + ((pts[i + 1] * lh) / 1000).toFixed(1);
+      if (pts.length === 2) d += "h.01"; // a dot
+      var path = document.createElementNS(SVG, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", colour(l.color, "#111111"));
+      path.setAttribute("stroke-width", String(line || 3));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      n.appendChild(path);
+    } else return null;
+    if (n.className === "mm-t" || n.className === "mm-b") {
+      n.style.color = colour(l.color, "#111111");
+      n.style.fontSize = "max(10px, " + unit(size) + ")"; // two columns on a phone: still readable
+      n.style.fontWeight = l.bold ? "700" : "400";
+    }
+    n.style.left = (num(l.x, -900, 900, 0) / CARD_WIDTH) * 100 + "%";
+    n.style.top = (num(l.y, -900, 900, 0) / h) * 100 + "%";
+    n.style.width = (w / CARD_WIDTH) * 100 + "%";
+    n.style.height = (lh / h) * 100 + "%";
+    n.style.opacity = String(num(l.opacity, 0, 100, 100) / 100);
+    return n;
+  }
+  function drawCard(draw, v, kept) {
+    var h = num(draw.h, 120, 700, 400);
+    var box = el("div", "mm-draw");
+    box.style.aspectRatio = CARD_WIDTH + " / " + h;
+    box.style.background = colour(draw.bg, "#ffffff");
+    box.style.borderRadius = unit(num(draw.radius, 0, 150, 0));
+    var shade = [];
+    if (colour(draw.border)) shade.push("inset 0 0 0 1px " + draw.border);
+    if (draw.shadow) shade.push("0 3px 12px rgb(0 0 0 / .14)");
+    box.style.boxShadow = shade.join(",");
+    (Array.isArray(draw.layers) ? draw.layers : []).slice(0, 150).forEach(function (l) { if (l) add(box, drawLayer(l, v, h, kept)); });
+    return add(el("div", "mm-fit"), box);
+  }
+
+  var CODE_TAGS = " a abbr article aside b blockquote br button center dd del div dl dt em figcaption figure footer h1 h2 h3 h4 h5 h6 header hr i img ins li main mark ol p picture s section small span strong sub sup time u ul svg g path circle ellipse rect line polyline polygon defs lineargradient radialgradient stop title ";
+  var CODE_DROP = " script iframe object embed noscript template link meta base input select textarea video audio canvas math ";
+  var CODE_ATTRS = /^(class|id|style|title|alt|src|width|height|dir|lang|role|loading|aria-[a-z]+|data-[a-z0-9-]+|viewbox|d|cx|cy|r|rx|ry|x|y|x1|x2|y1|y2|points|transform|fill|fill-rule|fill-opacity|clip-rule|stroke|stroke-[a-z]+|opacity|offset|stop-color|stop-opacity|gradientunits|gradienttransform|preserveaspectratio|xmlns)$/i;
+  var parsed = Object.create(null);
+  /** The merchant's HTML as an inert document: nothing in it loads or runs. */
+  function parseCode(html) {
+    if (!parsed[html]) {
+      if (Object.keys(parsed).length > 20) parsed = Object.create(null);
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
+      parsed[html] = { nodes: Array.prototype.slice.call(doc.body.childNodes), css: css };
+    }
+    return parsed[html];
+  }
+  /** {{name}} etc. Only ever becomes text or an attribute value, so product data cannot add HTML. */
+  function fillIn(text, v, inCss) {
+    return text.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi, function (all, key) {
+      var value = Object.prototype.hasOwnProperty.call(v, key) ? String(v[key]) : "";
+      return inCss ? value.replace(/["'()\\\s;]/g, function (c) { return "%" + c.charCodeAt(0).toString(16); }) : value;
+    });
+  }
+  function rebuild(node, v, parent) {
+    if (node.nodeType === 3) return void parent.appendChild(document.createTextNode(fillIn(node.nodeValue, v)));
+    if (node.nodeType !== 1) return;
+    var tag = node.localName.toLowerCase();
+    if (tag === "style" || CODE_DROP.indexOf(" " + tag + " ") !== -1) return;
+    var rule = (node.getAttribute("data-if") || "").trim();
+    if (rule && Boolean(v[rule.replace(/^!/, "")]) === (rule.charAt(0) === "!")) return;
+    var to = parent;
+    if (CODE_TAGS.indexOf(" " + tag + " ") !== -1) {
+      var svg = node.namespaceURI === SVG;
+      to = svg ? document.createElementNS(SVG, node.localName) : document.createElement(tag);
+      Array.prototype.forEach.call(node.attributes, function (a) {
+        if (!CODE_ATTRS.test(a.name)) return;
+        var value = fillIn(a.value, v, a.name === "style");
+        if (a.name === "src" && (tag !== "img" || !(value = imageUrl(value)))) return;
+        to.setAttribute(a.name, value);
+      });
+      if (tag === "img") {
+        if (!to.getAttribute("src")) return;
+        to.loading = "lazy";
+        if (!to.hasAttribute("alt")) to.alt = "";
+      }
+      if (tag === "button") {
+        to.type = "button";
+        to.tabIndex = -1;
+      }
+      parent.appendChild(to);
+    }
+    Array.prototype.forEach.call(node.childNodes, function (c) { rebuild(c, v, to); });
+  }
+  function codeCard(card, v, root) {
+    var code = parseCode(String(card.html || ""));
+    var style = el("style");
+    style.textContent = CODE_CSS + (code.css + "\n" + String(card.css || "")).replace(/@import[^;]*;?/gi, "").replace(/:root\b/g, ":host");
+    root.appendChild(style);
+    code.nodes.forEach(function (n) { rebuild(n, v, root); });
+  }
+  /** True when the merchant made a card of their own. */
+  function hasCard(card) {
+    return Boolean(card && ((card.mode === "draw" && card.draw) || (card.mode === "code" && String(card.html || "").trim())));
+  }
+  function fillCard(host, p, card, money) {
+    var root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    var v = cardValues(p, money);
+    var kept = Object.create(null);
+    Array.prototype.forEach.call(root.querySelectorAll(".mm-draw img"), function (img) {
+      var src = img.getAttribute("src");
+      (kept[src] = kept[src] || []).push(img);
+    });
+    root.textContent = "";
+    if (card.mode === "code") return codeCard(card, v, root);
+    root.appendChild(el("style", "", CARD_CSS));
+    root.appendChild(drawCard(card.draw || {}, v, kept));
+  }
+
   function productCard(p, ctx) {
-    var card = el("a", "mm-card");
+    var own = hasCard(ctx.card);
+    var card = el("a", own ? "mm-card mm-own mm-own--" + ctx.card.mode : "mm-card");
     card.href = p.url;
     card.target = "_top";
+    if (own) {
+      card.setAttribute("aria-label", p.name + ", " + ctx.money(p.price));
+      fillCard(add(card, el("div")).firstChild, p, ctx.card, ctx.money);
+      return card;
+    }
     var price = el("span", "", ctx.money(p.price));
     if (p.compare) price.appendChild(el("s", "", ctx.money(p.compare)));
     return add(card, p.images[0] ? picture(p.images[0], p.name) : el("div", "mm-card__none"), el("b", "", p.name), price);
@@ -473,7 +678,7 @@
     (Array.isArray(sections) ? sections : []).forEach(function (sec, i) {
       if (!sec || sec.visible === false || !Object.prototype.hasOwnProperty.call(RENDER, sec.type)) return;
       var id = String(sec.id || i);
-      var json = JSON.stringify(sec);
+      var json = JSON.stringify(/^(featured_products|product_row)$/.test(sec.type) ? [sec, ctx.card || null] : sec);
       var old = before[id];
       if (!old || old.json !== json) {
         var box = el("section", "mm-sec mm-sec--" + sec.type);
@@ -489,5 +694,5 @@
     order.forEach(function (n, i) { if (host.childNodes[i] !== n) host.insertBefore(n, host.childNodes[i] || null); });
   }
 
-  window.MMComponents = { types: Object.keys(RENDER), mount: mount, videoSource: videoSource, whatsappNumber: whatsappNumber };
+  window.MMComponents = { types: Object.keys(RENDER), mount: mount, hasCard: hasCard, fillCard: fillCard, videoSource: videoSource, whatsappNumber: whatsappNumber };
 })();

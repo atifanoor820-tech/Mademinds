@@ -181,7 +181,9 @@ textarea.seInput { resize: vertical; line-height: 1.45; }
   .seTop__theme { order: 1; }
   .seTop__end { order: 2; margin-left: auto; gap: 6px; }
   .seTop__name b { max-width: 24vw; }
-  .seJump { order: 3; flex: 1 1 110px; max-width: none; margin: 0; }
+  .seJump { order: 3; flex: 1 1 140px; min-width: 0; max-width: none; margin: 0; }
+  .seJump__box { padding: 0 12px; }
+  .seJump__box input { height: 42px !important; min-height: 0 !important; }
   .seJump__list { inset: 48px auto auto 0; width: calc(100vw - 16px); }
   .seTop > .sePill { order: 4; }
   .seTop > .sePill:first-child, .seTop > .seTop__theme { order: 0; }

@@ -1,0 +1,93 @@
+/* Store editor → Product cards: the designer. Sits inside .se and uses its colours (store-editor.css). */
+.scd { position: absolute; inset: 0; z-index: 20; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #e9eaed; outline: 0; }
+.scd input[type="range"] { width: 100%; accent-color: var(--se-ink); }
+.scd__bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--se-line); background: var(--se-bg); }
+.scd__bar h3 { font-size: 15px; font-weight: 650; white-space: nowrap; }
+.scd__product.seInput { width: auto; min-width: 0; max-width: 220px; }
+.scd__end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.scdTabs { display: flex; padding: 3px; border-radius: 10px; background: var(--se-soft); }
+.scdTabs button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--se-muted); font: inherit; font-size: 13.5px; font-weight: 550; white-space: nowrap; cursor: pointer; }
+.scdTabs button[aria-pressed="true"] { background: var(--se-bg); color: var(--se-ink); box-shadow: 0 1px 3px rgb(20 22 28 / .16); }
+
+.scd__work { display: grid; grid-template-columns: 236px minmax(0, 1fr) 284px; min-height: 0; }
+.scd__tools, .scd__props { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 14px; overflow-y: auto; background: var(--se-bg); }
+.scd__tools > *, .scd__props > * { flex: none; }
+.scd h4 { margin-top: 4px; }
+.scdTools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.scdTools button { display: grid; place-items: center; height: 44px; padding: 0; border: 1px solid var(--se-line); border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.scdTools button:hover { background: var(--se-soft); }
+.scdTools button[aria-pressed="true"] { border-color: var(--se-ink); background: var(--se-ink); color: #fff; }
+.scdColours { display: grid; grid-template-columns: 48px repeat(5, 1fr); gap: 5px; }
+.scdColours__now { grid-row: span 4; }
+.scdColours__now input { width: 100%; height: 100%; padding: 0; border: 1px solid #b9bdc6; border-radius: 9px; background: none; cursor: pointer; }
+.scdColours button { height: 26px; padding: 0; border: 1px solid rgb(20 22 28 / .22); border-radius: 6px; cursor: pointer; }
+.scdColours button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--se-pick); }
+.scdParts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.scdParts .seBtn { padding: 0 6px; }
+
+.scd__stage { display: grid; place-items: center; min-height: 0; padding: 26px; overflow: auto; }
+.scdCard { position: relative; width: min(100%, 390px, calc((100dvh - 120px) * 300 / var(--h))); }
+.scdBoard { position: absolute; inset: 0; outline-offset: 4px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.scdBoard.is-select { cursor: default; }
+.scdBoard.is-erase, .scdBoard.is-fill { cursor: pointer; }
+.scdBoard.is-text { cursor: text; }
+.scdPick { position: absolute; min-width: 2px; min-height: 2px; outline: 1.5px solid var(--se-pick); cursor: move; }
+.scdPick i { position: absolute; width: 11px; height: 11px; margin: -6px; border: 1.5px solid var(--se-pick); border-radius: 3px; background: #fff; }
+.scdPick i::after { content: ""; position: absolute; inset: -5px; }
+.scdPick i[data-handle^="n"] { top: 0; }
+.scdPick i[data-handle^="s"] { top: 100%; }
+.scdPick i:is([data-handle="e"], [data-handle="w"]) { top: 50%; }
+.scdPick i[data-handle$="w"] { left: 0; }
+.scdPick i[data-handle$="e"] { left: 100%; }
+.scdPick i:is([data-handle="n"], [data-handle="s"]) { left: 50%; }
+.scdPick i:is([data-handle="nw"], [data-handle="se"]) { cursor: nwse-resize; }
+.scdPick i:is([data-handle="ne"], [data-handle="sw"]) { cursor: nesw-resize; }
+.scdPick i:is([data-handle="n"], [data-handle="s"]) { cursor: ns-resize; }
+.scdPick i:is([data-handle="e"], [data-handle="w"]) { cursor: ew-resize; }
+
+.scdHead { display: flex; align-items: center; gap: 2px; }
+.scdHead h4 { flex: 1; margin: 0; }
+.scdNumbers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.scdLayers { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.scdLayers button { width: 100%; min-height: 32px; padding: 0 10px; overflow: hidden; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 13px; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.scdLayers button:hover { background: var(--se-soft); }
+.scdLayers button[aria-pressed="true"] { background: #e3ecff; }
+
+.scd__work--code { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.scdCode { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 14px; overflow-y: auto; background: var(--se-bg); }
+.scdCode__box { display: flex; flex: 1 0 190px; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 550; }
+.scdCode__box textarea.seInput { flex: 1; resize: none; font: 13px/1.55 ui-monospace, Consolas, monospace; white-space: pre; overflow: auto; tab-size: 2; }
+.scdWords { display: flex; flex-wrap: wrap; gap: 5px; }
+.scdWords button { min-height: 28px; padding: 0 8px; border: 1px solid var(--se-line); border-radius: 7px; background: var(--se-soft); color: inherit; font: 12px ui-monospace, Consolas, monospace; cursor: pointer; }
+.scdWords button:hover { border-color: #9aa1ae; }
+.scd__stage--code { display: flex; flex-wrap: wrap; align-content: center; align-items: flex-start; justify-content: center; gap: 28px; }
+.scd__stage figure { flex: none; max-width: 100%; margin: 0; }
+.scd__stage figcaption { margin-bottom: 8px; color: var(--se-muted); font-size: 12.5px; }
+.scdFrame { contain: layout paint; }
+
+/* Store editor panel: the three kinds of card. */
+.seKinds { display: grid; gap: 8px; }
+.seKinds button { display: grid; gap: 2px; padding: 11px 12px; border: 1px solid var(--se-line); border-radius: 11px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.seKinds button:hover { background: var(--se-soft); }
+.seKinds button[aria-pressed="true"] { border-color: var(--se-accent); box-shadow: 0 0 0 1px var(--se-accent); }
+.seKinds span { color: var(--se-muted); font-size: 12.5px; }
+
+@media (max-width: 1000px) {
+  .scd__work { grid-template-columns: 200px minmax(0, 1fr) 240px; }
+  .scd__stage { padding: 16px; }
+}
+@media (max-width: 820px) {
+  .scd__bar { flex-wrap: wrap; gap: 8px; }
+  .scd__bar h3, .scd__product.seInput { display: none; }
+  .scd__work, .scd__work--code { display: block; overflow-y: auto; }
+  .scd__stage { position: sticky; top: 0; z-index: 2; padding: 12px; background: #e9eaed; }
+  .scd__work:not(.scd__work--code) { display: flex; flex-direction: column; }
+  .scd__work:not(.scd__work--code) > * { flex: none; overflow: visible; }
+  .scd__work:not(.scd__work--code) .scd__stage { order: -1; }
+  .scdCard { width: min(100%, 300px, calc(46dvh * 300 / var(--h))); }
+  .scdTools { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .scdCode { overflow: visible; }
+  .scdCode__box { flex-basis: 240px; }
+  .scdCode__box textarea.seInput { min-height: 210px; font-size: 16px; }
+  .scd__stage--code { position: static; }
+}

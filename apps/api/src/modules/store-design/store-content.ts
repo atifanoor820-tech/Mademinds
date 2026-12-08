@@ -58,3 +58,36 @@ export function publicThemeContent(raw: unknown, themeId: string | undefined, re
     hidden: (Array.isArray(c.hidden) ? c.hidden : []).filter((k): k is string => typeof k === "string").slice(0, 60),
   };
 }
+
+const CARD_LAYERS = new Set(["photo", "picture", "name", "price", "oldPrice", "category", "stock", "text", "badge", "button", "rect", "ellipse", "line", "draw"]);
+
+/** The merchant's own product card: a drawing or HTML (which mm-components.js rebuilds from an allow-list). Null = standard card. */
+export function publicStoreCard(raw: unknown, resolveUrl: (url: string) => string) {
+  const c = asRecord(raw);
+  if (c.mode === "code") {
+    const html = typeof c.html === "string" ? c.html.slice(0, 30_000) : "";
+    return html.trim() ? { mode: "code", html, css: typeof c.css === "string" ? c.css.slice(0, 30_000) : "" } : null;
+  }
+  if (c.mode !== "draw") return null;
+  const d = asRecord(c.draw);
+  const hex = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "");
+  const numbers = (r: Record<string, unknown>, keys: string[]) =>
+    Object.fromEntries(keys.filter((k) => typeof r[k] === "number" && Number.isFinite(r[k])).map((k) => [k, r[k] as number]));
+  const layers = (Array.isArray(d.layers) ? d.layers : [])
+    .map(asRecord)
+    .filter((l) => CARD_LAYERS.has(String(l.type)))
+    .slice(0, 150)
+    .map((l) => ({
+      type: String(l.type),
+      ...numbers(l, ["x", "y", "w", "h", "size", "line", "round", "opacity"]),
+      color: hex(l.color),
+      fill: hex(l.fill),
+      ...(l.bold ? { bold: true } : {}),
+      ...(typeof l.align === "string" && /^(left|center|right)$/.test(l.align) ? { align: l.align } : {}),
+      ...(l.fit === "contain" ? { fit: "contain" } : {}),
+      ...(typeof l.text === "string" ? { text: l.text.slice(0, 500) } : {}),
+      ...(l.type === "picture" && typeof l.src === "string" ? { src: resolveUrl(l.src.slice(0, 2000)) } : {}),
+      ...(Array.isArray(l.points) ? { points: l.points.filter((n) => typeof n === "number" && Number.isFinite(n)).slice(0, 800) } : {}),
+    }));
+  return { mode: "draw", draw: { ...numbers(d, ["h", "radius"]), bg: hex(d.bg), border: hex(d.border), shadow: Boolean(d.shadow), layers } };
+}

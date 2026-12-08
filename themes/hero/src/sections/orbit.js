@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { ORBIT, img, money } from '../data.js';
+import { ORBIT, esc, img, money } from '../data.js';
 import { quickView } from '../lib/shop.js';
 
 // Shoe wheel: shoes sit on a huge circle; drag sideways to spin it, it snaps
@@ -15,7 +15,7 @@ export function initOrbit() {
   const shoes = ORBIT.map((s) => {
     const el = document.createElement('div');
     el.className = 'orbit__shoe';
-    el.innerHTML = `<img src="${img(s.img, 800)}" alt="${s.name}" draggable="false">`;
+    el.innerHTML = `<img src="${esc(img(s.img, 800))}" alt="${esc(s.name)}" draggable="false">`;
     wheel.appendChild(el);
     return el;
   });
@@ -56,12 +56,12 @@ export function initOrbit() {
     const s = ORBIT[i];
     document.getElementById('orbitIdx').textContent = String(i + 1).padStart(2, '0');
     const h = document.getElementById('orbitName');
-    h.innerHTML = [...s.name].map((c) => `<span class="char">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    h.innerHTML = [...s.name].map((c) => `<span class="char">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
     gsap.from(h.children, { yPercent: 110, duration: 0.6, ease: 'expo.out', stagger: 0.015 });
     document.getElementById('orbitPrice').textContent = money(s.price);
     document.getElementById('orbitBar').style.transform = `translateX(${(i / (N - 1)) * 614}%)`;
     const sizes = document.getElementById('orbitSizes');
-    sizes.innerHTML = s.sizes.map((z) => `<button>${z}</button>`).join('');
+    sizes.innerHTML = s.sizes.map((z) => `<button>${esc(z)}</button>`).join('');
     selectedSize = null;
   }
 

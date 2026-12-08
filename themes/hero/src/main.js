@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { NAV, LOGO, STORIES, CAROUSEL, img } from './data.js';
+import { NAV, LOGO, STORIES, CAROUSEL, esc, img } from './data.js';
 import { initShop, setLenis } from './lib/shop.js';
 import { initSceneRail } from './sections/sceneRail.js';
 import { initRacks } from './sections/rack.js';
@@ -73,7 +73,7 @@ NAV.forEach((n, i) => {
 
 // ---------- Mobile stories ----------
 const stories = document.getElementById('stories');
-stories.innerHTML = STORIES.map((s, i) => `<button class="story" data-i="${i}"><span class="story__ring"><img src="${img(s, 200)}" alt=""></span>New arrivals</button>`).join('');
+stories.innerHTML = STORIES.map((s, i) => `<button class="story" data-i="${i}"><span class="story__ring"><img src="${esc(img(s, 200))}" alt=""></span>New arrivals</button>`).join('');
 const viewer = document.getElementById('storyViewer');
 let storyTl;
 function openStory(start) {
@@ -97,7 +97,7 @@ viewer.addEventListener('click', (e) => { if (!e.target.closest('.sv__close')) s
 
 // ---------- Carousel ----------
 const track = document.getElementById('carouselTrack');
-track.innerHTML = CAROUSEL.map((c) => `<div class="carousel__slide"><img src="${img(c, 1200)}" alt="" loading="lazy"></div>`).join('');
+track.innerHTML = CAROUSEL.map((c) => `<div class="carousel__slide"><img src="${esc(img(c, 1200))}" alt="" loading="lazy"></div>`).join('');
 const prev = document.querySelector('.carousel__arrow.prev');
 const next = document.querySelector('.carousel__arrow.next');
 const slideW = () => track.firstElementChild.offsetWidth + 12;
@@ -112,14 +112,14 @@ gsap.from('.carousel__slide', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.ou
 // ---------- Text reveals ----------
 function splitChars(el) {
   el.innerHTML = el.textContent.split(' ').map((w) =>
-    `<span class="word">${[...w].map((c) => `<span class="mask"><span class="char">${c}</span></span>`).join('')}</span>`).join(' ');
+    `<span class="word">${[...w].map((c) => `<span class="mask"><span class="char">${esc(c)}</span></span>`).join('')}</span>`).join(' ');
   return el.querySelectorAll('.char');
 }
 document.querySelectorAll('.split-chars').forEach((el) => {
   gsap.from(splitChars(el), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: el, start: 'top 85%' } });
 });
 document.querySelectorAll('.split').forEach((el) => {
-  el.innerHTML = `<span class="mask"><span class="line">${el.textContent}</span></span>`;
+  el.innerHTML = `<span class="mask"><span class="line">${esc(el.textContent)}</span></span>`;
   gsap.from(el.querySelector('.line'), { yPercent: 105, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
 });
 gsap.utils.toArray('.fade-up').forEach((el) => gsap.from(el, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));

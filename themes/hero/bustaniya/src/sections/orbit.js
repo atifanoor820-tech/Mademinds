@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { KURTIS as ORBIT, img, money } from '../data.js';
+import { KURTIS as ORBIT, esc, img, money } from '../data.js';
 import { quickView } from '../lib/shop.js';
 
 // Shoe wheel: shoes sit on a huge circle; drag sideways to spin it, it snaps
@@ -15,7 +15,7 @@ export function initOrbit() {
   const shoes = ORBIT.map((s) => {
     const el = document.createElement('div');
     el.className = 'orbit__shoe';
-    el.innerHTML = `<img src="${img(s.front)}" alt="${s.name}" draggable="false">`;
+    el.innerHTML = `<img src="${esc(img(s.front))}" alt="${esc(s.name)}" draggable="false">`;
     wheel.appendChild(el);
     return el;
   });
@@ -56,14 +56,14 @@ export function initOrbit() {
     const s = ORBIT[i];
     document.getElementById('orbitIdx').textContent = String(i + 1).padStart(2, '0');
     const h = document.getElementById('orbitName');
-    h.innerHTML = [...s.short].map((c) => `<span class="char">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    h.innerHTML = [...s.short].map((c) => `<span class="char">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
     gsap.from(h.children, { yPercent: 110, duration: 0.6, ease: 'expo.out', stagger: 0.02 });
     document.getElementById('orbitPrice').innerHTML = `${money(s.price)}${s.compare ? ` <s>${money(s.compare)}</s>` : ''}`;
     document.querySelectorAll('#orbitSwatches button').forEach((b, k) => b.classList.toggle('is-active', k === i));
     gsap.to('#colours', { '--tint': s.swatch, duration: 0.8 });
     document.getElementById('orbitBar').style.transform = `translateX(${(i / (N - 1)) * 614}%)`;
     const sizes = document.getElementById('orbitSizes');
-    sizes.innerHTML = s.sizes.map((z) => `<button>${z}</button>`).join('');
+    sizes.innerHTML = s.sizes.map((z) => `<button>${esc(z)}</button>`).join('');
     selectedSize = null;
   }
 
@@ -99,7 +99,7 @@ export function initOrbit() {
   });
   // colour swatches jump the wheel to that colour
   const sw = document.getElementById('orbitSwatches');
-  sw.innerHTML = ORBIT.map((s) => `<button style="--c:${s.swatch}" aria-label="${s.short}"></button>`).join('');
+  sw.innerHTML = ORBIT.map((s) => `<button style="--c:${esc(s.swatch)}" aria-label="${esc(s.short)}"></button>`).join('');
   [...sw.children].forEach((b, i) => b.addEventListener('click', () => spinTo(i)));
 
   // click a side piece to bring it to the top

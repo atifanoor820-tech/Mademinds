@@ -19,6 +19,12 @@ example `.mm-sec--countdown { … }`.
 
 All other hooks (`data-mm-text`, `data-mm-image`, `data-mm-menu` …) are described at the top of `mm-bridge.js`.
 
+## The merchant's own product card
+
+A merchant can draw the product card or write it in HTML (store editor → Product cards). `productCard` in
+`mm-components.js` then shows that card in every product section; products built into a theme's own page keep the
+theme's look. HTML is rebuilt from an allow-list, without scripts, inside a shadow root.
+
 ## Add a component
 
 1. `mm-components.js`: add an entry to `RENDER`. Fill `box`; return `empty(box, ctx, "…")` when the

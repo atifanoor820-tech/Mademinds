@@ -38,6 +38,9 @@
 .mm-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: color-mix(in srgb, var(--mm-ink) 7%, transparent); }
 .mm-card b { font-weight: 600; }
 .mm-card s { margin-left: 8px; opacity: .55; }
+/* The merchant's own card. Nothing in one made with HTML can leave its box. */
+.mm-own { display: block; min-width: 0; }
+.mm-own--code { contain: layout paint; overflow-clip-margin: 24px; }
 .mm-pillar { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--mm-ink) 25%, transparent); }
 .mm-pillar b { font-size: 18px; }
 

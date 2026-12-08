@@ -284,7 +284,7 @@
   /** The merchant's own sections: components of mm-components.js, loaded before this file. */
   function applySections() {
     if (!window.MMComponents) return;
-    var ctx = { products: products, money: money, link: setLink, slug: slug, countryCode: store.countryCode, preview: Boolean(editor) };
+    var ctx = { products: products, money: money, link: setLink, slug: slug, countryCode: store.countryCode, card: store.card, preview: Boolean(editor) };
     all("[data-mm-sections]").forEach(function (host) {
       window.MMComponents.mount(host, store.homepageSections, ctx);
     });

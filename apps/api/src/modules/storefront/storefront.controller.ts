@@ -40,7 +40,7 @@ import { CUSTOMER_TOKEN_HEADER, findCustomerSession, quoteStoreShipping } from "
 import { pickShippingOption } from "./shipping-engine";
 import { ONLINE_METHODS, PaymentHandoff, PaymentsService } from "../payments/payments.service";
 import { GATEWAYS, PROVIDERS, supportsCurrency } from "../payments/gateway-adapters";
-import { publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "../store-design/store-content";
+import { publicStoreCard, publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "../store-design/store-content";
 import { publicStoreCode } from "../store-design/store-code";
 import { storePaymentGateways } from "../../db/schema/payments";
 import {
@@ -1076,6 +1076,7 @@ export class StorefrontController {
       code: publicStoreCode(settings),
       homeAuto: settings.homeAuto !== false,
       design: publicStoreDesign(settings.storeDesign),
+      card: publicStoreCard(settings.storeCard, resolveMediaUrl),
       menu: publicStoreMenu(settings.storeMenu),
       storePages: publicStorePages(settings.storePages),
       themeContent: publicThemeContent(settings.themeContent, publicStoreTheme(settings.storeTheme)?.id, resolveMediaUrl),

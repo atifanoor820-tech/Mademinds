@@ -1,9 +1,11 @@
 /* Meva — store logic: gift box builder, catalogue, cart, checkout with pack / delivery / best-before dates. */
 (function () {
   const M = window.MEVA;
+  // Store data (names, photos, sizes...) is plain text: always pass it through esc() before it goes into HTML.
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   // real photos live in img/<id>.webp; anything without one falls back to the drawn art
   const NO_PHOTO = new Set(["brazil"]);
-  const art = it => it.photo ? `<img class="art photo" src="${it.photo}" alt="" loading="lazy" draggable="false">` : NO_PHOTO.has(it.id) ? window.MevaArt(it) : `<img class="art photo" src="img/${it.id}.webp" alt="" loading="lazy" draggable="false">`;
+  const art = it => it.photo ? `<img class="art photo" src="${esc(it.photo)}" alt="" loading="lazy" draggable="false">` : NO_PHOTO.has(it.id) ? window.MevaArt(it) : `<img class="art photo" src="img/${it.id}.webp" alt="" loading="lazy" draggable="false">`;
   const $ = s => document.querySelector(s);
   const byId = Object.fromEntries(M.items.map(i => [i.id, i]));
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -90,7 +92,7 @@
   M.giftIds.forEach(id => {
     const it = byId[id], b = document.createElement("button");
     b.className = "pick"; b.dataset.id = id;
-    b.innerHTML = `${art(it)}<span class="p-name">${it.name.replace(/\s*\(.*\)/, "")}</span><span class="p-price">${money(priceFor(it, M.giftGrams))}</span>`;
+    b.innerHTML = `${art(it)}<span class="p-name">${esc(it.name.replace(/\s*\(.*\)/, ""))}</span><span class="p-price">${money(priceFor(it, M.giftGrams))}</span>`;
     picker.appendChild(b);
   });
   for (let i = 0; i < M.giftSize; i++) {
@@ -106,7 +108,7 @@
       const id = S.box[i] || null;
       if (slotIds[i] !== id) {
         slotIds[i] = id;
-        s.innerHTML = id ? art(byId[id]) + `<span class="s-name">${short(byId[id])}</span>` : "";
+        s.innerHTML = id ? art(byId[id]) + `<span class="s-name">${esc(short(byId[id]))}</span>` : "";
         s.classList.toggle("filled", !!id);
         if (id) { s.classList.remove("drop"); void s.offsetWidth; s.classList.add("drop"); }
       }
@@ -170,7 +172,7 @@
     const b = document.createElement("button");
     b.className = "tab" + (c.id === "all" ? " on" : ""); b.dataset.cat = c.id;
     const n = c.id === "all" ? M.items.length : M.items.filter(i => i.cat === c.id).length;
-    b.innerHTML = `${c.name} <span class="ur" lang="ur">${c.urdu}</span><em>${n}</em>`;
+    b.innerHTML = `${esc(c.name)} <span class="ur" lang="ur">${esc(c.urdu)}</span><em>${n}</em>`;
     tabs.appendChild(b);
   });
 
@@ -182,9 +184,9 @@
     const el = document.createElement("article");
     el.className = "card" + (ok ? "" : " out"); el.dataset.id = it.id;
     el.innerHTML = `
-      <div class="c-art">${art(it)}<span class="c-origin">${it.origin}</span>${badge ? `<span class="badge b-${badge.toLowerCase().replace(/\s+/g, "-")}">${badge}</span>` : ""}</div>
+      <div class="c-art">${art(it)}<span class="c-origin">${esc(it.origin)}</span>${badge ? `<span class="badge b-${esc(badge.toLowerCase().replace(/\s+/g, "-"))}">${esc(badge)}</span>` : ""}</div>
       <div class="c-body">
-        <div class="c-names"><h3>${it.name}</h3><span class="ur" lang="ur" dir="rtl">${it.urdu}</span></div>
+        <div class="c-names"><h3>${esc(it.name)}</h3><span class="ur" lang="ur" dir="rtl">${esc(it.urdu)}</span></div>
         <p class="c-meta">Keeps ${it.shelf} months · packed to order</p>
         <p class="c-kg"><b>${money(it.price)}</b> / ${MM ? "pack" : "kg"}</p>
         <div class="weights">${M.weights.map(g => `<button class="w${g === DEFAULT_G ? " on" : ""}" data-g="${g}">${gLabel(g)}</button>`).join("")}</div>
@@ -257,15 +259,15 @@
     ul.innerHTML = S.cart.map(l => {
       if (l.type === "gift") {
         const names = l.picks.map(id => short(byId[id]));
-        return `<li data-key="${l.key}"><div class="l-art gift-art">${art(byId[l.picks[0]])}<span>${M.giftSize}</span></div>
-          <div class="l-info"><b>Gift box n° ${l.no}</b><small>${M.giftSize} × 250 g · ${names.join(", ")}</small>
-          <div class="qty sm"><button data-d="-1">−</button><span>${l.qty}</span><button data-d="1">+</button></div></div>
+        return `<li data-key="${esc(l.key)}"><div class="l-art gift-art">${art(byId[l.picks[0]])}<span>${M.giftSize}</span></div>
+          <div class="l-info"><b>Gift box n° ${esc(l.no)}</b><small>${M.giftSize} × 250 g · ${esc(names.join(", "))}</small>
+          <div class="qty sm"><button data-d="-1">−</button><span>${esc(l.qty)}</span><button data-d="1">+</button></div></div>
           <div class="l-end"><b>${money(lineTotal(l))}</b><button class="rm" data-rm>Remove</button></div></li>`;
       }
       const it = byId[l.id];
-      return `<li data-key="${l.key}"><div class="l-art">${art(it)}</div>
-        <div class="l-info"><b>${it.name}</b><small>${gLabel(l.g)} · ${money(priceFor(it, l.g))} each</small>
-        <div class="qty sm"><button data-d="-1">−</button><span>${l.qty}</span><button data-d="1">+</button></div></div>
+      return `<li data-key="${esc(l.key)}"><div class="l-art">${art(it)}</div>
+        <div class="l-info"><b>${esc(it.name)}</b><small>${esc(gLabel(l.g))} · ${money(priceFor(it, l.g))} each</small>
+        <div class="qty sm"><button data-d="-1">−</button><span>${esc(l.qty)}</span><button data-d="1">+</button></div></div>
         <div class="l-end"><b>${money(lineTotal(l))}</b><button class="rm" data-rm>Remove</button></div></li>`;
     }).join("");
     const t = totals(), count = S.cart.reduce((s, l) => s + l.qty, 0);
@@ -301,7 +303,7 @@
   //  CHECKOUT
   // =====================================================================
   const co = $("#checkout"), citySel = $("#citySel"), daysEl = $("#days");
-  citySel.innerHTML = M.cities.map(c => `<option>${c.name}</option>`).join("");
+  citySel.innerHTML = M.cities.map(c => `<option>${esc(c.name)}</option>`).join("");
   let chosenDay = null;
   function renderDays() {
     const city = M.cities.find(c => c.name === citySel.value) || M.cities[0];
@@ -347,13 +349,13 @@
       row("Order", order.no) +
       row("Ordered", `${fmtDay(now)}, ${now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`) +
       row("Packed on", fmtDay(pack)) +
-      row("Delivery", `${fmtDay(chosenDay)} · ${order.city}`) +
+      row("Delivery", `${fmtDay(chosenDay)} · ${esc(order.city)}`) +
       row("Best before", fmtLong(new Date(order.bestBefore))) +
-      row("Payment", order.pay) +
+      row("Payment", esc(order.pay)) +
       row("Total", `<b>${money(order.total)}</b>`);
     $("#slipItems").innerHTML = order.lines.map(l => l.type === "gift"
-      ? `<li><span>${l.qty} × Gift box n° ${l.no}</span><b>${money(lineTotal(l))}</b></li>`
-      : `<li><span>${l.qty} × ${gLabel(l.g)} ${byId[l.id].name}</span><b>${money(lineTotal(l))}</b></li>`).join("") +
+      ? `<li><span>${esc(l.qty)} × Gift box n° ${esc(l.no)}</span><b>${money(lineTotal(l))}</b></li>`
+      : `<li><span>${esc(l.qty)} × ${esc(gLabel(l.g))} ${esc(byId[l.id].name)}</span><b>${money(lineTotal(l))}</b></li>`).join("") +
       (order.del ? `<li><span>Delivery</span><b>${money(order.del)}</b></li>` : "");
     $("#done").showModal();
     S.cart = []; save(); renderCart();
@@ -366,7 +368,7 @@
   // =====================================================================
   const calItems = M.items.filter(i => i.season || i.newCrop);
   $("#calendar").innerHTML = `<div class="cal-row cal-head"><span></span>${MONTHS.map((m, i) => `<i class="${i === month() ? "now" : ""}">${m[0]}</i>`).join("")}</div>` +
-    calItems.map(it => `<div class="cal-row"><span>${it.name}<small>${it.season ? "in stock" : "new crop"}</small></span>${MONTHS.map((m, i) =>
+    calItems.map(it => `<div class="cal-row"><span>${esc(it.name)}<small>${it.season ? "in stock" : "new crop"}</small></span>${MONTHS.map((m, i) =>
       `<i class="${(it.season || it.newCrop).includes(i) ? (it.season ? "in" : "crop") : ""}${i === month() ? " now" : ""}" title="${m}"></i>`).join("")}</div>`).join("");
 
   // ---------- go ----------

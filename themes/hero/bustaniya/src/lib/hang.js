@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { img, money } from '../data.js';
+import { esc, img, money } from '../data.js';
 
 // A garment / bag hanging from a hook. Has side / front / back photos and
 // fakes a 3D "turn" by squashing on X while cross-fading views.
@@ -17,7 +17,7 @@ export class Hang {
     this.el.setAttribute('aria-label', item.name);
     this.el.innerHTML = `
       <div class="hang__garment">
-        ${['side', 'front', 'back'].map((f) => `<div class="hang__view" data-face="${f}" style="opacity:${f === 'side' ? 1 : 0}"><img alt="${item.name} – ${f}" draggable="false" ${f === 'side' ? '' : 'loading="lazy"'} src="${img(item[f], res)}"></div>`).join('')}
+        ${['side', 'front', 'back'].map((f) => `<div class="hang__view" data-face="${f}" style="opacity:${f === 'side' ? 1 : 0}"><img alt="${esc(item.name)} – ${f}" draggable="false" ${f === 'side' ? '' : 'loading="lazy"'} src="${esc(img(item[f], res))}"></div>`).join('')}
       </div>
       ${tag ? `<div class="hang__tag"><span>${money(item.price)}</span></div>` : ''}`;
     this.garment = this.el.querySelector('.hang__garment');

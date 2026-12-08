@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { NAV, INSTAGRAM, img, LOGO } from './data.js';
+import { NAV, INSTAGRAM, esc, img, LOGO } from './data.js';
 import { initShop, setLenis } from './lib/shop.js';
 import { initSceneRail } from './sections/sceneRail.js';
 import { initRacks } from './sections/rack.js';
@@ -25,12 +25,12 @@ if (window.MM) {
   document.title = name;
   document.querySelectorAll('.header__logo img, .quote__mark').forEach((el) => {
     if (window.MM.store.logoUrl) el.src = LOGO;
-    else if (el.closest('.header__logo')) el.outerHTML = `<span class="mm-wordmark">${name}</span>`;
+    else if (el.closest('.header__logo')) el.outerHTML = `<span class="mm-wordmark">${esc(name)}</span>`;
     else el.remove();
   });
   document.querySelectorAll('.qv__vendor, .footer__big').forEach((el) => { el.textContent = name; });
   const row = document.querySelector('.footer__row');
-  if (row) row.innerHTML = `<span>© ${new Date().getFullYear()} ${name}</span><span></span>`;
+  if (row) row.innerHTML = `<span>© ${new Date().getFullYear()} ${esc(name)}</span><span></span>`;
   if (row) row.lastElementChild.textContent = window.MM.text('footerLine') || 'Crafted for every beautiful moment.';
   const done = document.querySelector('.newsletter__done');
   if (done) done.textContent = `Thank you — welcome to ${name}.`;
@@ -88,13 +88,13 @@ NAV.forEach((n, i) => {
 
 // ---------- Instagram ----------
 document.getElementById('instaTrack').innerHTML = INSTAGRAM.map((p) =>
-  `<a class="insta__item"${window.MM ? '' : ' href="https://www.instagram.com/bustaniya_/" target="_blank" rel="noopener"'}><img src="${img(p.img)}" alt="" loading="lazy"><p>${p.text}</p></a>`).join('');
+  `<a class="insta__item"${window.MM ? '' : ' href="https://www.instagram.com/bustaniya_/" target="_blank" rel="noopener"'}><img src="${esc(img(p.img))}" alt="" loading="lazy"><p>${esc(p.text)}</p></a>`).join('');
 gsap.from('.insta__item', { y: 90, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.insta', start: 'top 75%' } });
 
 // ---------- Text reveals ----------
 function splitChars(el) {
   el.innerHTML = [...el.childNodes].map((node) => {
-    const wrap = (txt) => txt.split(' ').map((w) => (w ? `<span class="word">${[...w].map((c) => `<span class="mask"><span class="char">${c}</span></span>`).join('')}</span>` : '')).join(' ');
+    const wrap = (txt) => txt.split(' ').map((w) => (w ? `<span class="word">${[...w].map((c) => `<span class="mask"><span class="char">${esc(c)}</span></span>`).join('')}</span>` : '')).join(' ');
     return node.nodeType === 3 ? wrap(node.textContent) : `<${node.tagName.toLowerCase()}>${wrap(node.textContent)}</${node.tagName.toLowerCase()}>`;
   }).join('');
   return el.querySelectorAll('.char');

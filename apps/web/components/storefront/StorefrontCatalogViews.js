@@ -136,7 +136,7 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
             {shown.length ? (
               <div className="sfGrid" data-cols={page.columns} data-mm-field="columns">
                 {shown.slice(0, limit).map((p) => (
-                  <ProductCard key={p.id} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape={page.imageShape} showStock={page.showStock} />
+                  <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape={page.imageShape} showStock={page.showStock} />
                 ))}
               </div>
             ) : (
@@ -358,7 +358,7 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
             <h2 data-mm-field="relatedHeading">{page.relatedHeading}</h2>
             <div className="sfGrid" data-cols="4">
               {related.map((p) => (
-                <ProductCard key={p.id} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape="portrait" showStock={false} />
+                <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape="portrait" showStock={false} />
               ))}
             </div>
           </section>

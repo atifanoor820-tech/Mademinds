@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { InertiaPlugin } from 'gsap/InertiaPlugin';
-import { LOOKS, img, money, VENDOR } from '../data.js';
+import { LOOKS, esc, img, money, VENDOR } from '../data.js';
 import { addToCart, openCart, quickView } from '../lib/shop.js';
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -18,8 +18,8 @@ export function initRunway() {
   const models = LOOKS.map((look, i) => {
     const m = document.createElement('div');
     m.className = 'model';
-    m.innerHTML = `<img src="${img(look.model, 900)}" alt="Look ${i + 1}: ${look.name}" draggable="false">` +
-      look.pieces.map((p, j) => `<button class="model__pin" style="left:${p.pin[0]}%;top:${p.pin[1]}%" data-piece="${j}" aria-label="${p.name}">${j + 1}</button>`).join('');
+    m.innerHTML = `<img src="${esc(img(look.model, 900))}" alt="Look ${i + 1}: ${esc(look.name)}" draggable="false">` +
+      look.pieces.map((p, j) => `<button class="model__pin" style="left:${p.pin[0]}%;top:${p.pin[1]}%" data-piece="${j}" aria-label="${esc(p.name)}">${j + 1}</button>`).join('');
     m.addEventListener('click', (e) => {
       const pin = e.target.closest('.model__pin');
       if (pin && i === active) quickView(look.pieces[+pin.dataset.piece]);
@@ -33,7 +33,7 @@ export function initRunway() {
     return m;
   });
 
-  dots.innerHTML = LOOKS.map((l, i) => `<button>${String(i + 1).padStart(2, '0')}<em>${l.name}</em></button>`).join('');
+  dots.innerHTML = LOOKS.map((l, i) => `<button>${String(i + 1).padStart(2, '0')}<em>${esc(l.name)}</em></button>`).join('');
   [...dots.children].forEach((d, i) => d.addEventListener('click', () => goTo(i)));
 
   // x position that centres model i in the viewport
@@ -71,9 +71,9 @@ export function initRunway() {
     document.getElementById('addLook').textContent = `Add full look — ${money(full)}`;
     cards.innerHTML = look.pieces.map((p, j) => `
       <div class="card" data-j="${j}">
-        <div class="card__thumb"><img src="${img(p.thumb, 300)}" alt=""><b>${j + 1}</b></div>
-        <div class="card__info"><small>${VENDOR}</small><p>${p.name}</p><span>${money(p.price)}</span></div>
-        <button class="card__add" aria-label="Add ${p.name}">+</button>
+        <div class="card__thumb"><img src="${esc(img(p.thumb, 300))}" alt=""><b>${j + 1}</b></div>
+        <div class="card__info"><small>${esc(VENDOR)}</small><p>${esc(p.name)}</p><span>${money(p.price)}</span></div>
+        <button class="card__add" aria-label="Add ${esc(p.name)}">+</button>
       </div>`).join('');
     [...cards.children].forEach((c, j) => {
       const p = look.pieces[j];

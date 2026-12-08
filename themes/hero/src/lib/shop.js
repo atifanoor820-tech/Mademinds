@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { img, money } from '../data.js';
+import { esc, img, money } from '../data.js';
 
 // ---------- Cart ----------
 const cart = [];
@@ -10,7 +10,7 @@ export const setLenis = (l) => { lenisRef = l; };
 function renderCart() {
   const list = $('cartItems');
   list.innerHTML = cart.length
-    ? cart.map((l, i) => `<div class="cart__line"><img src="${img(l.thumb, 200)}" alt=""><div>${l.name}<small>${l.size} · Qty ${l.qty}</small></div><div style="text-align:right">${money(l.price * l.qty)}<br><button data-rm="${i}">Remove</button></div></div>`).join('')
+    ? cart.map((l, i) => `<div class="cart__line"><img src="${esc(img(l.thumb, 200))}" alt=""><div>${esc(l.name)}<small>${esc(l.size)} · Qty ${l.qty}</small></div><div style="text-align:right">${money(l.price * l.qty)}<br><button data-rm="${i}">Remove</button></div></div>`).join('')
     : '<p class="cart__empty">Your bag is empty.</p>';
   const count = cart.reduce((a, l) => a + l.qty, 0);
   const total = cart.reduce((a, l) => a + l.price * l.qty, 0);
@@ -43,8 +43,8 @@ export function quickView(item) {
   $('qvImg').src = img(faces[0], 1200);
   $('qvName').textContent = item.name;
   $('qvPrice').textContent = money(item.price);
-  $('qvThumbs').innerHTML = faces.length > 1 ? faces.map((f, i) => `<button class="${i ? '' : 'is-active'}" data-src="${f}"><img src="${img(f, 200)}" alt=""></button>`).join('') : '';
-  $('qvSizes').innerHTML = (item.sizes || []).map((s, i) => `<button class="${i ? '' : 'is-active'}">${s}</button>`).join('');
+  $('qvThumbs').innerHTML = faces.length > 1 ? faces.map((f, i) => `<button class="${i ? '' : 'is-active'}" data-src="${esc(f)}"><img src="${esc(img(f, 200))}" alt=""></button>`).join('') : '';
+  $('qvSizes').innerHTML = (item.sizes || []).map((s, i) => `<button class="${i ? '' : 'is-active'}">${esc(s)}</button>`).join('');
   $('qv').classList.add('is-open');
   $('qv').setAttribute('aria-hidden', 'false');
   lenisRef?.stop();
