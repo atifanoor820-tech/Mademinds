@@ -1,0 +1,493 @@
+/*
+ * MadeMinds components — the sections a merchant can add to any store (Online store → Customise).
+ * One plain-DOM implementation for every theme and for the default design; no framework, no theme code.
+ *
+ *   MMComponents.mount(host, sections, ctx)   renders the sections into host; unchanged ones keep their node
+ *   MMComponents.types                        names of all components
+ *
+ *   ctx.products   [{ id, name, price, compare, images[], url, raw }]
+ *   ctx.money(n)   formats a price        ctx.link(a, href)   points a link at what the merchant typed
+ *   ctx.slug       store key for API calls ctx.countryCode     ctx.preview   inside the store editor
+ *
+ * Merchant text is only ever written as text nodes. Styles: mm-sections.css (--mm-* variables).
+ * To add a component: RENDER entry here, styles in mm-sections.css, fields in
+ * apps/web/components/commerce/storeSections.js. See themes/README.md.
+ */
+(function () {
+  "use strict";
+  if (window.MMComponents) return;
+  var STILL = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------------------------------------------------------------- helpers
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function imageUrl(src) {
+    var url = String(src || "").trim();
+    return /^(https?:\/\/|\/|data:image\/)/i.test(url) && url !== "/brand-mark.svg" ? url : "";
+  }
+  function picture(src, alt) {
+    var img = el("img");
+    img.alt = alt || "";
+    img.loading = "lazy";
+    img.src = src;
+    return img;
+  }
+  function items(sec, keep) {
+    return (Array.isArray(sec.items) ? sec.items : []).filter(function (it) { return it && keep(it); });
+  }
+  function lines(text) {
+    return String(text || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function button(ctx, label, href) {
+    return ctx.link(el("a", "mm-btn", label), href);
+  }
+  function copy(sec, ctx, textKey) {
+    var text = sec[textKey || "body"];
+    if (!sec.eyebrow && !sec.heading && !text && !sec.ctaLabel) return null;
+    return add(
+      el("div", "mm-copy"),
+      sec.eyebrow && el("span", "mm-eyebrow", sec.eyebrow),
+      sec.heading && el("h2", "", sec.heading),
+      text && el("p", "", text),
+      sec.ctaLabel && button(ctx, sec.ctaLabel, sec.ctaHref),
+    );
+  }
+  /** Nothing to show yet: shoppers see no section, the merchant sees what to add. */
+  function empty(box, ctx, hint) {
+    if (!ctx.preview) return false;
+    box.appendChild(el("div", "mm-empty", hint));
+    return true;
+  }
+  function icon(path) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", path);
+    svg.appendChild(p);
+    return svg;
+  }
+  function iconButton(label, path, onClick) {
+    var b = el("button", "mm-arrow");
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.appendChild(icon(path));
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  /** Previous / next buttons for a horizontally scrolling track. */
+  function arrows(track) {
+    var step = function (dir) {
+      return function () {
+        var rtl = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        track.scrollBy({ left: dir * rtl * track.clientWidth * 0.9, behavior: STILL ? "auto" : "smooth" });
+      };
+    };
+    return add(el("div", "mm-arrows"), iconButton("Previous", "M15 5l-7 7 7 7", step(-1)), iconButton("Next", "M9 5l7 7-7 7", step(1)));
+  }
+  function stars(n) {
+    var count = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    if (!count) return null;
+    var s = el("span", "mm-stars", "★★★★★".slice(0, count) + "☆☆☆☆☆".slice(count));
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", count + " out of 5");
+    return s;
+  }
+  function productCard(p, ctx) {
+    var card = el("a", "mm-card");
+    card.href = p.url;
+    card.target = "_top";
+    var price = el("span", "", ctx.money(p.price));
+    if (p.compare) price.appendChild(el("s", "", ctx.money(p.compare)));
+    return add(card, p.images[0] ? picture(p.images[0], p.name) : el("div", "mm-card__none"), el("b", "", p.name), price);
+  }
+  /** YouTube, Vimeo or a video file. Anything else is not embedded. */
+  function videoSource(raw) {
+    var url;
+    try {
+      url = new URL(String(raw || "").trim(), location.origin);
+    } catch (e) {
+      return null;
+    }
+    if (!/^https?:$/.test(url.protocol) || !String(raw || "").trim()) return null;
+    var host = url.hostname.replace(/^(www|m)\./, "");
+    var id = "";
+    if (host === "youtu.be") id = url.pathname.slice(1);
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") id = url.searchParams.get("v") || (url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/) || [])[1] || "";
+    if (/^[\w-]{6,20}$/.test(id)) return { frame: "https://www.youtube-nocookie.com/embed/" + id, tall: /^\/shorts\//.test(url.pathname) };
+    var vimeo = /(^|\.)vimeo\.com$/.test(host) && url.pathname.match(/\/(\d{5,})/);
+    if (vimeo) return { frame: "https://player.vimeo.com/video/" + vimeo[1] };
+    return /\.(mp4|webm|mov|m4v)$/i.test(url.pathname) ? { file: url.href } : null;
+  }
+  function whatsappNumber(raw, countryCode) {
+    var d = String(raw || "").replace(/\D/g, "").replace(/^00/, "");
+    if (d.charAt(0) === "0" && countryCode === "PK") d = "92" + d.slice(1);
+    return d.length >= 8 ? d : "";
+  }
+
+  // ---------------------------------------------------------------- components
+  // (sec, box, ctx): fill box; return false to leave the section out.
+  var RENDER = {
+    split_feature: function (sec, box, ctx) {
+      var src = imageUrl(sec.imageUrl);
+      box.classList.toggle("mm-right", sec.imagePosition === "right");
+      add(box, src && picture(src, sec.heading), copy(sec, ctx));
+    },
+    rich_text: function (sec, box, ctx) {
+      add(box, copy(sec, ctx));
+    },
+    promo_banner: function (sec, box, ctx) {
+      var src = imageUrl(sec.imageUrl);
+      add(box, src && picture(src, ""), copy(sec, ctx));
+    },
+    featured_products: function (sec, box, ctx) {
+      if (!ctx.products.length) return empty(box, ctx, "Your products will show here.");
+      var grid = el("div", "mm-grid");
+      ctx.products.slice(0, Math.max(1, Number(sec.limit) || 6)).forEach(function (p) { grid.appendChild(productCard(p, ctx)); });
+      add(box, copy(sec, ctx, "subtitle"), grid);
+    },
+    pillars: function (sec, box, ctx) {
+      var grid = el("div", "mm-grid");
+      items(sec, function (it) { return it.title || it.text; }).forEach(function (it) {
+        grid.appendChild(add(el("div", "mm-pillar"), el("b", "", it.title), el("p", "", it.text)));
+      });
+      add(box, copy(sec, ctx, "subtitle"), grid);
+    },
+    faq_preview: function (sec, box, ctx) {
+      add(box, copy(sec, ctx, "subtitle"));
+      items(sec, function (it) { return it.q; }).forEach(function (it) {
+        box.appendChild(add(el("details"), el("summary", "", it.q), el("p", "", it.a)));
+      });
+    },
+
+    slideshow: function (sec, box, ctx) {
+      var slides = items(sec, function (it) { return imageUrl(it.image); });
+      if (!slides.length) return empty(box, ctx, "Add a photo to your first slide.");
+      var track = el("div", "mm-slides");
+      track.tabIndex = 0;
+      track.setAttribute("role", "group");
+      track.setAttribute("aria-label", sec.heading || "Slideshow");
+      slides.forEach(function (it, i) {
+        var img = picture(imageUrl(it.image), it.heading || "");
+        if (!i) img.loading = "eager";
+        track.appendChild(add(el("div", "mm-slide"), img, copy({ heading: it.heading, body: it.text, ctaLabel: it.ctaLabel, ctaHref: it.ctaHref }, ctx)));
+      });
+      box.appendChild(track);
+      if (slides.length < 2) return;
+      box.appendChild(arrows(track));
+      if (!sec.autoplay || STILL) return;
+      var held = false;
+      box.addEventListener("pointerenter", function () { held = true; });
+      box.addEventListener("pointerleave", function () { held = false; });
+      box.addEventListener("focusin", function () { held = true; });
+      box.addEventListener("focusout", function () { held = false; });
+      every(box, 5000, function () {
+        if (held || document.hidden) return;
+        var rtl = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        var next = (Math.round(Math.abs(track.scrollLeft) / track.clientWidth) + 1) % slides.length;
+        track.scrollTo({ left: rtl * next * track.clientWidth, behavior: "smooth" });
+      });
+    },
+    image_cards: function (sec, box, ctx) {
+      var cards = items(sec, function (it) { return it.title || imageUrl(it.image); });
+      if (!cards.length) return empty(box, ctx, "Add a card with a photo, a name and a link.");
+      var grid = el("div", "mm-grid mm-tiles");
+      cards.forEach(function (it) {
+        var src = imageUrl(it.image);
+        var card = it.href ? ctx.link(el("a", "mm-tile"), it.href) : el("div", "mm-tile");
+        grid.appendChild(add(card, src ? picture(src, "") : null, add(el("span"), el("b", "", it.title), it.text && el("small", "", it.text))));
+      });
+      add(box, copy(sec, ctx), grid);
+    },
+    product_row: function (sec, box, ctx) {
+      var from = String(sec.source || "newest");
+      var list = ctx.products.slice();
+      if (from === "sale") list = list.filter(function (p) { return p.compare; });
+      else if (from.indexOf("collection:") === 0) list = list.filter(function (p) { return (p.raw.collectionHandles || []).indexOf(from.slice(11)) !== -1; });
+      else list.sort(function (a, b) { return new Date(b.raw.createdAt || 0) - new Date(a.raw.createdAt || 0); });
+      if (!list.length) return empty(box, ctx, from === "sale" ? "No product has a sale price yet." : "No products here yet.");
+      var row = el("div", "mm-row");
+      list.slice(0, Number(sec.limit) || 8).forEach(function (p) { row.appendChild(productCard(p, ctx)); });
+      add(box, add(el("div", "mm-head"), copy(sec, ctx) || el("div"), list.length > 2 && arrows(row)), row);
+    },
+    gallery: function (sec, box, ctx) {
+      var photos = items(sec, function (it) { return imageUrl(it.image); });
+      if (!photos.length) return empty(box, ctx, "Add photos to your gallery.");
+      var grid = el("div", "mm-gallery");
+      photos.forEach(function (it) {
+        var img = picture(imageUrl(it.image), it.text || "");
+        grid.appendChild(it.href ? add(ctx.link(el("a"), it.href), img) : img);
+      });
+      add(box, copy(sec, ctx), grid);
+    },
+    video: function (sec, box, ctx) {
+      var src = videoSource(sec.videoUrl);
+      if (!src) return empty(box, ctx, "Paste a YouTube, Vimeo or .mp4 link.");
+      var frame = el("div", src.tall ? "mm-video mm-video--tall" : "mm-video");
+      var v;
+      if (src.frame) {
+        v = el("iframe");
+        v.title = sec.heading || "Video";
+        v.loading = "lazy";
+        v.allow = "fullscreen; picture-in-picture; encrypted-media";
+        v.allowFullscreen = true;
+        v.referrerPolicy = "strict-origin-when-cross-origin";
+        v.src = src.frame;
+      } else {
+        v = el("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        if (imageUrl(sec.imageUrl)) v.poster = imageUrl(sec.imageUrl);
+        v.src = src.file;
+      }
+      add(box, copy(sec, ctx), add(frame, v));
+    },
+    before_after: function (sec, box, ctx) {
+      var a = imageUrl(sec.beforeImage), b = imageUrl(sec.afterImage);
+      if (!a || !b) return empty(box, ctx, "Add a “before” and an “after” photo.");
+      var wrap = el("div", "mm-compare");
+      var range = el("input");
+      range.type = "range";
+      range.min = 0;
+      range.max = 100;
+      range.value = 50;
+      range.setAttribute("aria-label", "Compare before and after");
+      range.addEventListener("input", function () { wrap.style.setProperty("--mm-cut", range.value + "%"); });
+      add(wrap, picture(b, sec.afterLabel || "After"), picture(a, sec.beforeLabel || "Before"), el("span", "", sec.beforeLabel || "Before"), el("span", "", sec.afterLabel || "After"), el("i"), range);
+      add(box, copy(sec, ctx), wrap);
+    },
+    testimonials: function (sec, box, ctx) {
+      var grid = el("div", "mm-grid");
+      function quote(it) {
+        grid.appendChild(add(el("figure", "mm-quote"), stars(it.stars), el("blockquote", "", it.text), add(el("figcaption"), el("b", "", it.name), it.note && el("small", "", it.note))));
+      }
+      add(box, copy(sec, ctx), grid);
+      if (sec.source === "own") {
+        var own = items(sec, function (it) { return it.text; });
+        own.forEach(quote);
+        return own.length ? undefined : empty(box, ctx, "Add what your customers told you.");
+      }
+      // Approved reviews of the store's reviewed products.
+      var rated = ctx.products.filter(function (p) { return p.raw.rating && p.raw.rating.count > 0; }).slice(0, 4);
+      if (!rated.length) return empty(box, ctx, "Approved product reviews will show here. You have none yet.");
+      box.hidden = true;
+      Promise.all(
+        rated.map(function (p) {
+          return fetch("/api/v1/public/store/" + encodeURIComponent(ctx.slug) + "/products/" + encodeURIComponent(p.id) + "/reviews")
+            .then(function (r) { return r.ok ? r.json() : {}; })
+            .then(function (d) {
+              return (d.reviews || []).filter(function (r) { return r.body; }).map(function (r) { return { stars: r.rating, text: r.body, name: r.authorName, note: p.name }; });
+            })
+            .catch(function () { return []; });
+        }),
+      ).then(function (lists) {
+        var found = [].concat.apply([], lists).slice(0, 6);
+        found.forEach(quote);
+        box.hidden = !found.length;
+      });
+    },
+    logos: function (sec, box, ctx) {
+      var logos = items(sec, function (it) { return imageUrl(it.image); });
+      if (!logos.length) return empty(box, ctx, "Add logos: brands you sell, payment or delivery partners.");
+      var row = el("div", "mm-logos");
+      logos.forEach(function (it) {
+        var img = picture(imageUrl(it.image), it.text || "");
+        row.appendChild(it.href ? add(ctx.link(el("a"), it.href), img) : img);
+      });
+      add(box, sec.heading && el("p", "mm-logos__title", sec.heading), row);
+    },
+    stats: function (sec, box, ctx) {
+      var list = items(sec, function (it) { return it.title; });
+      if (!list.length) return empty(box, ctx, "Add a number and what it stands for.");
+      var grid = el("div", "mm-grid mm-stats");
+      list.forEach(function (it) { grid.appendChild(add(el("div"), el("b", "", it.title), el("span", "", it.text))); });
+      add(box, copy(sec, ctx), grid);
+    },
+    steps: function (sec, box, ctx) {
+      var list = items(sec, function (it) { return it.title || it.text; });
+      if (!list.length) return empty(box, ctx, "Add the first step.");
+      var ol = el("ol", "mm-grid mm-steps");
+      list.forEach(function (it) { ol.appendChild(add(el("li"), el("b", "", it.title), it.text && el("p", "", it.text))); });
+      add(box, copy(sec, ctx), ol);
+    },
+    size_table: function (sec, box, ctx) {
+      var rows = lines(sec.rows).map(function (l) { return l.split(/\s*[|,\t]\s*/); });
+      if (rows.length < 2) return empty(box, ctx, "Write one row per line, with | between the columns.");
+      var width = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+      var table = el("table");
+      rows.forEach(function (r, i) {
+        var tr = el("tr");
+        for (var c = 0; c < width; c++) {
+          var cell = el(!i || !c ? "th" : "td", "", r[c] || "");
+          if (!i) cell.scope = "col";
+          else if (!c) cell.scope = "row";
+          tr.appendChild(cell);
+        }
+        table.appendChild(tr);
+      });
+      var scroller = add(el("div", "mm-table"), table);
+      scroller.tabIndex = 0;
+      scroller.setAttribute("role", "region");
+      scroller.setAttribute("aria-label", sec.heading || "Table");
+      add(box, copy(sec, ctx), scroller);
+    },
+    marquee: function (sec, box, ctx) {
+      var texts = lines(sec.text);
+      if (!texts.length) return empty(box, ctx, "Write the words that should run across the page.");
+      var once = [];
+      while (once.length < 8) once = once.concat(texts);
+      var track = el("div", "mm-marquee");
+      track.style.setProperty("--mm-time", once.join("").length * 0.22 + 10 + "s");
+      [0, 1].forEach(function (copyNo) {
+        var group = el("div");
+        once.forEach(function (t, i) {
+          var s = el("span", "", t);
+          if (copyNo || i >= texts.length) s.setAttribute("aria-hidden", "true");
+          group.appendChild(s);
+        });
+        track.appendChild(group);
+      });
+      box.appendChild(track);
+    },
+    countdown: function (sec, box, ctx) {
+      var end = Date.parse(sec.endsAt || "");
+      if (!end) return empty(box, ctx, "Choose when the offer ends.");
+      if (end <= Date.now()) return ended();
+      var clock = el("div", "mm-clock");
+      clock.setAttribute("role", "timer");
+      var cells = ["Days", "Hours", "Minutes", "Seconds"].map(function (name) {
+        var n = el("b");
+        clock.appendChild(add(el("div"), n, el("small", "", name)));
+        return n;
+      });
+      function tick() {
+        var s = Math.floor((end - Date.now()) / 1000);
+        if (s < 0) {
+          box.textContent = "";
+          if (ended() === false) box.hidden = true;
+          return false;
+        }
+        [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach(function (v, i) {
+          var t = (v < 10 ? "0" : "") + v;
+          if (cells[i].textContent !== t) cells[i].textContent = t;
+        });
+      }
+      add(box, copy({ eyebrow: sec.eyebrow, heading: sec.heading, body: sec.body }, ctx), clock, sec.ctaLabel && button(ctx, sec.ctaLabel, sec.ctaHref));
+      tick();
+      every(box, 1000, tick);
+      function ended() {
+        if (sec.endedText) return void box.appendChild(add(el("div", "mm-copy"), el("h2", "", sec.endedText)));
+        return empty(box, ctx, "This countdown has ended, so shoppers no longer see it.");
+      }
+    },
+    newsletter: function (sec, box, ctx) {
+      var form = el("form", "mm-form");
+      var input = el("input");
+      input.type = "email";
+      input.required = true;
+      input.maxLength = 160;
+      input.autocomplete = "email";
+      input.placeholder = sec.placeholder || "Your email";
+      input.setAttribute("aria-label", sec.placeholder || "Your email");
+      var send = el("button", "mm-btn", sec.buttonText || "Subscribe");
+      send.type = "submit";
+      var note = el("p", "mm-form__note");
+      note.setAttribute("role", "status");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (ctx.preview || send.disabled) return;
+        send.disabled = true;
+        note.textContent = "";
+        fetch("/api/v1/public/store/" + encodeURIComponent(ctx.slug) + "/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: input.value.trim() }),
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status === 429 ? "Too many tries. Please try again later." : "That did not work. Please check your email address.");
+            input.value = "";
+            note.textContent = sec.thanksText || "Thank you! You are on the list.";
+          })
+          .catch(function (err) { note.textContent = err instanceof TypeError ? "No connection. Please try again." : err.message; })
+          .then(function () { send.disabled = false; });
+      });
+      add(box, copy(sec, ctx), add(form, input, send), note);
+    },
+    contact: function (sec, box, ctx) {
+      var list = el("div", "mm-contact");
+      var wa = whatsappNumber(sec.whatsapp, ctx.countryCode);
+      var waHref = wa && "https://wa.me/" + wa + (sec.message ? "?text=" + encodeURIComponent(sec.message) : "");
+      function row(label, value, href) {
+        if (!value) return;
+        var v = el(href ? "a" : "span", "", value);
+        if (href) {
+          v.href = href;
+          v.target = /^https/.test(href) ? "_blank" : "_top";
+          v.rel = "noopener";
+        }
+        list.appendChild(add(el("div"), el("small", "", label), v));
+      }
+      row("WhatsApp", wa && sec.whatsapp, waHref);
+      row("Phone", sec.phone, "tel:" + String(sec.phone || "").replace(/[^\d+]/g, ""));
+      row("Email", sec.email, "mailto:" + String(sec.email || "").trim());
+      row("Address", sec.address, sec.address && "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(sec.address));
+      row("Open", sec.hours);
+      if (!list.childNodes.length) return empty(box, ctx, "Add your WhatsApp number, phone, email or address.");
+      add(box, copy(sec, ctx), list);
+      if (sec.floating && wa) {
+        var chat = el("a", "mm-wa");
+        chat.href = waHref;
+        chat.target = "_blank";
+        chat.rel = "noopener";
+        chat.setAttribute("aria-label", "Chat on WhatsApp");
+        chat.appendChild(icon("M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.950.77.79-2.880-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.120-1.460-.720-1.690-.8-.23-.080-.39-.120-.56.130-.160.240-.640.8-.780.960-.140.170-.290.190-.540.060a6.700 6.700 0 0 1-3.350-2.930c-.250-.430.250-.4.720-1.340.080-.170.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.2-.480-.410-.420-.560-.430h-.480c-.160 0-.430.060-.660.310-.220.250-.860.850-.860 2.070s.890 2.400 1.010 2.560c.120.170 1.750 2.670 4.230 3.740 1.570.680 2.190.740 2.970.620.480-.070 1.460-.6 1.670-1.170.2-.580.2-1.070.140-1.180-.060-.1-.220-.160-.470-.290Z"));
+        box.appendChild(chat);
+      }
+    },
+  };
+
+  /** Repeats while the section is on the page; fn returning false stops it. */
+  function every(box, ms, fn) {
+    var seen = false;
+    var t = setInterval(function () {
+      if (box.isConnected) seen = true;
+      else if (seen) return clearInterval(t);
+      else return;
+      if (fn() === false) clearInterval(t);
+    }, ms);
+  }
+
+  function mount(host, sections, ctx) {
+    var before = host.__mmNodes || {};
+    var now = {};
+    var order = [];
+    (Array.isArray(sections) ? sections : []).forEach(function (sec, i) {
+      if (!sec || sec.visible === false || !Object.prototype.hasOwnProperty.call(RENDER, sec.type)) return;
+      var id = String(sec.id || i);
+      var json = JSON.stringify(sec);
+      var old = before[id];
+      if (!old || old.json !== json) {
+        var box = el("section", "mm-sec mm-sec--" + sec.type);
+        if (/^(soft|accent|dark)$/.test(sec.tone || "")) box.classList.add("mm-tone", "mm-tone--" + sec.tone);
+        if (sec.id) box.setAttribute("data-mm-section", sec.id);
+        old = { json: json, node: RENDER[sec.type](sec, box, ctx) === false ? null : box };
+      }
+      now[id] = old;
+      if (old.node) order.push(old.node);
+    });
+    host.__mmNodes = now;
+    Array.prototype.slice.call(host.childNodes).forEach(function (n) { if (order.indexOf(n) === -1) n.remove(); });
+    order.forEach(function (n, i) { if (host.childNodes[i] !== n) host.insertBefore(n, host.childNodes[i] || null); });
+  }
+
+  window.MMComponents = { types: Object.keys(RENDER), mount: mount, videoSource: videoSource, whatsappNumber: whatsappNumber };
+})();

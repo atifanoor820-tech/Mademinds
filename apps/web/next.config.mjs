@@ -4,6 +4,8 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Crawlers and link previews get titles, descriptions and robots tags in the first HTML. Shoppers do not wait for them.
+  htmlLimitedBots: /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|facebookcatalog|meta-external|whatsapp|telegram|skype|pinterest|embedly|preview|lighthouse|sogou|yeti|tumblr|vkshare|ia_archiver/i,
   productionBrowserSourceMaps: false,
   httpAgentOptions: {
     keepAlive: false,
@@ -41,9 +43,14 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      // Store themes are embedded by the storefront home page (same origin only); a later match wins.
+      // Store themes and uploaded storefront code are embedded by the storefront home page (same origin only); a later match wins.
       {
-        source: "/theme-runtime/:path*",
+        source: "/:dir(theme-runtime|store-code)/:path*",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
+      // Live preview inside the store editor (Online store → Design).
+      {
+        source: "/store/:slug/preview",
         headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
       },
     ];

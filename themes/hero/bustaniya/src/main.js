@@ -30,7 +30,8 @@ if (window.MM) {
   });
   document.querySelectorAll('.qv__vendor, .footer__big').forEach((el) => { el.textContent = name; });
   const row = document.querySelector('.footer__row');
-  if (row) row.innerHTML = `<span>© ${new Date().getFullYear()} ${name}</span><span>Crafted for every beautiful moment.</span>`;
+  if (row) row.innerHTML = `<span>© ${new Date().getFullYear()} ${name}</span><span></span>`;
+  if (row) row.lastElementChild.textContent = window.MM.text('footerLine') || 'Crafted for every beautiful moment.';
   const done = document.querySelector('.newsletter__done');
   if (done) done.textContent = `Thank you — welcome to ${name}.`;
   const checkout = document.querySelector('.cart__foot a');
@@ -44,9 +45,9 @@ if (window.MM) {
   document.querySelectorAll('a[href*="bustaniya"], a[href*="instagram.com/bustaniya"]').forEach((a) => a.removeAttribute('href'));
 }
 
-// ---------- Announcement bar ----------
-const msgs = ['Free delivery across Pakistan on orders over Rs. 5,000', 'Aylin Kurti — now in eight colours', '10% off your first order', 'Pure Pakistani cotton'];
-document.getElementById('announce').innerHTML = [...msgs, ...msgs].map((m) => `<span>${m}</span>`).join('');
+// ---------- Announcement bar (a merchant's own messages are filled in by the bridge) ----------
+const msgs = window.MM ? [] : ['Free delivery across Pakistan on orders over Rs. 5,000', 'Aylin Kurti — now in eight colours', '10% off your first order', 'Pure Pakistani cotton'];
+if (msgs.length) document.getElementById('announce').innerHTML = [...msgs, ...msgs].map((m) => `<span>${m}</span>`).join('');
 
 // ---------- Header ----------
 const nav = document.getElementById('nav');
@@ -78,7 +79,7 @@ document.addEventListener('click', (e) => {
 });
 NAV.forEach((n, i) => {
   const el = n.href === '#top' ? null : document.querySelector(n.href);
-  if (!el) return;
+  if (!el || (window.MM && window.MM.hasMenu())) return; // a custom menu has its own links
   ScrollTrigger.create({
     trigger: el, start: 'top center', end: 'bottom center',
     onToggle: (s) => s.isActive && nav.querySelectorAll('a').forEach((a, k) => a.classList.toggle('is-active', k === i)),

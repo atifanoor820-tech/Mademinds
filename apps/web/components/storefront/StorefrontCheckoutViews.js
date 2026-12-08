@@ -4,21 +4,23 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, CreditCard, Landmark, Lock, Minus, Package, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { formatTenantMoney } from "../../lib/formatCurrency";
+import { isSampleProduct } from "../../lib/brandHelpers";
+import { pageSettings } from "../../lib/storePages";
 import StorefrontShell, { StorefrontSkeleton } from "./StorefrontShell";
 import { useStoreBase } from "./StoreBase";
-import { useStorefrontBootstrap } from "./StorefrontViews";
-import { useStoreCart } from "./storeCart";
+import { useStorefrontPage } from "./StorefrontViews";
+import { cartLine, useStoreCart } from "./storeCart";
 import { readCustomerToken } from "./StorefrontAccountView";
 
 /* Hosted storefront cart + checkout. All money is re-priced on the server; the browser only displays it. */
 
 const S = {
-  card: { background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: 16, padding: 22 },
-  label: { display: "grid", gap: 6, fontSize: 13, fontWeight: 600, color: "#2d3444" },
-  input: { height: 44, borderRadius: 10, border: "1px solid #d1d6e2", padding: "0 12px", fontSize: 16, color: "#11141c", background: "#fff", width: "100%", boxSizing: "border-box" },
+  card: { background: "var(--sf-card, #ffffff)", border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 16, padding: 22 },
+  label: { display: "grid", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--sf-ink-2, #2d3444)" },
+  input: { height: 44, borderRadius: 10, border: "1px solid var(--sf-line-strong, #d1d6e2)", padding: "0 12px", fontSize: 16, color: "var(--sf-ink, #11141c)", background: "var(--sf-card, #ffffff)", width: "100%", boxSizing: "border-box" },
   error: { padding: "10px 12px", borderRadius: 10, background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: 13 },
-  muted: { fontSize: 13, color: "#5a6376" },
-  h2: { margin: "0 0 14px", fontSize: 16, fontWeight: 800, color: "#11141c" },
+  muted: { fontSize: 13, color: "var(--sf-muted, #5a6376)" },
+  h2: { margin: "0 0 14px", fontSize: 16, fontWeight: 800, color: "var(--sf-ink, #11141c)" },
 };
 
 const checkoutStateKey = (slug) => `mm-checkout:${slug}`;
@@ -55,6 +57,28 @@ async function postJson(url, body, headers = {}) {
 }
 
 const accentOf = (store) => (/^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060");
+
+const nothing = () => {};
+/** The shopper's cart. In the store editor: two sample items, and the merchant's own cart is left alone. */
+function usePageCart(slug, preview, products) {
+  const cart = useStoreCart(slug);
+  const sample = useMemo(() => {
+    const real = preview ? (products || []).filter((p) => !isSampleProduct(p)) : [];
+    const picked = real.filter((p) => p.inStock).slice(0, 2);
+    return (picked.length ? picked : real.slice(0, 2)).map((p) => ({ ...cartLine(p, (p.variants || []).find((v) => v.inStock) || p.variants?.[0] || null), quantity: 1 }));
+  }, [preview, products]);
+  if (!preview) return cart;
+  return { lines: sample, ready: true, count: sample.length, subtotalMinor: sample.reduce((t, l) => t + l.priceMinor, 0), add: nothing, setQty: nothing, remove: nothing, clear: nothing };
+}
+
+/** Merchant's note on cart and checkout. */
+function PageNote({ text }) {
+  return text ? (
+    <p data-mm-field="note" style={{ margin: 0, padding: "12px 14px", borderRadius: 12, background: "var(--sf-soft, #fafbfd)", color: "var(--sf-ink-2, #2d3444)", fontSize: 13.5, lineHeight: 1.55, whiteSpace: "pre-line" }}>
+      {text}
+    </p>
+  ) : null;
+}
 
 /** Server-priced cart summary (automatic discounts, coupon, gift cards). */
 function useCartPreview(slug, lines, couponCode, giftCardCodes) {
@@ -96,8 +120,8 @@ function useCartPreview(slug, lines, couponCode, giftCardCodes) {
 
 function QtyControl({ value, max, onChange }) {
   return (
-    <div style={{ display: "inline-flex", alignItems: "center", border: "1px solid #d1d6e2", borderRadius: 9, overflow: "hidden", height: 34 }}>
-      <button type="button" aria-label="Decrease quantity" onClick={() => onChange(value - 1)} style={{ width: 32, height: "100%", border: 0, background: "#fafbfd", cursor: "pointer", display: "grid", placeItems: "center" }}>
+    <div style={{ display: "inline-flex", alignItems: "center", border: "1px solid var(--sf-line-strong, #d1d6e2)", borderRadius: 9, overflow: "hidden", height: 34 }}>
+      <button type="button" aria-label="Decrease quantity" onClick={() => onChange(value - 1)} style={{ width: 32, height: "100%", border: 0, background: "var(--sf-soft, #fafbfd)", cursor: "pointer", color: "inherit", display: "grid", placeItems: "center" }}>
         <Minus size={13} />
       </button>
       <span style={{ minWidth: 30, textAlign: "center", fontWeight: 700, fontSize: 13.5 }}>{value}</span>
@@ -106,7 +130,7 @@ function QtyControl({ value, max, onChange }) {
         aria-label="Increase quantity"
         disabled={max && value >= max}
         onClick={() => onChange(value + 1)}
-        style={{ width: 32, height: "100%", border: 0, background: "#fafbfd", cursor: "pointer", display: "grid", placeItems: "center", opacity: max && value >= max ? 0.4 : 1 }}
+        style={{ width: 32, height: "100%", border: 0, background: "var(--sf-soft, #fafbfd)", cursor: "pointer", color: "inherit", display: "grid", placeItems: "center", opacity: max && value >= max ? 0.4 : 1 }}
       >
         <Plus size={13} />
       </button>
@@ -116,9 +140,9 @@ function QtyControl({ value, max, onChange }) {
 
 function LineThumb({ src, alt }) {
   return src ? (
-    <img src={src} alt={alt} style={{ width: 64, height: 64, borderRadius: 10, objectFit: "cover", border: "1px solid #eef1f7", flexShrink: 0 }} />
+    <img src={src} alt={alt} style={{ width: 64, height: 64, borderRadius: 10, objectFit: "cover", border: "1px solid var(--sf-line, #eef1f7)", flexShrink: 0 }} />
   ) : (
-    <div style={{ width: 64, height: 64, borderRadius: 10, background: "#f4f6fb", display: "grid", placeItems: "center", color: "#8a93a6", flexShrink: 0 }}>
+    <div style={{ width: 64, height: 64, borderRadius: 10, background: "var(--sf-soft, #f4f6fb)", display: "grid", placeItems: "center", color: "var(--sf-muted, #8a93a6)", flexShrink: 0 }}>
       <Package size={20} />
     </div>
   );
@@ -132,7 +156,7 @@ function SummaryRows({ preview, currency, shippingMinor, shippingLabel }) {
   const total = Math.max(0, preview.subtotalMinor - preview.discountMinor + ship);
   const due = Math.max(0, total - Number(preview.giftCardAppliedMinor || 0));
   const row = (label, value, strong) => (
-    <div style={{ display: "flex", justifyContent: "space-between", fontSize: strong ? 16 : 14, fontWeight: strong ? 800 : 500, color: strong ? "#11141c" : "#2d3444" }}>
+    <div style={{ display: "flex", justifyContent: "space-between", fontSize: strong ? 16 : 14, fontWeight: strong ? 800 : 500, color: strong ? "var(--sf-ink, #11141c)" : "var(--sf-ink-2, #2d3444)" }}>
       <span>{label}</span>
       <span>{value}</span>
     </div>
@@ -144,7 +168,7 @@ function SummaryRows({ preview, currency, shippingMinor, shippingLabel }) {
       {preview.couponDiscountMinor > 0 && row(`Coupon ${preview.coupon?.code || ""}`, `− ${m(preview.couponDiscountMinor)}`)}
       {row(shippingLabel || "Shipping", ship === 0 ? "Free" : m(ship))}
       {preview.giftCardAppliedMinor > 0 && row("Gift card", `− ${m(preview.giftCardAppliedMinor)}`)}
-      <div style={{ borderTop: "1px solid #eef1f7", margin: "4px 0" }} />
+      <div style={{ borderTop: "1px solid var(--sf-line, #eef1f7)", margin: "4px 0" }} />
       {row(preview.giftCardAppliedMinor > 0 ? "To pay" : "Total", m(due), true)}
     </div>
   );
@@ -159,22 +183,22 @@ function StoreNotFound() {
 }
 
 // =========================================================================== cart
-export function StorefrontCartView({ slug }) {
+export function StorefrontCartView({ slug, preview = false }) {
   const base = useStoreBase(slug);
-  const { data, loading } = useStorefrontBootstrap(slug);
-  const cart = useStoreCart(slug);
+  const { data, loading } = useStorefrontPage(slug, preview);
+  const cart = usePageCart(slug, preview, data?.products);
   const [coupon, setCoupon] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState("");
 
   useEffect(() => {
-    const st = readCheckoutState(slug);
+    const st = preview ? {} : readCheckoutState(slug);
     if (st.couponCode) {
       setCoupon(st.couponCode);
       setAppliedCoupon(st.couponCode);
     }
-  }, [slug]);
+  }, [slug, preview]);
 
-  const { preview, error } = useCartPreview(slug, cart.lines, appliedCoupon, []);
+  const { preview: totals, error } = useCartPreview(slug, cart.lines, appliedCoupon, []);
 
   if (loading || !cart.ready) return <StorefrontSkeleton />;
   if (!data?.store) return <StoreNotFound />;
@@ -182,40 +206,41 @@ export function StorefrontCartView({ slug }) {
   const accent = accentOf(store);
   const currency = store.currencyCode;
   const m = (v) => formatTenantMoney(Number(v || 0) / 100, currency);
-  const catalogHref = base ? `${base}#catalog` : "/#catalog";
+  const catalogHref = `${base}/products`;
+  const page = pageSettings(store, "cart");
 
   function applyCoupon(e) {
     e.preventDefault();
     const code = coupon.trim().toUpperCase();
     setAppliedCoupon(code);
-    writeCheckoutState(slug, { couponCode: code });
+    if (!preview) writeCheckoutState(slug, { couponCode: code });
   }
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={page.heading}>
       <div style={{ maxWidth: 1080, margin: "0 auto", padding: "36px 24px 0", display: "grid", gap: 20 }}>
-        <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em" }}>Your cart</h1>
+        <h1 data-mm-field="heading" style={{ margin: 0, fontSize: 32, fontWeight: 800, letterSpacing: "-0.02em" }}>{page.heading}</h1>
 
         {cart.lines.length === 0 ? (
           <div style={{ ...S.card, textAlign: "center", padding: 48, display: "grid", gap: 12, justifyItems: "center" }}>
-            <ShoppingBag size={36} color="#8a93a6" />
-            <p style={{ margin: 0, fontSize: 15, color: "#2d3444" }}>Your cart is empty.</p>
-            <Link href={catalogHref} style={{ padding: "11px 20px", borderRadius: 10, background: accent, color: "#fff", fontWeight: 700, textDecoration: "none" }}>
-              Start shopping
+            <ShoppingBag size={36} color="var(--sf-muted, #8a93a6)" />
+            <p style={{ margin: 0, fontSize: 15, color: "var(--sf-ink-2, #2d3444)" }}>{page.emptyText}</p>
+            <Link href={catalogHref} style={{ padding: "11px 20px", borderRadius: "var(--sf-radius, 10px)", background: accent, color: "var(--sf-on-accent, #ffffff)", fontWeight: 700, textDecoration: "none" }}>
+              {page.emptyButton}
             </Link>
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20, alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20, alignItems: "start" }}>
             <div style={{ ...S.card, display: "grid", gap: 14, gridColumn: "span 1" }}>
               {cart.lines.map((l) => {
-                const server = preview?.lines?.find((p) => p.productId === l.productId && (p.variantId || null) === (l.variantId || null));
+                const server = totals?.lines?.find((p) => p.productId === l.productId && (p.variantId || null) === (l.variantId || null));
                 const unit = server ? server.unitPriceMinor : l.priceMinor;
                 return (
                   <div key={`${l.productId}:${l.variantId || ""}`} style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
                     <LineThumb src={l.image} alt={l.title} />
                     {/* Title takes the row; on narrow screens price + controls wrap underneath. */}
                     <div style={{ flex: "1 1 150px", minWidth: 0 }}>
-                      <Link href={`${base}/products/${encodeURIComponent(l.slug || "")}`} style={{ fontWeight: 700, color: "#11141c", textDecoration: "none", fontSize: 14.5 }}>
+                      <Link href={`${base}/products/${encodeURIComponent(l.slug || "")}`} style={{ fontWeight: 700, color: "var(--sf-ink, #11141c)", textDecoration: "none", fontSize: 14.5 }}>
                         {l.title}
                       </Link>
                       {l.variantTitle && <div style={S.muted}>{l.variantTitle}</div>}
@@ -225,7 +250,7 @@ export function StorefrontCartView({ slug }) {
                       <strong style={{ fontSize: 14.5 }}>{m(unit * l.quantity)}</strong>
                       <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                         <QtyControl value={l.quantity} max={l.maxQty} onChange={(q) => cart.setQty(l, q)} />
-                        <button type="button" aria-label={`Remove ${l.title}`} onClick={() => cart.remove(l)} style={{ width: 34, height: 34, borderRadius: 9, border: "1px solid #e5e8f0", background: "#fff", cursor: "pointer", display: "grid", placeItems: "center", color: "#8a93a6" }}>
+                        <button type="button" aria-label={`Remove ${l.title}`} onClick={() => cart.remove(l)} style={{ width: 34, height: 34, borderRadius: 9, border: "1px solid var(--sf-line, #e5e8f0)", background: "var(--sf-card, #ffffff)", cursor: "pointer", display: "grid", placeItems: "center", color: "var(--sf-muted, #8a93a6)" }}>
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -240,25 +265,29 @@ export function StorefrontCartView({ slug }) {
 
             <div style={{ ...S.card, display: "grid", gap: 16, position: "sticky", top: 16 }}>
               <h2 style={{ ...S.h2, margin: 0 }}>Order summary</h2>
-              <form onSubmit={applyCoupon} style={{ display: "flex", gap: 8 }}>
-                <input style={{ ...S.input, height: 40 }} placeholder="Discount code" value={coupon} onChange={(e) => setCoupon(e.target.value)} />
-                <button type="submit" style={{ height: 40, padding: "0 14px", borderRadius: 10, border: "1px solid #d1d6e2", background: "#fff", fontWeight: 700, cursor: "pointer" }}>
-                  Apply
-                </button>
-              </form>
-              {preview?.coupon && (
-                <div style={{ fontSize: 12.5, color: preview.coupon.valid ? "#006e52" : "#b91c1c" }}>{preview.coupon.message}</div>
+              {page.showCoupon && (
+                <form data-mm-field="showCoupon" onSubmit={applyCoupon} style={{ display: "flex", gap: 8 }}>
+                  <input style={{ ...S.input, height: 40 }} placeholder="Discount code" value={coupon} onChange={(e) => setCoupon(e.target.value)} />
+                  <button type="submit" style={{ height: 40, padding: "0 14px", borderRadius: 10, border: "1px solid var(--sf-line-strong, #d1d6e2)", background: "var(--sf-card, #ffffff)", fontWeight: 700, cursor: "pointer", color: "inherit" }}>
+                    Apply
+                  </button>
+                </form>
+              )}
+              {totals?.coupon && (
+                <div style={{ fontSize: 12.5, color: totals.coupon.valid ? "#006e52" : "#b91c1c" }}>{totals.coupon.message}</div>
               )}
               {error && <div style={S.error}>{error}</div>}
-              {preview ? <SummaryRows preview={preview} currency={currency} /> : <div style={S.muted}>Calculating…</div>}
+              {totals ? <SummaryRows preview={totals} currency={currency} /> : <div style={S.muted}>Calculating…</div>}
               <p style={{ ...S.muted, margin: 0, fontSize: 12 }}>Shipping is confirmed at checkout for your city.</p>
+              <PageNote text={page.note} />
               <Link
+                data-mm-field="checkoutText"
                 href={`${base}/checkout`}
                 aria-disabled={Boolean(error)}
                 onClick={(e) => error && e.preventDefault()}
-                style={{ height: 48, borderRadius: 12, background: accent, color: "#fff", fontWeight: 800, fontSize: 15, display: "grid", placeItems: "center", textDecoration: "none", opacity: error ? 0.5 : 1 }}
+                style={{ height: 48, borderRadius: "var(--sf-radius, 12px)", background: accent, color: "var(--sf-on-accent, #ffffff)", fontWeight: 800, fontSize: 15, display: "grid", placeItems: "center", textDecoration: "none", opacity: error ? 0.5 : 1 }}
               >
-                Checkout
+                {page.checkoutText}
               </Link>
             </div>
           </div>
@@ -271,10 +300,10 @@ export function StorefrontCartView({ slug }) {
 // =========================================================================== checkout
 const newIdempotencyKey = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
-export function StorefrontCheckoutView({ slug }) {
+export function StorefrontCheckoutView({ slug, preview = false, thanks = false }) {
   const base = useStoreBase(slug);
-  const { data, loading } = useStorefrontBootstrap(slug);
-  const cart = useStoreCart(slug);
+  const { data, loading } = useStorefrontPage(slug, preview);
+  const cart = usePageCart(slug, preview, data?.products);
 
   const [token, setToken] = useState("");
   const [form, setForm] = useState({ customerName: "", customerPhone: "", customerEmail: "", addressLine1: "", addressLine2: "", city: "", postalCode: "", notes: "" });
@@ -298,6 +327,7 @@ export function StorefrontCheckoutView({ slug }) {
   const countryCode = store?.countryCode || "";
 
   useEffect(() => {
+    if (preview) return;
     const st = readCheckoutState(slug);
     if (st.couponCode) setCouponCode(st.couponCode);
     if (st.form) setForm((f) => ({ ...f, ...st.form }));
@@ -323,17 +353,17 @@ export function StorefrontCheckoutView({ slug }) {
         }));
       })
       .catch(() => {});
-  }, [slug]);
+  }, [slug, preview]);
 
   // Keep what the shopper typed if they leave and come back (session only).
   useEffect(() => {
-    writeCheckoutState(slug, { form: { ...form } });
-  }, [slug, form]);
+    if (!preview) writeCheckoutState(slug, { form: { ...form } });
+  }, [slug, form, preview]);
 
-  const { preview, error: previewError } = useCartPreview(slug, cart.lines, couponCode, giftCodes);
+  const { preview: totals, error: previewError } = useCartPreview(slug, cart.lines, couponCode, giftCodes);
 
   // Shipping options for the entered city.
-  const subtotalForRates = preview ? Math.max(0, preview.subtotalMinor - preview.discountMinor) : cart.subtotalMinor;
+  const subtotalForRates = totals ? Math.max(0, totals.subtotalMinor - totals.discountMinor) : cart.subtotalMinor;
   const weightGrams = cart.lines.reduce((s, l) => s + Number(l.weightGrams || 0) * l.quantity, 0);
   useEffect(() => {
     const city = form.city.trim();
@@ -381,6 +411,7 @@ export function StorefrontCheckoutView({ slug }) {
   const placeOrder = useCallback(
     async (e) => {
       e.preventDefault();
+      if (preview) return; // the editor never places orders
       setError("");
       if (rates && rates.deliverable === false) {
         setError("Sorry, we don't deliver to this city yet.");
@@ -426,7 +457,7 @@ export function StorefrontCheckoutView({ slug }) {
         setPlacing(false);
       }
     },
-    [slug, cart, form, countryCode, pickedRate, method, provider, paymentReference, couponCode, giftCodes, token, rates, codBlocked],
+    [preview, slug, cart, form, countryCode, pickedRate, method, provider, paymentReference, couponCode, giftCodes, token, rates, codBlocked],
   );
 
   if (loading || !cart.ready) return <StorefrontSkeleton />;
@@ -437,33 +468,42 @@ export function StorefrontCheckoutView({ slug }) {
   const guestBlocked = store.checkoutConfig?.guestCheckoutEnabled === false && !token;
   const requireEmail = Boolean(store.checkoutConfig?.requireEmail) || method === "online";
   const bank = store.payment?.bankTransfer || {};
+  const page = pageSettings(store, "checkout");
+  const cartPage = pageSettings(store, "cart");
+  const thanksPage = pageSettings(store, "thanks");
+  const done = thanks ? { orderNumber: "1001", totalMinor: cart.subtotalMinor, paymentMethod: methods[0] || "cod", trackingUrl: "/track" } : placed;
 
   // ---- order placed (COD / bank transfer)
-  if (placed) {
+  if (done) {
     return (
-      <StorefrontShell slug={slug} store={store} pages={pages}>
+      <StorefrontShell slug={slug} store={store} pages={pages} title={thanksPage.heading}>
         <div style={{ maxWidth: 560, margin: "48px auto 0", padding: "0 24px" }}>
           <div style={{ ...S.card, textAlign: "center", display: "grid", gap: 14, padding: 32 }}>
             <CheckCircle2 size={48} color={accent} style={{ margin: "0 auto" }} />
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Thank you! Order placed.</h1>
-            <p style={{ margin: 0, fontSize: 14.5, color: "#465066" }}>
-              Order <b>{placed.orderNumber}</b> · {m(placed.totalMinor)}
+            <h1 data-mm-field="heading" style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{thanksPage.heading}</h1>
+            <p style={{ margin: 0, fontSize: 14.5, color: "var(--sf-ink-2, #465066)" }}>
+              Order <b>{done.orderNumber}</b> · {m(done.totalMinor)}
             </p>
-            {placed.paymentMethod === "cod" && <p style={S.muted}>We may call you to confirm before dispatch. Pay in cash when it arrives.</p>}
-            {placed.paymentMethod === "bank_transfer" && (
-              <div style={{ textAlign: "start", background: "#fafbfd", border: "1px solid #e5e8f0", borderRadius: 12, padding: 14, fontSize: 13.5, display: "grid", gap: 4 }}>
-                <b>Transfer {m(placed.totalMinor)} to:</b>
+            {thanksPage.text && (
+              <p data-mm-field="text" style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, whiteSpace: "pre-line" }}>
+                {thanksPage.text}
+              </p>
+            )}
+            {done.paymentMethod === "cod" && <p style={S.muted}>We may call you to confirm before dispatch. Pay in cash when it arrives.</p>}
+            {done.paymentMethod === "bank_transfer" && (
+              <div style={{ textAlign: "start", background: "var(--sf-soft, #fafbfd)", border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 14, fontSize: 13.5, display: "grid", gap: 4 }}>
+                <b>Transfer {m(done.totalMinor)} to:</b>
                 {bank.bankName && <span>Bank: {bank.bankName}</span>}
                 {bank.bankTitle && <span>Account title: {bank.bankTitle}</span>}
                 {bank.accountNumber && <span>Account no: {bank.accountNumber}</span>}
                 {bank.iban && <span>IBAN: {bank.iban}</span>}
-                <span style={S.muted}>Use {placed.orderNumber} as the reference{bank.whatsappNumber ? ` and send the receipt on WhatsApp ${bank.whatsappNumber}` : ""}.</span>
+                <span style={S.muted}>Use {done.orderNumber} as the reference{bank.whatsappNumber ? ` and send the receipt on WhatsApp ${bank.whatsappNumber}` : ""}.</span>
               </div>
             )}
-            <a href={placed.trackingUrl} style={{ height: 46, borderRadius: 12, background: accent, color: "#fff", fontWeight: 800, display: "grid", placeItems: "center", textDecoration: "none" }}>
-              Track your order
+            <a data-mm-field="buttonText" href={done.trackingUrl} style={{ height: 46, borderRadius: "var(--sf-radius, 12px)", background: accent, color: "var(--sf-on-accent, #ffffff)", fontWeight: 800, display: "grid", placeItems: "center", textDecoration: "none" }}>
+              {thanksPage.buttonText}
             </a>
-            <Link href={base ? `${base}#catalog` : "/#catalog"} style={{ fontSize: 13.5, color: accent, fontWeight: 650 }}>
+            <Link href={`${base}/products`} style={{ fontSize: 13.5, color: accent, fontWeight: 650 }}>
               Continue shopping
             </Link>
           </div>
@@ -474,13 +514,13 @@ export function StorefrontCheckoutView({ slug }) {
 
   if (!cart.lines.length) {
     return (
-      <StorefrontShell slug={slug} store={store} pages={pages}>
+      <StorefrontShell slug={slug} store={store} pages={pages} title="Checkout">
         <div style={{ maxWidth: 560, margin: "48px auto 0", padding: "0 24px" }}>
           <div style={{ ...S.card, textAlign: "center", display: "grid", gap: 12, justifyItems: "center", padding: 40 }}>
-            <ShoppingBag size={34} color="#8a93a6" />
-            <p style={{ margin: 0 }}>Your cart is empty.</p>
-            <Link href={base ? `${base}#catalog` : "/#catalog"} style={{ padding: "11px 20px", borderRadius: 10, background: accent, color: "#fff", fontWeight: 700, textDecoration: "none" }}>
-              Start shopping
+            <ShoppingBag size={34} color="var(--sf-muted, #8a93a6)" />
+            <p style={{ margin: 0 }}>{cartPage.emptyText}</p>
+            <Link href={`${base}/products`} style={{ padding: "11px 20px", borderRadius: "var(--sf-radius, 10px)", background: accent, color: "var(--sf-on-accent, #ffffff)", fontWeight: 700, textDecoration: "none" }}>
+              {cartPage.emptyButton}
             </Link>
           </div>
         </div>
@@ -500,8 +540,8 @@ export function StorefrontCheckoutView({ slug }) {
         borderRadius: 12,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.5 : 1,
-        border: method === id ? `1.5px solid ${accent}` : "1px solid #e5e8f0",
-        background: method === id ? "#f7fbf9" : "#fff",
+        border: method === id ? `1.5px solid ${accent}` : "1px solid var(--sf-line, #e5e8f0)",
+        background: method === id ? "var(--sf-tint, #f7fbf9)" : "var(--sf-card, #ffffff)",
       }}
     >
       <input type="radio" name="payment" checked={method === id} disabled={disabled} onChange={() => setMethod(id)} style={{ marginTop: 3 }} />
@@ -515,12 +555,13 @@ export function StorefrontCheckoutView({ slug }) {
   );
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={page.heading}>
       <form onSubmit={placeOrder} style={{ maxWidth: 1080, margin: "0 auto", padding: "32px 24px 0", display: "grid", gap: 18 }}>
         <Link href={`${base}/cart`} style={{ fontSize: 13, color: accent, fontWeight: 650, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
           <ArrowLeft size={14} /> Back to cart
         </Link>
-        <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em" }}>Checkout</h1>
+        <h1 data-mm-field="heading" style={{ margin: 0, fontSize: 32, fontWeight: 800, letterSpacing: "-0.02em" }}>{page.heading}</h1>
+        <PageNote text={page.note} />
 
         {guestBlocked && (
           <div style={S.error}>
@@ -533,7 +574,7 @@ export function StorefrontCheckoutView({ slug }) {
           </div>
         )}
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20, alignItems: "start" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20, alignItems: "start" }}>
           <div style={{ display: "grid", gap: 18 }}>
             <section style={S.card}>
               <h2 style={S.h2}>Contact</h2>
@@ -548,7 +589,7 @@ export function StorefrontCheckoutView({ slug }) {
                     <input style={S.input} required minLength={6} type="tel" autoComplete="tel" value={form.customerPhone} onChange={set("customerPhone")} />
                   </label>
                   <label style={S.label}>
-                    Email {requireEmail ? "" : <span style={{ fontWeight: 500, color: "#8a93a6" }}>(optional)</span>}
+                    <span>Email {requireEmail ? "" : <span style={{ fontWeight: 500, color: "var(--sf-muted, #8a93a6)" }}>(optional)</span>}</span>
                     <input style={S.input} required={requireEmail} type="email" autoComplete="email" value={form.customerEmail} onChange={set("customerEmail")} />
                   </label>
                 </div>
@@ -563,7 +604,7 @@ export function StorefrontCheckoutView({ slug }) {
                   <input style={S.input} required minLength={4} autoComplete="address-line1" placeholder="House, street, area" value={form.addressLine1} onChange={set("addressLine1")} />
                 </label>
                 <label style={S.label}>
-                  Apartment, landmark <span style={{ fontWeight: 500, color: "#8a93a6" }}>(optional)</span>
+                  <span>Apartment, landmark <span style={{ fontWeight: 500, color: "var(--sf-muted, #8a93a6)" }}>(optional)</span></span>
                   <input style={S.input} autoComplete="address-line2" value={form.addressLine2} onChange={set("addressLine2")} />
                 </label>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 12 }}>
@@ -572,7 +613,7 @@ export function StorefrontCheckoutView({ slug }) {
                     <input style={S.input} required minLength={2} autoComplete="address-level2" value={form.city} onChange={set("city")} />
                   </label>
                   <label style={S.label}>
-                    Postal code <span style={{ fontWeight: 500, color: "#8a93a6" }}>(optional)</span>
+                    <span>Postal code <span style={{ fontWeight: 500, color: "var(--sf-muted, #8a93a6)" }}>(optional)</span></span>
                     <input style={S.input} autoComplete="postal-code" value={form.postalCode} onChange={set("postalCode")} />
                   </label>
                 </div>
@@ -590,7 +631,7 @@ export function StorefrontCheckoutView({ slug }) {
               ) : rates?.source === "zones" ? (
                 <div style={{ display: "grid", gap: 8 }}>
                   {rates.options.map((o) => (
-                    <label key={o.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", padding: "12px 14px", borderRadius: 12, cursor: "pointer", border: rateId === o.id ? `1.5px solid ${accent}` : "1px solid #e5e8f0" }}>
+                    <label key={o.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "center", padding: "12px 14px", borderRadius: 12, cursor: "pointer", border: rateId === o.id ? `1.5px solid ${accent}` : "1px solid var(--sf-line, #e5e8f0)" }}>
                       <span style={{ display: "flex", gap: 10, alignItems: "center" }}>
                         <input type="radio" name="rate" checked={rateId === o.id} onChange={() => setRateId(o.id)} />
                         <span>
@@ -627,7 +668,7 @@ export function StorefrontCheckoutView({ slug }) {
                         key={o.provider}
                         type="button"
                         onClick={() => setProvider(o.provider)}
-                        style={{ padding: "8px 12px", borderRadius: 9, fontWeight: 650, fontSize: 13, cursor: "pointer", border: provider === o.provider ? `1.5px solid ${accent}` : "1px solid #d1d6e2", background: "#fff" }}
+                        style={{ padding: "8px 12px", borderRadius: 9, fontWeight: 650, fontSize: 13, cursor: "pointer", color: "inherit", border: provider === o.provider ? `1.5px solid ${accent}` : "1px solid var(--sf-line-strong, #d1d6e2)", background: "var(--sf-card, #ffffff)" }}
                       >
                         {o.label}
                         {o.testMode ? " (test)" : ""}
@@ -646,13 +687,13 @@ export function StorefrontCheckoutView({ slug }) {
                 {methods.includes("bank_transfer") &&
                   methodCard("bank_transfer", <Landmark size={16} />, bank.heading || "Bank transfer", bank.instructions || "Transfer the amount and share the receipt.", false)}
                 {method === "bank_transfer" && (
-                  <div style={{ display: "grid", gap: 8, padding: "12px 14px", borderRadius: 12, background: "#fafbfd", border: "1px solid #e5e8f0", fontSize: 13.5 }}>
+                  <div style={{ display: "grid", gap: 8, padding: "12px 14px", borderRadius: 12, background: "var(--sf-soft, #fafbfd)", border: "1px solid var(--sf-line, #e5e8f0)", fontSize: 13.5 }}>
                     {bank.bankName && <span>Bank: <b>{bank.bankName}</b></span>}
                     {bank.bankTitle && <span>Account title: <b>{bank.bankTitle}</b></span>}
                     {bank.accountNumber && <span>Account no: <b>{bank.accountNumber}</b></span>}
                     {bank.iban && <span>IBAN: <b>{bank.iban}</b></span>}
                     <label style={S.label}>
-                      Transaction reference <span style={{ fontWeight: 500, color: "#8a93a6" }}>(optional — you can send it later)</span>
+                      <span>Transaction reference <span style={{ fontWeight: 500, color: "var(--sf-muted, #8a93a6)" }}>(optional — you can send it later)</span></span>
                       <input style={S.input} value={paymentReference} onChange={(e) => setPaymentReference(e.target.value)} />
                     </label>
                   </div>
@@ -660,10 +701,12 @@ export function StorefrontCheckoutView({ slug }) {
               </div>
             </section>
 
-            <label style={S.label}>
-              Order note <span style={{ fontWeight: 500, color: "#8a93a6" }}>(optional)</span>
-              <textarea style={{ ...S.input, height: 72, padding: "10px 12px", resize: "vertical" }} maxLength={400} value={form.notes} onChange={set("notes")} />
-            </label>
+            {page.showOrderNote && (
+              <label data-mm-field="showOrderNote" style={S.label}>
+                <span>Order note <span style={{ fontWeight: 500, color: "var(--sf-muted, #8a93a6)" }}>(optional)</span></span>
+                <textarea style={{ ...S.input, height: 72, padding: "10px 12px", resize: "vertical" }} maxLength={400} value={form.notes} onChange={set("notes")} />
+              </label>
+            )}
           </div>
 
           <aside style={{ ...S.card, display: "grid", gap: 14, position: "sticky", top: 16 }}>
@@ -685,37 +728,41 @@ export function StorefrontCheckoutView({ slug }) {
               ))}
             </div>
 
-            <div style={{ display: "flex", gap: 8 }}>
-              <input style={{ ...S.input, height: 40 }} placeholder="Discount code" defaultValue={couponCode} onBlur={(e) => {
-                const code = e.target.value.trim().toUpperCase();
-                setCouponCode(code);
-                writeCheckoutState(slug, { couponCode: code });
-              }} />
-            </div>
-            {preview?.coupon && <div style={{ fontSize: 12.5, color: preview.coupon.valid ? "#006e52" : "#b91c1c" }}>{preview.coupon.message}</div>}
-            <div style={{ display: "flex", gap: 8 }}>
-              <input style={{ ...S.input, height: 40 }} placeholder="Gift card code" value={giftInput} onChange={(e) => setGiftInput(e.target.value)} />
-              <button
-                type="button"
-                onClick={() => {
-                  const c = giftInput.trim().toUpperCase();
-                  if (c.length >= 4 && !giftCodes.includes(c) && giftCodes.length < 5) setGiftCodes([...giftCodes, c]);
-                  setGiftInput("");
-                }}
-                style={{ height: 40, padding: "0 14px", borderRadius: 10, border: "1px solid #d1d6e2", background: "#fff", fontWeight: 700, cursor: "pointer" }}
-              >
-                Apply
-              </button>
-            </div>
-            {(preview?.giftCards || []).map((g, i) => (
+            {page.showCoupon && (
+              <div data-mm-field="showCoupon" style={{ display: "flex", gap: 8 }}>
+                <input style={{ ...S.input, height: 40 }} placeholder="Discount code" key={couponCode} defaultValue={couponCode} onBlur={(e) => {
+                  const code = e.target.value.trim().toUpperCase();
+                  setCouponCode(code);
+                  if (!preview) writeCheckoutState(slug, { couponCode: code });
+                }} />
+              </div>
+            )}
+            {totals?.coupon && <div style={{ fontSize: 12.5, color: totals.coupon.valid ? "#006e52" : "#b91c1c" }}>{totals.coupon.message}</div>}
+            {page.showGiftCard && (
+              <div data-mm-field="showGiftCard" style={{ display: "flex", gap: 8 }}>
+                <input style={{ ...S.input, height: 40 }} placeholder="Gift card code" value={giftInput} onChange={(e) => setGiftInput(e.target.value)} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const c = giftInput.trim().toUpperCase();
+                    if (c.length >= 4 && !giftCodes.includes(c) && giftCodes.length < 5) setGiftCodes([...giftCodes, c]);
+                    setGiftInput("");
+                  }}
+                  style={{ height: 40, padding: "0 14px", borderRadius: 10, border: "1px solid var(--sf-line-strong, #d1d6e2)", background: "var(--sf-card, #ffffff)", fontWeight: 700, cursor: "pointer", color: "inherit" }}
+                >
+                  Apply
+                </button>
+              </div>
+            )}
+            {(totals?.giftCards || []).map((g, i) => (
               <div key={i} style={{ fontSize: 12.5, color: g.valid ? "#006e52" : "#b91c1c" }}>
                 {g.maskedCode} {g.message}
               </div>
             ))}
 
             {previewError && <div style={S.error}>{previewError}</div>}
-            {preview ? (
-              <SummaryRows preview={preview} currency={currency} shippingMinor={shippingMinor} shippingLabel={pickedRate ? `Shipping · ${pickedRate.name}` : "Shipping"} />
+            {totals ? (
+              <SummaryRows preview={totals} currency={currency} shippingMinor={shippingMinor} shippingLabel={pickedRate ? `Shipping · ${pickedRate.name}` : "Shipping"} />
             ) : (
               <div style={S.muted}>Calculating…</div>
             )}
@@ -723,11 +770,12 @@ export function StorefrontCheckoutView({ slug }) {
             {error && <div style={S.error}>{error}</div>}
             <button
               type="submit"
+              data-mm-field="buttonText"
               disabled={placing || guestBlocked || Boolean(previewError) || (rates && rates.deliverable === false) || !method}
-              style={{ height: 52, borderRadius: 12, border: 0, background: accent, color: "#fff", fontWeight: 800, fontSize: 15.5, cursor: "pointer", opacity: placing ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
+              style={{ height: 52, borderRadius: "var(--sf-radius, 12px)", border: 0, background: accent, color: "var(--sf-on-accent, #ffffff)", fontWeight: 800, fontSize: 15.5, cursor: "pointer", opacity: placing ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
             >
               <Lock size={15} />
-              {placing ? "Placing order…" : method === "online" ? "Continue to payment" : "Place order"}
+              {placing ? "Placing order…" : method === "online" ? "Continue to payment" : page.buttonText}
             </button>
             <p style={{ ...S.muted, margin: 0, fontSize: 12 }}>Prices and stock are confirmed when you place the order.</p>
           </aside>

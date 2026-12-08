@@ -54,6 +54,9 @@ import { SalesChannelsController } from "./modules/commerce/sales-channels.contr
 import { EmailTemplatesController } from "./modules/commerce/email-templates.controller";
 import { StorefrontSearchController } from "./modules/commerce/storefront-search.controller";
 import { EmailTemplatesService } from "./modules/commerce/email-templates.service";
+import { StoreAiController } from "./modules/store-design/store-ai.controller";
+import { StoreCodeController } from "./modules/store-design/store-code.controller";
+import { StoreAiService } from "./modules/store-design/store-ai.service";
 
 @Module({
   imports: [CoreModule],
@@ -91,6 +94,8 @@ import { EmailTemplatesService } from "./modules/commerce/email-templates.servic
     SalesChannelsController,
     EmailTemplatesController,
     StorefrontSearchController,
+    StoreAiController,
+    StoreCodeController,
     HealthController,
   ],
   providers: [
@@ -99,6 +104,7 @@ import { EmailTemplatesService } from "./modules/commerce/email-templates.servic
     ProductAiService,
     CodRiskShieldService,
     EmailTemplatesService,
+    StoreAiService,
     PaymentsService,
     OrderExpiryService,
     // Draft orders reuse the storefront order pipeline, so it is also injectable.

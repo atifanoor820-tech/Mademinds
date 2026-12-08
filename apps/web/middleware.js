@@ -67,7 +67,7 @@ const PLATFORM_HOSTS = new Set([
 const ROOT_DOMAINS = ["localhost", ...hostList(process.env.STORE_ROOT_DOMAIN || "mademinds.site")];
 const RESERVED_SUBDOMAINS = new Set(["www", "app", "admin", "api", "dashboard"]);
 // Paths that stay global on every host (tracking, returns, payment links, assets).
-const PASS_THROUGH = [/^\/api\//, /^\/_next\//, /^\/store\//, /^\/theme-runtime\//, /^\/(track|returns|pay|payment)(\/|$)/, /\.[a-z0-9]{2,5}$/i];
+const PASS_THROUGH = [/^\/api\//, /^\/_next\//, /^\/store\//, /^\/theme-runtime\//, /^\/store-code\//, /^\/(track|returns|pay|payment)(\/|$)/, /\.[a-z0-9]{2,5}$/i];
 
 function requestHost(request) {
   const raw = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
@@ -92,7 +92,9 @@ export async function middleware(request) {
   if (!storeKey) return NextResponse.next();
 
   const { pathname } = request.nextUrl;
-  if (PASS_THROUGH.some((rx) => rx.test(pathname))) return NextResponse.next();
+  // Each store has its own robots.txt and sitemap.xml; every other file is shared.
+  const storeFile = pathname === "/robots.txt" || pathname === "/sitemap.xml";
+  if (!storeFile && PASS_THROUGH.some((rx) => rx.test(pathname))) return NextResponse.next();
 
   const url = request.nextUrl.clone();
   url.pathname = `/store/${encodeURIComponent(storeKey)}${pathname === "/" ? "" : pathname}`;

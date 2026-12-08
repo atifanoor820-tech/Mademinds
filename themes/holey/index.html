@@ -16,16 +16,17 @@
         <a href="#" class="logo">Holey<span class="logo-ring" aria-hidden="true"></span></a>
         <div class="topbar-right">
           <span class="open-pill" id="openPill"></span>
-          <a href="#slip" class="btn btn-yellow">Order ahead</a>
+          <a href="#slip" class="btn btn-yellow" data-mm-href="hero.primaryButtonLink" data-mm-text="hero.primaryButtonText">Order ahead</a>
         </div>
       </header>
 
-      <p class="eyebrow" id="eyebrow">Fried fresh · every morning from 7</p>
-      <h1 class="title">Pick <span>six.</span></h1>
+      <p class="eyebrow" id="eyebrow" data-mm-text="hero.eyebrow">Fried fresh · every morning from 7</p>
+      <h1 class="title" data-mm-text="hero.heading" data-mm-em="span">Pick <span>six.</span></h1>
+      <p class="lead" data-mm-text="hero.supportingText" data-mm-optional hidden></p>
 
       <div class="stage">
         <!-- MENU -->
-        <div class="menu-wrap">
+        <div class="menu-wrap" data-mm-shop>
           <div class="menu" role="group" aria-label="Donuts and extras" id="menu"></div>
           <p class="hint" id="hint">Tap to add · tap the box to take one out</p>
         </div>
@@ -87,36 +88,39 @@
     </section>
 
     <!-- WEEK -->
-    <section class="week" aria-labelledby="weekTitle">
+    <section class="week" aria-labelledby="weekTitle" data-mm-block="week" data-mm-label="This week calendar">
       <div class="section-head">
-        <p class="eyebrow dark">The fryer calendar</p>
+        <p class="eyebrow dark" data-mm-text="weekSmall" data-mm-label="This week: small text">The fryer calendar</p>
         <h2 id="weekTitle">This week <span>at Holey.</span></h2>
       </div>
       <div class="week-grid" id="weekGrid"></div>
     </section>
 
     <!-- INFO -->
-    <section class="info">
+    <section class="info" data-mm-block="info" data-mm-label="Three info cards">
       <div class="info-card">
-        <div class="info-num">07:00</div>
-        <h3>First batch</h3>
-        <p>Dough proofs overnight, the fryer is hot by six. Every box is filled the morning you pick it up.</p>
+        <div class="info-num" data-mm-text="info1Number" data-mm-label="Info card 1: big text">07:00</div>
+        <h3 data-mm-text="info1Title" data-mm-label="Info card 1: title">First batch</h3>
+        <p data-mm-text="info1Text" data-mm-label="Info card 1: text">Dough proofs overnight, the fryer is hot by six. Every box is filled the morning you pick it up.</p>
       </div>
       <div class="info-card">
-        <div class="info-num">24h</div>
-        <h3>Best within a day</h3>
-        <p>Glazes set, crumbs soften. Eat them on pickup day, or warm 8 seconds in the microwave on day two.</p>
+        <div class="info-num" data-mm-text="info2Number" data-mm-label="Info card 2: big text">24h</div>
+        <h3 data-mm-text="info2Title" data-mm-label="Info card 2: title">Best within a day</h3>
+        <p data-mm-text="info2Text" data-mm-label="Info card 2: text">Glazes set, crumbs soften. Eat them on pickup day, or warm 8 seconds in the microwave on day two.</p>
       </div>
       <div class="info-card">
-        <div class="info-num">−$2</div>
-        <h3>Half-dozen deal</h3>
-        <p>Fill all six spots and two dollars come off. Mix any flavours, coffee counts too.</p>
+        <div class="info-num" data-mm-text="info3Number" data-mm-label="Info card 3: big text">−$2</div>
+        <h3 data-mm-text="info3Title" data-mm-label="Info card 3: title">Half-dozen deal</h3>
+        <p data-mm-text="info3Text" data-mm-label="Info card 3: text">Fill all six spots and two dollars come off. Mix any flavours, coffee counts too.</p>
       </div>
     </section>
 
+    <div data-mm-sections></div>
+    <div data-mm-footer></div>
+
     <footer class="footer">
       <div class="logo">Holey<span class="logo-ring" aria-hidden="true"></span></div>
-      <div class="mono" id="hoursFoot">Tue–Sun 7:00–14:00 · Mondays closed</div>
+      <div class="mono" id="hoursFoot" data-mm-text="footerLine" data-mm-label="Footer line">Tue–Sun 7:00–14:00 · Mondays closed</div>
       <div class="mono muted" id="year"></div>
     </footer>
   </main>

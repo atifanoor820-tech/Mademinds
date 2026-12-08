@@ -1,0 +1,577 @@
+{
+ "nikey": {
+  "hero": [
+   "heading",
+   "eyebrow",
+   "supportingText",
+   "primaryButtonText"
+  ],
+  "texts": [
+   {
+    "key": "runwayTitle",
+    "label": "Shop the look: title",
+    "default": "Try the Look."
+   },
+   {
+    "key": "runwayText",
+    "label": "Shop the look: text",
+    "default": "Six looks, styled head to toe. Tap a pin to see the piece."
+   },
+   {
+    "key": "rackTitle",
+    "label": "Hanging rail: title",
+    "default": "New Collection"
+   },
+   {
+    "key": "rackSub",
+    "label": "Hanging rail: small text",
+    "default": "Premium Streetwear"
+   },
+   {
+    "key": "rackText",
+    "label": "Hanging rail: text",
+    "default": "Crafted in heavyweight fleece. Cut oversized. Made to last."
+   },
+   {
+    "key": "bagsTitle",
+    "label": "Second rail: title",
+    "default": "Bags"
+   },
+   {
+    "key": "bagsSub",
+    "label": "Second rail: small text",
+    "default": "Hang on the rail"
+   },
+   {
+    "key": "statementTitle",
+    "label": "Brand statement: big word",
+    "default": "obsessed."
+   },
+   {
+    "key": "statementText",
+    "label": "Brand statement: text",
+    "default": "We make things that work better and last longer. Our products solve real problems with clean design and honest materials."
+   },
+   {
+    "key": "slide1Title",
+    "label": "Slider 1: title",
+    "default": "Lumina Slider",
+    "reload": true
+   },
+   {
+    "key": "slide1Text",
+    "label": "Slider 1: text",
+    "default": "A soft, radiant light that illuminates the soul.",
+    "reload": true
+   },
+   {
+    "key": "slide2Title",
+    "label": "Slider 2: title",
+    "default": "Rose Mirage",
+    "reload": true
+   },
+   {
+    "key": "slide2Text",
+    "label": "Slider 2: text",
+    "default": "Lost in a desert of blooming dreams and endless horizons.",
+    "reload": true
+   },
+   {
+    "key": "tagline",
+    "label": "Closing line",
+    "default": "New Season. No Limits."
+   }
+  ],
+  "images": [
+   {
+    "key": "slide1Image",
+    "label": "Slider 1: image",
+    "reload": true
+   },
+   {
+    "key": "slide2Image",
+    "label": "Slider 2: image",
+    "reload": true
+   },
+   {
+    "key": "gallery1",
+    "label": "Photo gallery: image 1",
+    "reload": true
+   },
+   {
+    "key": "gallery2",
+    "label": "Photo gallery: image 2",
+    "reload": true
+   },
+   {
+    "key": "gallery3",
+    "label": "Photo gallery: image 3",
+    "reload": true
+   },
+   {
+    "key": "gallery4",
+    "label": "Photo gallery: image 4",
+    "reload": true
+   }
+  ],
+  "blocks": [
+   {
+    "key": "stories",
+    "label": "Stories (mobile)"
+   },
+   {
+    "key": "runway",
+    "label": "Shop the look"
+   },
+   {
+    "key": "bags",
+    "label": "Second rail"
+   },
+   {
+    "key": "orbit",
+    "label": "3D product wheel"
+   },
+   {
+    "key": "statement",
+    "label": "Brand statement"
+   },
+   {
+    "key": "slider",
+    "label": "Full-screen slider"
+   },
+   {
+    "key": "gallery",
+    "label": "Photo gallery"
+   }
+  ],
+  "sections": true,
+  "menu": true,
+  "footer": true
+ },
+ "bustaniya": {
+  "hero": [
+   "eyebrow",
+   "heading",
+   "supportingText",
+   "primaryButtonText"
+  ],
+  "texts": [
+   {
+    "key": "heroNote",
+    "label": "Hero: second small text",
+    "default": "Eight colours · Season ’26"
+   },
+   {
+    "key": "hintDesktop",
+    "label": "Hero: hint (computer)",
+    "default": "Hover a kurti · click to look closer"
+   },
+   {
+    "key": "hintMobile",
+    "label": "Hero: hint (phone)",
+    "default": "Tap a kurti to turn it · tap again to look closer"
+   },
+   {
+    "key": "wheelTitle",
+    "label": "Product wheel: title",
+    "default": "Colour Story"
+   },
+   {
+    "key": "wheelSmall",
+    "label": "Product wheel: small text",
+    "default": "Aylin Kurti"
+   },
+   {
+    "key": "quoteLine1",
+    "label": "Brand quote: line 1",
+    "default": "Rooted in grace,"
+   },
+   {
+    "key": "quoteLine2",
+    "label": "Brand quote: line 2",
+    "default": "*crafted in Pakistan.*"
+   },
+   {
+    "key": "quoteText",
+    "label": "Brand quote: text",
+    "default": "Breathable cotton, honest stitching and lace finished by hand — kurtis made for long Lahore summers and every beautiful moment in between."
+   },
+   {
+    "key": "lookbookSmall",
+    "label": "Lookbook: small text",
+    "default": "Co-ord Sets"
+   },
+   {
+    "key": "lookbookTitle",
+    "label": "Lookbook: title",
+    "default": "Complete *the look.*"
+   },
+   {
+    "key": "rackTitle",
+    "label": "Hanging rail: title",
+    "default": "New Arrivals"
+   },
+   {
+    "key": "rackSub",
+    "label": "Hanging rail: small text",
+    "default": "Hang on the rail"
+   },
+   {
+    "key": "rackText",
+    "label": "Hanging rail: text",
+    "default": "Every colour, the same soft cotton and hand-finished lace."
+   },
+   {
+    "key": "rackButton",
+    "label": "Hanging rail: button",
+    "default": "Shop all colours"
+   },
+   {
+    "key": "slide1Title",
+    "label": "Slider 1: title",
+    "default": "Season ’26",
+    "reload": true
+   },
+   {
+    "key": "slide1Text",
+    "label": "Slider 1: text",
+    "default": "Pure Pakistani cotton kurtis & co-ord sets, now live.",
+    "reload": true
+   },
+   {
+    "key": "slide2Title",
+    "label": "Slider 2: title",
+    "default": "Aylin",
+    "reload": true
+   },
+   {
+    "key": "slide2Text",
+    "label": "Slider 2: text",
+    "default": "Hand-finished lace on breathable cotton — made for every beautiful moment.",
+    "reload": true
+   },
+   {
+    "key": "instaHandle",
+    "label": "Instagram: handle",
+    "default": "@bustaniya_"
+   },
+   {
+    "key": "newsletterTitle",
+    "label": "Newsletter: title",
+    "default": "A little beauty, *delivered.*"
+   },
+   {
+    "key": "newsletterText",
+    "label": "Newsletter: text",
+    "default": "New collections, styling inspiration and 10% off your first order."
+   },
+   {
+    "key": "footerLine",
+    "label": "Footer line",
+    "default": "Crafted for every beautiful moment.",
+    "reload": true
+   }
+  ],
+  "images": [
+   {
+    "key": "slide1Image",
+    "label": "Slider 1: image",
+    "reload": true
+   },
+   {
+    "key": "slide2Image",
+    "label": "Slider 2: image",
+    "reload": true
+   },
+   {
+    "key": "insta1",
+    "label": "Instagram: image 1",
+    "reload": true
+   },
+   {
+    "key": "insta2",
+    "label": "Instagram: image 2",
+    "reload": true
+   },
+   {
+    "key": "insta3",
+    "label": "Instagram: image 3",
+    "reload": true
+   },
+   {
+    "key": "insta4",
+    "label": "Instagram: image 4",
+    "reload": true
+   },
+   {
+    "key": "insta5",
+    "label": "Instagram: image 5",
+    "reload": true
+   }
+  ],
+  "blocks": [
+   {
+    "key": "wheel",
+    "label": "Product wheel"
+   },
+   {
+    "key": "quote",
+    "label": "Brand quote"
+   },
+   {
+    "key": "lookbook",
+    "label": "Lookbook"
+   },
+   {
+    "key": "slider",
+    "label": "Full-screen slider"
+   },
+   {
+    "key": "instagram",
+    "label": "Instagram strip"
+   },
+   {
+    "key": "newsletter",
+    "label": "Newsletter"
+   }
+  ],
+  "sections": true,
+  "menu": true,
+  "footer": true
+ },
+ "vitrine": {
+  "hero": [
+   "eyebrow"
+  ],
+  "texts": [
+   {
+    "key": "loading",
+    "label": "Loading message",
+    "default": "Opening the store"
+   },
+   {
+    "key": "hint",
+    "label": "Hint under the room",
+    "default": "Drag to look around · pick a section below"
+   },
+   {
+    "key": "tabClothing",
+    "label": "Tab: clothing rail",
+    "default": "Clothing"
+   },
+   {
+    "key": "tabCaps",
+    "label": "Tab: cap wall",
+    "default": "Caps"
+   },
+   {
+    "key": "tabBags",
+    "label": "Tab: bag wall",
+    "default": "Bags"
+   },
+   {
+    "key": "tabShoes",
+    "label": "Tab: shoe wall",
+    "default": "Shoes"
+   }
+  ],
+  "images": [],
+  "blocks": [],
+  "sections": true,
+  "menu": false,
+  "footer": false
+ },
+ "holey": {
+  "hero": [
+   "primaryButtonText",
+   "eyebrow",
+   "heading",
+   "supportingText"
+  ],
+  "texts": [
+   {
+    "key": "weekSmall",
+    "label": "This week: small text",
+    "default": "The fryer calendar"
+   },
+   {
+    "key": "info1Number",
+    "label": "Info card 1: big text",
+    "default": "07:00"
+   },
+   {
+    "key": "info1Title",
+    "label": "Info card 1: title",
+    "default": "First batch"
+   },
+   {
+    "key": "info1Text",
+    "label": "Info card 1: text",
+    "default": "Dough proofs overnight, the fryer is hot by six. Every box is filled the morning you pick it up."
+   },
+   {
+    "key": "info2Number",
+    "label": "Info card 2: big text",
+    "default": "24h"
+   },
+   {
+    "key": "info2Title",
+    "label": "Info card 2: title",
+    "default": "Best within a day"
+   },
+   {
+    "key": "info2Text",
+    "label": "Info card 2: text",
+    "default": "Glazes set, crumbs soften. Eat them on pickup day, or warm 8 seconds in the microwave on day two."
+   },
+   {
+    "key": "info3Number",
+    "label": "Info card 3: big text",
+    "default": "−$2"
+   },
+   {
+    "key": "info3Title",
+    "label": "Info card 3: title",
+    "default": "Half-dozen deal"
+   },
+   {
+    "key": "info3Text",
+    "label": "Info card 3: text",
+    "default": "Fill all six spots and two dollars come off. Mix any flavours, coffee counts too."
+   },
+   {
+    "key": "footerLine",
+    "label": "Footer line",
+    "default": "Tue–Sun 7:00–14:00 · Mondays closed"
+   }
+  ],
+  "images": [],
+  "blocks": [
+   {
+    "key": "week",
+    "label": "This week calendar"
+   },
+   {
+    "key": "info",
+    "label": "Three info cards"
+   }
+  ],
+  "sections": true,
+  "menu": false,
+  "footer": true
+ },
+ "meva": {
+  "hero": [
+   "eyebrow",
+   "heading",
+   "supportingText",
+   "primaryButtonText",
+   "secondaryButtonText",
+   "desktopImage"
+  ],
+  "texts": [
+   {
+    "key": "stat1Label",
+    "label": "Hero number 1: label (product count)",
+    "default": "dry fruits"
+   },
+   {
+    "key": "stat2Number",
+    "label": "Hero number 2: number",
+    "default": "2 pm"
+   },
+   {
+    "key": "stat2Label",
+    "label": "Hero number 2: label",
+    "default": "same-day packing"
+   },
+   {
+    "key": "stat3Number",
+    "label": "Hero number 3: number",
+    "default": "12"
+   },
+   {
+    "key": "stat3Label",
+    "label": "Hero number 3: label",
+    "default": "cities, COD"
+   },
+   {
+    "key": "ringText",
+    "label": "Round text in the hero",
+    "default": "BADAM · KAJU · PISTA · AKHROT · ANJEER · KHUBANI · KHAJOOR · CHILGOZA ·"
+   },
+   {
+    "key": "tag1",
+    "label": "Hero tag 1",
+    "default": "Ajwa · Madinah"
+   },
+   {
+    "key": "tag2",
+    "label": "Hero tag 2",
+    "default": "Chilgoza · Waziristan"
+   },
+   {
+    "key": "tag3",
+    "label": "Hero tag 3",
+    "default": "Khubani · Hunza"
+   },
+   {
+    "key": "giftTitle",
+    "label": "Build-a-box: title",
+    "default": "A box of *nine*"
+   },
+   {
+    "key": "giftText",
+    "label": "Build-a-box: text",
+    "default": "Choose nine 250 g packs. We close the lid, press a seal with your box number and the pack date, and take Rs. 500 off."
+   },
+   {
+    "key": "shopTitle",
+    "label": "Product list: title",
+    "default": "The *pantry*"
+   },
+   {
+    "key": "shopText",
+    "label": "Product list: text after the product count",
+    "default": "dry fruits, priced by the kilo. Pick 250 g, 500 g or a full kilo."
+   },
+   {
+    "key": "freshTitle",
+    "label": "Freshness: title",
+    "default": "Dates on *every* pack"
+   },
+   {
+    "key": "freshText",
+    "label": "Freshness: text",
+    "default": "Dry fruit goes stale quietly. So we write down when yours was packed, and when it’s best by."
+   },
+   {
+    "key": "footerLine",
+    "label": "Footer line",
+    "default": "Nuts, dried fruits, dates & seeds · packed in Karachi"
+   }
+  ],
+  "images": [],
+  "blocks": [
+   {
+    "key": "stats",
+    "label": "Hero numbers"
+   },
+   {
+    "key": "gift",
+    "label": "Build-a-box"
+   },
+   {
+    "key": "fresh",
+    "label": "Freshness & crop calendar"
+   },
+   {
+    "key": "faq",
+    "label": "Built-in FAQ"
+   }
+  ],
+  "sections": true,
+  "menu": true,
+  "footer": true
+ }
+}

@@ -3,6 +3,7 @@ export interface OnboardingCounters {
   couriersCount: number;
   messagingReady: boolean;
   brandingConfigured: boolean;
+  storeDesigned: boolean;
   loyaltyConfigured: boolean;
   ordersCount: number;
   storeSlug: string;
@@ -37,6 +38,13 @@ export function computeOnboardingProgress(c: OnboardingCounters): OnboardingProg
       description: "Publish an item with SKU, pricing, and stock so customers can buy.",
       completed: c.productsCount > 0,
       targetSection: "Products",
+    },
+    {
+      id: "design_store",
+      title: "Design your online store",
+      description: "Let AI build it, pick a ready theme, start from a blank page or upload your own code.",
+      completed: Boolean(c.storeDesigned),
+      targetSection: "Online Store",
     },
     {
       id: "brand_identity",
@@ -90,4 +98,10 @@ export function computeOnboardingProgress(c: OnboardingCounters): OnboardingProg
     trackingPortalPath: "/track",
     steps,
   };
+}
+
+/** The merchant chose a theme, published from the store editor or put their own code live. */
+export function isStoreDesigned(settings: unknown): boolean {
+  const s = (settings || {}) as Record<string, any>;
+  return Boolean(s.storeTheme?.id || s.storeCode?.live?.id || s.storeVersions?.length || s.homepageSections?.length);
 }

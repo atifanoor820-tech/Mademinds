@@ -1,5 +1,11 @@
 import { headers } from "next/headers";
 import { StoreBaseProvider } from "../../../components/storefront/StoreBase";
+import { getSeo, layoutMetadata } from "../../../lib/storeSeo";
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  return layoutMetadata(await getSeo(slug));
+}
 
 export default async function StorefrontLayout({ children }) {
   const h = await headers();

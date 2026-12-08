@@ -17,6 +17,7 @@
     "test:integration": "npm run build && node --test --test-concurrency=1 dist/integration/**/*.integration.spec.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@aws-sdk/client-s3": "^3.758.0",
     "@aws-sdk/s3-request-presigner": "^3.758.0",
     "@commerce-os/shared": "*",

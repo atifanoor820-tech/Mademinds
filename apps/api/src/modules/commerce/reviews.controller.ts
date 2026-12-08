@@ -20,12 +20,14 @@ import { CurrentTenant, type TenantContext } from "../../common/decorators/curre
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
 import { DatabaseService } from "../../db";
-import { customers, orderItems, orders, productReviews, products, stores } from "../../db/schema";
+import { customers, newsletterSubscribers, orderItems, orders, productReviews, products, stores } from "../../db/schema";
 import type { FastifyRequest } from "fastify";
 import { resolvePublicStoreByKey } from "../storefront/storefront.controller";
 import { assertUuid, resolveActiveStoreId } from "./commerce-data";
 
 const REVIEW_STATUSES = ["pending", "approved", "rejected", "spam"] as const;
+
+export const SubscribeSchema = z.object({ email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160) });
 
 const SubmitReviewSchema = z.object({
   productId: z.string().uuid(),
@@ -322,6 +324,7 @@ export class ReviewsController {
         return {
           success: true,
           summary: summarizeRatings(ratings),
+          requirePurchase: Boolean(((store.settings || {}) as Record<string, any>).reviews?.requirePurchase),
           page: pg,
           reviews: rows.map((r) => ({
             id: r.id,
@@ -362,6 +365,22 @@ export class ReviewsController {
       },
       store.id,
     );
+  }
+
+  /** "Email sign-up" component of a storefront. Answers the same for new and known addresses. */
+  @Post("public/store/:storeKey/subscribe")
+  @PublicRoute()
+  async publicSubscribe(@Param("storeKey") storeKey: string, @Body() rawBody: unknown, @Req() req: FastifyRequest) {
+    const { email } = SubscribeSchema.parse(rawBody);
+    const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
+    const limit = await this.redis.checkRateLimit("public:subscribe", `${store.id}:${req.ip}`, 10, 3600);
+    if (!limit.allowed) throw new HttpException("Too many sign-ups from this device. Please try again later.", HttpStatus.TOO_MANY_REQUESTS);
+    await this.dbService.withTenant(
+      workspace.id,
+      (tx) => tx.insert(newsletterSubscribers).values({ workspaceId: workspace.id, storeId: store.id, email, source: "storefront" }).onConflictDoNothing(),
+      store.id,
+    );
+    return { success: true };
   }
 
   @Post("public/store/:storeKey/reviews")

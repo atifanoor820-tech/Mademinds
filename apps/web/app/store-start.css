@@ -1,0 +1,23 @@
+/* Online store → Design and Your code */
+.osWays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr)); gap: 12px; }
+.osWay { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 168px; padding: 18px; border: 1px solid var(--dash-border-strong); border-radius: 14px; background: var(--dash-surface-2); color: var(--dash-ink); font: inherit; text-align: left; cursor: pointer; }
+.osWay:hover { border-color: var(--dash-accent); }
+.osWay:focus-visible { outline: 2px solid var(--dash-accent); outline-offset: 2px; }
+.osWay svg { margin-bottom: 6px; color: var(--dash-accent-ink); }
+.osWay b { font-size: 15.5px; font-weight: 650; }
+.osWay span { color: var(--dash-muted); font-size: 13.5px; line-height: 1.5; }
+.osLine { margin: 0; color: var(--dash-ink-2); font-size: 14px; line-height: 1.6; }
+.osLine + .osLine { margin-top: 6px; }
+.osRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.osRow--gap { margin-top: 14px; }
+
+.osDrop { display: grid; justify-items: center; gap: 8px; padding: 40px 20px; border: 2px dashed var(--dash-border-strong); border-radius: 14px; color: var(--dash-muted); font-size: 13.5px; text-align: center; }
+.osDrop.is-over { border-color: var(--dash-accent); background: var(--dash-accent-soft); }
+.osDrop b { color: var(--dash-ink); font-size: 15px; }
+.osDrop progress { width: min(320px, 100%); accent-color: var(--dash-accent); }
+.osNotes { max-height: 340px; margin: 12px 0 0; padding: 14px; overflow: auto; border: 1px solid var(--dash-border); border-radius: 10px; background: var(--dash-surface-2); color: var(--dash-ink-2); font: 12.5px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.osSteps { margin: 0; padding-left: 20px; color: var(--dash-ink-2); font-size: 14px; line-height: 1.8; }
+
+.osPreview { position: fixed; inset: 0; z-index: 1200; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--dash-bg, #fff); color: var(--dash-ink); }
+.osPreview__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--dash-border); background: var(--dash-surface); font-size: 14px; }
+.osPreview__bar span { flex: 1; min-width: 160px; color: var(--dash-muted); font-size: 13px; }

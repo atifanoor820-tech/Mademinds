@@ -10,11 +10,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="strip"><div class="strip-track" id="strip"></div></div>
+  <div class="strip" data-mm-announce><div class="strip-track" id="strip"></div></div>
 
   <header class="top">
     <a class="logo" href="#"><i class="logo-dot"></i>Meva<em>dry fruit house</em></a>
-    <nav class="nav">
+    <nav class="nav" data-mm-menu>
       <a href="#gift"><span>01</span>Gift box</a>
       <a href="#shop"><span>02</span>Pantry</a>
       <a href="#fresh"><span>03</span>Freshness</a>
@@ -26,37 +26,37 @@
   <!-- ===== INTRO ===== -->
   <section class="intro">
     <div class="intro-copy">
-      <p class="kicker" id="eyebrow"></p>
-      <h1>Dry fruits,<br /><em>honestly</em> fresh.</h1>
-      <p class="lead">Forty kinds of nuts, dried fruits, dates and seeds — weighed and sealed the day you order, with the pack date and best-before printed on every bag.</p>
+      <p class="kicker" id="eyebrow" data-mm-text="hero.eyebrow"></p>
+      <h1 data-mm-text="hero.heading">Dry fruits,<br /><em>honestly</em> fresh.</h1>
+      <p class="lead" data-mm-text="hero.supportingText">Forty kinds of nuts, dried fruits, dates and seeds — weighed and sealed the day you order, with the pack date and best-before printed on every bag.</p>
       <div class="intro-cta">
-        <a class="btn-main" href="#shop">Shop the pantry</a>
-        <a class="btn-line" href="#gift">Build a gift box →</a>
+        <a class="btn-main" href="#shop" data-mm-href="hero.primaryButtonLink" data-mm-text="hero.primaryButtonText">Shop the pantry</a>
+        <a class="btn-line" href="#gift" data-mm-href="hero.secondaryButtonLink" data-mm-text="hero.secondaryButtonText">Build a gift box →</a>
       </div>
-      <dl class="stats">
-        <div><dt id="statItems">40</dt><dd>dry fruits</dd></div>
-        <div><dt>2 pm</dt><dd>same-day packing</dd></div>
-        <div><dt>12</dt><dd>cities, COD</dd></div>
+      <dl class="stats" data-mm-block="stats" data-mm-label="Hero numbers">
+        <div><dt id="statItems">40</dt><dd data-mm-text="stat1Label" data-mm-label="Hero number 1: label (product count)">dry fruits</dd></div>
+        <div><dt data-mm-text="stat2Number" data-mm-label="Hero number 2: number">2 pm</dt><dd data-mm-text="stat2Label" data-mm-label="Hero number 2: label">same-day packing</dd></div>
+        <div><dt data-mm-text="stat3Number" data-mm-label="Hero number 3: number">12</dt><dd data-mm-text="stat3Label" data-mm-label="Hero number 3: label">cities, COD</dd></div>
       </dl>
     </div>
     <div class="intro-art">
-      <div class="jar"><img src="img/hero.webp" alt="A jar of mixed nuts and raisins from above" /></div>
+      <div class="jar"><img src="img/hero.webp" alt="" data-mm-image="hero.desktopImage" /></div>
       <div class="ring" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
-          <text><textPath href="#circ">BADAM · KAJU · PISTA · AKHROT · ANJEER · KHUBANI · KHAJOOR · CHILGOZA · </textPath></text></svg>
+          <text><textPath href="#circ" data-mm-text="ringText" data-mm-label="Round text in the hero">BADAM · KAJU · PISTA · AKHROT · ANJEER · KHUBANI · KHAJOOR · CHILGOZA · </textPath></text></svg>
       </div>
-      <span class="tag t1">Ajwa · Madinah</span>
-      <span class="tag t2">Chilgoza · Waziristan</span>
-      <span class="tag t3">Khubani · Hunza</span>
+      <span class="tag t1" data-mm-text="tag1" data-mm-label="Hero tag 1">Ajwa · Madinah</span>
+      <span class="tag t2" data-mm-text="tag2" data-mm-label="Hero tag 2">Chilgoza · Waziristan</span>
+      <span class="tag t3" data-mm-text="tag3" data-mm-label="Hero tag 3">Khubani · Hunza</span>
     </div>
   </section>
 
   <!-- ===== GIFT BOX ===== -->
-  <section class="gift" id="gift">
+  <section class="gift" id="gift" data-mm-block="gift" data-mm-label="Build-a-box">
     <div class="sec-head">
       <span class="sec-no">01</span>
-      <h2>A box of <em>nine</em></h2>
-      <p>Choose nine 250 g packs. We close the lid, press a seal with your box number and the pack date, and take <b>Rs. 500</b> off.</p>
+      <h2 data-mm-text="giftTitle" data-mm-label="Build-a-box: title">A box of <em>nine</em></h2>
+      <p data-mm-text="giftText" data-mm-label="Build-a-box: text">Choose nine 250 g packs. We close the lid, press a seal with your box number and the pack date, and take <b>Rs. 500</b> off.</p>
     </div>
     <div class="gift-grid">
       <div class="picker" id="picker"></div>
@@ -79,11 +79,11 @@
   </section>
 
   <!-- ===== SHOP ===== -->
-  <section class="shop" id="shop">
+  <section class="shop" id="shop" data-mm-shop>
     <div class="sec-head">
       <span class="sec-no">02</span>
-      <h2>The <em>pantry</em></h2>
-      <p><span id="itemCount"></span> dry fruits, priced by the kilo. Pick 250 g, 500 g or a full kilo.</p>
+      <h2 data-mm-text="shopTitle" data-mm-label="Product list: title">The <em>pantry</em></h2>
+      <p><span id="itemCount"></span> <span data-mm-text="shopText" data-mm-label="Product list: text after the product count">dry fruits, priced by the kilo. Pick 250 g, 500 g or a full kilo.</span></p>
     </div>
     <div class="shop-bar">
       <div class="tabs" id="tabs"></div>
@@ -102,11 +102,11 @@
   </section>
 
   <!-- ===== FRESHNESS ===== -->
-  <section class="fresh" id="fresh">
+  <section class="fresh" id="fresh" data-mm-block="fresh" data-mm-label="Freshness & crop calendar">
     <div class="sec-head">
       <span class="sec-no">03</span>
-      <h2>Dates on <em>every</em> pack</h2>
-      <p>Dry fruit goes stale quietly. So we write down when yours was packed, and when it’s best by.</p>
+      <h2 data-mm-text="freshTitle" data-mm-label="Freshness: title">Dates on <em>every</em> pack</h2>
+      <p data-mm-text="freshText" data-mm-label="Freshness: text">Dry fruit goes stale quietly. So we write down when yours was packed, and when it’s best by.</p>
     </div>
     <div class="fresh-grid">
       <div class="fcard"><span class="fnum">i.</span><h3>Packed on order day</h3><p id="packNote"></p></div>
@@ -126,7 +126,7 @@
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" data-mm-block="faq" data-mm-label="Built-in FAQ">
     <div class="sec-head">
       <span class="sec-no">04</span>
       <h2>Good <em>questions</em></h2>
@@ -139,10 +139,13 @@
     </div>
   </section>
 
+  <div data-mm-sections></div>
+  <div data-mm-footer></div>
+
   <footer class="foot">
     <div class="foot-logo">Meva<em>.</em></div>
-    <p>Nuts, dried fruits, dates &amp; seeds · packed in Karachi · <span id="year"></span></p>
-    <p class="small">Demo store — no real payments are taken. Photos: Pexels.</p>
+    <p><span data-mm-text="footerLine" data-mm-label="Footer line">Nuts, dried fruits, dates &amp; seeds · packed in Karachi</span> · <span id="year"></span></p>
+    <p class="small" data-mm-demo>Demo store — no real payments are taken. Photos: Pexels.</p>
   </footer>
 
   <!-- ===== CART ===== -->

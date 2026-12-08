@@ -10,18 +10,19 @@ import { computeOnboardingProgress } from "./modules/workspaces/onboarding-progr
 import { WorkspacesController } from "./modules/workspaces/workspaces.controller";
 import { RetentionBrandController } from "./modules/retention/retention-brand.controller";
 
-test("Phase 13: Brand Launchpad computeOnboardingProgress tracks all 6 commercial SaaS milestones accurately", () => {
+test("Phase 13: Brand Launchpad computeOnboardingProgress tracks all 7 commercial SaaS milestones accurately", () => {
   const empty = computeOnboardingProgress({
     productsCount: 0,
     couriersCount: 0,
     messagingReady: false,
     brandingConfigured: false,
+    storeDesigned: false,
     loyaltyConfigured: false,
     ordersCount: 0,
     storeSlug: "new-brand",
   });
   assert.equal(empty.completedCount, 0);
-  assert.equal(empty.totalCount, 6);
+  assert.equal(empty.totalCount, 7);
   assert.equal(empty.percentComplete, 0);
   assert.equal(empty.isComplete, false);
   assert.equal(empty.storefrontPath, "/store/new-brand");
@@ -31,12 +32,13 @@ test("Phase 13: Brand Launchpad computeOnboardingProgress tracks all 6 commercia
     couriersCount: 2,
     messagingReady: true,
     brandingConfigured: false,
+    storeDesigned: false,
     loyaltyConfigured: false,
     ordersCount: 0,
     storeSlug: "growth-brand",
   });
   assert.equal(partial.completedCount, 3);
-  assert.equal(partial.percentComplete, 50);
+  assert.equal(partial.percentComplete, 43);
   assert.equal(partial.isComplete, false);
 
   const complete = computeOnboardingProgress({
@@ -44,11 +46,12 @@ test("Phase 13: Brand Launchpad computeOnboardingProgress tracks all 6 commercia
     couriersCount: 3,
     messagingReady: true,
     brandingConfigured: true,
+    storeDesigned: true,
     loyaltyConfigured: true,
     ordersCount: 25,
     storeSlug: "live-brand",
   });
-  assert.equal(complete.completedCount, 6);
+  assert.equal(complete.completedCount, 7);
   assert.equal(complete.percentComplete, 100);
   assert.equal(complete.isComplete, true);
 });

@@ -51,16 +51,16 @@ async function accountApi(slug, path, { method = "GET", body, token } = {}) {
 const money = (minor, code) => formatTenantMoney(Number(minor || 0) / 100, code);
 
 const S = {
-  card: { background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: 16, padding: 24 },
-  label: { display: "grid", gap: 6, fontSize: 13, fontWeight: 600, color: "#2d3444" },
+  card: { background: "var(--sf-card, #ffffff)", border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 16, padding: 24 },
+  label: { display: "grid", gap: 6, fontSize: 13, fontWeight: 600, color: "var(--sf-ink-2, #2d3444)" },
   input: {
     height: 42,
     borderRadius: 10,
-    border: "1px solid #d1d6e2",
+    border: "1px solid var(--sf-line-strong, #d1d6e2)",
     padding: "0 12px",
     fontSize: 16,
-    color: "#11141c",
-    background: "#ffffff",
+    color: "var(--sf-ink, #11141c)",
+    background: "var(--sf-card, #ffffff)",
     outline: "none",
     width: "100%",
     boxSizing: "border-box",
@@ -76,7 +76,7 @@ function primaryBtn(accent) {
     borderRadius: 10,
     border: 0,
     background: accent,
-    color: "#ffffff",
+    color: "var(--sf-on-accent, #ffffff)",
     fontSize: 14,
     fontWeight: 700,
     cursor: "pointer",
@@ -87,9 +87,9 @@ const ghostBtn = {
   height: 38,
   padding: "0 14px",
   borderRadius: 10,
-  border: "1px solid #d1d6e2",
-  background: "#ffffff",
-  color: "#2d3444",
+  border: "1px solid var(--sf-line-strong, #d1d6e2)",
+  background: "var(--sf-card, #ffffff)",
+  color: "var(--sf-ink-2, #2d3444)",
   fontSize: 13,
   fontWeight: 600,
   cursor: "pointer",
@@ -137,7 +137,7 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
       <h1 style={{ margin: "0 0 6px", fontSize: 24, fontWeight: 800, letterSpacing: "-0.02em" }}>
         {mode === "login" ? "Sign in" : mode === "forgot" ? "Reset your password" : "Create account"}
       </h1>
-      <p style={{ margin: "0 0 20px", fontSize: 14, color: "#5a6376" }}>
+      <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>
         {mode === "login"
           ? `Welcome back to ${storeName}. Track orders and check out faster.`
           : mode === "forgot"
@@ -196,7 +196,7 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
           {busy ? "Please wait…" : mode === "login" ? "Sign in" : mode === "forgot" ? "Send reset link" : "Create account"}
         </button>
       </form>
-      <p style={{ margin: "18px 0 0", fontSize: 13.5, color: "#5a6376", textAlign: "center" }}>
+      <p style={{ margin: "18px 0 0", fontSize: 13.5, color: "var(--sf-muted, #5a6376)", textAlign: "center" }}>
         {mode === "register" ? "Already have an account? " : mode === "forgot" ? "Remembered it? " : "New here? "}
         <button
           type="button"
@@ -241,10 +241,10 @@ function OrdersTab({ slug, token, accent, onExpired }) {
   }, [slug, token, onExpired]);
 
   if (error) return <div style={S.error}>{error}</div>;
-  if (!orders) return <div style={{ color: "#5a6376", fontSize: 14 }}>Loading orders…</div>;
+  if (!orders) return <div style={{ color: "var(--sf-muted, #5a6376)", fontSize: 14 }}>Loading orders…</div>;
   if (!orders.length) {
     return (
-      <div style={{ textAlign: "center", padding: "36px 12px", color: "#5a6376" }}>
+      <div style={{ textAlign: "center", padding: "36px 12px", color: "var(--sf-muted, #5a6376)" }}>
         <Package size={30} />
         <p style={{ margin: "10px 0 0", fontSize: 14 }}>No orders yet. Orders you place while signed in show up here.</p>
       </div>
@@ -253,17 +253,17 @@ function OrdersTab({ slug, token, accent, onExpired }) {
   return (
     <div style={{ display: "grid", gap: 12 }}>
       {orders.map((o) => (
-        <div key={o.id} style={{ border: "1px solid #e5e8f0", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
+        <div key={o.id} style={{ border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 16, display: "grid", gap: 10 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <div>
               <div style={{ fontWeight: 800, fontSize: 15 }}>{o.orderNumber}</div>
-              <div style={{ fontSize: 12.5, color: "#5a6376" }}>{new Date(o.createdAt).toLocaleDateString()}</div>
+              <div style={{ fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>{new Date(o.createdAt).toLocaleDateString()}</div>
             </div>
-            <span style={{ fontSize: 12, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: "#f4f6fb", color: "#2d3444" }}>
+            <span style={{ fontSize: 12, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: "var(--sf-soft, #f4f6fb)", color: "var(--sf-ink-2, #2d3444)" }}>
               {STATUS_LABEL[o.status] || o.status}
             </span>
           </div>
-          <div style={{ display: "grid", gap: 4, fontSize: 13.5, color: "#2d3444" }}>
+          <div style={{ display: "grid", gap: 4, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
             {o.items.map((it, i) => (
               <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                 <span>
@@ -274,8 +274,8 @@ function OrdersTab({ slug, token, accent, onExpired }) {
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, borderTop: "1px solid #eef1f7", paddingTop: 10, fontSize: 13.5, flexWrap: "wrap" }}>
-            <span style={{ color: "#5a6376" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--sf-line, #eef1f7)", paddingTop: 10, fontSize: 13.5, flexWrap: "wrap" }}>
+            <span style={{ color: "var(--sf-muted, #5a6376)" }}>
               Shipping{o.shippingRateName ? ` (${o.shippingRateName})` : ""}: {money(o.shippingMinor, o.currencyCode)}
             </span>
             <strong>Total {money(o.totalMinor, o.currencyCode)}</strong>
@@ -317,15 +317,15 @@ function AddressesTab({ slug, token, accent, account, onSaved }) {
 
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      {list.length === 0 && !draft && <p style={{ margin: 0, fontSize: 14, color: "#5a6376" }}>No saved addresses yet.</p>}
+      {list.length === 0 && !draft && <p style={{ margin: 0, fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>No saved addresses yet.</p>}
       {list.map((a) => (
-        <div key={a.id} style={{ border: "1px solid #e5e8f0", borderRadius: 12, padding: 14, display: "flex", justifyContent: "space-between", gap: 12 }}>
-          <div style={{ fontSize: 13.5, lineHeight: 1.55, color: "#2d3444" }}>
+        <div key={a.id} style={{ border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 14, display: "flex", justifyContent: "space-between", gap: 12 }}>
+          <div style={{ fontSize: 13.5, lineHeight: 1.55, color: "var(--sf-ink-2, #2d3444)" }}>
             <strong>{a.label || a.fullName || "Address"}</strong>
             {a.isDefault && <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 700, color: accent }}>DEFAULT</span>}
             <div>{[a.line1, a.line2].filter(Boolean).join(", ")}</div>
             <div>{[a.city, a.postalCode, a.countryCode].filter(Boolean).join(" · ")}</div>
-            {a.phone && <div style={{ color: "#5a6376" }}>{a.phone}</div>}
+            {a.phone && <div style={{ color: "var(--sf-muted, #5a6376)" }}>{a.phone}</div>}
           </div>
           <div style={{ display: "flex", gap: 6, alignItems: "flex-start" }}>
             <button type="button" style={ghostBtn} onClick={() => setDraft({ ...EMPTY_ADDRESS, ...a })}>Edit</button>
@@ -351,7 +351,7 @@ function AddressesTab({ slug, token, accent, account, onSaved }) {
             if (draft.isDefault) next = next.map((x) => ({ ...x, isDefault: x === draft || (draft.id && x.id === draft.id) }));
             persist(next);
           }}
-          style={{ border: "1px solid #e5e8f0", borderRadius: 12, padding: 16, display: "grid", gap: 12 }}
+          style={{ border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 16, display: "grid", gap: 12 }}
         >
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
             <label style={S.label}>Label<input style={S.input} placeholder="Home, Office…" value={draft.label} onChange={setD("label")} /></label>
@@ -365,7 +365,7 @@ function AddressesTab({ slug, token, accent, account, onSaved }) {
             <label style={S.label}>Postal code<input style={S.input} value={draft.postalCode} onChange={setD("postalCode")} /></label>
             <label style={S.label}>Country (2 letters)<input style={S.input} maxLength={2} placeholder="PK" value={draft.countryCode} onChange={setD("countryCode")} /></label>
           </div>
-          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "#2d3444" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
             <input type="checkbox" checked={Boolean(draft.isDefault)} onChange={setD("isDefault")} /> Use as default address
           </label>
           {error && <div style={S.error}>{error}</div>}
@@ -418,10 +418,10 @@ function ProfileTab({ slug, token, accent, account, onSaved }) {
           }, "Profile saved.");
         }}
       >
-        <label style={S.label}>Email<input style={{ ...S.input, background: "#f4f6fb" }} value={account.email} disabled /></label>
+        <label style={S.label}>Email<input style={{ ...S.input, background: "var(--sf-soft, #f4f6fb)" }} value={account.email} disabled /></label>
         <label style={S.label}>Full name<input style={S.input} required minLength={2} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></label>
         <label style={S.label}>Phone<input style={S.input} type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
-        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "#2d3444" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
           <input type="checkbox" checked={form.marketingOptIn} onChange={(e) => setForm({ ...form, marketingOptIn: e.target.checked })} />
           Email me about new products and offers
         </label>
@@ -429,7 +429,7 @@ function ProfileTab({ slug, token, accent, account, onSaved }) {
       </form>
 
       <form
-        style={{ display: "grid", gap: 12, borderTop: "1px solid #eef1f7", paddingTop: 18 }}
+        style={{ display: "grid", gap: 12, borderTop: "1px solid var(--sf-line, #eef1f7)", paddingTop: 18 }}
         onSubmit={(e) => {
           e.preventDefault();
           run(async () => {
@@ -549,7 +549,7 @@ export function StorefrontAccountActionView({ slug, action }) {
   const accent = /^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060";
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={action === "verify" ? "Confirm email" : "Reset password"}>
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "48px 24px 0" }}>
         <div style={{ ...S.card, maxWidth: 440, margin: "0 auto", width: "100%", display: "grid", gap: 14 }}>
           {action === "verify" ? (
@@ -587,7 +587,7 @@ export function StorefrontAccountActionView({ slug, action }) {
               <button type="submit" disabled={state !== "idle"} style={{ ...primaryBtn(accent), opacity: state !== "idle" ? 0.7 : 1 }}>
                 {state === "working" ? "Saving…" : "Save new password"}
               </button>
-              <p style={{ margin: 0, fontSize: 12.5, color: "#5a6376" }}>You&apos;ll be signed out on every other device.</p>
+              <p style={{ margin: 0, fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>You&apos;ll be signed out on every other device.</p>
             </form>
           )}
         </div>
@@ -654,7 +654,7 @@ export default function StorefrontAccountView({ slug }) {
   ];
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title="My account">
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "40px 24px 0", display: "grid", gap: 20 }}>
         {!account ? (
           <AuthCard
@@ -671,12 +671,12 @@ export default function StorefrontAccountView({ slug }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <div>
                 <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>My account</h1>
-                <p style={{ margin: "4px 0 0", fontSize: 14, color: "#5a6376" }}>
+                <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>
                   Signed in as {account.fullName || account.email}
                 </p>
               </div>
               <div style={{ display: "flex", gap: 8 }}>
-                <Link href={base ? `${base}#catalog` : "/#catalog"} style={{ ...ghostBtn, textDecoration: "none" }}>Continue shopping</Link>
+                <Link href={`${base}/products`} style={{ ...ghostBtn, textDecoration: "none" }}>Continue shopping</Link>
                 <button type="button" style={ghostBtn} onClick={logout}>
                   <LogOut size={14} /> Sign out
                 </button>
@@ -685,7 +685,7 @@ export default function StorefrontAccountView({ slug }) {
 
             {account.emailVerified === false && <VerifyBanner slug={slug} token={token} accent={accent} email={account.email} />}
 
-            <div role="tablist" style={{ display: "flex", gap: 6, borderBottom: "1px solid #e5e8f0" }}>
+            <div role="tablist" style={{ display: "flex", gap: 6, borderBottom: "1px solid var(--sf-line, #e5e8f0)" }}>
               {TABS.map(({ key, label, icon: Icon }) => (
                 <button
                   key={key}
@@ -703,7 +703,7 @@ export default function StorefrontAccountView({ slug }) {
                     cursor: "pointer",
                     fontSize: 14,
                     fontWeight: 700,
-                    color: tab === key ? accent : "#5a6376",
+                    color: tab === key ? accent : "var(--sf-muted, #5a6376)",
                     borderBottom: `2px solid ${tab === key ? accent : "transparent"}`,
                     marginBottom: -1,
                   }}

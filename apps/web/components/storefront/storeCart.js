@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { getRealProductImages } from "../../lib/brandHelpers";
 
 /*
  * Per-store shopping cart kept in localStorage. Prices here are only for display —
@@ -30,6 +31,37 @@ function writeCart(slug, lines) {
 }
 
 const lineKey = (l) => `${l.productId}:${l.variantId || ""}`;
+
+/** Cart line for a product of the public API and the chosen variant (or null). */
+export function cartLine(product, variant) {
+  return {
+    productId: product.id,
+    variantId: variant?.id || null,
+    slug: product.slug,
+    title: product.title,
+    variantTitle: variant && (product.variants || []).length > 1 ? variant.title : "",
+    image: variant?.imageUrl || getRealProductImages(product)[0] || "",
+    priceMinor: Number(variant?.priceMinor ?? product.priceMinor ?? 0),
+    maxQty: Number((variant || product).availableStock || 0),
+    weightGrams: Number(variant?.weightGrams ?? product.weightGrams ?? 0) || 0,
+  };
+}
+
+/** Cart asked for by uploaded code: [{ productId, variantId, quantity }]. Only products this store sells get in. */
+export function cartFrom(wanted, current, products) {
+  const lines = new Map();
+  for (const w of Array.isArray(wanted) ? wanted.slice(0, MAX_LINES) : []) {
+    const quantity = Math.floor(Number(w?.quantity));
+    if (!(quantity > 0)) continue;
+    const k = lineKey(w);
+    const product = products.find((p) => p.id === w.productId);
+    const variant = product?.variants?.find((v) => v.id === w.variantId) || null;
+    const line = current.find((l) => lineKey(l) === k) || (product && (variant || !w.variantId) ? cartLine(product, variant) : null);
+    if (line) lines.set(k, { ...line, quantity: Math.min(quantity, Number(line.maxQty) || 200, 200) });
+  }
+  return [...lines.values()];
+}
+export const replaceCart = (slug, wanted, products) => writeCart(slug, cartFrom(wanted, readCart(slug), products));
 
 export function useStoreCart(slug) {
   const [lines, setLines] = useState([]);

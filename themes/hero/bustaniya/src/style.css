@@ -26,6 +26,7 @@ em { font-style: italic; color: var(--pink); }
 s { color: var(--muted); font-size: .85em; margin-left: 6px; }
 
 /* ---------- ANNOUNCEMENT + HEADER ---------- */
+.mm-no-bar .header { top: 0; }
 .announce { position: fixed; inset: 0 0 auto; height: 32px; z-index: 51; background: var(--green); color: var(--cream); overflow: hidden; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; transition: transform .5s var(--ease); }
 .announce__track { display: flex; gap: 60px; white-space: nowrap; animation: marquee 30s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }

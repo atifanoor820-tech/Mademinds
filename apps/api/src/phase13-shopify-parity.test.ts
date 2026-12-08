@@ -25,6 +25,7 @@ import {
   sortCollectionProducts,
   toHandle,
 } from "./modules/commerce/commerce-engine";
+import { storefrontBaseUrl } from "./modules/commerce/commerce-data";
 import { sanitizeRichHtml, ContentController } from "./modules/commerce/content.controller";
 import { summarizeRatings, ReviewsController } from "./modules/commerce/reviews.controller";
 import { CollectionsController } from "./modules/commerce/collections.controller";
@@ -300,4 +301,10 @@ test("Phase 13 / new controllers: public storefront routes are public, admin rou
       }
     }
   }
+});
+
+test("storefront address: only a verified domain is used", () => {
+  const store = (verified: boolean) => ({ domain: "zari.pk", settings: { branding: { domainVerified: verified } } }) as never;
+  assert.equal(storefrontBaseUrl(store(true), "zari"), "https://zari.pk");
+  assert.match(storefrontBaseUrl(store(false), "zari"), /\/store\/zari$/);
 });

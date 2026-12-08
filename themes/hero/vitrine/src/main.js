@@ -8,7 +8,7 @@ if (root) {
   const brandEl = root.querySelector('[data-brand-name]');
   const subEl = root.querySelector('[data-brand-sub]');
   if (brandEl) brandEl.textContent = STORE_CONFIG.brand;
-  if (subEl) subEl.textContent = STORE_CONFIG.subtitle;
+  if (subEl && !window.MM) subEl.textContent = STORE_CONFIG.subtitle; // a merchant's text is filled in by the bridge
 
   const store = mountVirtualStore(root, ITEMS, STORE_CONFIG);
   if (import.meta.env.DEV) window.vitrineStore = store;

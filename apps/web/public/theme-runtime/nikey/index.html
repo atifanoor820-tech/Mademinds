@@ -7,14 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/theme-runtime/nikey/assets/index-D50NqW_5.js"></script>
-    <link rel="stylesheet" crossorigin href="/theme-runtime/nikey/assets/index-9WKvnls-.css">
+    <script type="module" crossorigin src="/theme-runtime/nikey/assets/index-Gm2xgqXA.js"></script>
+    <link rel="stylesheet" crossorigin href="/theme-runtime/nikey/assets/index-DCbAlBQF.css">
   </head>
   <body>
     <!-- HEADER -->
     <header class="header" id="header">
       <a href="#top" class="header__logo" aria-label="Home"><img id="logo" alt="Nike" /></a>
-      <nav class="header__nav" id="nav"></nav>
+      <nav class="header__nav" id="nav" data-mm-menu></nav>
       <div class="header__actions">
         <button class="search-pill" aria-label="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="11.5" r="6.5"/><path d="m15.5 16.5 4.5 4.5"/><path d="M19 2.5v4M17 4.5h4" stroke-linecap="round"/></svg>
@@ -32,15 +32,15 @@
         </button>
       </div>
     </header>
-    <div class="mobile-menu" id="mobileMenu"></div>
+    <div class="mobile-menu" id="mobileMenu" data-mm-menu></div>
 
     <main id="top">
       <!-- MOBILE STORIES -->
-      <section class="stories" id="stories"></section>
+      <section class="stories" id="stories" data-mm-block="stories" data-mm-label="Stories (mobile)"></section>
 
       <!-- SCENE RAIL (curved, endless) -->
       <section class="scene" id="scene">
-        <div class="eyebrow"><b>New Collection</b><i></i><span>Premium Streetwear</span></div>
+        <div class="eyebrow"><b data-mm-text="hero.heading">New Collection</b><i></i><span data-mm-text="hero.eyebrow">Premium Streetwear</span></div>
         <div class="scene__stage" id="sceneStage">
           <svg class="scene__rail" id="sceneRail" preserveAspectRatio="none">
             <defs>
@@ -63,18 +63,18 @@
             <div class="scene__progress"><span id="sceneProgress"></span></div>
           </div>
           <div class="scene__cta">
-            <p>Crafted in heavyweight fleece.<br />Cut oversized. Made to last.</p>
-            <a href="#rack" class="link-arrow">Shop the Collection <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <p data-mm-text="hero.supportingText">Crafted in heavyweight fleece.<br />Cut oversized. Made to last.</p>
+            <a href="#rack" class="link-arrow" data-mm-href="hero.primaryButtonLink"><span data-mm-text="hero.primaryButtonText">Shop the Collection</span> <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
           </div>
         </div>
       </section>
 
       <!-- RUNWAY -->
-      <section class="runway" id="runway">
+      <section class="runway" id="runway" data-mm-block="runway" data-mm-label="Shop the look">
         <div class="runway__stage">
           <div class="runway__head">
-            <h2 class="split">Try the Look.</h2>
-            <p>Six looks, styled head to toe. Tap a pin to see the piece.</p>
+            <h2 class="split" data-mm-text="runwayTitle" data-mm-label="Shop the look: title">Try the Look.</h2>
+            <p data-mm-text="runwayText" data-mm-label="Shop the look: text">Six looks, styled head to toe. Tap a pin to see the piece.</p>
           </div>
           <div class="runway__viewport" id="runwayViewport">
             <div class="runway__track" id="runwayTrack"></div>
@@ -92,18 +92,18 @@
       </section>
 
       <!-- RACK SHOWCASE (straight rail) -->
-      <section class="rack" id="rack">
-        <div class="eyebrow"><b>New Collection</b><i></i><span>Premium Streetwear</span></div>
+      <section class="rack" id="rack" data-mm-shop>
+        <div class="eyebrow"><b data-mm-text="rackTitle" data-mm-label="Hanging rail: title">New Collection</b><i></i><span data-mm-text="rackSub" data-mm-label="Hanging rail: small text">Premium Streetwear</span></div>
         <div class="rack__rail" data-rack="garments"></div>
         <div class="rack__cta">
-          <p>Crafted in heavyweight fleece. Cut oversized. Made to last.</p>
+          <p data-mm-text="rackText" data-mm-label="Hanging rail: text">Crafted in heavyweight fleece. Cut oversized. Made to last.</p>
           <a href="#runway" class="btn-pill">Shop the Collection</a>
         </div>
       </section>
 
       <!-- ON THE RAIL (bags) -->
-      <section class="rack rack--grey" id="bags">
-        <div class="eyebrow"><b>Bags</b><i></i><span>Hang on the rail</span></div>
+      <section class="rack rack--grey" id="bags" data-mm-block="bags" data-mm-label="Second rail">
+        <div class="eyebrow"><b data-mm-text="bagsTitle" data-mm-label="Second rail: title">Bags</b><i></i><span data-mm-text="bagsSub" data-mm-label="Second rail: small text">Hang on the rail</span></div>
         <div class="rack__rail" data-rack="bags"></div>
         <div class="rack__cta">
           <a href="#orbit" class="btn-pill">Shop the Collection</a>
@@ -113,7 +113,7 @@
       <hr class="divider" />
 
       <!-- SHOE ORBIT -->
-      <section class="orbit" id="orbit">
+      <section class="orbit" id="orbit" data-mm-block="orbit" data-mm-label="3D product wheel">
         <div class="orbit__rings"><i></i><i></i></div>
         <div class="orbit__wheel" id="orbitWheel"></div>
         <div class="orbit__info">
@@ -129,13 +129,15 @@
       </section>
 
       <!-- OBSESSED -->
-      <section class="obsessed">
-        <h2 class="split-chars">obsessed.</h2>
-        <p class="fade-up">We make things that work better and last longer. Our products solve real problems with clean design and honest materials.</p>
+      <section class="obsessed" data-mm-block="statement" data-mm-label="Brand statement">
+        <h2 class="split-chars" data-mm-text="statementTitle" data-mm-label="Brand statement: big word">obsessed.</h2>
+        <p class="fade-up" data-mm-text="statementText" data-mm-label="Brand statement: text">We make things that work better and last longer. Our products solve real problems with clean design and honest materials.</p>
       </section>
 
       <!-- LUMINA WEBGL SLIDER -->
-      <section class="lumina" id="lumina">
+      <template data-mm-text="slide1Title" data-mm-label="Slider 1: title">Lumina Slider</template><template data-mm-text="slide1Text" data-mm-label="Slider 1: text">A soft, radiant light that illuminates the soul.</template><template data-mm-image="slide1Image" data-mm-label="Slider 1: image"></template>
+      <template data-mm-text="slide2Title" data-mm-label="Slider 2: title">Rose Mirage</template><template data-mm-text="slide2Text" data-mm-label="Slider 2: text">Lost in a desert of blooming dreams and endless horizons.</template><template data-mm-image="slide2Image" data-mm-label="Slider 2: image"></template>
+      <section class="lumina" id="lumina" data-mm-block="slider" data-mm-label="Full-screen slider">
         <canvas id="luminaCanvas"></canvas>
         <div class="lumina__content">
           <h2 id="luminaTitle">Lumina Slider</h2>
@@ -149,7 +151,8 @@
       </section>
 
       <!-- CAROUSEL -->
-      <section class="carousel">
+      <template data-mm-image="gallery1" data-mm-label="Photo gallery: image 1"></template><template data-mm-image="gallery2" data-mm-label="Photo gallery: image 2"></template><template data-mm-image="gallery3" data-mm-label="Photo gallery: image 3"></template><template data-mm-image="gallery4" data-mm-label="Photo gallery: image 4"></template>
+      <section class="carousel" data-mm-block="gallery" data-mm-label="Photo gallery">
         <div class="carousel__track" id="carouselTrack"></div>
         <button class="carousel__arrow prev" aria-label="Previous">
           <svg viewBox="0 0 20 20" fill="none"><path stroke="currentColor" stroke-width="1.5" d="M15.75 10H4.25m0 0 4-4m-4 4 4 4"/></svg>
@@ -159,7 +162,10 @@
         </button>
       </section>
 
-      <section class="tagline"><h2 class="split-chars">New Season. No Limits.</h2></section>
+      <div data-mm-sections></div>
+
+      <section class="tagline"><h2 class="split-chars" data-mm-text="tagline" data-mm-label="Closing line">New Season. No Limits.</h2></section>
+      <div data-mm-footer></div>
     </main>
 
     <!-- QUICK VIEW -->

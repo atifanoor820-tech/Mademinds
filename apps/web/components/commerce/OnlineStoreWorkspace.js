@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightLeft,
   CheckCircle2,
+  Code2,
   ExternalLink,
   FileText,
   Globe,
@@ -20,7 +21,8 @@ import {
 } from "lucide-react";
 import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
-import LandingPageEditorPanel from "./LandingPageEditorPanel";
+import StoreCodePanel from "./StoreCodePanel";
+import StoreDesignPanel from "./StoreDesignPanel";
 import StoreThemesPanel from "./StoreThemesPanel";
 import {
   api,
@@ -352,13 +354,13 @@ function SeoPanel({ seo, reload }) {
             <Field label={`Homepage meta description (${(f.homeDescription || "").length}/160)`} span={2}><textarea className="shopifyInput" rows={2} maxLength={320} value={f.homeDescription} onChange={(e) => set({ homeDescription: e.target.value })} /></Field>
             <Field label="Social sharing image URL"><input className="shopifyInput" value={f.ogImageUrl} onChange={(e) => set({ ogImageUrl: e.target.value })} placeholder="Upload or paste social share image URL" /></Field>
             <Field label="Storefront URL" hint="Used in the sitemap and product feeds"><input className="shopifyInput" value={f.storefrontUrl} onChange={(e) => set({ storefrontUrl: e.target.value })} placeholder={seo.baseUrl} /></Field>
-            <Field label="Google site verification code"><input className="shopifyInput" value={f.googleSiteVerification} onChange={(e) => set({ googleSiteVerification: e.target.value })} /></Field>
+            <Field label="Google site verification code" hint="From Google Search Console. Then submit your sitemap.xml address there."><input className="shopifyInput" value={f.googleSiteVerification} onChange={(e) => set({ googleSiteVerification: e.target.value })} /></Field>
           </div>
           <label className="pcCheck"><input type="checkbox" checked={f.allowIndexing} onChange={(e) => set({ allowIndexing: e.target.checked })} /> Allow search engines to index my store</label>
           <Field label="Extra robots.txt rules" hint="Advanced — one rule per line, e.g. Disallow: /search"><textarea className="shopifyInput pcCode" rows={3} value={f.robotsExtra} onChange={(e) => set({ robotsExtra: e.target.value })} /></Field>
           <div className="pcRowWrap">
             <button type="submit" className="shopifyBtnPrimary" disabled={busy}>{busy ? "Saving…" : "Save SEO settings"}</button>
-            <a className="shopifyRowBtn" href={`${publicBase}/sitemap.xml`} target="_blank" rel="noreferrer"><ExternalLink size={13} /> sitemap.xml</a>
+            <a className="shopifyRowBtn" href={`${seo.baseUrl}/sitemap.xml`} target="_blank" rel="noreferrer"><ExternalLink size={13} /> sitemap.xml</a>
             <a className="shopifyRowBtn" href={`${publicBase}/robots.txt`} target="_blank" rel="noreferrer"><ExternalLink size={13} /> robots.txt</a>
           </div>
         </form>
@@ -398,7 +400,7 @@ function SeoPanel({ seo, reload }) {
                 </span>
               </div>
             </div>
-            <a className="shopifyRowBtn" href={`${publicBase}/sitemap.xml`} target="_blank" rel="noreferrer">
+            <a className="shopifyRowBtn" href={`${seo.baseUrl}/sitemap.xml`} target="_blank" rel="noreferrer">
               <ExternalLink size={13} /> View Sitemap
             </a>
           </div>
@@ -544,7 +546,7 @@ function RedirectsPanel() {
 }
 
 export default function OnlineStoreWorkspace() {
-  const [tab, setTab] = useState("themes");
+  const [tab, setTab] = useState("design");
   const { data: seoData, error: seoError, reload: reloadSeo } = useApiResource("seo/settings");
   const { data: info } = useApiResource("storefront/info");
   const publicSlug = info?.storefront?.publicSlug || info?.storefront?.slug || "";
@@ -553,7 +555,7 @@ export default function OnlineStoreWorkspace() {
 
   return (
     <div className="wsScreenStack">
-      <PageHeader title="Online store" subtitle="Themes & colours, landing page builder, blog, store pages & FAQs, SEO status, and URL redirects.">
+      <PageHeader title="Online store" subtitle="Design your store, write its pages and blog, and get it on Google.">
         {viewStoreHref && (
           <a className="shopifyRowBtn" href={viewStoreHref} target="_blank" rel="noreferrer"><Globe size={14} /> View store</a>
         )}
@@ -563,8 +565,9 @@ export default function OnlineStoreWorkspace() {
         active={tab}
         onChange={setTab}
         tabs={[
+          { id: "design", label: "Design", icon: LayoutTemplate },
           { id: "themes", label: "Themes", icon: Palette },
-          { id: "landing", label: "Landing page", icon: LayoutTemplate },
+          { id: "code", label: "Your code", icon: Code2 },
           { id: "blog", label: "Blog posts", icon: Newspaper },
           { id: "pages", label: "Pages & FAQs", icon: FileText },
           {
@@ -575,8 +578,9 @@ export default function OnlineStoreWorkspace() {
           { id: "redirects", label: "URL redirects", icon: ArrowRightLeft },
         ]}
       />
+      {tab === "design" && <StoreDesignPanel publicSlug={publicSlug} openTab={setTab} />}
       {tab === "themes" && <StoreThemesPanel publicSlug={publicSlug} brandName={info?.storefront?.branding?.brandName || info?.storefront?.name} />}
-      {tab === "landing" && <LandingPageEditorPanel publicSlug={publicSlug} />}
+      {tab === "code" && <StoreCodePanel />}
       {tab === "blog" && <ContentList key="blog" kind="blog" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}
       {tab === "pages" && <ContentList key="pages" kind="pages" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}
       {tab === "seo" && (seo ? <SeoPanel seo={seo} reload={reloadSeo} /> : <Card><PanelSkeleton blocks={4} /></Card>)}

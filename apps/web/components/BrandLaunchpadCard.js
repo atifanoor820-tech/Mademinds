@@ -10,6 +10,7 @@ import {
   ChevronRight,
   ChevronUp,
   ExternalLink,
+  LayoutTemplate,
   MessageSquare,
   Package,
   Palette,
@@ -26,6 +27,12 @@ const STEP_META = {
     icon: Package,
     impact: "Unlocks live product pages, SKU variants, and inventory tracking across warehouses.",
     cta: "Add First Product",
+  },
+  design_store: {
+    tag: "Storefront",
+    icon: LayoutTemplate,
+    impact: "This is what customers see first. You can change it at any time.",
+    cta: "Design My Store",
   },
   brand_identity: {
     tag: "Branding",
@@ -65,6 +72,7 @@ export default function BrandLaunchpadCard({ setActive }) {
   const [collapsed, setCollapsed] = useState(true);
   const [dismissed, setDismissed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const openedOnce = useRef(false);
   const spotlightRef = useRef(null);
 
   const loadProgress = useCallback(async () => {
@@ -77,6 +85,11 @@ export default function BrandLaunchpadCard({ setActive }) {
         setCollapsed(true);
       }
       const steps = Array.isArray(json.steps) ? json.steps : [];
+      // Open by itself until the first order; after that the merchant knows the way.
+      if (!openedOnce.current) {
+        openedOnce.current = true;
+        setCollapsed(Boolean(json.isComplete || steps.find((s) => s.id === "first_order")?.completed));
+      }
       const firstIncomplete = steps.find((s) => !s.completed) || steps[0];
       setSelectedId((prev) => {
         if (prev && steps.some((s) => s.id === prev)) return prev;
@@ -163,7 +176,7 @@ export default function BrandLaunchpadCard({ setActive }) {
             </div>
             <div className="cosLaunchSub">
               {data.isComplete
-                ? "All 6 operational milestones complete — your store is ready for scale."
+                ? `All ${data.totalCount} operational milestones complete — your store is ready for scale.`
                 : "Interactive setup guide to take your brand from zero to automated dispatch."}
             </div>
           </div>

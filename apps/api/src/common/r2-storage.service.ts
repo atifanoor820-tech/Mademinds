@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { BadRequestException, Injectable, ServiceUnavailableException } from "@nestjs/common";
-import { S3Client, PutObjectCommand, HeadBucketCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, HeadBucketCommand, GetObjectCommand, ListObjectsV2Command, DeleteObjectsCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getEnv } from "../config/env";
 
@@ -85,21 +85,32 @@ export class R2StorageService {
     mimeType: string;
     buffer: Buffer;
   }): Promise<{ key: string; url: string }> {
+    const ext = this.validateImageBuffer(params.buffer, params.mimeType);
+    const key = this.buildTenantObjectKey(params.workspaceId, params.storeId, params.folder, ext);
+    await this.putObject(key, params.buffer, params.mimeType);
+    const url = this.publicBaseUrl ? `${this.publicBaseUrl}/${key}` : `/${key}`;
+    return { key, url };
+  }
+
+  private requireClient(): S3Client {
     if (!this.client) {
       throw new ServiceUnavailableException(
         "Cloudflare R2 storage is not configured. Set R2_ENDPOINT, R2_ACCESS_KEY_ID, and R2_SECRET_ACCESS_KEY.",
       );
     }
-    const ext = this.validateImageBuffer(params.buffer, params.mimeType);
-    const key = this.buildTenantObjectKey(params.workspaceId, params.storeId, params.folder, ext);
+    return this.client;
+  }
 
+  /** Stores a file that never changes under this key. Callers check the key and the content. */
+  async putObject(key: string, body: Buffer, contentType: string): Promise<void> {
+    const client = this.requireClient();
     try {
-      await this.client.send(
+      await client.send(
         new PutObjectCommand({
           Bucket: this.bucket,
           Key: key,
-          Body: params.buffer,
-          ContentType: params.mimeType,
+          Body: body,
+          ContentType: contentType,
           CacheControl: "public, max-age=31536000, immutable",
         }),
       );
@@ -120,9 +131,39 @@ export class R2StorageService {
       }
       throw err;
     }
+  }
 
-    const url = this.publicBaseUrl ? `${this.publicBaseUrl}/${key}` : `/${key}`;
-    return { key, url };
+  async getObject(key: string): Promise<Buffer | null> {
+    if (!this.client) return null;
+    try {
+      const res = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+      return res.Body ? Buffer.from(await res.Body.transformToByteArray()) : null;
+    } catch (err: unknown) {
+      const name = (err as { name?: string })?.name || "";
+      if (name === "NoSuchKey" || name === "NotFound") return null;
+      throw err;
+    }
+  }
+
+  async listObjects(prefix: string): Promise<{ key: string; size: number }[]> {
+    const client = this.requireClient();
+    const out: { key: string; size: number }[] = [];
+    let token: string | undefined;
+    do {
+      const page = await client.send(new ListObjectsV2Command({ Bucket: this.bucket, Prefix: prefix, ContinuationToken: token }));
+      for (const o of page.Contents || []) if (o.Key) out.push({ key: o.Key, size: o.Size || 0 });
+      token = page.NextContinuationToken;
+    } while (token);
+    return out;
+  }
+
+  async deleteObjects(keys: string[]): Promise<void> {
+    const client = this.requireClient();
+    for (let i = 0; i < keys.length; i += 1000) {
+      await client.send(
+        new DeleteObjectsCommand({ Bucket: this.bucket, Delete: { Objects: keys.slice(i, i + 1000).map((Key) => ({ Key })), Quiet: true } }),
+      );
+    }
   }
 
   async createPresignedPutUrl(params: {

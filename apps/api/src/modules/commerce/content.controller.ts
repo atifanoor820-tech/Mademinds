@@ -19,7 +19,8 @@ import { CurrentTenant, type TenantContext } from "../../common/decorators/curre
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { DatabaseService } from "../../db";
 import { blogPosts, categories, collections, products, storePages, stores, urlRedirects } from "../../db/schema";
-import { resolvePublicStoreByKey } from "../storefront/storefront.controller";
+import { publicStorePages } from "../store-design/store-content";
+import { resolveMediaUrl, resolvePublicStoreByKey } from "../storefront/storefront.controller";
 import { buildRobotsTxt, buildSitemapXml, normalizeRedirectPath, toHandle } from "./commerce-engine";
 import { assertUuid, publicSlugFor, resolveActiveStoreId, storefrontBaseUrl } from "./commerce-data";
 
@@ -432,17 +433,22 @@ export class ContentController {
   @PublicRoute()
   async publicSeo(@Param("storeKey") storeKey: string) {
     const { store, publicSlug } = await resolvePublicStoreByKey(this.dbService, storeKey);
-    const seo = SeoSettingsSchema.parse(((store.settings || {}) as Record<string, any>).seo || {});
+    const settings = (store.settings || {}) as Record<string, any>;
+    const seo = SeoSettingsSchema.parse(settings.seo || {});
     return {
       success: true,
       seo: {
-        homeTitle: seo.homeTitle || store.name,
+        brandName: String(settings.branding?.brandName || store.name),
+        logoUrl: resolveMediaUrl(store.logoUrl),
+        faviconUrl: resolveMediaUrl(settings.branding?.faviconUrl),
+        homeTitle: seo.homeTitle || String(settings.domainSettings?.seoTitle || "") || store.name,
         homeDescription: seo.homeDescription,
-        ogImageUrl: seo.ogImageUrl,
+        ogImageUrl: resolveMediaUrl(seo.ogImageUrl),
         titleSuffix: seo.titleSuffix,
         allowIndexing: seo.allowIndexing,
         googleSiteVerification: seo.googleSiteVerification,
         canonicalBaseUrl: storefrontBaseUrl(store, publicSlug),
+        storePages: publicStorePages(settings.storePages),
       },
     };
   }
@@ -466,6 +472,7 @@ export class ContentController {
         ]);
         return [
           { loc: base, priority: 1.0, lastmod: new Date() },
+          ...(prods.length ? [{ loc: `${base}/products`, priority: 0.8 }] : []),
           ...cols.map((c) => ({ loc: `${base}/collections/${c.handle}`, lastmod: c.updatedAt, priority: 0.8 })),
           ...prods.map((p) => ({ loc: `${base}/products/${p.slug}`, lastmod: p.updatedAt, priority: 0.7 })),
           ...(posts.length ? [{ loc: `${base}/blog`, priority: 0.5 }] : []),

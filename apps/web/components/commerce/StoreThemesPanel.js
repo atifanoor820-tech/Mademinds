@@ -8,7 +8,7 @@ import { apiFetch, extractApiError } from "../../lib/apiClient";
 import ThemeLaptop3D from "../landing/ThemeLaptop3D";
 import ThemeLiveDemo from "../landing/ThemeLiveDemo";
 import { CAT_LABEL, PALETTE_ROLES, THEMES } from "../landing/themesData";
-import { Banners, Card, PanelSkeleton } from "./commerceUi";
+import { api, Banners, Card, PanelSkeleton } from "./commerceUi";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -124,6 +124,7 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
   const saved = settings.storeTheme && THEMES.some((t) => t.id === settings.storeTheme.id) ? settings.storeTheme : null;
   const current = saved ? THEMES.find((t) => t.id === saved.id) : null;
   const savedColors = current ? cleanColors(saved.colors, current.palette) : null;
+  const ownCode = Boolean(settings.storeCode?.live);
   const dirty = Boolean(draft && savedColors && !samePalette(draft, savedColors));
   const storeHref = publicSlug ? `/store/${encodeURIComponent(publicSlug)}` : "";
   const demoTheme = THEMES.find((t) => t.id === demoId);
@@ -154,7 +155,7 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
   }, [savedKey]); // savedKey changes exactly when savedColors does
 
 
-  async function persist(themeId, colors, message) {
+  async function persist(themeId, colors, message, { home = false } = {}) {
     setSaving(true);
     setError("");
     setNotice("");
@@ -164,6 +165,10 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
           storeTheme: { id: themeId, colors, updatedAt: new Date().toISOString() },
           // Accent drives buttons, badges and the announcement bar across the whole storefront.
           branding: { ...(settings.branding || {}), accentColor: colors.accent.toUpperCase() },
+          // An unpublished draft from the editor follows along, so publishing it later does not undo this choice.
+          ...(settings.storeDraft?.values
+            ? { storeDraft: { ...settings.storeDraft, values: { ...settings.storeDraft.values, storeTheme: { id: themeId, colors } } } }
+            : {}),
         },
       };
       const res = await apiFetch("/api/v1/settings", {
@@ -173,7 +178,10 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(extractApiError(data, "Unable to save the theme."));
-      setSettings(data.settings || { ...settings, ...body.settings });
+      let next = data.settings || { ...settings, ...body.settings };
+      // Choosing a theme is choosing the home page, so uploaded code makes way for it.
+      if (home && next.storeCode?.live) next = (await api("store-code/live", { method: "POST", body: { upload: null } })).settings;
+      setSettings(next);
       setNotice(message);
     } catch (e) {
       setError(e.message);
@@ -184,9 +192,10 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
 
   function applyTheme(theme) {
     setDemoId(null);
-    if (current?.id === theme.id) return;
+    if (current?.id === theme.id && !ownCode) return;
     if (dirty && !window.confirm(`Discard your unsaved colour changes and switch to ${theme.name}?`)) return;
-    persist(theme.id, { ...theme.palette }, `${theme.name} is now your store theme. Customise its colours below.`);
+    const colors = current?.id === theme.id ? savedColors : { ...theme.palette };
+    persist(theme.id, colors, `${theme.name} is now your store theme. Customise its colours below.`, { home: true });
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -211,7 +220,7 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
 
       <Card
         title="Current theme"
-        subtitle={current ? "Your store home page uses this design with your products. Change its colours below or pick another theme." : "Your store is using the default design. Pick a theme from the library below."}
+        subtitle={ownCode ? "Your home page is the code you uploaded. Apply a theme below to use it instead." : current ? "Your store home page uses this design with your products. Change its colours below or pick another theme." : "Your store is using the default design. Pick a theme from the library below."}
         actions={
           storeHref ? (
             <a className="shopifyRowBtn" href={storeHref} target="_blank" rel="noreferrer">
@@ -227,7 +236,7 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
             </div>
             <div className="ostCurrent__meta">
               <span className="ostLive">
-                <CheckCircle2 size={13} /> Live on your store
+                <CheckCircle2 size={13} /> {ownCode ? "On your other pages" : "Live on your store"}
               </span>
               <h3>{current.name}</h3>
               <span className="thl-card__cat">{CAT_LABEL[current.category]}</span>
@@ -322,13 +331,13 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
       <Card title="Theme library" subtitle={`${THEMES.length} themes. Applying one makes your store home page that exact design, filled with your own products, prices, name and logo.`}>
         <div className="ostLibrary">
           {THEMES.map((t) => {
-            const isCurrent = current?.id === t.id;
+            const isCurrent = !ownCode && current?.id === t.id;
             return (
               <article key={t.id} className={`thl-card ostLibCard ${isCurrent ? "is-current" : ""}`}>
                 <div className="thl-card__stage">
                   <ThemeLaptop3D video={`/themes/${t.id}.webm`} poster={`/themes/${t.id}.jpg`} label={`${t.name} store playing on a laptop`} />
                   <div className="thl-card__url">
-                    <span className="thl-live-dot" /> {t.domain}
+                    <span className="thl-live-dot" /> {t.name}
                   </div>
                   <button type="button" className="thl-card__play" onClick={() => setDemoId(t.id)}>
                     <Play size={13} fill="currentColor" strokeWidth={0} /> Live demo
@@ -378,7 +387,7 @@ export default function StoreThemesPanel({ publicSlug, brandName }) {
           theme={demoTheme}
           onClose={() => setDemoId(null)}
           onUse={applyTheme}
-          useLabel={demoTheme.id === current?.id ? "Current theme" : "Apply this theme"}
+          useLabel={demoTheme.id === current?.id && !ownCode ? "Current theme" : "Apply this theme"}
         />
       )}
     </div>

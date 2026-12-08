@@ -8,20 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:ital,wght@1,800;1,900&display=swap" />
-  <script type="module" crossorigin src="/theme-runtime/vitrine/assets/index-M5Svs5fz.js"></script>
-  <link rel="stylesheet" crossorigin href="/theme-runtime/vitrine/assets/index-DeX2sqLK.css">
+  <script type="module" crossorigin src="/theme-runtime/vitrine/assets/index-DrqTPUyH.js"></script>
+  <link rel="stylesheet" crossorigin href="/theme-runtime/vitrine/assets/index-DM5Osf4P.css">
 </head>
 <body>
   <main id="vs-store" class="vs is-store">
     <canvas class="vs-canvas" role="img" aria-label="A virtual 3D store you can look around" data-canvas></canvas>
     <div class="vs-vignette" aria-hidden="true"></div>
-    <p class="vs-loading" aria-hidden="true">Opening the store</p>
+    <p class="vs-loading" aria-hidden="true" data-mm-text="loading" data-mm-label="Loading message">Opening the store</p>
 
     <div class="vs-mast">
       <b data-brand-name>Vitrine</b>
-      <span data-brand-sub>Virtual store</span>
+      <span data-brand-sub data-mm-text="hero.eyebrow">Virtual store</span>
     </div>
 
+    <a class="vs-cart-btn vs-all-btn" data-mm-products hidden>All products</a>
     <button type="button" class="vs-cart-btn" aria-label="Open bag" data-cart-open>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 8h12l-1 12H7L6 8Z" />
@@ -32,14 +33,14 @@
     </button>
 
     <p class="vs-caption" aria-hidden="true" data-caption></p>
-    <p class="vs-hint" aria-hidden="true">Drag to look around · pick a section below</p>
+    <p class="vs-hint" aria-hidden="true" data-mm-text="hint" data-mm-label="Hint under the room">Drag to look around · pick a section below</p>
 
     <nav class="vs-menu" aria-label="Store sections" data-menu>
       <button type="button" data-go="store" aria-current="true">Store</button>
-      <button type="button" data-go="clothing" aria-current="false">Clothing</button>
-      <button type="button" data-go="caps" aria-current="false">Caps</button>
-      <button type="button" data-go="bags" aria-current="false">Bags</button>
-      <button type="button" data-go="shoes" aria-current="false">Shoes</button>
+      <button type="button" data-go="clothing" aria-current="false" data-mm-text="tabClothing" data-mm-label="Tab: clothing rail">Clothing</button>
+      <button type="button" data-go="caps" aria-current="false" data-mm-text="tabCaps" data-mm-label="Tab: cap wall">Caps</button>
+      <button type="button" data-go="bags" aria-current="false" data-mm-text="tabBags" data-mm-label="Tab: bag wall">Bags</button>
+      <button type="button" data-go="shoes" aria-current="false" data-mm-text="tabShoes" data-mm-label="Tab: shoe wall">Shoes</button>
     </nav>
 
     <div class="vs-flat" data-flat></div>
@@ -132,6 +133,7 @@
       <p class="vs-zc" data-zc></p>
     </div>
   </main>
+  <div data-mm-sections></div>
 
 </body>
 </html>

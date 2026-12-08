@@ -75,6 +75,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   font-size: clamp(56px, 8vw, 104px); line-height: .95; margin: 8px 0 26px;
 }
 .title span { color: var(--yellow); }
+.lead { max-width: 620px; margin: -10px 0 28px; font-size: 17px; line-height: 1.55; color: var(--cream); }
+.lead[hidden] { display: none; }
 
 .stage {
   display: grid;
@@ -295,7 +297,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 @media (max-width: 760px) {
   .stage { grid-template-columns: 1fr; }
   .box-wrap { order: -1; }
-  .menu { grid-template-columns: repeat(4, 1fr); }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .open-pill { display: none; }
   .week-grid { grid-template-columns: repeat(2, 1fr); }
   .info { grid-template-columns: 1fr; }

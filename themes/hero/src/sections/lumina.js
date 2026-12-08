@@ -97,6 +97,8 @@ export function initLumina() {
   const title = document.getElementById('luminaTitle');
   const text = document.getElementById('luminaText');
   const link = section.querySelector('.lumina__link');
+  title.textContent = LUMINA[0].title;
+  text.textContent = LUMINA[0].text;
   const prog = document.getElementById('luminaProgress');
   document.getElementById('luminaTotal').textContent = String(LUMINA.length).padStart(2, '0');
   prog.innerHTML = LUMINA.map(() => '<button><i></i></button>').join('');

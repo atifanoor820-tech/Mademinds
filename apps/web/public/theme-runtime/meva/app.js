@@ -56,8 +56,8 @@
     "Cash on delivery all over Pakistan",
   ];
   // marquee: the list twice so it can loop without a gap
-  $("#strip").innerHTML = [...strips, ...strips].map(t => `<span>${t}</span>`).join("");
-  $("#eyebrow").textContent = `Packing today’s orders on ${fmtDay(pack)}`;
+  if (!window.MM) $("#strip").innerHTML = [...strips, ...strips].map(t => `<span>${t}</span>`).join("");
+  if (!(window.MM && window.MM.hero("eyebrow"))) $("#eyebrow").textContent = `Packing today’s orders on ${fmtDay(pack)}`;
   $("#statItems").textContent = M.items.length;
   $("#itemCount").textContent = M.items.length;
   $("#year").textContent = new Date().getFullYear();

@@ -1862,13 +1862,13 @@ export function ProductEditorModal({
                         ];
 
                   return (
-                    <div className="shopifyVariantSection" style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid #e3e3e3" }}>
+                    <div className="shopifyVariantSection" style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid var(--dash-border-strong)" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", flexWrap: "wrap", gap: "10px" }}>
                         <div>
-                          <h4 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: "#11141c" }}>
+                          <h4 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: "var(--dash-ink)" }}>
                             {isCoordCategory ? "Outfit & Piece Options (Co-ord Sets)" : isSuit3pcCategory ? "Outfit & Piece Options (3-Piece Suits)" : "Bottom & Pairing Options"}
                           </h4>
-                          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#6b7488" }}>
+                          <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--dash-muted)" }}>
                             {isCoordCategory
                               ? "Sell as Complete 2-Piece Set or let customers buy Shirt / Top Only (with deduction) or add matching Dupatta."
                               : isSuit3pcCategory
@@ -1876,7 +1876,7 @@ export function ProductEditorModal({
                                 : "Offer optional add-ons or pairing variations with price deltas."}
                           </p>
                         </div>
-                        <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "13px", fontWeight: 600, color: "#11141c", background: "#f3f5fa", padding: "6px 12px", borderRadius: "6px" }}>
+                        <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "13px", fontWeight: 600, color: "var(--dash-ink)", background: "var(--dash-surface-2)", padding: "6px 12px", borderRadius: "6px" }}>
                           <input
                             type="checkbox"
                             checked={enableBottomOptions}
@@ -1887,24 +1887,24 @@ export function ProductEditorModal({
                                 setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_KURTI_BOTTOM_OPTIONS);
                               }
                             }}
-                            style={{ width: "16px", height: "16px", accentcolor: "#008060" }}
+                            style={{ width: "16px", height: "16px", accentColor: "var(--dash-accent)" }}
                           />
                           Enable pairing options
                         </label>
                       </div>
 
                       {enableBottomOptions && (
-                        <div style={{ background: "#f7f7f7", borderRadius: "8px", padding: "16px", border: "1px solid #e3e3e3" }}>
+                        <div style={{ background: "var(--dash-surface-2)", borderRadius: "8px", padding: "16px", border: "1px solid var(--dash-border-strong)" }}>
                           {/* Quick Preset Buttons */}
                           <div style={{ marginBottom: "14px" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                              <div style={{ fontSize: "12px", fontWeight: 600, color: "#303030" }}>
+                              <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--dash-ink-2)" }}>
                                 Quick Add Presets:
                               </div>
                               <button
                                 type="button"
                                 onClick={() => setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_KURTI_BOTTOM_OPTIONS)}
-                                style={{ fontSize: "11px", color: "#008060", background: "none", border: "none", cursor: "pointer", textDecoration: "underline", fontWeight: 600 }}
+                                style={{ fontSize: "11px", color: "var(--dash-accent-ink)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline", fontWeight: 600 }}
                               >
                                 Reset to Category Defaults
                               </button>
@@ -1929,9 +1929,9 @@ export function ProductEditorModal({
                                       fontSize: "12px",
                                       padding: "5px 11px",
                                       borderRadius: "6px",
-                                      border: exists ? "1.5px solid #008060" : "1px solid #d4d9e6",
-                                      background: exists ? "#e8f5e9" : "#fff",
-                                      color: exists ? "#008060" : "#2d3444",
+                                      border: exists ? "1.5px solid var(--dash-accent)" : "1px solid var(--dash-border-strong)",
+                                      background: exists ? "var(--dash-accent-soft)" : "var(--dash-surface)",
+                                      color: exists ? "var(--dash-accent-ink)" : "var(--dash-ink-2)",
                                       fontWeight: exists ? 600 : 400,
                                       cursor: "pointer",
                                     }}
@@ -1956,14 +1956,14 @@ export function ProductEditorModal({
                                     display: "flex",
                                     alignItems: "center",
                                     gap: "10px",
-                                    background: "#fff",
+                                    background: "var(--dash-surface)",
                                     padding: "8px 12px",
                                     borderRadius: "6px",
-                                    border: "1px solid #e3e3e3",
+                                    border: "1px solid var(--dash-border-strong)",
                                     flexWrap: "wrap",
                                   }}
                                 >
-                                  <span style={{ fontSize: "12px", color: "#9aa3b5", fontWeight: 600, width: "20px" }}>
+                                  <span style={{ fontSize: "12px", color: "var(--dash-muted)", fontWeight: 600, width: "20px" }}>
                                     #{idx + 1}
                                   </span>
                                   <input
@@ -1978,13 +1978,13 @@ export function ProductEditorModal({
                                       flex: 2,
                                       minWidth: "160px",
                                       padding: "6px 10px",
-                                      border: "1px solid #d4d9e6",
+                                      border: "1px solid var(--dash-border-strong)",
                                       borderRadius: "4px",
                                       fontSize: "13px",
                                     }}
                                   />
                                   <div style={{ display: "flex", alignItems: "center", gap: "4px", flex: 1.2, minWidth: "130px" }}>
-                                    <span style={{ fontSize: "12px", color: delta < 0 ? "#16a34a" : "#6b7488", fontWeight: 600 }}>
+                                    <span style={{ fontSize: "12px", color: delta < 0 ? "var(--dash-accent-ink)" : "var(--dash-muted)", fontWeight: 600 }}>
                                       {delta > 0 ? `+${getCurrencySymbol()}` : delta < 0 ? `-${getCurrencySymbol()}` : `±${getCurrencySymbol()}`}
                                     </span>
                                     <input
@@ -1999,13 +1999,13 @@ export function ProductEditorModal({
                                       style={{
                                         width: "100%",
                                         padding: "6px 8px",
-                                        border: "1px solid #d4d9e6",
+                                        border: "1px solid var(--dash-border-strong)",
                                         borderRadius: "4px",
                                         fontSize: "13px",
                                       }}
                                     />
                                   </div>
-                                  <div style={{ fontSize: "11px", color: "#166534", fontWeight: 600, minWidth: "110px", background: "#f0fdf4", padding: "4px 8px", borderRadius: "4px" }}>
+                                  <div style={{ fontSize: "11px", color: "var(--dash-accent-ink)", fontWeight: 600, minWidth: "110px", background: "var(--dash-accent-soft)", padding: "4px 8px", borderRadius: "4px" }}>
                                     Price: {getCurrencySymbol()}
                                     {effectivePrice.toLocaleString()}
                                   </div>
@@ -2029,20 +2029,20 @@ export function ProductEditorModal({
                               );
                             })}
                             {!bottomOptions.length && (
-                              <p style={{ margin: "4px 0", fontSize: "12px", color: "#9aa3b5", fontStyle: "italic" }}>
+                              <p style={{ margin: "4px 0", fontSize: "12px", color: "var(--dash-muted)", fontStyle: "italic" }}>
                                 No pairing options added yet. Click a preset above or add a custom option below.
                               </p>
                             )}
                           </div>
 
                           {/* Add Custom Option Row */}
-                          <div style={{ display: "flex", alignItems: "center", gap: "10px", borderTop: "1px dashed #d4d9e6", paddingTop: "12px", flexWrap: "wrap" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: "10px", borderTop: "1px dashed var(--dash-border-strong)", paddingTop: "12px", flexWrap: "wrap" }}>
                             <input
                               type="text"
                               value={newBottomName}
                               onChange={(e) => setNewBottomName(e.target.value)}
                               placeholder="Add custom option"
-                              style={{ flex: 2, minWidth: "160px", padding: "6px 10px", border: "1px solid #d4d9e6", borderRadius: "4px", fontSize: "13px" }}
+                              style={{ flex: 2, minWidth: "160px", padding: "6px 10px", border: "1px solid var(--dash-border-strong)", borderRadius: "4px", fontSize: "13px" }}
                               onKeyDown={(e) => {
                                 if (e.key === "Enter" && newBottomName.trim()) {
                                   e.preventDefault();
@@ -2053,7 +2053,7 @@ export function ProductEditorModal({
                               }}
                             />
                             <div style={{ display: "flex", alignItems: "center", gap: "4px", flex: 1.2, minWidth: "110px" }}>
-                              <span style={{ fontSize: "12px", color: Number(newBottomDelta) < 0 ? "#16a34a" : "#6b7488", fontWeight: 600 }}>
+                              <span style={{ fontSize: "12px", color: Number(newBottomDelta) < 0 ? "var(--dash-accent-ink)" : "var(--dash-muted)", fontWeight: 600 }}>
                                 {Number(newBottomDelta) > 0 ? `+${getCurrencySymbol()}` : Number(newBottomDelta) < 0 ? `-${getCurrencySymbol()}` : `±${getCurrencySymbol()}`}
                               </span>
                               <input
@@ -2062,7 +2062,7 @@ export function ProductEditorModal({
                                 value={newBottomDelta}
                                 onChange={(e) => setNewBottomDelta(Number(e.target.value) || 0)}
                                 placeholder="0"
-                                style={{ width: "100%", padding: "6px 8px", border: "1px solid #d4d9e6", borderRadius: "4px", fontSize: "13px" }}
+                                style={{ width: "100%", padding: "6px 8px", border: "1px solid var(--dash-border-strong)", borderRadius: "4px", fontSize: "13px" }}
                               />
                             </div>
                             <button
@@ -2077,8 +2077,8 @@ export function ProductEditorModal({
                               disabled={!newBottomName.trim()}
                               style={{
                                 padding: "6px 14px",
-                                background: newBottomName.trim() ? "#008060" : "#d4d9e6",
-                                color: "#fff",
+                                background: newBottomName.trim() ? "var(--dash-accent)" : "var(--dash-border-strong)",
+                                color: newBottomName.trim() ? "var(--dash-accent-fg)" : "var(--dash-muted)",
                                 border: "none",
                                 borderRadius: "4px",
                                 fontSize: "12px",

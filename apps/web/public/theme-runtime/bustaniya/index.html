@@ -9,14 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/theme-runtime/bustaniya/assets/index-D0aw6nU3.js"></script>
-    <link rel="stylesheet" crossorigin href="/theme-runtime/bustaniya/assets/index-PZ_aby4J.css">
+    <script type="module" crossorigin src="/theme-runtime/bustaniya/assets/index-oYVSZ_eg.js"></script>
+    <link rel="stylesheet" crossorigin href="/theme-runtime/bustaniya/assets/index-CM85INbN.css">
   </head>
   <body>
-    <div class="announce"><div class="announce__track" id="announce"></div></div>
+    <div class="announce" data-mm-announce><div class="announce__track" id="announce"></div></div>
 
     <header class="header" id="header">
-      <nav class="header__nav" id="nav"></nav>
+      <nav class="header__nav" id="nav" data-mm-menu></nav>
       <a href="#top" class="header__logo" aria-label="Bustaniya home"><img src="/theme-runtime/bustaniya/assets/logo.png" alt="Bustaniya" /></a>
       <div class="header__actions">
         <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -25,14 +25,14 @@
         <button class="icon-btn menu-btn" aria-label="Menu" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16" stroke-linecap="round"/></svg></button>
       </div>
     </header>
-    <div class="mobile-menu" id="mobileMenu"></div>
+    <div class="mobile-menu" id="mobileMenu" data-mm-menu></div>
 
     <main id="top">
       <!-- HERO: curved hanging rail -->
       <section class="scene" id="rail">
         <div class="scene__head">
-          <p class="eyebrow"><b>Aylin Kurti</b><i></i><span>Eight colours · Season ’26</span></p>
-          <h1 class="split">One kurti. <em>Eight moods.</em></h1>
+          <p class="eyebrow"><b data-mm-text="hero.eyebrow">Aylin Kurti</b><i></i><span data-mm-text="heroNote" data-mm-label="Hero: second small text">Eight colours · Season ’26</span></p>
+          <h1 class="split" data-mm-text="hero.heading">One kurti. <em>Eight moods.</em></h1>
         </div>
         <div class="scene__stage" id="sceneStage">
           <svg class="scene__rail" id="sceneRail" preserveAspectRatio="none">
@@ -51,25 +51,25 @@
         </div>
         <div class="scene__footer">
           <div class="scene__hint">
-            <span class="hint-desktop">Hover a kurti · click to look closer</span>
-            <span class="hint-mobile">Tap a kurti to turn it · tap again to look closer</span>
+            <span class="hint-desktop" data-mm-text="hintDesktop" data-mm-label="Hero: hint (computer)">Hover a kurti · click to look closer</span>
+            <span class="hint-mobile" data-mm-text="hintMobile" data-mm-label="Hero: hint (phone)">Tap a kurti to turn it · tap again to look closer</span>
             <div class="scene__progress"><span id="sceneProgress"></span></div>
           </div>
           <div class="scene__cta">
-            <p>Pure Pakistani cotton.<br />Hand-finished lace. Made to last.</p>
-            <a href="#colours" class="link-arrow">Choose your colour <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <p data-mm-text="hero.supportingText">Pure Pakistani cotton.<br />Hand-finished lace. Made to last.</p>
+            <a href="#colours" class="link-arrow" data-mm-href="hero.primaryButtonLink"><span data-mm-text="hero.primaryButtonText">Choose your colour</span> <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           </div>
         </div>
       </section>
 
       <!-- COLOUR WHEEL -->
-      <section class="orbit" id="colours">
-        <div class="orbit__title"><p class="eyebrow"><b>Colour Story</b><i></i><span>Drag the wheel</span></p></div>
+      <section class="orbit" id="colours" data-mm-block="wheel" data-mm-label="Product wheel">
+        <div class="orbit__title"><p class="eyebrow"><b data-mm-text="wheelTitle" data-mm-label="Product wheel: title">Colour Story</b><i></i><span>Drag the wheel</span></p></div>
         <div class="orbit__rings"><i></i><i></i></div>
         <div class="orbit__wheel" id="orbitWheel"></div>
         <div class="orbit__info">
           <span class="orbit__count"><b id="orbitIdx">01</b> / <span id="orbitTotal">08</span></span>
-          <small>Aylin Kurti</small>
+          <small data-mm-text="wheelSmall" data-mm-label="Product wheel: small text">Aylin Kurti</small>
           <h3 id="orbitName">Firoza</h3>
           <p id="orbitPrice"></p>
           <div class="orbit__swatches" id="orbitSwatches"></div>
@@ -82,19 +82,19 @@
       </section>
 
       <!-- QUOTE -->
-      <section class="quote">
+      <section class="quote" data-mm-block="quote" data-mm-label="Brand quote">
         <img src="/theme-runtime/bustaniya/assets/logo.png" alt="" class="quote__mark" />
-        <h2 class="split-chars">Rooted in grace,</h2>
-        <h2 class="split-chars"><em>crafted in Pakistan.</em></h2>
-        <p class="fade-up">Breathable cotton, honest stitching and lace finished by hand — kurtis made for long Lahore summers and every beautiful moment in between.</p>
+        <h2 class="split-chars" data-mm-text="quoteLine1" data-mm-label="Brand quote: line 1">Rooted in grace,</h2>
+        <h2 class="split-chars" data-mm-text="quoteLine2" data-mm-label="Brand quote: line 2"><em>crafted in Pakistan.</em></h2>
+        <p class="fade-up" data-mm-text="quoteText" data-mm-label="Brand quote: text">Breathable cotton, honest stitching and lace finished by hand — kurtis made for long Lahore summers and every beautiful moment in between.</p>
       </section>
 
       <!-- CO-ORD SETS (pinned horizontal 3D gallery) -->
-      <section class="coords" id="coords">
+      <section class="coords" id="coords" data-mm-block="lookbook" data-mm-label="Lookbook">
         <div class="coords__head">
           <div>
-            <p class="eyebrow eyebrow--left"><b>Co-ord Sets</b><i></i><span id="coordCount"></span></p>
-            <h2 class="split">Complete <em>the look.</em></h2>
+            <p class="eyebrow eyebrow--left"><b data-mm-text="lookbookSmall" data-mm-label="Lookbook: small text">Co-ord Sets</b><i></i><span id="coordCount"></span></p>
+            <h2 class="split" data-mm-text="lookbookTitle" data-mm-label="Lookbook: title">Complete <em>the look.</em></h2>
           </div>
           <div class="coords__bar"><i id="coordBar"></i></div>
         </div>
@@ -102,17 +102,19 @@
       </section>
 
       <!-- STRAIGHT RACK -->
-      <section class="rack" id="rack">
-        <p class="eyebrow"><b>New Arrivals</b><i></i><span>Hang on the rail</span></p>
+      <section class="rack" id="rack" data-mm-shop>
+        <p class="eyebrow"><b data-mm-text="rackTitle" data-mm-label="Hanging rail: title">New Arrivals</b><i></i><span data-mm-text="rackSub" data-mm-label="Hanging rail: small text">Hang on the rail</span></p>
         <div class="rack__rail" data-rack="kurtis"></div>
         <div class="rack__cta">
-          <p>Every colour, the same soft cotton and hand-finished lace.</p>
-          <a href="#colours" class="btn-pill">Shop all colours</a>
+          <p data-mm-text="rackText" data-mm-label="Hanging rail: text">Every colour, the same soft cotton and hand-finished lace.</p>
+          <a href="#colours" class="btn-pill" data-mm-text="rackButton" data-mm-label="Hanging rail: button">Shop all colours</a>
         </div>
       </section>
 
       <!-- WEBGL SLIDER -->
-      <section class="lumina" id="lumina">
+      <template data-mm-text="slide1Title" data-mm-label="Slider 1: title">Season ’26</template><template data-mm-text="slide1Text" data-mm-label="Slider 1: text">Pure Pakistani cotton kurtis &amp; co-ord sets, now live.</template><template data-mm-image="slide1Image" data-mm-label="Slider 1: image"></template>
+      <template data-mm-text="slide2Title" data-mm-label="Slider 2: title">Aylin</template><template data-mm-text="slide2Text" data-mm-label="Slider 2: text">Hand-finished lace on breathable cotton — made for every beautiful moment.</template><template data-mm-image="slide2Image" data-mm-label="Slider 2: image"></template>
+      <section class="lumina" id="lumina" data-mm-block="slider" data-mm-label="Full-screen slider">
         <canvas id="luminaCanvas"></canvas>
         <div class="lumina__content">
           <h2 id="luminaTitle">Season ’26</h2>
@@ -126,19 +128,22 @@
       </section>
 
       <!-- INSTAGRAM -->
-      <section class="insta">
+      <template data-mm-image="insta1" data-mm-label="Instagram: image 1"></template><template data-mm-image="insta2" data-mm-label="Instagram: image 2"></template><template data-mm-image="insta3" data-mm-label="Instagram: image 3"></template><template data-mm-image="insta4" data-mm-label="Instagram: image 4"></template><template data-mm-image="insta5" data-mm-label="Instagram: image 5"></template>
+      <section class="insta" data-mm-block="instagram" data-mm-label="Instagram strip">
         <div class="insta__head">
-          <p class="eyebrow eyebrow--left"><b>@bustaniya_</b><i></i><span>Follow us</span></p>
+          <p class="eyebrow eyebrow--left"><b data-mm-text="instaHandle" data-mm-label="Instagram: handle">@bustaniya_</b><i></i><span>Follow us</span></p>
           <a href="https://www.instagram.com/bustaniya_/" target="_blank" rel="noopener" class="link-arrow">View on Instagram <svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </div>
         <div class="insta__track" id="instaTrack"></div>
       </section>
 
+      <div data-mm-sections></div>
+
       <!-- NEWSLETTER -->
-      <section class="newsletter">
+      <section class="newsletter" data-mm-block="newsletter" data-mm-label="Newsletter">
         <p class="eyebrow"><b>Stay in the loop</b></p>
-        <h2 class="split">A little beauty, <em>delivered.</em></h2>
-        <p>New collections, styling inspiration and 10% off your first order.</p>
+        <h2 class="split" data-mm-text="newsletterTitle" data-mm-label="Newsletter: title">A little beauty, <em>delivered.</em></h2>
+        <p data-mm-text="newsletterText" data-mm-label="Newsletter: text">New collections, styling inspiration and 10% off your first order.</p>
         <form class="newsletter__form" onsubmit="event.preventDefault(); this.classList.add('is-done')">
           <input type="email" placeholder="Your email address" required aria-label="Email" />
           <button type="submit">Subscribe</button>
@@ -146,6 +151,8 @@
         </form>
       </section>
 
+      <div data-mm-footer></div>
+      <template data-mm-text="footerLine" data-mm-label="Footer line">Crafted for every beautiful moment.</template>
       <footer class="footer">
         <h2 class="footer__big split-chars">Bustaniya</h2>
         <div class="footer__row"><span>© 2026 Bustaniya</span><span>Crafted for every beautiful moment.</span><a href="https://bustaniya.com">bustaniya.com</a></div>

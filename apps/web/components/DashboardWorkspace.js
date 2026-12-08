@@ -1535,7 +1535,7 @@ export default function DashboardWorkspace({
                   <td colSpan={7} style={{ padding: "28px" }}>
                     <div style={{ display: "grid", justifyItems: "center", gap: "8px", textAlign: "center" }}>
                       <ShoppingBag size={24} color="#9aa3b5" />
-                      <strong style={{ fontSize: "14px", color: "#11141c" }}>No customer orders yet</strong>
+                      <strong style={{ fontSize: "14px", color: "var(--dash-ink)" }}>No customer orders yet</strong>
                       <span style={{ fontSize: "12.5px", color: "#6b7488" }}>Create a custom draft order or open your storefront to start taking orders.</span>
                       <button type="button" className="shopifyRowBtn primary" onClick={() => setActive?.("Draft Orders")}>
                         <Plus size={13} /> Create Draft Order

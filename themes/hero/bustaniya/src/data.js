@@ -30,13 +30,23 @@ const live = (n, i0 = 0) => Array.from({ length: n }, (_, i) => asItem(MM.pick(i
 export const LOGO = (MM && MM.store.logoUrl) || `${CDN}logo.png`;
 export const STORE = 'https://bustaniya.com';
 
-export const NAV = [
-  { label: 'Home', href: '#top' },
-  { label: 'Kurtis', href: '#rail' },
-  { label: 'Colours', href: '#colours' },
-  { label: 'Co-ord Sets', href: '#coords' },
-  { label: 'New Arrivals', href: '#rack' },
-];
+export const NAV = window.MM
+  ? [
+      { label: 'Home', href: '#top' },
+      { label: 'Featured', href: '#colours' },
+      { label: 'Lookbook', href: '#coords' },
+      { label: 'Shop', href: '#rack' },
+    ]
+  : [
+      { label: 'Home', href: '#top' },
+      { label: 'Kurtis', href: '#rail' },
+      { label: 'Colours', href: '#colours' },
+      { label: 'Co-ord Sets', href: '#coords' },
+      { label: 'New Arrivals', href: '#rack' },
+    ];
+// Texts and images the merchant changed in the store editor (slots are declared in index.html).
+const text = (key, demo) => (window.MM && window.MM.text(key)) || demo;
+const photo = (key, demo) => (window.MM && window.MM.image(key)) || demo;
 
 // Kurti colours made by tools/process-kurti.mjs  (kurti-<colour>-<view>.webp)
 // NOTE: prices are placeholders — set the real kurti price before going live.
@@ -90,7 +100,10 @@ export const COORDS = MM ? live(12, 2) : [
 export const SLIDES = [
   { title: 'Season ’26', text: 'Pure Pakistani cotton kurtis & co-ord sets, now live.', img: 'hero-desktop.webp', mobile: 'hero-mobile.webp' },
   { title: 'Aylin', text: 'Hand-finished lace on breathable cotton — made for every beautiful moment.', img: 'aylin-set.webp', mobile: 'aylin-set.webp' },
-];
+].map((s, i) => {
+  const n = `slide${i + 1}`;
+  return { title: text(`${n}Title`, s.title), text: text(`${n}Text`, s.text), img: photo(`${n}Image`, s.img), mobile: photo(`${n}Image`, s.mobile) };
+});
 
 export const INSTAGRAM = [
   { img: 'cosmos-set.webp', text: 'Crafted for every beautiful moment.' },
@@ -98,4 +111,7 @@ export const INSTAGRAM = [
   { img: 'olive-noor-set.webp', text: 'Thoughtfully designed silhouettes for everyday grace.' },
   { img: 'red-chunri-set.webp', text: 'Rooted in grace, crafted in Pakistan.' },
   { img: 'ocean-blossom.webp', text: 'New Season ’26 now live on website.' },
-];
+].map((p, i) => {
+  const own = photo(`insta${i + 1}`, '');
+  return own ? { img: own, text: '' } : p; // the demo caption belongs to the demo photo
+});

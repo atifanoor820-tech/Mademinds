@@ -40,6 +40,8 @@ import { CUSTOMER_TOKEN_HEADER, findCustomerSession, quoteStoreShipping } from "
 import { pickShippingOption } from "./shipping-engine";
 import { ONLINE_METHODS, PaymentHandoff, PaymentsService } from "../payments/payments.service";
 import { GATEWAYS, PROVIDERS, supportsCurrency } from "../payments/gateway-adapters";
+import { publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "../store-design/store-content";
+import { publicStoreCode } from "../store-design/store-code";
 import { storePaymentGateways } from "../../db/schema/payments";
 import {
   automaticDiscounts,
@@ -422,7 +424,7 @@ const INTERNAL_PRODUCT_ATTRIBUTE_KEYS = new Set([
   "costMinor",
 ]);
 
-function resolveMediaUrl(rawUrl?: string | null): string {
+export function resolveMediaUrl(rawUrl?: string | null): string {
   const val = String(rawUrl || "").trim();
   if (!val) return "";
   if (/^(https?:\/\/|data:)/i.test(val)) return val;
@@ -1071,6 +1073,12 @@ export class StorefrontController {
         hidePoweredBy: Boolean(brandingCfg.hidePoweredBy),
       },
       theme: publicStoreTheme(settings.storeTheme),
+      code: publicStoreCode(settings),
+      homeAuto: settings.homeAuto !== false,
+      design: publicStoreDesign(settings.storeDesign),
+      menu: publicStoreMenu(settings.storeMenu),
+      storePages: publicStorePages(settings.storePages),
+      themeContent: publicThemeContent(settings.themeContent, publicStoreTheme(settings.storeTheme)?.id, resolveMediaUrl),
       shipping: {
         standardShippingMinor,
         standardShipping: fromMinorUnits(standardShippingMinor, currencyCode),

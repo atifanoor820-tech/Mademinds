@@ -64,7 +64,7 @@ document.addEventListener('click', (e) => {
 // active nav link per section
 NAV.forEach((n, i) => {
   const el = n.href === '#top' ? document.getElementById('scene') : document.querySelector(n.href);
-  if (!el) return;
+  if (!el || (window.MM && window.MM.hasMenu())) return; // a custom menu has its own links
   ScrollTrigger.create({
     trigger: el, start: 'top center', end: 'bottom center',
     onToggle: (s) => s.isActive && nav.querySelectorAll('a').forEach((a, k) => a.classList.toggle('is-active', k === i)),

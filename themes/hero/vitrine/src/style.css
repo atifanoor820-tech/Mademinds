@@ -27,6 +27,10 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The 3D room fills the screen; the page scrolls only when the merchant added sections below it. */
+html:has([data-mm-sections] > *), body:has([data-mm-sections] > *), html:has(.is-flat), body:has(.is-flat) { height: auto; overflow: visible; }
+body:has([data-mm-sections] > *) { overflow-x: clip; }
+
 .vs {
   position: relative;
   display: block;
@@ -41,6 +45,8 @@ html, body {
 }
 
 .vs [hidden] { display: none !important; }
+.mm-has-bar .vs { height: calc(100svh - 34px); }
+.mm-has-bar .mm-bar { height: 34px; overflow: hidden; }
 .vs button { font: inherit; color: inherit; }
 .vs p, .vs h2, .vs h3 { margin: 0; }
 
@@ -183,6 +189,8 @@ html, body {
   color: #111;
   transition: transform 0.2s, background 0.2s;
 }
+.vs-all-btn { right: calc(clamp(14px, 2.6vw, 28px) + 116px); text-decoration: none; }
+.vs-all-btn[hidden] { display: none; }
 .vs-cart-btn:hover { background: rgba(255, 255, 255, 0.96); transform: translateY(-1px); }
 .vs-cart-count {
   display: inline-grid;
@@ -805,6 +813,8 @@ html, body {
   .vs-view { display: none; margin-top: 10px; }
   .vs-view.is-on { display: block; }
   .vs-cart-btn span.vs-cart-label { display: none; }
+  .vs-all-btn { right: clamp(14px, 2.6vw, 28px); top: calc(clamp(12px, 2.4svh, 24px) + 48px); }
+  .vs.is-flat { padding-top: 120px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

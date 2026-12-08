@@ -45,7 +45,7 @@ import {
   workspaceMembers,
   workspaces,
 } from "../../db/schema";
-import { computeOnboardingProgress } from "./onboarding-progress";
+import { computeOnboardingProgress, isStoreDesigned } from "./onboarding-progress";
 import { CryptoService } from "../../common/crypto.service";
 import { AuditService } from "../../common/audit.service";
 import { QueuesService } from "../../common/queues.service";
@@ -1642,6 +1642,7 @@ export class WorkspacesController {
         messagingReady:
           Number(msgCountRows[0]?.c || 0) > 0 || Number(autoRuleCountRows[0]?.c || 0) > 0,
         brandingConfigured,
+        storeDesigned: isStoreDesigned(activeStore?.settings),
         loyaltyConfigured: loyaltyRows.length > 0,
         storeSlug: activeStore?.slug || "",
       });

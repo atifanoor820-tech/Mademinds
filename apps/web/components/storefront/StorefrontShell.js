@@ -1,16 +1,24 @@
 "use client";
 
+import "../../app/storefront-pages.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, FileText, MapPin, RotateCcw, ShoppingBag, Sparkles, User } from "lucide-react";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
+import { storeTitle } from "../../lib/storeTitle";
+import { onColour, shellDesign } from "../../lib/storeDesign";
 import { useStoreBase } from "./StoreBase";
 import { useStoreCart } from "./storeCart";
 
-/** Black or white, whichever reads better on the accent colour. */
-function accentForeground(hexColor) {
-  const [r, g, b] = [1, 3, 5].map((k) => parseInt(hexColor.slice(k, k + 2), 16) / 255);
-  return 0.299 * r + 0.587 * g + 0.114 * b > 0.62 ? "#111111" : "#ffffff";
+/** Link typed by the merchant: #anchor, /path, full URL, or a page of this store ("pages/about-us"). */
+/** Address for a link typed by the merchant. "#catalog" is the product list on the home page; without one, the products page. */
+export function resolveStoreLink(base, rawHref = "", store = null) {
+  const href = String(rawHref || "").trim();
+  const sections = store?.homepageSections || [];
+  if (href === "#catalog" && store?.homeAuto === false && !sections.some((s) => s?.type === "featured_products" && s.visible !== false)) return `${base}/products`;
+  if (!href) return base || "/";
+  if (/^(https?:\/\/|mailto:|tel:)/i.test(href) || href.startsWith("#") || href.startsWith("/")) return href;
+  return `${base}/${href.replace(/^\/+/, "")}`;
 }
 
 export function StorefrontSkeleton() {
@@ -44,7 +52,7 @@ export function StorefrontSkeleton() {
   );
 }
 
-export default function StorefrontShell({ slug, store, pages = [], children }) {
+export default function StorefrontShell({ slug, store, pages = [], title = "", children }) {
   const brand = store?.branding || {};
   const brandName = brand.brandName || store?.name || "Storefront";
   const tagline = brand.tagline || "";
@@ -59,7 +67,26 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
   const line = themed ? `color-mix(in srgb, ${ink} 14%, transparent)` : "#e5e8f0";
   const navInk = themed ? ink : "#2d3444";
   const mutedInk = themed ? `color-mix(in srgb, ${ink} 68%, ${pageBg})` : "#5a6376";
-  const accentInk = accentForeground(accent);
+  const accentInk = onColour(accent);
+  // Pages inside the shell take their colours from these, so cart, checkout etc. follow the theme.
+  const mix = (colour, percent) => `color-mix(in srgb, ${colour} ${percent}%, ${pageBg})`;
+  const darkPage = themed && onColour(pageBg) === "#ffffff";
+  const palette = {
+    "--sf-ink": ink,
+    "--sf-accent": accent,
+    "--sf-on-accent": accentInk,
+    ...(themed
+      ? {
+          "--sf-card": mix("#ffffff", darkPage ? 9 : 55),
+          "--sf-soft": mix(ink, 6),
+          "--sf-tint": mix(accent, 10),
+          "--sf-line": line,
+          "--sf-line-strong": `color-mix(in srgb, ${ink} 28%, transparent)`,
+          "--sf-ink-2": mix(ink, 84),
+          "--sf-muted": mutedInk,
+        }
+      : {}),
+  };
   const realLogo = resolveRealAssetUrl(store?.logoUrl);
   const realFavicon = resolveRealAssetUrl(brand.faviconUrl);
   const hidePoweredBy = Boolean(brand.hidePoweredBy);
@@ -69,14 +96,26 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
     ? (typeof announcements[0] === "string" ? announcements[0] : announcements[0]?.text || "")
     : "";
   const baseHref = useStoreBase(slug);
+  // Fonts, button shape and menus from Online store → Design.
+  const design = shellDesign(store?.design, store?.theme?.id);
+  const headerMenu = store?.menu?.header || [];
+  const footerMenu = store?.menu?.footer || [];
+  const menuHref = (href) => {
+    if (String(href).trim() === "#catalog") return `${baseHref}/products`;
+    const url = resolveStoreLink(baseHref, href);
+    return url.startsWith("#") ? `${baseHref || "/"}${url}` : url; // anchors live on the home page
+  };
 
   useEffect(() => {
     if (!store) return;
-    const suffix = store?.seo?.titleSuffix || "";
-    const titleBase = store?.seo?.homeTitle || brandName;
-    if (titleBase) {
-      document.title = suffix && !titleBase.includes(suffix) ? `${titleBase}${suffix}` : titleBase;
-    }
+    const fullTitle = storeTitle({ ...store?.seo, title, brandName });
+    // Next.js may write the platform's own title after this runs, so keep the store's in place.
+    const keepTitle = () => {
+      if (fullTitle && document.title !== fullTitle) document.title = fullTitle;
+    };
+    keepTitle();
+    const titleWatch = new MutationObserver(keepTitle);
+    titleWatch.observe(document.head, { childList: true, subtree: true, characterData: true });
     if (realFavicon) {
       let link = document.querySelector('link[rel="icon"]');
       if (!link) {
@@ -86,7 +125,8 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
       }
       link.href = realFavicon;
     }
-  }, [store, brandName, realFavicon]);
+    return () => titleWatch.disconnect();
+  }, [store, brandName, realFavicon, title]);
 
   const publishedPages = Array.isArray(pages) ? pages : [];
   const faqPage = publishedPages.find((p) => p.handle === "faqs" || p.handle === "faq");
@@ -100,11 +140,17 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
         flexDirection: "column",
         background: pageBg,
         color: ink,
-        fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        fontFamily: design.bodyFont || '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        ...palette,
+        ...(design.buttonRadius ? { "--sf-radius": design.buttonRadius } : {}),
       }}
+      className="sfShell"
     >
+      {design.fontHref && <link rel="stylesheet" href={design.fontHref} />}
+      {design.headingFont && <style>{`.sfShell h1,.sfShell h2,.sfShell h3{font-family:${design.headingFont}${design.headingWeight ? `;font-weight:${design.headingWeight}!important` : ""}}`}</style>}
       {announcementText && (
         <div
+          data-mm-announce=""
           style={{
             background: accent,
             color: accentInk,
@@ -182,19 +228,28 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
             </div>
           </Link>
 
-          <nav style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap", fontSize: "13.5px", fontWeight: 600 }}>
-            <Link href={baseHref ? `${baseHref}#catalog` : "/#catalog"} style={{ color: navInk, textDecoration: "none" }}>
-              Shop
-            </Link>
-            <Link href={`${baseHref}/blog`} style={{ color: navInk, textDecoration: "none" }}>
-              Blog
-            </Link>
-            {aboutPage && (
+          <nav data-mm-menu="" style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap", fontSize: "13.5px", fontWeight: 600 }}>
+            {headerMenu.map((l, i) => (
+              <Link key={i} href={menuHref(l.href)} style={{ color: navInk, textDecoration: "none" }}>
+                {l.label}
+              </Link>
+            ))}
+            {!headerMenu.length && (
+              <>
+                <Link href={`${baseHref}/products`} style={{ color: navInk, textDecoration: "none" }}>
+                  Shop
+                </Link>
+                <Link href={`${baseHref}/blog`} style={{ color: navInk, textDecoration: "none" }}>
+                  Blog
+                </Link>
+              </>
+            )}
+            {!headerMenu.length && aboutPage && (
               <Link href={`${baseHref}/pages/${aboutPage.handle}`} style={{ color: navInk, textDecoration: "none" }}>
                 {aboutPage.title}
               </Link>
             )}
-            {faqPage && (
+            {!headerMenu.length && faqPage && (
               <Link href={`${baseHref}/pages/${faqPage.handle}`} style={{ color: navInk, textDecoration: "none" }}>
                 FAQs
               </Link>
@@ -249,8 +304,13 @@ export default function StorefrontShell({ slug, store, pages = [], children }) {
             <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: mutedInk }}>
               Storefront
             </strong>
-            <Link href={baseHref || "/"} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <ShoppingBag size={13} /> Featured Catalog
+            {footerMenu.map((l, i) => (
+              <Link key={i} href={menuHref(l.href)} style={{ fontSize: "13px", color: navInk, textDecoration: "none" }}>
+                {l.label}
+              </Link>
+            ))}
+            <Link href={`${baseHref}/products`} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <ShoppingBag size={13} /> All products
             </Link>
             <Link href={`${baseHref}/blog`} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <BookOpen size={13} /> Journal &amp; Blog

@@ -455,7 +455,7 @@
     const pill = $("#openPill");
     pill.textContent = msg;
     pill.style.setProperty("--c", openNow ? "#6ee7a0" : "#ff8a8a");
-    $("#eyebrow").textContent = `Fried fresh · every morning from ${OPEN_HOUR} · ${fmtDay(now)}`;
+    if (!(window.MM && window.MM.hero("eyebrow"))) $("#eyebrow").textContent = `Fried fresh · every morning from ${OPEN_HOUR} · ${fmtDay(now)}`;
     $("#year").textContent = `© ${now.getFullYear()} ${MM ? MM.store.name : "Holey Donuts"}`;
   }
 

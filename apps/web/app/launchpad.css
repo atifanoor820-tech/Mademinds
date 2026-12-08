@@ -486,6 +486,9 @@
   .cosLaunchBody {
     grid-template-columns: 1fr;
   }
+  .cosLaunchSpotlight {
+    order: -1; /* the next step and its button first */
+  }
   .cosLaunchList {
     border-right: none;
     border-bottom: 1px solid #eef1f5;

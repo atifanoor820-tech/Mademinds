@@ -13,13 +13,23 @@ export const VENDOR = MM ? MM.store.name : "Nike";
 
 export const LOGO = (MM && MM.store.logoUrl) || `${CDN}Logo_NIKE.svg`;
 
-export const NAV = [
-  { label: 'Home', href: '#top' },
-  { label: 'Nike Orbit', href: '#orbit' },
-  { label: 'Hand Rail Pro', href: '#rack' },
-  { label: 'Runway', href: '#runway' },
-  { label: 'Shoe Atelier', href: '#lumina' },
-];
+export const NAV = window.MM
+  ? [
+      { label: 'Home', href: '#top' },
+      { label: 'Shop', href: '#rack' },
+      { label: 'Looks', href: '#runway' },
+      { label: 'Featured', href: '#orbit' },
+    ]
+  : [
+      { label: 'Home', href: '#top' },
+      { label: 'Nike Orbit', href: '#orbit' },
+      { label: 'Hand Rail Pro', href: '#rack' },
+      { label: 'Runway', href: '#runway' },
+      { label: 'Shoe Atelier', href: '#lumina' },
+    ];
+// Texts and images the merchant changed in the store editor (slots are declared in index.html).
+const text = (key, demo) => (window.MM && window.MM.text(key)) || demo;
+const photo = (key, demo) => (window.MM && window.MM.image(key)) || demo;
 
 export const STORIES = [
   'preview_images/078baadd4d4b41249d0d43d65e133d3b.thumbnail.0000000000.webp',
@@ -83,14 +93,17 @@ const DEMO_LOOKS = [
 export const LUMINA = [
   { title: 'Lumina Slider', text: 'A soft, radiant light that illuminates the soul.', img: 'ChatGPT_Image_Oct_29_2026_03_11_22_PM.webp', mobile: 'ChatGPT_Image_Oct_29_2026_03_11_28_PM.webp' },
   { title: 'Rose Mirage', text: 'Lost in a desert of blooming dreams and endless horizons.', img: 'ChatGPT_Image_Oct_29_2026_03_13_43_PM.webp', mobile: 'ChatGPT_Image_Oct_29_2026_03_13_49_PM.webp' },
-];
+].map((s, i) => {
+  const n = `slide${i + 1}`;
+  return { title: text(`${n}Title`, s.title), text: text(`${n}Text`, s.text), img: photo(`${n}Image`, s.img), mobile: photo(`${n}Image`, s.mobile) };
+});
 
 export const CAROUSEL = [
   'ce96bd170625469.6461ae0c8fa2c.webp',
   'air-force-1.webp',
   'ChatGPT_Image_Oct_29_2026_03_13_49_PM.webp',
   'ChatGPT_Image_Oct_29_2026_03_11_28_PM.webp',
-];
+].map((file, i) => photo(`gallery${i + 1}`, file));
 
 // Lookbook: same model photos and pin spots, the pinned pieces become store products.
 export const LOOKS = MM

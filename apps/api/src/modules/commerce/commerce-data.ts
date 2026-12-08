@@ -54,12 +54,14 @@ export function publicSlugFor(store: { slug: string }, workspace: { slug: string
   return store.slug === "primary-store" ? workspace.slug : store.slug;
 }
 
-/** Public URL of the merchant's storefront (custom domain > configured URL > hosted path). */
+/** Public URL of the merchant's storefront (configured URL > verified custom domain > hosted path). */
 export function storefrontBaseUrl(store: typeof stores.$inferSelect, publicSlug: string): string {
   const settings = (store.settings || {}) as Record<string, any>;
   const configured = String(settings.seo?.storefrontUrl || settings.storefrontUrl || "").trim();
   if (configured && /^https?:\/\//i.test(configured)) return configured.replace(/\/+$/, "");
-  if (store.domain) return `https://${String(store.domain).replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  // An unverified domain does not open the store yet, so it must not reach sitemaps or canonical links.
+  const verified = String(settings.branding?.domainVerified) === "true";
+  if (store.domain && verified) return `https://${String(store.domain).replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   return `${getEnv().APP_BASE_URL.replace(/\/+$/, "")}/store/${encodeURIComponent(publicSlug)}`;
 }
 

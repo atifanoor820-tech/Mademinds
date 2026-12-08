@@ -1435,3 +1435,80 @@ body:has(.cosAuthRoot) {
 @keyframes categoryCoverSpin {
   to { transform: rotate(360deg); }
 }
+
+/* ---------- Parts of Home, Products and the product form that kept their light colours ---------- */
+.adminShell :is(.shopifyProductModalContainer, .shopifyProductTopBar) {
+  background: var(--dash-bg) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink) !important;
+}
+
+.adminShell :is(
+  .shopifyDropzone,
+  .shopifyCheckboxLabel,
+  .shopifySeoPreview,
+  .shopifyChip,
+  .shopifyBadgeCount,
+  .productColorPickerRoot,
+  .pcpSelectedTray,
+  .pcpNavTab,
+  .pcpCatPill,
+  .pcpColorBtn,
+  .pcpSearchInput,
+  .pcpCustomPanel,
+  .dashboardWorkspaceActionCenterStatus,
+  .dashboardWorkspaceTotalBadge,
+  .dashboardWorkspacePipelineRow,
+  .orderTabs,
+  .inlineSearch,
+  .collectionStrip
+) {
+  background: var(--dash-surface-2) !important;
+  border-color: var(--dash-border) !important;
+  color: var(--dash-ink-2) !important;
+}
+
+.adminShell :is(.shopifyChip.selected, .shopifyChip.active, .shopifyChip.isActive, .pcpNavTab.active, .pcpCatPill.active, .pcpColorBtn.selected) {
+  background: var(--dash-accent-soft) !important;
+  border-color: var(--dash-accent) !important;
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell :is(
+  .shopifyDropzoneText,
+  .shopifyVariantHeader b,
+  .shopifyCheckboxLabel b,
+  .pcpName,
+  .pcpChipLabel,
+  .donutCenterValue,
+  .pcpSelectedCount,
+  .pcpSelectedCount strong,
+  .dashboardWorkspacePipelineName,
+  .dashboardWorkspacePipelineCount,
+  .dashboardWorkspaceTelemetryStrip strong,
+  .dashboardWorkspaceActionCenterTitle span,
+  .dashboardWorkspaceActionCard strong
+) {
+  color: var(--dash-ink) !important;
+}
+
+.adminShell :is(.shopifyDropzoneHint, .shopifyCheckboxLabel div span, .shopifySeoPreview .seoDesc, .pcpEmptyNote, .dashboardWorkspaceActionCard p) {
+  color: var(--dash-muted) !important;
+}
+
+.adminShell :is(.shopifyTextLinkBtn, .dashboardWorkspaceHeaderAction, .shopifySeoPreview .seoTitle, .shopifySeoPreview .seoUrl) {
+  color: var(--dash-accent-ink) !important;
+}
+
+.adminShell .mobileBottomNav .mobileNavItem {
+  background: transparent !important;
+}
+
+/* Phones: the orders table scrolls inside its own card instead of stretching the whole Home page. */
+.adminShell .dashboardWorkspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.adminShell .dashboardWorkspaceRecentOrders {
+  overflow-x: auto;
+}
