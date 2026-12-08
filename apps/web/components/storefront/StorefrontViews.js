@@ -63,7 +63,7 @@ export function useStorefrontBootstrap(slug) {
 }
 
 /**
- * Store editor preview (Online store → Design): the editor is the same-origin parent window. It holds the
+ * Store editor preview (Online store → Themes): the editor is the same-origin parent window. It holds the
  * draft in window.__MM_PREVIEW__ and says when it changed. Clicks select the matching panel instead of navigating.
  */
 export function useEditorPreview(enabled) {
@@ -303,7 +303,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
     );
   }
 
-  // Own code put live in Online store → Your code: it is the home page; the other store pages stay.
+  // Own code put live in Online store → Themes: it is the home page; the other store pages stay.
   if (!preview && data.store.code?.id) {
     return (
       <StoreCodeFrame

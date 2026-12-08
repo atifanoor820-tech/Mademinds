@@ -107,7 +107,7 @@ const EnvSchema = z.object({
   TYPESAFE_BASE_URL: z.string().optional().default(""),
   TYPESAFE_DEFAULT_MODEL: z.string().optional().default("jev-latest"),
 
-  // Claude API — AI store builder in Online store → Customise (optional; the button is off without it)
+  // Claude API — AI store builder in Online store → Themes (optional; the button is off without it)
   ANTHROPIC_API_KEY: z.string().optional().default(""),
 });
 

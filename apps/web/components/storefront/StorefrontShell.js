@@ -96,7 +96,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
     ? (typeof announcements[0] === "string" ? announcements[0] : announcements[0]?.text || "")
     : "";
   const baseHref = useStoreBase(slug);
-  // Fonts, button shape and menus from Online store → Design.
+  // Fonts, button shape and menus from Online store → Themes.
   const design = shellDesign(store?.design, store?.theme?.id);
   const headerMenu = store?.menu?.header || [];
   const footerMenu = store?.menu?.footer || [];

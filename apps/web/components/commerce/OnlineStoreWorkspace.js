@@ -4,12 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightLeft,
   CheckCircle2,
-  Code2,
   ExternalLink,
   FileText,
   Globe,
   ImagePlus,
-  LayoutTemplate,
   Loader2,
   Newspaper,
   Palette,
@@ -21,9 +19,7 @@ import {
 } from "lucide-react";
 import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
-import StoreCodePanel from "./StoreCodePanel";
-import StoreDesignPanel from "./StoreDesignPanel";
-import StoreThemesPanel from "./StoreThemesPanel";
+import StoreThemesPage from "./StoreThemesPage";
 import {
   api,
   Badge,
@@ -546,7 +542,7 @@ function RedirectsPanel() {
 }
 
 export default function OnlineStoreWorkspace() {
-  const [tab, setTab] = useState("design");
+  const [tab, setTab] = useState("themes");
   const { data: seoData, error: seoError, reload: reloadSeo } = useApiResource("seo/settings");
   const { data: info } = useApiResource("storefront/info");
   const publicSlug = info?.storefront?.publicSlug || info?.storefront?.slug || "";
@@ -565,9 +561,7 @@ export default function OnlineStoreWorkspace() {
         active={tab}
         onChange={setTab}
         tabs={[
-          { id: "design", label: "Design", icon: LayoutTemplate },
           { id: "themes", label: "Themes", icon: Palette },
-          { id: "code", label: "Your code", icon: Code2 },
           { id: "blog", label: "Blog posts", icon: Newspaper },
           { id: "pages", label: "Pages & FAQs", icon: FileText },
           {
@@ -578,9 +572,7 @@ export default function OnlineStoreWorkspace() {
           { id: "redirects", label: "URL redirects", icon: ArrowRightLeft },
         ]}
       />
-      {tab === "design" && <StoreDesignPanel publicSlug={publicSlug} openTab={setTab} />}
-      {tab === "themes" && <StoreThemesPanel publicSlug={publicSlug} brandName={info?.storefront?.branding?.brandName || info?.storefront?.name} />}
-      {tab === "code" && <StoreCodePanel />}
+      {tab === "themes" && <StoreThemesPage publicSlug={publicSlug} />}
       {tab === "blog" && <ContentList key="blog" kind="blog" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}
       {tab === "pages" && <ContentList key="pages" kind="pages" baseUrl={seoData?.baseUrl} publicSlug={publicSlug} />}
       {tab === "seo" && (seo ? <SeoPanel seo={seo} reload={reloadSeo} /> : <Card><PanelSkeleton blocks={4} /></Card>)}

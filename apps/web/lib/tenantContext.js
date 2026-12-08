@@ -92,6 +92,10 @@ export function TenantProvider({ children }) {
       return undefined;
     }
 
+    // Store pages shown in a frame (the editor's canvas has six) do not need it, and a browser allows only six open
+    // connections to a site over HTTP/1.1.
+    if (window.parent !== window) return undefined;
+
     const es = new EventSource("/api/v1/stream", { withCredentials: true });
     es.addEventListener("connected", () => setSseConnected(true));
     for (const evtType of REALTIME_EVENT_TYPES) {

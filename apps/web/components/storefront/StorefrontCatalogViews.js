@@ -12,7 +12,7 @@ import StoreReviews, { Stars } from "./StoreReviews";
 import { cartLine, useStoreCart } from "./storeCart";
 import { ProductCard, StorefrontHomeView, useStorefrontPage } from "./StorefrontViews";
 
-/* Products page (also collections) and product page. Texts and switches come from Online store → Design. */
+/* Products page (also collections) and product page. Texts and switches come from Online store → Themes. */
 
 const PAGE_SIZE = 24;
 const SORTS = [

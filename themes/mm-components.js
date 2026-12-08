@@ -1,5 +1,5 @@
 /*
- * MadeMinds components — the sections a merchant can add to any store (Online store → Customise).
+ * MadeMinds components — the sections a merchant can add to any store (Online store → Themes).
  * One plain-DOM implementation for every theme and for the default design; no framework, no theme code.
  *
  *   MMComponents.mount(host, sections, ctx)   renders the sections into host; unchanged ones keep their node

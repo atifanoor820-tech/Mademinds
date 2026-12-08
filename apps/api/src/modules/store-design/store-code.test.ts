@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { IS_PUBLIC_ROUTE_KEY, PERMISSIONS_METADATA_KEY } from "../../common/decorators/permissions.decorator";
 import { isStoreDesigned } from "../workspaces/onboarding-progress";
 import { StoreCodeController } from "./store-code.controller";
-import { isCodePath, publicStoreCode } from "./store-code";
+import { downloadRepo, isCodePath, publicStoreCode } from "./store-code";
 
 const STORE = "11111111-1111-4111-8111-111111111111";
 const OTHER = "22222222-2222-4222-8222-222222222222";
@@ -79,4 +79,38 @@ test("uploaded code: settings with junk never reach the storefront, and routes a
   const p = StoreCodeController.prototype;
   for (const fn of [p.addFiles, p.finish, p.setLive]) assert.deepEqual(Reflect.getMetadata(PERMISSIONS_METADATA_KEY, fn), ["settings:manage"]);
   assert.equal(Reflect.getMetadata(IS_PUBLIC_ROUTE_KEY, p.file), true);
+});
+
+test("GitHub import asks only GitHub's zip address, with a size limit and no odd names", async () => {
+  const real = globalThis.fetch;
+  const asked: string[] = [];
+  let answer = () => new Response(Buffer.from("PK-zip"));
+  globalThis.fetch = (async (url: string) => (asked.push(String(url)), answer())) as any;
+  try {
+    const { controller } = setup() as any;
+    const call = async (body: unknown) => {
+      let sent: any;
+      const reply: any = { header: () => reply, send: (b: unknown) => (sent = b) };
+      await controller.github({ workspaceId: "w" }, body, reply);
+      return String(sent);
+    };
+    assert.equal(await call({ owner: "zari", repo: "my.store" }), "PK-zip");
+    assert.equal(await call({ owner: "zari", repo: "store", ref: "feature/new-1.0" }), "PK-zip");
+    assert.deepEqual(asked, ["https://codeload.github.com/zari/my.store/zip/HEAD", "https://codeload.github.com/zari/store/zip/feature/new-1.0"]);
+
+    for (const bad of [{ owner: "..", repo: "x" }, { owner: "a/b", repo: "x" }, { owner: "a", repo: "x?y" }, { owner: "a", repo: "b", ref: "../../x" }, { owner: "a", repo: "b", ref: "/x" }, {}])
+      await assert.rejects(call(bad), /not a link/);
+    assert.equal(asked.length, 2);
+
+    answer = () => new Response("", { status: 404 });
+    await assert.rejects(call({ owner: "a", repo: "b" }), /no public repository/);
+    answer = () => new Response(Buffer.alloc(20));
+    await assert.rejects(downloadRepo("a", "b", "HEAD", 10), /larger than/);
+    answer = () => {
+      throw new TypeError("fetch failed");
+    };
+    await assert.rejects(call({ owner: "a", repo: "b" }), /did not answer/);
+  } finally {
+    globalThis.fetch = real;
+  }
 });

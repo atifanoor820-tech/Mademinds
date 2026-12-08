@@ -2,7 +2,7 @@
 
 import "@xyflow/react/dist/base.css";
 import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useReactFlow, useStore } from "@xyflow/react";
+import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useReactFlow, useViewportStore } from "@xyflow/react";
 import { Maximize, Minus, Play, Plus } from "lucide-react";
 
 /*
@@ -21,7 +21,7 @@ const FULL_PAGE = 'html,body{height:auto!important;min-height:0!important;overfl
 
 const PageNode = memo(function PageNode({ data }) {
   const { page, active, live, usable, frameKey, size, height, api } = data;
-  const zoom = useStore((s) => s.transform[2]);
+  const zoom = useViewportStore((s) => s.transform[2]);
   const setFrame = useCallback((node) => api.current.frame(page.id, node), [api, page.id]);
   return (
     <div className={`seBoard ${active ? "is-active" : ""}`} style={{ "--z": zoom, width: size.width, height }}>
@@ -53,7 +53,7 @@ const NODE_TYPES = { page: PageNode };
 
 function ZoomBar({ onFit }) {
   const flow = useReactFlow();
-  const zoom = useStore((s) => s.transform[2]);
+  const zoom = useViewportStore((s) => s.transform[2]);
   return (
     <div className="seZoom sePill" role="group" aria-label="Zoom">
       <button type="button" className="seIcon" onClick={() => flow.zoomOut({ duration: 150 })} aria-label="Zoom out">
@@ -230,7 +230,6 @@ function Canvas({ ref, pages, active, device, hand, compact, frameKey, area, onC
         nodeTypes={NODE_TYPES}
         minZoom={MIN_ZOOM}
         maxZoom={MAX_ZOOM}
-        colorMode="light"
         panOnDrag
         panOnScroll
         zoomOnScroll={false}

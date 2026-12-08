@@ -1,7 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 
 /**
- * Rules for storefront code a merchant uploads (Online store → Your code). Files live in object storage under
+ * Rules for storefront code a merchant uploads (Online store → Themes). Files live in object storage under
  * store-code/<store id>/<upload id>/<path>; an upload never changes once it is finished.
  */
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

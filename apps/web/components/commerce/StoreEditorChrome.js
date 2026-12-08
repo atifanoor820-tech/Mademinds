@@ -1,5 +1,6 @@
 "use client";
 
+import "../../app/store-start.css";
 import { useEffect, useId, useRef, useState } from "react";
 import { Monitor, Search, Smartphone, X } from "lucide-react";
 

@@ -1,5 +1,5 @@
 /*
- * Store pages next to the home page that the merchant can edit in Online store → Design. The editor builds its
+ * Store pages next to the home page that the merchant can edit in Online store → Themes. The editor builds its
  * form from this list and the storefront reads the result with pageSettings(). Saved in settings.storePages; only
  * what differs from the default is stored.
  */

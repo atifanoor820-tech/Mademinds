@@ -1,5 +1,5 @@
 /*
- * Loaded first in every page of a merchant's uploaded code (Online store → Your code), before mm-bridge.js.
+ * Loaded first in every page of a merchant's uploaded code (Online store → Themes), before mm-bridge.js.
  *
  * Uploaded code runs in a sandbox with an origin of its own, so it can never reach the dashboard, other stores or the
  * shopper's saved data. That also takes away localStorage, cookies and the top window. This file stands in for them:

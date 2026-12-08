@@ -1,5 +1,5 @@
 /*
- * Storefront code a merchant uploads (Online store → Your code). The browser unpacks and checks it here, then sends the
+ * Storefront code a merchant uploads (Online store → Themes). The browser unpacks and checks it here, then sends the
  * files to the API, which checks them again (apps/api/src/modules/store-design/store-code.ts holds the same limits).
  */
 export const CODE_LIMITS = { files: 300, totalBytes: 25 * 1024 * 1024, fileBytes: 3 * 1024 * 1024 };
