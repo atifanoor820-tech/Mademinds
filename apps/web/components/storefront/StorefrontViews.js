@@ -85,7 +85,13 @@ export function useEditorPreview(enabled) {
       if (e.data?.type === "mm-update") read();
       if (e.data?.type === "mm-show") {
         const target = e.data.kind === "section" ? find(e.data.id) : e.data.kind === "page" ? findField(e.data.id) : document.querySelector("[data-mm-hero]");
-        target?.scrollIntoView({ block: "center", behavior: "smooth" });
+        if (!target) return;
+        // Not scrollIntoView: that would also move the editor around this frame. The editor is told where it is instead.
+        const box = target.getBoundingClientRect();
+        const most = document.documentElement.scrollHeight - window.innerHeight;
+        const to = Math.max(0, Math.min(most, window.scrollY + box.top - Math.max(0, (window.innerHeight - box.height) / 2)));
+        window.scrollTo({ top: to, behavior: "smooth" });
+        editor.postMessage({ type: "mm-shown", top: box.top + window.scrollY - to, height: box.height }, window.location.origin);
       }
     };
     const onClick = (e) => {

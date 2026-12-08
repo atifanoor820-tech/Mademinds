@@ -1,8 +1,8 @@
 import { strToU8, unzip, zipSync } from "fflate";
 import { CODE_LIMITS, isWantedFile } from "./storeCode.js";
 
-/** Zip file → [{ path, bytes }]. Files that will not be uploaded are listed without being unpacked. */
-export function unpackZip(bytes) {
+/** Zip file → [{ path, bytes }]. Files that will not be uploaded are listed without being unpacked. `inside` limits it to some paths. */
+export function unpackZip(bytes, inside = () => true) {
   const left = [];
   let total = 0;
   let tooBig = "";
@@ -11,6 +11,7 @@ export function unpackZip(bytes) {
       bytes,
       {
         filter: ({ name, originalSize }) => {
+          if (!inside(name)) return false;
           if (!isWantedFile(name)) {
             left.push({ path: name, bytes: new Uint8Array() });
             return false;
@@ -28,6 +29,13 @@ export function unpackZip(bytes) {
       },
     );
   });
+}
+
+/** Zip of a GitHub repository (everything is in one "repo-branch" folder) → the files of the folder that was linked. */
+export async function unpackRepo(bytes, folder) {
+  const files = await unpackZip(bytes, folder ? (name) => name.slice(name.indexOf("/") + 1).startsWith(`${folder}/`) : undefined);
+  if (folder && !files.length) throw new Error(`There is no folder "${folder}" in this repository.`);
+  return files;
 }
 
 /** Files a merchant picked: one zip, or the files themselves. */

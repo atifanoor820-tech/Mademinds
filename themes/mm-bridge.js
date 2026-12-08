@@ -400,7 +400,12 @@
         var target = all(e.data.kind === "section" ? "[data-mm-section]" : "[data-mm-block],[data-mm-text],[data-mm-image]").filter(function (n) {
           return [n.getAttribute("data-mm-section"), n.getAttribute("data-mm-block"), n.getAttribute("data-mm-text"), n.getAttribute("data-mm-image")].indexOf(e.data.id) !== -1;
         })[0];
-        if (target && target.tagName !== "TEMPLATE") target.scrollIntoView({ block: "center" });
+        if (!target || target.tagName === "TEMPLATE") return;
+        // Not scrollIntoView: that would also move the editor around this frame. The editor is told where it is instead.
+        var box = target.getBoundingClientRect();
+        window.scrollBy({ top: box.top - Math.max(0, (innerHeight - box.height) / 2), behavior: "instant" });
+        box = target.getBoundingClientRect();
+        editor.postMessage({ type: "mm-shown", top: box.top, height: box.height }, location.origin);
       }
     });
     document.addEventListener(

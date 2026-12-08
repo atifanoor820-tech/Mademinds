@@ -6,11 +6,11 @@ import { dropTarget } from "./storeSections";
 
 /*
  * Drag and drop for the store editor. A component from "Add a section", a row of the section list or a section in the
- * preview itself can be dropped on the page or in the list. The preview is a same-origin frame, so everything is
- * measured from here and the themes need no code for it. Pointer events, so it works with a finger too.
+ * preview itself can be dropped on the page or in the list. The preview is a same-origin frame on a canvas that can be
+ * zoomed, so everything is measured from here, in window pixels, and the themes need no code for it. Pointer events, so it works with a finger too.
  */
 const START = 6; // px before a press becomes a drag
-const EDGE = 80; // px from the top or bottom of the preview where it scrolls
+const EDGE = 70; // px from the top or bottom of the free part of the canvas where it scrolls
 
 const boxes = (nodes, id) => {
   const seen = new Set();
@@ -21,24 +21,45 @@ const boxes = (nodes, id) => {
 };
 const within = (r, x, y) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 
-export default function StoreDragLayer({ ref, frame, list, enabled, sections, nameOf, onDrop, onMove, onCopy, onDelete }) {
+/** frame(): the home page's iframe. area: element over the part of the canvas no panel covers. onPan(dy) moves the canvas. */
+export default function StoreDragLayer({ ref, frame, area, onPan, list, enabled, sections, nameOf, onDrop, onMove, onCopy, onDelete }) {
   const [drag, setDrag] = useState(null); // { label, x, y, line }
   const [hover, setHover] = useState(""); // id of the section under the mouse in the preview
   const bar = useRef(null);
   const live = useRef({});
   const stop = useRef(null);
   useLayoutEffect(() => {
-    live.current = { enabled, onDrop };
+    live.current = { enabled, onDrop, onPan };
   });
 
   const doc = () => {
     try {
-      return frame.current?.contentDocument || null;
+      return frame()?.contentDocument || null;
     } catch {
       return null;
     }
   };
-  const pageBoxes = () => boxes(doc()?.querySelectorAll("[data-mm-section]") || [], (n) => n.getAttribute("data-mm-section"));
+  /** The frame in the window: its box, its zoom and the part of it that can be seen. */
+  const stageBox = () => {
+    const node = frame();
+    if (!node || !area.current) return null;
+    const box = node.getBoundingClientRect();
+    const free = area.current.getBoundingClientRect();
+    return {
+      box,
+      scale: box.width / node.offsetWidth || 1,
+      seen: { left: Math.max(box.left, free.left), right: Math.min(box.right, free.right), top: Math.max(box.top, free.top), bottom: Math.min(box.bottom, free.bottom) },
+    };
+  };
+  /** Sections of the page in window pixels. */
+  const pageBoxes = (stage) =>
+    boxes(doc()?.querySelectorAll("[data-mm-section]") || [], (n) => n.getAttribute("data-mm-section")).map((b) => ({
+      ...b,
+      top: stage.box.top + b.top * stage.scale,
+      bottom: stage.box.top + b.bottom * stage.scale,
+      left: stage.box.left + b.left * stage.scale,
+      width: b.width * stage.scale,
+    }));
 
   /** Where a drop at this point of the window would go. */
   function locate(x, y) {
@@ -48,13 +69,13 @@ export default function StoreDragLayer({ ref, frame, list, enabled, sections, na
       const hit = rows.length ? dropTarget(rows, y) : null;
       return hit && { before: hit.before, line: { left: rows[0].left, width: rows[0].width, top: hit.y } };
     }
-    const stage = frame.current?.getBoundingClientRect();
-    if (!stage || !live.current.enabled || !within(stage, x, y)) return null;
-    const found = pageBoxes();
+    const stage = stageBox();
+    if (!stage || !live.current.enabled || !within(stage.seen, x, y)) return null;
+    const found = pageBoxes(stage);
     const host = doc()?.querySelector("[data-mm-sections]")?.getBoundingClientRect();
-    const hit = found.length ? dropTarget(found, y - stage.top) : { before: null, y: host?.width ? host.top : y - stage.top };
-    const top = Math.min(stage.bottom - 4, Math.max(stage.top + 4, stage.top + hit.y));
-    return { before: hit.before, page: true, line: { left: stage.left + 12, width: stage.width - 24, top } };
+    const hit = found.length ? dropTarget(found, y) : { before: null, y: host?.width ? stage.box.top + host.top * stage.scale : y };
+    const top = Math.min(stage.seen.bottom - 4, Math.max(stage.seen.top + 4, hit.y));
+    return { before: hit.before, page: true, line: { left: stage.box.left + 6, width: stage.box.width - 12, top } };
   }
 
   /** pointerdown on anything that can be dragged. source: { type } for a new section, { id } for one that exists. */
@@ -68,20 +89,24 @@ export default function StoreDragLayer({ ref, frame, list, enabled, sections, na
     let raf = 0;
 
     const tick = () => {
-      const stage = frame.current?.getBoundingClientRect();
-      const view = frame.current?.contentWindow;
-      if (stage && view && live.current.enabled && within(stage, point.x, point.y)) {
+      const stage = stageBox();
+      const view = frame()?.contentWindow;
+      if (stage && view && live.current.enabled && within(stage.seen, point.x, point.y)) {
+        const { seen, box, scale } = stage;
         if (!entered) {
           // The theme's own parts can fill several screens: go to where sections are.
           entered = true;
-          const places = pageBoxes();
+          const places = pageBoxes(stage);
           const spot = places[0]?.node || doc()?.querySelector("[data-mm-sections]");
-          if (spot && !places.some((p) => p.bottom > 0 && p.top < stage.height)) spot.scrollIntoView({ block: "center", behavior: "instant" });
+          if (spot && !places.some((p) => p.bottom > seen.top && p.top < seen.bottom)) view.scrollBy({ top: spot.getBoundingClientRect().top - view.innerHeight / 2, behavior: "instant" });
         }
-        const up = EDGE - (point.y - stage.top);
-        const down = EDGE - (stage.bottom - point.y);
-        const by = up > 0 ? -up : down > 0 ? down : 0;
-        if (by) view.scrollBy({ top: by / 5, behavior: "instant" });
+        const up = EDGE - (point.y - seen.top);
+        const down = EDGE - (seen.bottom - point.y);
+        const by = (up > 0 ? -up : down > 0 ? down : 0) / 5;
+        const before = view.scrollY;
+        if (by) view.scrollBy({ top: by / scale, behavior: "instant" });
+        // A page shown at full height does not scroll: the canvas moves, as long as there is more of the page that way.
+        if (by && Math.abs(view.scrollY - before) < 1 && (by < 0 ? box.top < seen.top - 1 : box.bottom > seen.bottom + 1)) live.current.onPan(-by);
       }
       setDrag({ label, ...point, line: locate(point.x, point.y)?.line || null });
       raf = requestAnimationFrame(tick);
@@ -152,12 +177,12 @@ export default function StoreDragLayer({ ref, frame, list, enabled, sections, na
     if (!shown) return undefined;
     let raf = 0;
     const follow = () => {
-      const stage = frame.current?.getBoundingClientRect();
-      const box = pageBoxes().find((b) => b.id === hover);
-      const visible = stage && box && box.bottom > 44 && box.top < stage.height - 44;
+      const stage = stageBox();
+      const box = stage && pageBoxes(stage).find((b) => b.id === hover);
+      const visible = box && box.bottom > stage.seen.top + 44 && box.top < stage.seen.bottom - 44 && stage.seen.right - stage.seen.left > 200;
       if (bar.current) {
         bar.current.style.visibility = visible ? "visible" : "hidden";
-        if (visible) bar.current.style.transform = `translate(${Math.round(stage.left + Math.max(0, box.left) + 8)}px, ${Math.round(stage.top + Math.max(0, box.top) + 8)}px)`;
+        if (visible) bar.current.style.transform = `translate(${Math.round(Math.max(stage.seen.left, box.left) + 8)}px, ${Math.round(Math.max(stage.seen.top, box.top) + 8)}px)`;
       }
       raf = requestAnimationFrame(follow);
     };

@@ -59,7 +59,7 @@ export function prepareCode(files) {
     const built = homes.find((f) => new RegExp(`^(dist|build|out)/index\\.html$`, "i").test(f.path.slice(root.length)));
     if (built) root = folderOf(built.path);
     else if (wanted.some((f) => f.path.startsWith(root) && /\.(jsx|tsx?|vue|svelte)$/i.test(f.path)))
-      throw new Error('This is the source code of a project. Run "npm run build" first, then upload the folder it makes (dist, build or out).');
+      throw new Error('This is the source code of a project. Run "npm run build" first, then import the folder it makes (dist, build or out).');
   }
 
   const inside = wanted.filter((f) => f.path.startsWith(root)).map((f) => ({ ...f, path: f.path.slice(root.length) }));
@@ -85,6 +85,25 @@ export function prepareCode(files) {
       return next === text ? f : { ...f, bytes: new TextEncoder().encode(next) };
     }),
   };
+}
+
+/** Link to a public repository, branch or folder → { owner, repo, ref, folder, label }, or null. */
+export function parseGithub(link) {
+  const text = String(link || "").trim().replace(/[?#].*$/, "");
+  const path = text.replace(/^git@github\.com:/i, "").replace(/^(https?:\/\/)?(www\.)?github\.com\//i, "");
+  if (/^[a-z]+:|\\/i.test(path)) return null;
+  let parts;
+  try {
+    parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  } catch {
+    return null;
+  }
+  const [owner, rawRepo = "", kind, ref = "", ...folder] = parts;
+  const repo = rawRepo.replace(/\.git$/i, "");
+  const name = /^(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
+  if (!name.test(owner || "") || !name.test(repo)) return null;
+  if (kind && (kind !== "tree" || !ref)) return null;
+  return { owner, repo, ref: ref || "HEAD", folder: folder.join("/"), label: [`${owner}/${repo}`, ref && `tree/${ref}`, ...folder].filter(Boolean).join("/") };
 }
 
 /** Groups files so that each request stays small enough for every host (about 4 MB as base64). */

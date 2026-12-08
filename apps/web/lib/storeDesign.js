@@ -12,6 +12,17 @@ export function onColour(hex) {
   return 0.299 * r + 0.587 * g + 0.114 * b > 0.62 ? "#111111" : "#ffffff";
 }
 
+/** WCAG contrast of two hex colours, 1 to 21. */
+export function contrast(a, b) {
+  const light = (hex) =>
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const [low, high] = [light(a), light(b)].sort((x, y) => x - y);
+  return (high + 0.05) / (low + 0.05);
+}
+
 export const FONTS = [
   { id: "inter", label: "Inter (clean)", stack: '"Inter", system-ui, sans-serif', google: "Inter:wght@400;500;600;700;800" },
   { id: "poppins", label: "Poppins (friendly)", stack: '"Poppins", system-ui, sans-serif', google: "Poppins:wght@400;500;600;700" },

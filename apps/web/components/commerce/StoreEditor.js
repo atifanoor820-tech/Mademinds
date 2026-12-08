@@ -7,39 +7,57 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  ChevronDown,
   ChevronRight,
   Copy,
   Eye,
   EyeOff,
   GripVertical,
+  Hand,
   Image as ImageIcon,
   LayoutTemplate,
   Link2,
   Megaphone,
-  Monitor,
+  MousePointer2,
   Palette,
+  PencilLine,
+  Play,
   Plus,
   RotateCw,
-  Smartphone,
   Sparkles,
   Trash2,
   Type,
   Undo2,
-  X,
 } from "lucide-react";
-import { BUTTON_SHAPES, FONTS, themeDesign } from "../../lib/storeDesign";
-import { blankValues, isBlankHome, previewStore, publishPatch, valuesFromSettings } from "../../lib/storeDraft";
+import { BUTTON_SHAPES, contrast, FONTS, themeDesign } from "../../lib/storeDesign";
+import { blankValues, draftPatch, goLivePatch, isBlankHome, previewStore, publishPatch, storeDrafts, valuesFromSettings } from "../../lib/storeDraft";
 import { STORE_PAGE_BY_ID, STORE_PAGES } from "../../lib/storePages";
 import { PALETTE_ROLES, THEMES } from "../landing/themesData";
 import { api } from "./commerceUi";
 import { createSection, newSectionId, placeSection, SECTION_BY_TYPE, SECTION_GROUPS, SECTION_TYPES } from "./storeSections";
 import { ColourField, ImageField, ItemsField, LinkField, LinksField, SectionField, SelectField, TextField, Toggle } from "./StoreEditorFields";
 import StoreAiDialog from "./StoreAiDialog";
+import StoreCanvas from "./StoreCanvas";
 import StoreDragLayer from "./StoreDragLayer";
+import { DeviceSwitch, JumpTo, MenuButton, PlayPreview } from "./StoreEditorChrome";
 
 const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t]));
 const EMPTY_CONTENT = { texts: {}, images: {}, hidden: [] };
+/** Name of the theme customers see. */
+export const liveThemeName = (settings) => settings?.storeThemeName || THEME_BY_ID[settings?.storeTheme?.id]?.name || "Default";
 const ALL_HERO = ["eyebrow", "heading", "supportingText", "primaryButtonText", "secondaryButtonText", "desktopImage"];
+
+/** Phones: the settings are a sheet under the canvas. Same width as in store-editor.css. */
+function useCompact() {
+  const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 820px)").matches);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 820px)");
+    const read = () => setCompact(query.matches);
+    query.addEventListener("change", read);
+    return () => query.removeEventListener("change", read);
+  }, []);
+  return compact;
+}
 
 function move(items, from, to) {
   if (from === to || to < 0 || to >= items.length) return items;
@@ -48,24 +66,34 @@ function move(items, from, to) {
   return next;
 }
 
-/** Full-screen visual editor: settings on the left, the real storefront with the unsaved draft on the right. start: "", "ai" or "blank". */
-export default function StoreEditor({ publicSlug, start = "", onClose }) {
+/**
+ * Full-screen visual editor: all pages of the store on a canvas, showing the unsaved work, with the settings beside it.
+ * open: {} changes the live theme, { draft: id } opens a theme that is not live, { create: "blank" | "ai" | theme id,
+ * name } starts a new one. Must not change while the editor is open.
+ */
+export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) {
+  const start = opened.create || "";
   const [settings, setSettings] = useState(null);
   const [bootstrap, setBootstrap] = useState(null);
   const [slots, setSlots] = useState(null);
   const [values, setValues] = useState(null);
-  const [saved, setSaved] = useState(""); // JSON of the last saved draft (or published store)
+  const [saved, setSaved] = useState(""); // JSON of the last saved draft (or published store); "" for a theme never saved
+  const [draft, setDraft] = useState(null); // { id, name } of a theme that is not the live one
   const [page, setPage] = useState("home"); // "home" or an id of STORE_PAGES
   const [panel, setPanel] = useState({ id: "home" });
   const [device, setDevice] = useState("desktop");
   const [frameKey, setFrameKey] = useState(0);
+  const [hand, setHand] = useState(false);
+  const [play, setPlay] = useState(""); // id of the page shown at full size
+  const compact = useCompact();
   const [ai, setAi] = useState(start === "ai");
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState(null); // { tone, text }
   const [undoCount, setUndoCount] = useState(0);
   const undo = useRef([]);
   const lastEdit = useRef({ key: "", at: 0 });
-  const frame = useRef(null);
+  const canvas = useRef(null);
+  const area = useRef(null);
   const reloadTimer = useRef(null);
   const dragLayer = useRef(null);
   const sectionList = useRef(null);
@@ -80,27 +108,30 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     Promise.all([api("settings"), json(`/api/v1/public/store/${encodeURIComponent(publicSlug)}/bootstrap`), json("/theme-runtime/theme-slots.json")])
       .then(([s, boot, slotData]) => {
         if (!alive) return;
-        const opened = valuesFromSettings(s.settings?.storeDraft?.values || s.settings);
+        const own = storeDrafts(s.settings).find((d) => d.id === opened.draft);
+        if (opened.draft && !own) throw new Error("This theme was deleted or published. Close the editor and look at your themes again.");
+        const base = valuesFromSettings(own?.values || (start ? s.settings : s.settings?.storeDraft?.values || s.settings));
+        const ready = THEME_BY_ID[start];
         setSettings(s.settings || {});
         setBootstrap(boot);
         setSlots(slotData);
-        setSaved(JSON.stringify(opened));
-        if (start === "blank") {
-          undo.current = [opened];
-          setUndoCount(1);
-          setValues(blankValues(opened));
-          setPanel({ id: "add" });
-          setMessage({ tone: "ok", text: "This is your blank page. Your live store stays as it is until you publish." });
-        } else setValues(opened);
+        if (own) setDraft({ id: own.id, name: own.name });
+        if (start) setDraft({ id: crypto.randomUUID(), name: opened.name || ready?.name || "New theme" });
+        setSaved(start ? "" : JSON.stringify(base));
+        setValues(start === "blank" ? blankValues(base) : ready ? { ...base, storeTheme: { id: ready.id, colors: { ...ready.palette } } } : base);
+        if (start === "blank") setPanel({ id: "add" });
+        if (start) setMessage({ tone: "ok", text: "This is a new theme. Your live store stays as it is until you publish." });
       })
       .catch((e) => alive && setMessage({ tone: "error", text: e.message }));
     return () => {
       alive = false;
     };
-  }, [publicSlug, start]);
+  }, [publicSlug]); // eslint-disable-line react-hooks/exhaustive-deps -- `opened` is fixed while the editor is open
 
   const dirty = Boolean(values) && JSON.stringify(values) !== saved;
-  const hasDraft = Boolean(settings?.storeDraft);
+  const hasDraft = Boolean(draft || settings?.storeDraft);
+  const untouched = Boolean(draft) && saved === "" && !undoCount; // a new theme nobody has worked on
+  const name = draft?.name || liveThemeName(settings);
   const theme = (values?.storeTheme && THEME_BY_ID[values.storeTheme.id]) || null;
   const themeSlots = theme && slots ? slots[theme.id] : null;
   const content = theme ? { ...EMPTY_CONTENT, ...values.themeContent[theme.id] } : EMPTY_CONTENT;
@@ -115,7 +146,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
 
   useLayoutEffect(() => {
     window.__MM_PREVIEW__ = preview;
-    frame.current?.contentWindow?.postMessage({ type: "mm-update" }, window.location.origin);
+    canvas.current?.send({ type: "mm-update" });
   }, [preview]);
   useEffect(
     () => () => {
@@ -125,13 +156,13 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     [],
   );
 
-  const show = useCallback((kind, id) => {
-    frame.current?.contentWindow?.postMessage({ type: "mm-show", kind, id }, window.location.origin);
-  }, []);
+  const show = useCallback((kind, id, on = page) => canvas.current?.send({ type: "mm-show", kind, id }, on), [page]);
 
   useEffect(() => {
     const onMessage = (e) => {
-      if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow || e.data?.type !== "mm-select") return;
+      const from = e.origin === window.location.origin && canvas.current?.pageOf(e.source);
+      if (from && e.data?.type === "mm-shown") canvas.current.reveal(from, Number(e.data.top) || 0, Number(e.data.height) || 0);
+      if (!from || e.data?.type !== "mm-select") return;
       const { kind, id } = e.data;
       if (kind === "page") setPanel({ id: "home", focus: id });
       else if (kind === "section") setPanel({ id: "section", sectionId: id });
@@ -230,23 +261,53 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     }
   }
   const saveDraft = () =>
-    patchSettings("draft", { storeDraft: { updatedAt: new Date().toISOString(), values } }, () => {
+    patchSettings("draft", draft ? draftPatch(settings, { ...draft, values }) : { storeDraft: { updatedAt: new Date().toISOString(), values } }, () => {
       setSaved(JSON.stringify(values));
-      setMessage({ tone: "ok", text: "Draft saved. Customers still see the published store." });
+      setMessage({ tone: "ok", text: "Saved. Customers still see the published store." });
     });
+  const rename = () => {
+    const next = window.prompt("Name of this theme", name)?.trim().slice(0, 60);
+    if (!next || next === name) return;
+    if (!draft) return patchSettings("rename", { storeThemeName: next }, () => {});
+    setDraft({ ...draft, name: next });
+    const kept = storeDrafts(settings).find((d) => d.id === draft.id);
+    if (kept) patchSettings("rename", draftPatch(settings, { ...kept, name: next }), () => {});
+  };
   const publish = () => {
     if (isBlankHome(values) && !window.confirm("Your home page is empty. Publish it anyway?")) return;
+    if (draft) {
+      if (!window.confirm(`Publish "${name}"? It replaces "${liveThemeName(settings)}" on your live store. You can go back under Earlier versions.`)) return;
+      patchSettings("publish", goLivePatch(settings, { ...draft, values }), async (next) => {
+        setSaved(JSON.stringify(values));
+        setDraft(null);
+        setMessage({ tone: "ok", text: "Published. Your store is live with this theme." });
+        if (!next.storeCode?.live) return;
+        // Publishing another theme is choosing the home page, so imported code makes way for it.
+        try {
+          setSettings((await api("store-code/live", { method: "POST", body: { upload: null } })).settings);
+        } catch {
+          setMessage({ tone: "error", text: "Published, but your home page is still the code you imported. Take it off in Online store → Themes." });
+        }
+      });
+      return;
+    }
     patchSettings("publish", publishPatch(settings, values), (next) => {
       setSaved(JSON.stringify(values));
       setMessage({
         tone: "ok",
         text: next.storeCode?.live
-          ? "Published. Your home page is still the code you uploaded; switch that off in Online store → Design to show this one."
+          ? "Published. Your home page is still the code you imported; take it off in Online store → Themes to show this one."
           : "Published. Your store is live with these changes.",
       });
     });
   };
   const discard = () => {
+    if (draft) {
+      if (!window.confirm(`Delete the theme "${name}"? This cannot be undone.`)) return;
+      const left = storeDrafts(settings).filter((d) => d.id !== draft.id);
+      if (left.length === storeDrafts(settings).length) return onClose(settings);
+      return patchSettings("discard", { storeDrafts: left }, (next) => onClose(next));
+    }
     if (!window.confirm("Throw away all unpublished changes and go back to the live store?")) return;
     const reset = (s) => {
       const live = valuesFromSettings(s);
@@ -260,9 +321,17 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     else reset(settings);
   };
   const close = () => {
-    if (dirty && !window.confirm("You have unsaved changes. Close the editor without saving them?")) return;
+    if (dirty && !untouched && !window.confirm("You have unsaved changes. Close the editor without saving them?")) return;
     onClose(settings);
   };
+
+  const boards = useMemo(() => {
+    const store = `/store/${encodeURIComponent(publicSlug)}`;
+    return [
+      { id: "home", label: "Home page", scrolls: Boolean(theme), src: theme ? `/theme-runtime/${theme.id}/${encodeURIComponent(publicSlug)}?preview=1&base=${encodeURIComponent(store)}` : `${store}/preview` },
+      ...STORE_PAGES.map((p) => ({ id: p.id, label: p.label, scrolls: false, src: `${store}/preview?page=${p.id}` })),
+    ];
+  }, [publicSlug, theme]);
 
   if (!values) {
     return createPortal(
@@ -278,7 +347,6 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     );
   }
 
-  const base = `/store/${encodeURIComponent(publicSlug)}`;
   const pageInfo = STORE_PAGE_BY_ID[page]; // undefined on the home page
   const pageValues = values.storePages[page] || {};
   const setPageField = (f, value) =>
@@ -288,7 +356,11 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
       else next[f.key] = value;
       return { storePages: { ...v.storePages, [page]: next } };
     }, `page:${page}:${f.key}`);
-  const src = pageInfo ? `${base}/preview?page=${page}` : theme ? `/theme-runtime/${theme.id}/${encodeURIComponent(publicSlug)}?preview=1&base=${encodeURIComponent(base)}` : `${base}/preview`;
+  const choosePage = (id) => {
+    if (id === page) return;
+    setPage(id);
+    setPanel({ id: "home" });
+  };
   const pages = [
     ...(bootstrap.collections || []).map((c) => ({ href: `collections/${c.handle}`, title: `Collection: ${c.title}` })),
     ...(bootstrap.pages || []).map((p) => ({ href: `pages/${p.handle}`, title: p.title })),
@@ -296,6 +368,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
   const sections = values.homepageSections;
   const section = panel.id === "section" ? sections.find((s) => s.id === panel.sectionId) : null;
   const open = (id, extra) => setPanel({ id, ...extra });
+  const showsSections = !(themeSlots && !themeSlots.sections);
   const nameOf = (s) => s.heading || SECTION_BY_TYPE[s.type]?.label || "Section";
   const addSection = (type, before = null) => {
     const next = createSection(type);
@@ -315,6 +388,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     if (moved && placeSection(sections, moved, before) !== sections) setSections((list) => placeSection(list, moved, before));
   };
 
+  const colours = theme ? { ...theme.palette, ...values.storeTheme.colors } : null;
   const panels = {
     theme: {
       title: "Theme & colours",
@@ -346,6 +420,15 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
           <h4>Colours</h4>
           {theme ? (
             <>
+              <div className="sePalettes" role="group" aria-label="Ready colour sets">
+                {THEMES.map((t) => (
+                  <button key={t.id} type="button" onClick={() => update((v) => ({ storeTheme: { ...v.storeTheme, colors: { ...t.palette } } }))} aria-label={`${t.name} colours`} title={`${t.name} colours`}>
+                    {PALETTE_ROLES.map(({ key }) => (
+                      <i key={key} style={{ background: t.palette[key] }} />
+                    ))}
+                  </button>
+                ))}
+              </div>
               {PALETTE_ROLES.map(({ key, label }) => (
                 <ColourField
                   key={key}
@@ -354,6 +437,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
                   onChange={(hex) => update((v) => ({ storeTheme: { ...v.storeTheme, colors: { ...theme.palette, ...v.storeTheme.colors, [key]: hex } } }), `colour:${key}`)}
                 />
               ))}
+              {contrast(colours.text, colours.background) < 4.5 && <p className="seHint seHint--warn">Text and background are close in colour. Some customers may find it hard to read.</p>}
               <button type="button" className="seBtn" onClick={() => update((v) => ({ storeTheme: { ...v.storeTheme, colors: { ...theme.palette } } }))}>
                 Use the theme&apos;s own colours
               </button>
@@ -549,62 +633,106 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
     ...(theme && !pageInfo ? [{ id: "theme-content", label: "Theme texts & photos", icon: LayoutTemplate }] : []),
   ];
 
+  const targets = [
+    ...boards.map((p) => ({
+      id: `page:${p.id}`,
+      label: p.label,
+      note: "Page",
+      go: () => {
+        choosePage(p.id);
+        canvas.current.go(p.id);
+      },
+    })),
+    ...[...nav, ...(showsSections ? [{ id: "add", label: "Add a section" }] : [])].map((n) => ({
+      id: `set:${n.id}`,
+      label: n.label,
+      note: "Setting",
+      go: () => {
+        if (n.id === "add") setPage("home");
+        open(n.id);
+      },
+    })),
+    ...(showsSections ? sections : []).map((x) => ({
+      id: `section:${x.id}`,
+      label: nameOf(x),
+      note: `Section: ${SECTION_BY_TYPE[x.type]?.label || "Other"}`,
+      go: () => {
+        setPage("home");
+        open("section", { sectionId: x.id });
+        show("section", x.id, "home");
+      },
+    })),
+  ];
+
   return createPortal(
     <div className="se" role="dialog" aria-modal="true" aria-label="Store editor">
+      <StoreCanvas
+        ref={canvas}
+        pages={boards}
+        active={page}
+        device={device}
+        hand={hand}
+        compact={compact}
+        frameKey={frameKey}
+        area={area}
+        onChoose={choosePage}
+        onPlay={setPlay}
+        onLoaded={(id) => id === "home" && dragLayer.current?.attach()}
+      />
+      <div className="seArea" ref={area} aria-hidden="true" />
+
       <header className="seTop">
-        <button type="button" className="seIcon" onClick={close} aria-label="Close editor">
-          <X size={18} />
-        </button>
-        <b className="seTop__name">{bootstrap.store.branding?.brandName || bootstrap.store.name}</b>
-        <span className="seTop__state">{dirty ? "Unsaved changes" : hasDraft ? "Draft, not published" : "Live"}</span>
-        <div className="seTop__mid">
-          <select
-            className="seInput seTop__page"
-            aria-label="Page to edit"
-            value={page}
-            onChange={(e) => {
-              setPage(e.target.value);
-              setPanel({ id: "home" });
-            }}
+        <div className="sePill">
+          <button type="button" className="seIcon" onClick={close} aria-label="Close editor" title="Back to your themes">
+            <ArrowLeft size={17} />
+          </button>
+        </div>
+        <div className="sePill seTop__theme">
+          <MenuButton
+            className="seTop__name"
+            label={`Theme: ${name}`}
+            items={[
+              { label: "Rename", icon: PencilLine, onClick: rename },
+              { label: "Reload preview", icon: RotateCw, onClick: () => reloadPreview() },
+              draft
+                ? { label: "Delete theme", icon: Trash2, danger: true, onClick: discard }
+                : { label: "Discard changes", icon: Trash2, danger: true, disabled: !dirty && !hasDraft, onClick: discard },
+            ]}
           >
-            <option value="home">Home page</option>
-            {STORE_PAGES.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-          <button type="button" className="seIcon" onClick={stepBack} disabled={!undoCount} aria-label="Undo">
+            <i className={draft || dirty || hasDraft ? "is-draft" : ""} /> <b>{name}</b>
+            <small>{dirty ? "Not saved" : draft ? "Draft" : hasDraft ? "Saved, not live" : "Live"}</small>
+            <ChevronDown size={14} />
+          </MenuButton>
+        </div>
+        <div className="sePill seTools" role="group" aria-label="Mouse tool">
+          <button type="button" className="seIcon" aria-pressed={!hand} onClick={() => setHand(false)} aria-label="Select and edit" title="Select and edit">
+            <MousePointer2 size={16} />
+          </button>
+          <button type="button" className="seIcon" aria-pressed={hand} onClick={() => setHand(true)} aria-label="Move the canvas" title="Move the canvas">
+            <Hand size={16} />
+          </button>
+        </div>
+        <JumpTo targets={targets} />
+        <div className="sePill">
+          <button type="button" className="seIcon" onClick={stepBack} disabled={!undoCount} aria-label="Undo" title="Undo">
             <Undo2 size={16} />
           </button>
-          <button type="button" className="seIcon" onClick={() => reloadPreview()} aria-label="Reload preview">
-            <RotateCw size={16} />
+          <DeviceSwitch device={device} onChange={setDevice} />
+          <button type="button" className="seIcon" onClick={() => setPlay(page)} aria-label="Full preview" title="Full preview">
+            <Play size={15} fill="currentColor" strokeWidth={0} />
           </button>
-          <div className="seDevices" role="group" aria-label="Preview size">
-            <button type="button" aria-pressed={device === "desktop"} onClick={() => setDevice("desktop")} aria-label="Computer">
-              <Monitor size={16} />
-            </button>
-            <button type="button" aria-pressed={device === "phone"} onClick={() => setDevice("phone")} aria-label="Phone">
-              <Smartphone size={16} />
-            </button>
-          </div>
         </div>
         <div className="seTop__end">
-          {(dirty || hasDraft) && (
-            <button type="button" className="seBtn" onClick={discard} disabled={Boolean(busy)}>
-              Discard
-            </button>
-          )}
-          <button type="button" className="seBtn" onClick={saveDraft} disabled={!dirty || Boolean(busy)}>
-            {busy === "draft" ? "Saving…" : "Save draft"}
+          <button type="button" className="seBtn seBtn--pill" onClick={saveDraft} disabled={!dirty || Boolean(busy)}>
+            {busy === "draft" ? "Saving…" : "Save"}
           </button>
-          <button type="button" className="shopifyBtnPrimary" onClick={publish} disabled={(!dirty && !hasDraft) || Boolean(busy)}>
+          <button type="button" className="seBtn seBtn--pill seBtn--dark" onClick={publish} disabled={(!dirty && !hasDraft) || Boolean(busy)}>
             {busy === "publish" ? "Publishing…" : "Publish"}
           </button>
         </div>
       </header>
 
-      <aside className="seSide">
+      <aside className="seSide" aria-label="Settings">
         {message && (
           <div className={message.tone === "error" ? "seWarn" : "seOk"} role={message.tone === "error" ? "alert" : "status"}>
             {message.text}
@@ -661,7 +789,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
               ))}
             </nav>
             {!pageInfo && <h4>Your sections</h4>}
-            {pageInfo ? null : themeSlots && !themeSlots.sections ? (
+            {pageInfo ? null : !showsSections ? (
               <p className="seHint">{theme.name} is one full-screen 3D room, so sections are not shown on it. They are kept for when you switch theme.</p>
             ) : (
               <>
@@ -731,14 +859,13 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
         )}
       </aside>
 
-      <main className={`seStage seStage--${device}`}>
-        <iframe key={`${src}:${frameKey}`} ref={frame} src={src} title="Store preview" onLoad={() => dragLayer.current?.attach()} />
-      </main>
       <StoreDragLayer
         ref={dragLayer}
-        frame={frame}
+        frame={() => canvas.current?.frame("home") || null}
+        area={area}
+        onPan={(dy) => canvas.current.pan(dy)}
         list={sectionList}
-        enabled={!pageInfo && !(themeSlots && !themeSlots.sections)}
+        enabled={!pageInfo && showsSections && !hand}
         sections={sections}
         nameOf={nameOf}
         onDrop={dropSection}
@@ -747,6 +874,7 @@ export default function StoreEditor({ publicSlug, start = "", onClose }) {
         onDelete={deleteSection}
       />
 
+      {play && <PlayPreview pages={boards} start={play} device={device} onClose={() => setPlay("")} />}
       {ai && <StoreAiDialog bootstrap={bootstrap} slots={slots} currentTheme={theme?.id || ""} onResult={applyAi} onClose={() => setAi(false)} />}
     </div>,
     document.body,

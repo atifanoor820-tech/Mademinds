@@ -12,6 +12,7 @@
     "@commerce-os/shared": "*",
     "@hugeicons/core-free-icons": "^4.4.0",
     "@hugeicons/react": "^1.1.10",
+    "@xyflow/react": "^13.0.3",
     "cobe": "^2.1.0",
     "color-namer": "^1.4.0",
     "fflate": "^0.8.3",

@@ -20,7 +20,7 @@ import { R2StorageService } from "../../common/r2-storage.service";
 import { RedisService } from "../../common/redis.service";
 import { DatabaseService } from "../../db";
 import { stores } from "../../db/schema";
-import { CODE_LIMITS, codeContentType, codePrefix, type CodeUpload, isCodePath, readStoreCode, UUID } from "./store-code";
+import { CODE_LIMITS, codeContentType, codePrefix, type CodeUpload, downloadRepo, GITHUB_NAME, GITHUB_REF, isCodePath, readStoreCode, UUID } from "./store-code";
 
 const mb = (bytes: number) => Math.round(bytes / 1024 / 1024);
 
@@ -29,6 +29,11 @@ const FilesSchema = z.object({
   files: z.array(z.object({ path: z.string(), data: z.string() })).min(1).max(CODE_LIMITS.files),
 });
 const FinishSchema = z.object({ upload: z.string().regex(UUID), name: z.string().trim().max(120).default("") });
+const GithubSchema = z.object({
+  owner: z.string().regex(GITHUB_NAME),
+  repo: z.string().regex(GITHUB_NAME),
+  ref: z.string().regex(GITHUB_REF).default("HEAD"),
+});
 const LiveSchema = z.object({ upload: z.string().regex(UUID).nullable() });
 
 function parse<T extends z.ZodTypeAny>(schema: T, body: unknown): z.output<T> {
@@ -71,6 +76,19 @@ export class StoreCodeController {
       await Promise.all(files.slice(i, i + 8).map((f) => this.r2.putObject(prefix + f.path, f.body, codeContentType(f.path)!)));
     }
     return { success: true, count: files.length };
+  }
+
+  /** A public GitHub repository as a zip. The browser picks the website out of it and uploads that like any other zip. */
+  @Post("store-code/github")
+  @RequirePermissions("settings:manage")
+  async github(@CurrentTenant() tenant: TenantContext, @Body() body: unknown, @Res() reply: FastifyReply) {
+    const parsed = GithubSchema.safeParse(body ?? {});
+    if (!parsed.success) throw new BadRequestException("This is not a link to a GitHub repository.");
+    const limit = await this.redis.checkRateLimit("store-code-github", tenant.workspaceId, 30, 3600);
+    if (!limit.allowed) throw new HttpException("Too many imports in the last hour. Please try again later.", HttpStatus.TOO_MANY_REQUESTS);
+    const { owner, repo, ref } = parsed.data;
+    const zip = await downloadRepo(owner, repo, ref);
+    return reply.header("Content-Type", "application/zip").header("Cache-Control", "no-store").header("X-Content-Type-Options", "nosniff").send(zip);
   }
 
   @Post("store-code/finish")

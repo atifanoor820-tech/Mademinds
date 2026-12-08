@@ -1,3 +1,5 @@
+import { BadRequestException } from "@nestjs/common";
+
 /**
  * Rules for storefront code a merchant uploads (Online store → Your code). Files live in object storage under
  * store-code/<store id>/<upload id>/<path>; an upload never changes once it is finished.
@@ -51,6 +53,30 @@ export function isCodePath(path: unknown): path is string {
 }
 
 export const codePrefix = (storeId: string, uploadId = "") => `store-code/${storeId}/${uploadId ? `${uploadId}/` : ""}`;
+
+export const GITHUB_NAME = /^(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/;
+export const GITHUB_REF = /^(?!.*(?:\.\.|\/\/))[A-Za-z0-9_][A-Za-z0-9._/-]{0,199}$/;
+export const REPO_ZIP_BYTES = 60 * 1024 * 1024;
+
+/** Downloads from GitHub's own zip address only, without a login, so private repositories stay out of reach. */
+export async function downloadRepo(owner: string, repo: string, ref: string, maxBytes = REPO_ZIP_BYTES): Promise<Buffer> {
+  const failed = "GitHub did not answer. Please try again in a minute.";
+  const chunks: Buffer[] = [];
+  let size = 0;
+  try {
+    const res = await fetch(`https://codeload.github.com/${owner}/${repo}/zip/${ref}`, { redirect: "error", signal: AbortSignal.timeout(60_000) });
+    if (res.status === 404) throw new BadRequestException("GitHub has no public repository or branch at this link. Check the link, and that the repository is public.");
+    if (!res.ok || !res.body) throw new BadRequestException(failed);
+    for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+      size += chunk.length;
+      if (size > maxBytes) throw new BadRequestException(`This repository is larger than ${Math.round(maxBytes / 1024 / 1024)} MB. Upload only the website as a .zip instead.`);
+      chunks.push(Buffer.from(chunk));
+    }
+  } catch (e) {
+    throw e instanceof BadRequestException ? e : new BadRequestException(failed);
+  }
+  return Buffer.concat(chunks);
+}
 
 export interface CodeUpload {
   id: string;

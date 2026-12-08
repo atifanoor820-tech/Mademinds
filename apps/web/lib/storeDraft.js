@@ -1,7 +1,8 @@
 /*
  * The store editor's content ("values"): the part of a store's settings that shapes its home page.
- * Published values live directly in the store settings; unpublished work in settings.storeDraft.values and
- * the last few published versions in settings.storeVersions.
+ * Published values live directly in the store settings, with the theme's name in storeThemeName. settings.storeDraft
+ * holds unpublished changes to that live theme, settings.storeDrafts the other themes being made, and
+ * settings.storeVersions the last few published versions.
  */
 import { isHex } from "./storeDesign.js";
 
@@ -20,6 +21,7 @@ const HERO_KEYS = [
   "heroSecondaryButtonLink",
 ];
 export const MAX_VERSIONS = 5;
+export const MAX_DRAFTS = 10;
 
 export function valuesFromSettings(settings = {}) {
   const s = settings || {};
@@ -63,6 +65,27 @@ export function blankValues(values) {
 export const isBlankHome = (values) =>
   !values.storeTheme && !values.heroEnabled && !values.homeAuto && !values.homepageSections.some((s) => s.visible !== false);
 
+export const storeDrafts = (settings) => list(settings?.storeDrafts).filter((d) => d && d.id && d.values);
+
+/** Settings patch that adds or updates one unpublished theme: { id, name, values }. The newest is first. */
+export const draftPatch = (settings, draft, now = new Date().toISOString()) => ({
+  storeDrafts: [{ ...draft, updatedAt: now }, ...storeDrafts(settings).filter((d) => d.id !== draft.id)],
+});
+
+/**
+ * Settings patch that puts another theme live: { id, name, values }. It leaves the list of drafts; changes to the
+ * theme it replaces that were never published join that list instead of being lost.
+ */
+export function goLivePatch(settings, draft, now = new Date().toISOString()) {
+  const left = storeDrafts(settings).filter((d) => d.id !== draft.id);
+  const open = settings.storeDraft;
+  return {
+    ...publishPatch(settings, draft.values, now),
+    storeThemeName: draft.name,
+    storeDrafts: open?.values ? [{ id: `open-${now}`, name: `${settings.storeThemeName || "Earlier theme"} (changes)`, updatedAt: open.updatedAt, values: open.values }, ...left] : left,
+  };
+}
+
 /** Settings patch that puts `values` live. The version being replaced is kept so it can be restored. */
 export function publishPatch(settings, values, now = new Date().toISOString()) {
   const { accentColor, ...rest } = values;
@@ -74,7 +97,7 @@ export function publishPatch(settings, values, now = new Date().toISOString()) {
     announcementEnabled: values.announcementEnabled && announcements.length > 0,
     heroMobileImage: values.heroDesktopImage,
     branding: { ...(settings.branding || {}), accentColor: accent },
-    storeVersions: [{ savedAt: now, values: valuesFromSettings(settings) }, ...list(settings.storeVersions)].slice(0, MAX_VERSIONS),
+    storeVersions: [{ savedAt: now, name: str(settings.storeThemeName), values: valuesFromSettings(settings) }, ...list(settings.storeVersions)].slice(0, MAX_VERSIONS),
     storeDraft: null,
   };
 }
