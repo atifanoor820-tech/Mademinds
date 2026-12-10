@@ -17,7 +17,7 @@
 .nav__link:hover,
 .nav__link.is-open {
   color: var(--ink);
-  background: rgba(31, 23, 20, 0.06);
+  background: rgba(32, 32, 30, 0.06);
 }
 .nav__link.is-active {
   color: var(--ink);
@@ -41,7 +41,7 @@
   z-index: 1;
   background: var(--cream);
   border-top: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px rgba(31, 23, 20, 0.35);
+  box-shadow: 0 30px 60px -30px rgba(32, 32, 30, 0.35);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -98,7 +98,7 @@
   transition: background-color 0.2s;
 }
 .mm__item:hover {
-  background: rgba(31, 23, 20, 0.05);
+  background: rgba(32, 32, 30, 0.05);
 }
 .mm__icon {
   flex: none;
@@ -144,7 +144,7 @@
   transition: background-color 0.2s;
 }
 .mm__market:hover {
-  background: rgba(31, 23, 20, 0.05);
+  background: rgba(32, 32, 30, 0.05);
 }
 .mm__promo {
   flex: none;

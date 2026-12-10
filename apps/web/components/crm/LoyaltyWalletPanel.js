@@ -205,7 +205,7 @@ export default function LoyaltyWalletPanel() {
           style={{
             background: "#ecf6f3",
             border: "1px solid #bfe5d9",
-            color: "#006e52",
+            color: "#9a3d15",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -249,7 +249,7 @@ export default function LoyaltyWalletPanel() {
             <div key={k.label} className="adminCard" style={{ padding: "14px 16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: "12px", color: "#5b6478", fontWeight: 600 }}>{k.label}</span>
-                <Icon size={15} color="#008060" />
+                <Icon size={15} color="#c4511f" />
               </div>
               <div style={{ fontSize: "21px", fontWeight: 700, color: "#11141c", marginTop: "4px" }}>{k.value}</div>
               <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "2px" }}>{k.sub}</div>
@@ -267,7 +267,7 @@ export default function LoyaltyWalletPanel() {
           style={{ padding: "18px", display: "grid", gap: "12px", alignContent: "start" }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Plus size={16} color="#008060" />
+            <Plus size={16} color="#c4511f" />
             <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Issue / Redeem Store Credit &amp; Points</h3>
           </div>
           <label className="shopifyFieldLabel">
@@ -331,7 +331,7 @@ export default function LoyaltyWalletPanel() {
           {/* Points -> Store Credit Converter */}
           <div style={{ borderTop: "1px solid #e3e3e3", paddingTop: "12px", marginTop: "4px", display: "grid", gap: "10px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13.5px", fontWeight: 700, color: "#11141c" }}>
-              <ArrowRightLeft size={14} color="#008060" /> Convert Points to Store Credit
+              <ArrowRightLeft size={14} color="#c4511f" /> Convert Points to Store Credit
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr auto", gap: "8px", alignItems: "end" }}>
               <select
@@ -371,7 +371,7 @@ export default function LoyaltyWalletPanel() {
           style={{ padding: "18px", display: "grid", gap: "12px", alignContent: "start" }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Sliders size={16} color="#008060" />
+            <Sliders size={16} color="#c4511f" />
             <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Loyalty &amp; Self-Service Return Rules</h3>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
@@ -500,7 +500,7 @@ export default function LoyaltyWalletPanel() {
                           padding: "2px 8px",
                           borderRadius: "6px",
                           background: "#ecf6f3",
-                          color: "#006e52",
+                          color: "#9a3d15",
                           fontSize: "11.5px",
                           fontWeight: 700,
                         }}
@@ -508,12 +508,12 @@ export default function LoyaltyWalletPanel() {
                         {t.kind.replace(/_/g, " ")}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 700, color: t.amountMinor >= 0 ? "#008060" : "#b91c1c" }}>
+                    <td style={{ fontWeight: 700, color: t.amountMinor >= 0 ? "#c4511f" : "#b91c1c" }}>
                       {t.amountMinor !== 0
                         ? `${t.amountMinor > 0 ? "+" : ""}${money(t.amountMinor, t.currencyCode)}`
                         : "—"}
                     </td>
-                    <td style={{ fontWeight: 700, color: t.pointsDelta >= 0 ? "#008060" : "#b91c1c" }}>
+                    <td style={{ fontWeight: 700, color: t.pointsDelta >= 0 ? "#c4511f" : "#b91c1c" }}>
                       {t.pointsDelta !== 0 ? `${t.pointsDelta > 0 ? "+" : ""}${t.pointsDelta} pts` : "—"}
                     </td>
                     <td style={{ fontSize: "12.5px" }}>

@@ -98,13 +98,13 @@ export default function CheckoutLinkPage({ token }) {
   const { link, store } = data;
   const currency = link.currencyCode || store?.currencyCode || "USD";
   const realLogo = resolveRealAssetUrl(store?.logoUrl);
-  const accentColor = store?.accentColor || "#008060";
+  const accentColor = store?.accentColor || "#c4511f";
 
   if (confirmedOrder) {
     return (
       <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#fafafc", padding: "24px" }}>
         <div style={{ maxWidth: 460, width: "100%", background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: 14, padding: 32, textAlign: "center", display: "grid", gap: 14 }}>
-          <CheckCircle2 size={44} color="#008060" style={{ margin: "0 auto" }} />
+          <CheckCircle2 size={44} color="#c4511f" style={{ margin: "0 auto" }} />
           <h1 style={{ margin: 0, fontSize: 22, color: "#11141c" }}>Order Confirmed</h1>
           <p style={{ margin: 0, fontSize: 13.5, color: "#5a6376" }}>
             Order <strong>{confirmedOrder.orderNumber}</strong> placed with <strong>{store?.name}</strong> for{" "}
@@ -135,7 +135,7 @@ export default function CheckoutLinkPage({ token }) {
               <div style={{ fontSize: "12px", color: "#5a6376" }}>{link.title}</div>
             </div>
           </div>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#008060", fontWeight: 600 }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#c4511f", fontWeight: 600 }}>
             <ShieldCheck size={15} /> Verified Express Checkout
           </span>
         </div>
@@ -168,13 +168,13 @@ export default function CheckoutLinkPage({ token }) {
               <div style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#2d3444" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}><span>Subtotal</span><span>{money(link.subtotalMinor, currency)}</span></div>
                 {link.discountMinor > 0 && (
-                  <div style={{ display: "flex", justifyContent: "space-between", color: "#008060" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", color: "#c4511f" }}>
                     <span>Coupon ({link.couponCode})</span><span>-{money(link.discountMinor, currency)}</span>
                   </div>
                 )}
                 <div style={{ display: "flex", justifyContent: "space-between" }}><span>Shipping</span><span>{link.shippingMinor === 0 ? "Free" : money(link.shippingMinor, currency)}</span></div>
                 <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #e5e8f0", paddingTop: "10px", fontSize: "16px", fontWeight: 800, color: "#11141c" }}>
-                  <span>Total Due</span><span style={{ color: "#008060" }}>{money(link.totalMinor, currency)}</span>
+                  <span>Total Due</span><span style={{ color: "#c4511f" }}>{money(link.totalMinor, currency)}</span>
                 </div>
               </div>
             </section>
@@ -225,9 +225,9 @@ export default function CheckoutLinkPage({ token }) {
                       style={{
                         padding: "9px 8px",
                         borderRadius: "8px",
-                        border: active ? "1.5px solid #008060" : "1px solid #e5e8f0",
+                        border: active ? "1.5px solid #c4511f" : "1px solid #e5e8f0",
                         background: active ? "#ecf6f3" : "#ffffff",
-                        color: active ? "#008060" : "#2d3444",
+                        color: active ? "#c4511f" : "#2d3444",
                         fontSize: "12px",
                         fontWeight: 650,
                         cursor: "pointer",

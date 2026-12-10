@@ -8,59 +8,61 @@ html:has(.mm-landing),
 body:has(.mm-landing) {
   overflow-x: clip !important;
   overflow-y: visible;
-  background-color: #030605;
+  background-color: #20201e;
 }
 
 html:has(.mm-landing[data-theme="light"]),
 body:has(.mm-landing[data-theme="light"]) {
-  background-color: #f6f6f3;
+  background-color: #faf8f4;
 }
 
+/* MadMinds brand theme (the only colour theme):
+   Burnt Orange #C4511F, Deep Charcoal #20201E, Warm Ivory #FAF8F4,
+   Soft Peach #F4D9CA, Muted Sage #A9B8A2, Pure White #FFFFFF */
 .mm-landing {
   --mm-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mm-font-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --mm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Light surface defaults */
-  --mm-bg: #f6f6f3;
-  --mm-fg: #0b0c0c;
-  --mm-muted: #ecece8;
-  --mm-muted-fg: #5f615b;
+  --mm-bg: #faf8f4;
+  --mm-fg: #20201e;
+  --mm-muted: #f4d9ca;
+  --mm-muted-fg: #5c5a55;
   --mm-card: #ffffff;
-  --mm-border: #e2e2dd;
+  --mm-border: #e9e2d8;
   --mm-accent-fg: #ffffff;
 
-  /* Jade accent (default) */
-  --mm-accent: #0e9f72;
-  --mm-accent-soft: #dff5ec;
-  --mm-accent-ink: #0a6e4f;
-  --mm-ring: #0c8a63;
+  --mm-accent: #c4511f;
+  --mm-accent-soft: #f4d9ca;
+  --mm-accent-ink: #9a3d15;
+  --mm-ring: #a9b8a2;
 
-  --night-floor: #030605;
-  --night-base: #030806;
-  --night-mid: #073526;
-  --night-glow: #0d674e;
-  --night-haze: #9aeccd;
-  --night-accent: #52e5ab;
-  --night-streak: #6ff0c2;
-  --night-tint: #bdf3df;
-  --night-word-from: #31b98a;
-  --night-word-to: #0a4435;
+  --night-floor: #20201e;
+  --night-base: #1a1a18;
+  --night-mid: #3a2417;
+  --night-glow: #7a3415;
+  --night-haze: #f4d9ca;
+  --night-accent: #e06a35;
+  --night-streak: #f4d9ca;
+  --night-tint: #a9b8a2;
+  --night-word-from: #c4511f;
+  --night-word-to: #3a2417;
 
-  --day-base: #f2f5f2;
-  --day-mid: #c6ead9;
-  --day-glow: #84d6b6;
-  --day-haze: #27bf8a;
-  --day-accent: #0e9f72;
-  --day-streak: #1fb587;
-  --day-core: #0e9f72;
-  --day-tint: #0b6e50;
-  --day-word-from: #34c092;
-  --day-word-to: #cdeee1;
+  --day-base: #faf8f4;
+  --day-mid: #f4d9ca;
+  --day-glow: #e8b49a;
+  --day-haze: #c4511f;
+  --day-accent: #c4511f;
+  --day-streak: #a9b8a2;
+  --day-core: #c4511f;
+  --day-tint: #20201e;
+  --day-word-from: #c4511f;
+  --day-word-to: #f4d9ca;
 
   /* Daylight stage tokens */
   --stage-day: 1;
-  --stage-ink: #0b0c0c;
+  --stage-ink: #20201e;
   --stage-floor: var(--mm-bg);
   --stage-base: var(--day-base);
   --stage-mid: var(--day-mid);
@@ -83,115 +85,6 @@ body:has(.mm-landing[data-theme="light"]) {
   position: relative;
 }
 
-/* Accent Palettes */
-.mm-landing[data-accent="ember"] {
-  --mm-accent: #e2591b;
-  --mm-accent-soft: #fdebdf;
-  --mm-accent-ink: #a83e0c;
-  --mm-ring: #cf4f14;
-  --night-floor: #060403;
-  --night-base: #080504;
-  --night-mid: #3b1707;
-  --night-glow: #8a3a12;
-  --night-haze: #ffc9a1;
-  --night-accent: #ff8a4c;
-  --night-streak: #ffb27a;
-  --night-tint: #ffd9bf;
-  --night-word-from: #d9743a;
-  --night-word-to: #4f220c;
-  --day-base: #f6f3f0;
-  --day-mid: #f9d8c2;
-  --day-glow: #f5ae84;
-  --day-haze: #ee7a3a;
-  --day-accent: #e2591b;
-  --day-streak: #e8763d;
-  --day-core: #d9541a;
-  --day-tint: #a83e0c;
-  --day-word-from: #ee9058;
-  --day-word-to: #f8dfcf;
-}
-
-.mm-landing[data-accent="rose"] {
-  --mm-accent: #e23a6e;
-  --mm-accent-soft: #fde6ed;
-  --mm-accent-ink: #a81f4b;
-  --mm-ring: #cf2c60;
-  --night-floor: #060304;
-  --night-base: #080405;
-  --night-mid: #3b0a1c;
-  --night-glow: #8a1c45;
-  --night-haze: #ffb6cd;
-  --night-accent: #ff6f9c;
-  --night-streak: #ff9fbd;
-  --night-tint: #ffd3e0;
-  --night-word-from: #d9517c;
-  --night-word-to: #4f1226;
-  --day-base: #f6f2f3;
-  --day-mid: #fad3de;
-  --day-glow: #f59fb9;
-  --day-haze: #ea5585;
-  --day-accent: #e23a6e;
-  --day-streak: #e85d89;
-  --day-core: #d93569;
-  --day-tint: #a81f4b;
-  --day-word-from: #ee80a3;
-  --day-word-to: #f9dce5;
-}
-
-.mm-landing[data-accent="sky"] {
-  --mm-accent: #2a72ea;
-  --mm-accent-soft: #e4eeff;
-  --mm-accent-ink: #1650b8;
-  --mm-ring: #1f66de;
-  --night-floor: #02040a;
-  --night-base: #03060e;
-  --night-mid: #08204f;
-  --night-glow: #164aa6;
-  --night-haze: #abc6ff;
-  --night-accent: #5c9dff;
-  --night-streak: #8fc0ff;
-  --night-tint: #cfe0ff;
-  --night-word-from: #3f80e0;
-  --night-word-to: #12306b;
-  --day-base: #f2f4f7;
-  --day-mid: #cfdffb;
-  --day-glow: #96b9f6;
-  --day-haze: #4284ee;
-  --day-accent: #2a72ea;
-  --day-streak: #4c8aee;
-  --day-core: #2a6fe0;
-  --day-tint: #1650b8;
-  --day-word-from: #6e9ff2;
-  --day-word-to: #d9e6fb;
-}
-
-.mm-landing[data-accent="graphite"] {
-  --mm-accent: #4a4a47;
-  --mm-accent-soft: #e8e8e5;
-  --mm-accent-ink: #2f2f2d;
-  --mm-ring: #0b0c0c;
-  --night-floor: #050505;
-  --night-base: #070707;
-  --night-mid: #212121;
-  --night-glow: #565656;
-  --night-haze: #e2e2e2;
-  --night-accent: #d9d9d9;
-  --night-streak: #ffffff;
-  --night-tint: #dcdcdc;
-  --night-word-from: #9a9a9a;
-  --night-word-to: #2e2e2e;
-  --day-base: #f4f4f2;
-  --day-mid: #dededb;
-  --day-glow: #b9b9b5;
-  --day-haze: #7b7b77;
-  --day-accent: #4a4a47;
-  --day-streak: #6d6d6a;
-  --day-core: #4a4a47;
-  --day-tint: #2f2f2d;
-  --day-word-from: #a0a09c;
-  --day-word-to: #e0e0dd;
-}
-
 /* Dark Theme (Default) */
 .mm-landing[data-theme="dark"] {
   color-scheme: dark;
@@ -210,41 +103,16 @@ body:has(.mm-landing[data-theme="light"]) {
   --stage-word-to: var(--night-word-to);
 
   --mm-bg: var(--stage-floor);
-  --mm-fg: #f2f4f3;
+  --mm-fg: #faf8f4;
   --mm-muted: color-mix(in srgb, var(--stage-floor), #ffffff 5.5%);
-  --mm-muted-fg: #9da3a0;
+  --mm-muted-fg: #b9b3aa;
   --mm-card: color-mix(in srgb, var(--stage-floor), #ffffff 8.5%);
   --mm-border: color-mix(in srgb, var(--stage-floor), #ffffff 13%);
-  --mm-accent-fg: #0a0b0b;
-  --mm-accent: #52e5ab;
-  --mm-accent-soft: #0c2a20;
-  --mm-accent-ink: #7eedc2;
-  --mm-ring: #6aeab8;
-}
-
-.mm-landing[data-theme="dark"][data-accent="ember"] {
-  --mm-accent: #ff8a4c;
-  --mm-accent-soft: #2c180d;
-  --mm-accent-ink: #ffab7d;
-  --mm-ring: #ff9a63;
-}
-.mm-landing[data-theme="dark"][data-accent="rose"] {
-  --mm-accent: #ff6f9c;
-  --mm-accent-soft: #2c1118;
-  --mm-accent-ink: #ff9ab8;
-  --mm-ring: #ff86ab;
-}
-.mm-landing[data-theme="dark"][data-accent="sky"] {
-  --mm-accent: #5c9dff;
-  --mm-accent-soft: #0e1b30;
-  --mm-accent-ink: #8ab8ff;
-  --mm-ring: #76acff;
-}
-.mm-landing[data-theme="dark"][data-accent="graphite"] {
-  --mm-accent: #cfcfcb;
-  --mm-accent-soft: #222221;
-  --mm-accent-ink: #e4e4e0;
-  --mm-ring: #f2f4f3;
+  --mm-accent-fg: #ffffff;
+  --mm-accent: #e06a35;
+  --mm-accent-soft: #3a2417;
+  --mm-accent-ink: #f4d9ca;
+  --mm-ring: #a9b8a2;
 }
 
 .mm-landing *,
@@ -1356,7 +1224,7 @@ body:has(.mm-landing[data-theme="light"]) {
   padding: 7px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.94);
-  color: #0b0c0c;
+  color: #20201e;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -3257,4 +3125,60 @@ body:has(.mm-landing[data-theme="light"]) {
   .mm-pill--menu {
     width: 50px;
   }
+}
+
+/* Footer: five link columns on wide screens, plus the contact row. */
+@media (min-width: 900px) {
+  .mm-footer-cols {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.mm-footer-contact {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid color-mix(in srgb, var(--mm-fg) 8%, transparent);
+}
+
+.mm-footer-contact-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.mm-footer-contact-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--mm-fg) 70%, transparent);
+}
+
+.mm-footer-contact-list a {
+  color: var(--mm-fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--mm-accent) 60%, transparent);
+}
+
+/* Testimonials: one figure per real customer, each with its own quote. */
+.mm-quote-figure { margin: 0; }
+.mm-quote-figure + .mm-quote-figure { margin-top: 48px; }
+.mm-avatar--initials {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--mm-fg);
+  background: color-mix(in srgb, var(--mm-accent) 18%, var(--mm-muted));
+}
+
+.mm-global-avatar-initials {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mm-fg);
 }

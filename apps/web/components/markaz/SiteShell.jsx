@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import Nav from "./Nav";
 import Footer from "./Footer";
-import ThemeDock from "./ThemeDock";
 import SmoothScroll from "./SmoothScroll";
 import { RevealObserver } from "./motion";
 import { LangProvider } from "@/i18n";
@@ -18,7 +17,6 @@ export default function SiteShell({ children }) {
       <Footer />
       <RevealObserver routeKey={pathname} />
       <SmoothScroll />
-      <ThemeDock />
     </LangProvider>
   );
 }

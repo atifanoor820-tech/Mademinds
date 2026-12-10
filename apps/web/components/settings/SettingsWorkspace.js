@@ -607,7 +607,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
 
           <div style={{ borderTop: "1px solid #e3e3e3", paddingTop: "16px" }}>
             <h3 style={{ margin: "0 0 8px", fontSize: "15px", display: "flex", alignItems: "center", gap: "7px" }}>
-              <Sliders size={16} color="#008060" /> Optional SaaS Modules (Feature Flags)
+              <Sliders size={16} color="#c4511f" /> Optional SaaS Modules (Feature Flags)
             </h3>
             <p style={{ margin: "0 0 12px", fontSize: "12.5px", color: "#5b6478" }}>
               Tailor the platform to your business vertical. Disabled modules stay cleanly hidden from navigation without deleting data.

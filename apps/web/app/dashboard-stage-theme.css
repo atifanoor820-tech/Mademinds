@@ -1,9 +1,9 @@
 /* ============================================================================
-   MadeMinds CommerceOS — Unified Obsidian-Jade & Daylight Dashboard Theme
-   Matches the exact visual language of the MadeMinds landing page:
-     - Dark (default): #030605 floor, translucent obsidian glass cards, #52e5ab jade glow
-     - Light:          #f6f6f3 warm-paper floor, #ffffff cards, #0e9f72 jade accent
-     - 5 Accents:      jade | ember | rose | sky | graphite
+   MadeMinds CommerceOS — MadMinds brand theme (the only colour theme)
+     Burnt Orange #C4511F · Deep Charcoal #20201E · Warm Ivory #FAF8F4
+     Soft Peach #F4D9CA · Muted Sage #A9B8A2 · Pure White #FFFFFF
+     - Dark (default): Deep Charcoal floor, orange accent, Warm Ivory text
+     - Light:          Warm Ivory floor, white cards, Soft Peach highlights
    ============================================================================ */
 
 /* Theme Tokens on :root / html[data-dash-theme] + .adminShell */
@@ -14,31 +14,31 @@
 .shopifyOrderModalOverlay,
 .cmdPaletteOverlay,
 html[data-dash-theme] {
-  --dash-floor: #030605;
-  --dash-bg: #030605;
-  --dash-rail: #070d0b;
-  --dash-surface: #0b1210;
-  --dash-surface-2: #101916;
+  --dash-floor: #1a1a18;
+  --dash-bg: #1a1a18;
+  --dash-rail: #20201e;
+  --dash-surface: #262624;
+  --dash-surface-2: #2e2d2a;
   --dash-hover: rgba(255, 255, 255, 0.055);
   --dash-border: rgba(255, 255, 255, 0.09);
   --dash-border-strong: rgba(255, 255, 255, 0.16);
-  --dash-ink: #f2f4f3;
-  --dash-ink-2: #cfd6d2;
-  --dash-muted: #8f9994;
-  --dash-faint: #68736e;
-  --dash-accent: #52e5ab;
-  --dash-accent-hover: #6ff0c2;
-  --dash-accent-soft: #0c2a20;
-  --dash-accent-ink: #7eedc2;
-  --dash-accent-fg: #04100b;
-  --dash-glow: #0d674e;
-  --dash-mid: #073526;
+  --dash-ink: #faf8f4;
+  --dash-ink-2: #e4ded4;
+  --dash-muted: #a8a197;
+  --dash-faint: #7a756d;
+  --dash-accent: #e06a35;
+  --dash-accent-hover: #ea8456;
+  --dash-accent-soft: #3a2417;
+  --dash-accent-ink: #f4d9ca;
+  --dash-accent-fg: #ffffff;
+  --dash-glow: #7a3415;
+  --dash-mid: #3a2417;
   --dash-danger: #f87171;
   --dash-danger-bg: rgba(239, 68, 68, 0.14);
   --dash-warn: #fbbf24;
   --dash-warn-bg: rgba(245, 158, 11, 0.14);
   --dash-shadow: 0 28px 72px -34px rgba(0, 0, 0, 0.72);
-  --dash-topbar-bg: rgba(4, 9, 7, 0.78);
+  --dash-topbar-bg: rgba(26, 26, 24, 0.82);
 
   /* Bridge legacy --ws-* / --admin-* / --fin-* variables cleanly */
   --ws-bg: var(--dash-bg);
@@ -81,141 +81,35 @@ html[data-dash-theme] {
   --admin-warning: var(--dash-warn);
 }
 
-/* Dark Accent Variants */
-html[data-dash-accent="ember"],
-.adminShell[data-accent="ember"] {
-  --dash-floor: #060403;
-  --dash-bg: #060403;
-  --dash-rail: #0d0806;
-  --dash-surface: #130d0a;
-  --dash-surface-2: #1b120e;
-  --dash-accent: #ff8a4c;
-  --dash-accent-hover: #ffa876;
-  --dash-accent-soft: #2c180d;
-  --dash-accent-ink: #ffab7d;
-  --dash-accent-fg: #120804;
-  --dash-glow: #8a3a12;
-  --dash-mid: #3b1707;
-  --dash-topbar-bg: rgba(8, 5, 4, 0.8);
-}
-
-html[data-dash-accent="rose"],
-.adminShell[data-accent="rose"] {
-  --dash-floor: #060304;
-  --dash-bg: #060304;
-  --dash-rail: #0d0709;
-  --dash-surface: #140b0e;
-  --dash-surface-2: #1c1014;
-  --dash-accent: #ff6f9c;
-  --dash-accent-hover: #ff94b6;
-  --dash-accent-soft: #2c1118;
-  --dash-accent-ink: #ff9ab8;
-  --dash-accent-fg: #14050a;
-  --dash-glow: #8a1c45;
-  --dash-mid: #3b0a1c;
-  --dash-topbar-bg: rgba(8, 4, 5, 0.8);
-}
-
-html[data-dash-accent="sky"],
-.adminShell[data-accent="sky"] {
-  --dash-floor: #02040a;
-  --dash-bg: #02040a;
-  --dash-rail: #060b16;
-  --dash-surface: #0a1120;
-  --dash-surface-2: #10192d;
-  --dash-accent: #5c9dff;
-  --dash-accent-hover: #82b5ff;
-  --dash-accent-soft: #0e1b30;
-  --dash-accent-ink: #8ab8ff;
-  --dash-accent-fg: #040b18;
-  --dash-glow: #164aa6;
-  --dash-mid: #08204f;
-  --dash-topbar-bg: rgba(3, 6, 14, 0.8);
-}
-
-html[data-dash-accent="graphite"],
-.adminShell[data-accent="graphite"] {
-  --dash-floor: #050505;
-  --dash-bg: #050505;
-  --dash-rail: #0b0b0b;
-  --dash-surface: #111111;
-  --dash-surface-2: #181818;
-  --dash-accent: #e4e4e0;
-  --dash-accent-hover: #ffffff;
-  --dash-accent-soft: #222221;
-  --dash-accent-ink: #f2f4f3;
-  --dash-accent-fg: #090909;
-  --dash-glow: #565656;
-  --dash-mid: #212121;
-  --dash-topbar-bg: rgba(7, 7, 7, 0.8);
-}
-
 /* Light Theme (Warm Paper matching Landing Page Daylight Mode) */
 html[data-dash-theme="light"],
 .adminShell[data-theme="light"] {
   color-scheme: light;
-  --dash-floor: #f6f6f3;
-  --dash-bg: #f6f6f3;
+  --dash-floor: #faf8f4;
+  --dash-bg: #faf8f4;
   --dash-rail: #ffffff;
   --dash-surface: #ffffff;
-  --dash-surface-2: #ecece8;
-  --dash-hover: rgba(11, 12, 12, 0.045);
-  --dash-border: #e2e2dd;
-  --dash-border-strong: #d0d0c9;
-  --dash-ink: #0b0c0c;
-  --dash-ink-2: #2f312e;
-  --dash-muted: #5f615b;
-  --dash-faint: #84877f;
-  --dash-accent: #0e9f72;
-  --dash-accent-hover: #0a7f5b;
-  --dash-accent-soft: #dff5ec;
-  --dash-accent-ink: #0a6e4f;
+  --dash-surface-2: #f4d9ca;
+  --dash-hover: rgba(32, 32, 30, 0.045);
+  --dash-border: #e9e2d8;
+  --dash-border-strong: #d8cfc2;
+  --dash-ink: #20201e;
+  --dash-ink-2: #3a3936;
+  --dash-muted: #5c5a55;
+  --dash-faint: #8a867e;
+  --dash-accent: #c4511f;
+  --dash-accent-hover: #a8431a;
+  --dash-accent-soft: #f4d9ca;
+  --dash-accent-ink: #9a3d15;
   --dash-accent-fg: #ffffff;
-  --dash-glow: #84d6b6;
-  --dash-mid: #c6ead9;
+  --dash-glow: #e8b49a;
+  --dash-mid: #f4d9ca;
   --dash-danger: #dc2626;
   --dash-danger-bg: #fef2f2;
   --dash-warn: #b45309;
   --dash-warn-bg: #fffbeb;
-  --dash-shadow: 0 24px 56px -34px rgba(11, 12, 12, 0.16);
-  --dash-topbar-bg: rgba(246, 246, 243, 0.84);
-}
-
-html[data-dash-theme="light"][data-dash-accent="ember"],
-.adminShell[data-theme="light"][data-accent="ember"] {
-  --dash-accent: #e2591b;
-  --dash-accent-hover: #c24912;
-  --dash-accent-soft: #fdebdf;
-  --dash-accent-ink: #a83e0c;
-  --dash-glow: #f5ae84;
-  --dash-mid: #f9d8c2;
-}
-html[data-dash-theme="light"][data-dash-accent="rose"],
-.adminShell[data-theme="light"][data-accent="rose"] {
-  --dash-accent: #e23a6e;
-  --dash-accent-hover: #c22858;
-  --dash-accent-soft: #fde6ed;
-  --dash-accent-ink: #a81f4b;
-  --dash-glow: #f59fb9;
-  --dash-mid: #fad3de;
-}
-html[data-dash-theme="light"][data-dash-accent="sky"],
-.adminShell[data-theme="light"][data-accent="sky"] {
-  --dash-accent: #2a72ea;
-  --dash-accent-hover: #1d5bc7;
-  --dash-accent-soft: #e4eeff;
-  --dash-accent-ink: #1650b8;
-  --dash-glow: #96b9f6;
-  --dash-mid: #cfdffb;
-}
-html[data-dash-theme="light"][data-dash-accent="graphite"],
-.adminShell[data-theme="light"][data-accent="graphite"] {
-  --dash-accent: #222220;
-  --dash-accent-hover: #0b0c0c;
-  --dash-accent-soft: #e8e8e5;
-  --dash-accent-ink: #222220;
-  --dash-glow: #b9b9b5;
-  --dash-mid: #dededb;
+  --dash-shadow: 0 24px 56px -34px rgba(32, 32, 30, 0.16);
+  --dash-topbar-bg: rgba(250, 248, 244, 0.86);
 }
 
 /* Body background sync when inside dashboard */
@@ -1373,8 +1267,8 @@ body:has(.cosAuthRoot) {
 }
 
 #shopify-product-form .shopifySkuRegen:hover {
-  color: var(--dash-accent-ink, #008060);
-  border-color: var(--dash-accent, #008060);
+  color: var(--dash-accent-ink, #c4511f);
+  border-color: var(--dash-accent, #c4511f);
 }
 
 /* ---------- Category cover image upload dropzone ---------- */
@@ -1388,7 +1282,7 @@ body:has(.cosAuthRoot) {
   border: 1.5px dashed var(--dash-border-strong, #c3c9d6);
   border-radius: 14px;
   background: var(--dash-surface-2, #f7f8fa);
-  color: var(--dash-accent-ink, #008060);
+  color: var(--dash-accent-ink, #c4511f);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -1396,8 +1290,8 @@ body:has(.cosAuthRoot) {
 
 .categoryCoverDrop:hover,
 .categoryCoverDrop.isDragOver {
-  border-color: var(--dash-accent, #008060);
-  background: color-mix(in srgb, var(--dash-accent, #008060) 7%, var(--dash-surface-2, #f7f8fa));
+  border-color: var(--dash-accent, #c4511f);
+  background: color-mix(in srgb, var(--dash-accent, #c4511f) 7%, var(--dash-surface-2, #f7f8fa));
 }
 
 .categoryCoverDrop.isBusy {
@@ -1412,7 +1306,7 @@ body:has(.cosAuthRoot) {
 }
 
 .categoryCoverDropText b {
-  color: var(--dash-accent-ink, #008060);
+  color: var(--dash-accent-ink, #c4511f);
 }
 
 .categoryCoverDropHint {

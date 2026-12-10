@@ -253,7 +253,7 @@ export default function BrandLaunchpadCard({ setActive }) {
                   </div>
                   <ChevronRight
                     size={14}
-                    color={isSelected ? "#008060" : "#94a3b8"}
+                    color={isSelected ? "#c4511f" : "#94a3b8"}
                     style={{
                       flexShrink: 0,
                       transform: isSelected ? "translateX(2px)" : "none",
@@ -288,7 +288,7 @@ export default function BrandLaunchpadCard({ setActive }) {
               <p className="cosLaunchStageDesc">{activeStep.description}</p>
 
               <div className="cosLaunchImpactBox">
-                <Sparkles size={14} color="#008060" style={{ flexShrink: 0 }} />
+                <Sparkles size={14} color="#c4511f" style={{ flexShrink: 0 }} />
                 <span>{meta.impact}</span>
               </div>
 

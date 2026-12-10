@@ -392,7 +392,7 @@ export default function NotificationsAndSecurityDrawer() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--dash-border, rgba(255,255,255,0.09))", paddingBottom: "12px" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "18px", color: "var(--dash-ink, #f2f4f3)" }}>Notifications, Onboarding &amp; Security</h2>
-                <small style={{ color: "var(--dash-muted, #8f9994)" }}>Live operational alerts, setup checklist &amp; 2FA protection</small>
+                <small style={{ color: "var(--dash-muted, #a8a197)" }}>Live operational alerts, setup checklist &amp; 2FA protection</small>
               </div>
               <div style={{ display: "flex", gap: "6px" }}>
                 <button type="button" className="shopifyRowBtn" onClick={loadData}><RefreshCw size={13} /></button>
@@ -402,7 +402,7 @@ export default function NotificationsAndSecurityDrawer() {
 
             {error && <div className="adminErrorBanner">{error}</div>}
             {notice && (
-              <div style={{ background: "var(--dash-accent-soft, #0c2a20)", border: "1px solid color-mix(in srgb, var(--dash-accent, #52e5ab) 32%, transparent)", color: "var(--dash-accent-ink, #7eedc2)", padding: "9px 12px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600 }}>
+              <div style={{ background: "var(--dash-accent-soft, #3a2417)", border: "1px solid color-mix(in srgb, var(--dash-accent, #e06a35) 32%, transparent)", color: "var(--dash-accent-ink, #f4d9ca)", padding: "9px 12px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600 }}>
                 {notice}
               </div>
             )}
@@ -429,9 +429,9 @@ export default function NotificationsAndSecurityDrawer() {
                       borderRadius: "999px",
                       fontSize: "12.5px",
                       fontWeight: active ? 600 : 500,
-                      border: active ? "1px solid color-mix(in srgb, var(--dash-accent, #52e5ab) 36%, transparent)" : "1px solid var(--dash-border, rgba(255,255,255,0.09))",
-                      background: active ? "var(--dash-accent-soft, #0c2a20)" : "var(--dash-surface-2, #101916)",
-                      color: active ? "var(--dash-accent-ink, #7eedc2)" : "var(--dash-muted, #8f9994)",
+                      border: active ? "1px solid color-mix(in srgb, var(--dash-accent, #e06a35) 36%, transparent)" : "1px solid var(--dash-border, rgba(255,255,255,0.09))",
+                      background: active ? "var(--dash-accent-soft, #3a2417)" : "var(--dash-surface-2, #101916)",
+                      color: active ? "var(--dash-accent-ink, #f4d9ca)" : "var(--dash-muted, #a8a197)",
                       cursor: "pointer",
                     }}
                   >
@@ -535,7 +535,7 @@ export default function NotificationsAndSecurityDrawer() {
                     <span>{onboarding.completedSteps} / {onboarding.totalSteps} ({onboarding.completionPct}%)</span>
                   </div>
                   <div style={{ height: "8px", background: "var(--dash-border, #e3e3e3)", borderRadius: "999px", marginTop: "8px", overflow: "hidden" }}>
-                    <div style={{ width: `${onboarding.completionPct}%`, height: "100%", background: "#008060", transition: "width 0.25s ease" }} />
+                    <div style={{ width: `${onboarding.completionPct}%`, height: "100%", background: "#c4511f", transition: "width 0.25s ease" }} />
                   </div>
                 </div>
 
@@ -549,7 +549,7 @@ export default function NotificationsAndSecurityDrawer() {
                       color: "inherit",
                       padding: "12px",
                       borderRadius: "8px",
-                      border: step.completed ? "1px solid color-mix(in srgb, var(--dash-accent, #008060) 36%, transparent)" : "1px solid var(--dash-border, #e3e3e3)",
+                      border: step.completed ? "1px solid color-mix(in srgb, var(--dash-accent, #c4511f) 36%, transparent)" : "1px solid var(--dash-border, #e3e3e3)",
                       background: step.completed ? "var(--dash-accent-soft, #ecf6f3)" : "var(--dash-surface-2, #ffffff)",
                       display: "flex",
                       justifyContent: "space-between",
@@ -557,10 +557,10 @@ export default function NotificationsAndSecurityDrawer() {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 600, fontSize: "13px" }}>
-                      <CheckCircle2 size={16} color={step.completed ? "#008060" : "#9aa3b5"} />
+                      <CheckCircle2 size={16} color={step.completed ? "#c4511f" : "#9aa3b5"} />
                       {step.title}
                     </div>
-                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "var(--dash-accent-ink, #008060)" : "var(--dash-muted, #5b6478)" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-muted, #5b6478)" }}>
                       {step.completed ? "Done" : "Open ->"}
                     </span>
                   </a>

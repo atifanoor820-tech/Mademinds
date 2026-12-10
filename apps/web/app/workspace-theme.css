@@ -2,20 +2,20 @@
    CommerceOS — Luminous Cobalt & Crisp Slate Workspace Design System
    Highlighted, ultra-clean, high-craft multi-tenant commerce interface:
      Top Chrome:   Frosted White · Search Bar: #f4ede3 · Border: #eadfd3
-     Sidebar Rail: #FFFFFF       · App Canvas: #faf5ec · Pure Card: #FFFFFF
-     Primary Ink:  #1f1714       · Secondary:  #4a3b34 · Muted:     #74635a
-     Primary Brand:#c8582a       · Indigo:     #a9461f · Soft Tint: #fdf3ee
+     Sidebar Rail: #FFFFFF       · App Canvas: #faf8f4 · Pure Card: #FFFFFF
+     Primary Ink:  #20201e       · Secondary:  #4a3b34 · Muted:     #74635a
+     Primary Brand:#c4511f       · Indigo:     #9a3d15 · Soft Tint: #fdf3ee
    ============================================================================ */
 
 :root {
-  --ink: #1f1714;
-  --cream: #faf5ec;
+  --ink: #20201e;
+  --cream: #faf8f4;
   --sage: #fcf8f2;
-  --orange: #c8582a;
+  --orange: #c4511f;
   --line: #eadfd3;
-  --berry: #a9461f;
-  --forest: #c8582a;
-  --forest-dark: #a9461f;
+  --berry: #9a3d15;
+  --forest: #c4511f;
+  --forest-dark: #9a3d15;
   --lime: #fdf3ee;
   --muted: #74635a;
   --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -24,8 +24,8 @@
 }
 
 body {
-  background: #faf5ec;
-  color: #1f1714;
+  background: #faf8f4;
+  color: #20201e;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -33,21 +33,21 @@ body {
 
 /* ---------- Workspace Shell ---------- */
 .adminShell {
-  --admin-ink: #1f1714;
+  --admin-ink: #20201e;
   --admin-muted: #74635a;
   --admin-subtle: #fcf8f2;
   --admin-line: #eadfd3;
   --admin-surface: #ffffff;
-  --admin-brand: #c8582a;
-  --admin-brand-hover: #a9461f;
+  --admin-brand: #c4511f;
+  --admin-brand-hover: #9a3d15;
   --admin-brand-soft: #fdf3ee;
   --admin-brand-border: #e9a47f;
-  --admin-primary: #c8582a;
-  --admin-primary-hover: #a9461f;
+  --admin-primary: #c4511f;
+  --admin-primary-hover: #9a3d15;
   --admin-danger: #dc2626;
   --admin-warning: #d97706;
-  background: #faf5ec !important;
-  color: #1f1714;
+  background: #faf8f4 !important;
+  color: #20201e;
   font-family: var(--font-sans);
   grid-template-columns: 244px minmax(0, 1fr) !important;
 }
@@ -58,7 +58,7 @@ body {
 }
 
 .adminShell :is(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid rgba(200, 88, 42, 0.45) !important;
+  outline: 2px solid rgba(196, 81, 31, 0.45) !important;
   outline-offset: 2px;
 }
 
@@ -69,7 +69,7 @@ body {
   background: #ffffff !important;
   color: #4a3b34 !important;
   border-right: 1px solid #eadfd3 !important;
-  box-shadow: 1px 0 0 rgba(31, 23, 20, 0.02) !important;
+  box-shadow: 1px 0 0 rgba(32, 32, 30, 0.02) !important;
   display: flex;
   flex-direction: column;
   overflow-x: hidden !important;
@@ -93,14 +93,14 @@ body {
   max-width: 26px !important;
   max-height: 26px !important;
   border-radius: 7px !important;
-  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.28) !important;
+  box-shadow: 0 2px 6px rgba(196, 81, 31, 0.28) !important;
   filter: none !important;
 }
 
 .adminLogo > span {
   padding: 0 !important;
   background: transparent !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
   font-family: var(--font-display) !important;
   font-size: 15px !important;
   font-weight: 750 !important;
@@ -172,32 +172,32 @@ body {
 
 .adminSidebar nav a:hover {
   background: #f4ede3 !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
 }
 
 .adminSidebar nav a:hover svg {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .adminSidebar nav a.active {
-  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%) !important;
+  background: linear-gradient(135deg, #fdf3ee 0%, #f4d9ca 100%) !important;
   border-color: #e9a47f !important;
-  color: #a9461f !important;
+  color: #9a3d15 !important;
   font-weight: 650 !important;
-  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.1) !important;
+  box-shadow: 0 1px 3px rgba(196, 81, 31, 0.1) !important;
 }
 
 .adminSidebar nav a.active svg {
-  color: #c8582a !important;
+  color: #c4511f !important;
 }
 
 .adminSidebar nav a.hasActiveChild {
-  color: #a9461f !important;
+  color: #9a3d15 !important;
   font-weight: 650 !important;
 }
 
 .adminSidebar nav a.hasActiveChild svg {
-  color: #c8582a !important;
+  color: #c4511f !important;
 }
 
 /* ---------- ReactBits-Style Branched Sidebar Menu ---------- */
@@ -242,13 +242,13 @@ body {
 }
 
 .wsNavChevronBtn:hover {
-  background: rgba(200, 88, 42, 0.1);
-  color: #c8582a;
+  background: rgba(196, 81, 31, 0.1);
+  color: #c4511f;
 }
 
 .wsNavChevronBtn.isExpanded {
   transform: translateY(-50%) rotate(90deg);
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsNavChildren {
@@ -305,24 +305,24 @@ body {
 
 .adminSidebar nav a.wsNavSubLink:hover {
   background: #f4ede3 !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
   transform: translateX(2px);
 }
 
 .adminSidebar nav a.wsNavSubLink:hover::after {
-  border-color: #c8582a;
+  border-color: #c4511f;
 }
 
 .adminSidebar nav a.wsNavSubLink.active {
-  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%) !important;
+  background: linear-gradient(135deg, #fdf3ee 0%, #f4d9ca 100%) !important;
   border-color: #e9a47f !important;
-  color: #a9461f !important;
+  color: #9a3d15 !important;
   font-weight: 650 !important;
-  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(196, 81, 31, 0.12) !important;
 }
 
 .adminSidebar nav a.wsNavSubLink.active::after {
-  border-color: #c8582a;
+  border-color: #c4511f;
 }
 
 .wsNavSubLabel {
@@ -335,8 +335,8 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #c8582a;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.18);
+  background: #c4511f;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.18);
   flex-shrink: 0;
 }
 
@@ -387,19 +387,19 @@ body {
 
 .wsSidebarSettingsLink:hover {
   background: #f4ede3;
-  color: #1f1714;
+  color: #20201e;
 }
 
 .wsSidebarSettingsLink.active {
-  background: linear-gradient(135deg, #fdf3ee 0%, #f7ded0 100%);
+  background: linear-gradient(135deg, #fdf3ee 0%, #f4d9ca 100%);
   border-color: #e9a47f;
-  color: #a9461f;
+  color: #9a3d15;
   font-weight: 650;
-  box-shadow: 0 1px 3px rgba(200, 88, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(196, 81, 31, 0.1);
 }
 
 .wsSidebarSettingsLink.active svg {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .adminStoreCard {
@@ -408,35 +408,35 @@ body {
   border: 1px solid #eadfd3 !important;
   border-radius: 10px !important;
   background: #fcf8f2 !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
   display: grid !important;
   grid-template-columns: 30px minmax(0, 1fr) 15px !important;
   align-items: center !important;
   gap: 9px !important;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04);
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04);
   transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .adminStoreCard:hover {
   border-color: #df8d61 !important;
   background: #fdf3ee !important;
-  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.1) !important;
+  box-shadow: 0 2px 6px rgba(196, 81, 31, 0.1) !important;
 }
 
 .adminStoreCard > div {
   width: 30px !important;
   height: 30px !important;
   border-radius: 8px !important;
-  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  background: linear-gradient(135deg, #c4511f 0%, #9a3d15 100%) !important;
   color: #ffffff !important;
   font-family: var(--font-display) !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
   display: grid !important;
   place-items: center !important;
-  box-shadow: 0 2px 5px rgba(200, 88, 42, 0.25) !important;
+  box-shadow: 0 2px 5px rgba(196, 81, 31, 0.25) !important;
 }
 
 .adminStoreCard span {
@@ -447,7 +447,7 @@ body {
 }
 
 .adminStoreCard b {
-  color: #1f1714 !important;
+  color: #20201e !important;
   font-weight: 650;
   white-space: nowrap;
   overflow: hidden;
@@ -524,7 +524,7 @@ body {
 .wsSwitcherItem.isActive {
   background: #fdf3ee;
   border-color: #e9a47f;
-  color: #a9461f;
+  color: #9a3d15;
   font-weight: 650;
 }
 
@@ -557,8 +557,8 @@ body {
 
 .wsSwitcherActionBtn:hover {
   background: #fdf3ee;
-  border-color: #c8582a;
-  color: #a9461f;
+  border-color: #c4511f;
+  color: #9a3d15;
 }
 
 /* ---------- 54px Crisp Frosted Command Topbar ---------- */
@@ -568,7 +568,7 @@ body {
   padding: 0 22px !important;
   background: rgba(255, 255, 255, 0.92) !important;
   border-bottom: 1px solid #eadfd3 !important;
-  box-shadow: 0 1px 3px rgba(31, 23, 20, 0.03) !important;
+  box-shadow: 0 1px 3px rgba(32, 32, 30, 0.03) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   display: flex !important;
@@ -615,7 +615,7 @@ body {
 }
 
 .wsBreadcrumbCurrent {
-  color: #1f1714;
+  color: #20201e;
   font-weight: 700;
   letter-spacing: -0.015em;
   white-space: nowrap;
@@ -629,7 +629,7 @@ body {
   border-radius: 999px;
   border: 1px solid #e9a47f;
   background: #fdf3ee;
-  color: #a9461f;
+  color: #9a3d15;
   font-size: 11.5px;
   font-weight: 650;
   display: inline-flex;
@@ -683,9 +683,9 @@ body {
 
 .wsTopbarCommandSearch:hover {
   background: #ffffff;
-  border-color: #c8582a;
-  color: #1f1714;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.1);
+  border-color: #c4511f;
+  color: #20201e;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.1);
 }
 
 .wsTopbarCommandSearch span {
@@ -731,7 +731,7 @@ body {
   white-space: nowrap !important;
   flex-shrink: 0 !important;
   text-decoration: none !important;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04) !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
@@ -739,7 +739,7 @@ body {
 .wsTopbarIconAction:hover {
   background: #fdf3ee !important;
   border-color: #df8d61 !important;
-  color: #a9461f !important;
+  color: #9a3d15 !important;
 }
 
 /* Account Menu Pill & Popover */
@@ -753,12 +753,12 @@ body {
   border-radius: 9px;
   border: 1px solid #dccab8;
   background: #ffffff;
-  color: #1f1714;
+  color: #20201e;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04);
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04);
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -770,21 +770,21 @@ body {
 .wsAccountName {
   font-size: 12.5px;
   font-weight: 650;
-  color: #1f1714;
+  color: #20201e;
 }
 
 .adminAvatar {
   width: 26px !important;
   height: 26px !important;
   border-radius: 7px !important;
-  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  background: linear-gradient(135deg, #c4511f 0%, #9a3d15 100%) !important;
   color: #ffffff !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   border: none !important;
   display: grid !important;
   place-items: center !important;
-  box-shadow: 0 2px 5px rgba(200, 88, 42, 0.25) !important;
+  box-shadow: 0 2px 5px rgba(196, 81, 31, 0.25) !important;
 }
 
 .wsAccountPopover {
@@ -905,11 +905,11 @@ body {
 .dashboardPrimaryAction,
 .dashboardWorkspacePrimaryBtn,
 .emptyStateAction {
-  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
+  background: linear-gradient(180deg, #c4511f 0%, #9a3d15 100%) !important;
   color: #ffffff !important;
-  border: 1px solid #a9461f !important;
+  border: 1px solid #9a3d15 !important;
   border-radius: 9px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(200, 88, 42, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(196, 81, 31, 0.28) !important;
   font-size: 12.5px !important;
   font-weight: 650 !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
@@ -920,9 +920,9 @@ body {
 .dashboardPrimaryAction:hover:not(:disabled),
 .dashboardWorkspacePrimaryBtn:hover:not(:disabled),
 .emptyStateAction:hover:not(:disabled) {
-  background: linear-gradient(180deg, #a9461f 0%, #8b3716 100%) !important;
+  background: linear-gradient(180deg, #9a3d15 0%, #8b3716 100%) !important;
   border-color: #8b3716 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(200, 88, 42, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(196, 81, 31, 0.35) !important;
   transform: translateY(-0.5px);
 }
 
@@ -937,7 +937,7 @@ body {
   border-radius: 9px !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04) !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -948,14 +948,14 @@ body {
 .dashboardRefresh:hover:not(:disabled) {
   background: #fcf8f2 !important;
   border-color: #9c8a80 !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
 }
 
 .shopifyHeaderActionBtn.active,
 .shopifyRowBtn.primary {
   background: #fdf3ee !important;
   border-color: #e9a47f !important;
-  color: #a9461f !important;
+  color: #9a3d15 !important;
 }
 
 .shopifyRowBtn.danger:hover:not(:disabled) {
@@ -969,7 +969,7 @@ body {
 .shopifySelect,
 .shopifyFinancePeriodSelect {
   background: #ffffff;
-  color: #1f1714;
+  color: #20201e;
   border: 1px solid #dccab8 !important;
   border-radius: 9px !important;
   font-size: 13px;
@@ -978,8 +978,8 @@ body {
 .shopifyInput:focus,
 .shopifySelect:focus,
 .shopifyFinancePeriodSelect:focus {
-  border-color: #c8582a !important;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.14) !important;
+  border-color: #c4511f !important;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.14) !important;
   outline: none !important;
 }
 
@@ -997,14 +997,14 @@ body {
   background: #ffffff !important;
   border: 1px solid #eadfd3 !important;
   border-radius: 14px !important;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 4px 16px -6px rgba(31, 23, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04), 0 4px 16px -6px rgba(32, 32, 30, 0.06) !important;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .shopifyKpiCard:hover,
 .dashboardWorkspaceKpiCard:hover {
   border-color: #e9a47f !important;
-  box-shadow: 0 4px 14px -2px rgba(200, 88, 42, 0.12), 0 2px 6px rgba(31, 23, 20, 0.04) !important;
+  box-shadow: 0 4px 14px -2px rgba(196, 81, 31, 0.12), 0 2px 6px rgba(32, 32, 30, 0.04) !important;
   transform: translateY(-1px);
 }
 
@@ -1024,11 +1024,11 @@ body {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #c8582a, #a9461f);
+  background: linear-gradient(90deg, #c4511f, #9a3d15);
 }
 
 .dashboardWorkspaceKpiCard.salesKpi::before { background: linear-gradient(90deg, #10b981, #059669); }
-.dashboardWorkspaceKpiCard.ordersKpi::before { background: linear-gradient(90deg, #d96b3d, #c8582a); }
+.dashboardWorkspaceKpiCard.ordersKpi::before { background: linear-gradient(90deg, #d96b3d, #c4511f); }
 .dashboardWorkspaceKpiCard.aovKpi::before { background: linear-gradient(90deg, #8b5cf6, #6366f1); }
 .dashboardWorkspaceKpiCard.cashKpi::before { background: linear-gradient(90deg, #06b6d4, #0284c7); }
 .dashboardWorkspaceKpiCard.receivableKpi::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
@@ -1036,7 +1036,7 @@ body {
 .shopifyKpiIconBadge,
 .dashboardWorkspaceKpiIcon {
   background: #fdf3ee !important;
-  color: #c8582a !important;
+  color: #c4511f !important;
   border: 1px solid #f4e6dc !important;
   border-radius: 10px !important;
 }
@@ -1049,7 +1049,7 @@ body {
 
 .dashboardWorkspaceKpiIcon.orders {
   background: #fdf3ee !important;
-  color: #c8582a !important;
+  color: #c4511f !important;
   border-color: #e9a47f !important;
 }
 
@@ -1072,15 +1072,15 @@ body {
 }
 
 .dashboardWorkspaceKpiLink {
-  color: #c8582a !important;
+  color: #c4511f !important;
   font-weight: 650 !important;
 }
 
 .dashboardWorkspaceBarFill {
-  background: linear-gradient(180deg, #d96b3d 0%, #c8582a 100%) !important;
+  background: linear-gradient(180deg, #d96b3d 0%, #c4511f 100%) !important;
   border-radius: 5px 5px 0 0 !important;
   max-width: 30px !important;
-  box-shadow: 0 2px 6px rgba(200, 88, 42, 0.22) !important;
+  box-shadow: 0 2px 6px rgba(196, 81, 31, 0.22) !important;
   transition: height 0.25s ease, background 0.14s ease, box-shadow 0.14s ease !important;
 }
 
@@ -1090,8 +1090,8 @@ body {
 }
 
 .dashboardWorkspaceBarCol:hover .dashboardWorkspaceBarFill:not(.isZero) {
-  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
-  box-shadow: 0 4px 12px rgba(200, 88, 42, 0.34) !important;
+  background: linear-gradient(180deg, #c4511f 0%, #9a3d15 100%) !important;
+  box-shadow: 0 4px 12px rgba(196, 81, 31, 0.34) !important;
   filter: none !important;
 }
 
@@ -1108,9 +1108,9 @@ body {
 }
 
 .dashboardWorkspaceBarTooltip {
-  background: #1f1714 !important;
+  background: #20201e !important;
   border-radius: 7px !important;
-  box-shadow: 0 6px 16px rgba(31, 23, 20, 0.22) !important;
+  box-shadow: 0 6px 16px rgba(32, 32, 30, 0.22) !important;
   font-variant-numeric: tabular-nums !important;
 }
 
@@ -1136,7 +1136,7 @@ body {
 }
 
 .dashboardWorkspaceCityFill {
-  background: linear-gradient(90deg, #d96b3d 0%, #c8582a 100%) !important;
+  background: linear-gradient(90deg, #d96b3d 0%, #c4511f 100%) !important;
   border-radius: 999px !important;
 }
 
@@ -1154,7 +1154,7 @@ body {
 .adminVisualHead h3 {
   font-size: 15px !important;
   font-weight: 700 !important;
-  color: #1f1714 !important;
+  color: #20201e !important;
   margin: 0 !important;
 }
 
@@ -1188,7 +1188,7 @@ body {
 }
 
 .barVal {
-  color: #1f1714 !important;
+  color: #20201e !important;
   font-weight: 700 !important;
   font-size: 12.5px !important;
   font-variant-numeric: tabular-nums !important;
@@ -1322,7 +1322,7 @@ body {
 
 .dashboardWorkspaceTelemetryIcon {
   background: #fdf3ee !important;
-  color: #c8582a !important;
+  color: #c4511f !important;
 }
 
 .dashboardWorkspaceTelemetryBtn {
@@ -1392,8 +1392,8 @@ body {
 
 .shopifySearchWrap:focus-within {
   background: #ffffff !important;
-  border-color: #c8582a !important;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12) !important;
+  border-color: #c4511f !important;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.12) !important;
 }
 
 /* ---------- Ultra-Clean Index Tables ---------- */
@@ -1552,8 +1552,8 @@ body {
 
 .codSearchWrap input:focus {
   background: #ffffff;
-  border-color: #c8582a;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.14);
+  border-color: #c4511f;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.14);
   outline: none;
 }
 
@@ -1579,7 +1579,7 @@ body {
   display: inline-block;
   font-size: 12px;
   font-weight: 550;
-  color: #c8582a;
+  color: #c4511f;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
   margin-top: 1px;
@@ -1647,8 +1647,8 @@ body {
   height: 28px;
   padding: 0 10px;
   border-radius: 7px;
-  border: 1px solid #c8582a;
-  background: #c8582a;
+  border: 1px solid #c4511f;
+  background: #c4511f;
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -1660,8 +1660,8 @@ body {
 }
 
 .codConfirmBtn:hover:not(:disabled) {
-  background: #a9461f;
-  border-color: #a9461f;
+  background: #9a3d15;
+  border-color: #9a3d15;
 }
 
 .codConfirmBtn:disabled {
@@ -1692,13 +1692,13 @@ body {
 }
 
 .codIconBtn.isWa {
-  color: #c8582a;
+  color: #c4511f;
   border-color: #e9a47f;
 }
 
 .codIconBtn.isWa:hover {
   background: #fdf3ee;
-  border-color: #c8582a;
+  border-color: #c4511f;
 }
 
 .codActionMenu {
@@ -1765,14 +1765,14 @@ body {
   --fo-muted: #616161;
   --fo-line: #e3e3e3;
   --fo-soft: #f1f1f1;
-  --fo-brand: #c8582a;
-  --fo-brand-2: #a9461f;
+  --fo-brand: #c4511f;
+  --fo-brand-2: #9a3d15;
   --fo-shadow: 0 1px 2px rgba(26, 26, 26, 0.03);
 }
 
 .fo-eyebrow {
   background: #fdf3ee !important;
-  color: #c8582a !important;
+  color: #c4511f !important;
 }
 
 .fo-linkBtn:hover {
@@ -1819,7 +1819,7 @@ body {
 }
 
 .mobileNavItem.active {
-  color: #c8582a !important;
+  color: #c4511f !important;
 }
 
 /* ---------- Responsive Polish ---------- */
@@ -1933,7 +1933,7 @@ body {
 .wsNoticeBanner {
   background: #fdf3ee;
   border: 1px solid #e9a47f;
-  color: #a9461f;
+  color: #9a3d15;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 13px;
@@ -1997,7 +1997,7 @@ body {
 }
 
 .wsMetricValue.isAccent {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsMetricValue.isAlert {
@@ -2050,7 +2050,7 @@ body {
 }
 
 .wsSubTab.isActive svg {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 /* ---------- 2-Column Linear / Shopify Settings & Reports Studio ---------- */
@@ -2120,7 +2120,7 @@ body {
 }
 
 .wsSettingsNavBtn.isActive svg {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsSettingsCanvas {
@@ -2181,7 +2181,7 @@ body {
 }
 
 .miniMetricGrid article svg {
-  color: #c8582a !important;
+  color: #c4511f !important;
   background: #f3f3f3 !important;
   padding: 7px;
   border-radius: 9px;
@@ -2312,7 +2312,7 @@ body {
 }
 
 .wsOrderNumBtn:hover {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsOrderPrimaryText {
@@ -2444,14 +2444,14 @@ body {
   border-radius: 6px;
   border: 1px solid #e9a47f;
   background: #fdf3ee;
-  color: #c8582a;
+  color: #c4511f;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .wsOrderMiniVerify:hover {
-  background: #c8582a;
+  background: #c4511f;
   color: #ffffff;
 }
 
@@ -2480,7 +2480,7 @@ body {
 .wsOrderViewBtn:hover {
   background: #fdf3ee;
   border-color: #e9a47f;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsOrderGhostIcon {
@@ -2684,7 +2684,7 @@ body {
 .wsOrderDisclosureMeta {
   font-size: 11.5px;
   font-weight: 600;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .wsOrderDisclosureBody {
@@ -2697,7 +2697,7 @@ body {
 
 .shopifyCustomerAvatar {
   background: #fdf3ee !important;
-  color: #c8582a !important;
+  color: #c4511f !important;
   border: 1px solid #e9a47f !important;
   font-weight: 700 !important;
 }
@@ -2713,12 +2713,12 @@ body {
    ============================================================================ */
 
 :root {
-  --ws-ink: #1f1714;
+  --ws-ink: #20201e;
   --ws-ink-2: #382c26;
   --ws-ink-3: #5c4b43;
   --ws-muted: #74635a;
   --ws-faint: #9c8a80;
-  --ws-canvas: #faf5ec;
+  --ws-canvas: #faf8f4;
   --ws-surface: #ffffff;
   --ws-subtle: #fcf8f2;
   --ws-hover: #f4ede3;
@@ -2726,12 +2726,12 @@ body {
   --ws-line-soft: #f4ede3;
   --ws-line-strong: #dccab8;
   --ws-line-hover: #9c8a80;
-  --ws-brand: #c8582a;
-  --ws-brand-hover: #a9461f;
+  --ws-brand: #c4511f;
+  --ws-brand-hover: #9a3d15;
   --ws-brand-soft: #fdf3ee;
   --ws-brand-line: #e9a47f;
-  --ws-primary: #c8582a;
-  --ws-primary-hover: #a9461f;
+  --ws-primary: #c4511f;
+  --ws-primary-hover: #9a3d15;
   --ws-success: #047857;
   --ws-success-soft: #ecfdf5;
   --ws-success-line: #a7f3d0;
@@ -2747,18 +2747,18 @@ body {
   --ws-radius-md: 11px;
   --ws-radius-lg: 14px;
   --ws-radius-xl: 16px;
-  --ws-shadow-xs: 0 1px 2px rgba(31, 23, 20, 0.04);
-  --ws-shadow-sm: 0 1px 3px rgba(31, 23, 20, 0.06), 0 1px 2px rgba(31, 23, 20, 0.04);
-  --ws-shadow-md: 0 6px 18px -4px rgba(31, 23, 20, 0.09), 0 2px 6px rgba(31, 23, 20, 0.04);
-  --ws-shadow-lg: 0 24px 56px rgba(31, 23, 20, 0.16), 0 4px 12px rgba(31, 23, 20, 0.06);
-  --ws-ring: 0 0 0 3px rgba(200, 88, 42, 0.16);
+  --ws-shadow-xs: 0 1px 2px rgba(32, 32, 30, 0.04);
+  --ws-shadow-sm: 0 1px 3px rgba(32, 32, 30, 0.06), 0 1px 2px rgba(32, 32, 30, 0.04);
+  --ws-shadow-md: 0 6px 18px -4px rgba(32, 32, 30, 0.09), 0 2px 6px rgba(32, 32, 30, 0.04);
+  --ws-shadow-lg: 0 24px 56px rgba(32, 32, 30, 0.16), 0 4px 12px rgba(32, 32, 30, 0.06);
+  --ws-ring: 0 0 0 3px rgba(196, 81, 31, 0.16);
   --ws-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  accent-color: #c8582a;
+  accent-color: #c4511f;
 }
 
 /* ---------- Global Craft: selection, scrollbars, numerals ---------- */
 ::selection {
-  background: rgba(200, 88, 42, 0.16);
+  background: rgba(196, 81, 31, 0.16);
   color: inherit;
 }
 
@@ -2893,12 +2893,12 @@ textarea.shopifyInput {
 .dialogSave,
 .inventorySystem .inventoryDialog .dialogSave,
 .financeSystem .adminTitle > button {
-  background: linear-gradient(180deg, #c8582a 0%, #a9461f 100%) !important;
+  background: linear-gradient(180deg, #c4511f 0%, #9a3d15 100%) !important;
   color: #ffffff !important;
-  border: 1px solid #a9461f !important;
+  border: 1px solid #9a3d15 !important;
   border-radius: var(--ws-radius-sm) !important;
   font-weight: 650 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(200, 88, 42, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(196, 81, 31, 0.26) !important;
   transform: none !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
 }
@@ -2907,9 +2907,9 @@ textarea.shopifyInput {
 .shopifyModalSubmitBtn:hover:not(:disabled),
 .dialogSave:hover:not(:disabled),
 .financeSystem .adminTitle > button:hover:not(:disabled) {
-  background: linear-gradient(180deg, #a9461f 0%, #8b3716 100%) !important;
+  background: linear-gradient(180deg, #9a3d15 0%, #8b3716 100%) !important;
   border-color: #8b3716 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(200, 88, 42, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 12px rgba(196, 81, 31, 0.34) !important;
 }
 
 .shopifyBtnPrimary:active:not(:disabled),
@@ -2997,11 +2997,11 @@ textarea.shopifyInput {
 .shopifyCategoryTabBtn.active {
   background: #fdf3ee !important;
   border-color: #e9a47f !important;
-  color: #a9461f !important;
+  color: #9a3d15 !important;
 }
 
 .shopifyCategoryTabBtn.active .shopifyCategoryTabCount {
-  background: #c8582a !important;
+  background: #c4511f !important;
   color: #ffffff !important;
 }
 
@@ -3725,7 +3725,7 @@ textarea.shopifyInput {
   background: var(--ws-brand-hover) !important;
   border-color: var(--ws-brand-hover) !important;
   transform: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(200, 88, 42, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 10px rgba(196, 81, 31, 0.2) !important;
 }
 
 .pluginsWorkspaceSecondaryBtn {
@@ -4016,7 +4016,7 @@ textarea.shopifyInput {
 .mcTemplatePill.isActive {
   background: #fdf3ee;
   border-color: #e9a47f;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .mcLayout {
@@ -4163,8 +4163,8 @@ textarea.shopifyInput {
 
 .mcLabelInput:focus {
   outline: none;
-  border-color: #c8582a;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12);
+  border-color: #c4511f;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.12);
 }
 
 .mcQtyField,
@@ -4181,8 +4181,8 @@ textarea.shopifyInput {
 
 .mcQtyField:focus-within,
 .mcMoneyField:focus-within {
-  border-color: #c8582a;
-  box-shadow: 0 0 0 3px rgba(200, 88, 42, 0.12);
+  border-color: #c4511f;
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.12);
 }
 
 .mcQtyField span,
@@ -4240,7 +4240,7 @@ textarea.shopifyInput {
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
-  color: #c8582a;
+  color: #c4511f;
   font-size: 12px;
   font-weight: 600;
   display: inline-flex;
@@ -4335,7 +4335,7 @@ textarea.shopifyInput {
   width: 100%;
   height: 5px;
   cursor: pointer;
-  accent-color: #c8582a;
+  accent-color: #c4511f;
 }
 
 .mcQuickPills {
@@ -4363,7 +4363,7 @@ textarea.shopifyInput {
 .mcQuickPills button.isActive {
   background: #fdf3ee;
   border-color: #e9a47f;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .mcOptionsRow {
@@ -4482,7 +4482,7 @@ textarea.shopifyInput {
 
 /* ---------- Accessibility & motion ---------- */
 .adminShell :is(button, [role="button"], a, summary):focus-visible {
-  outline: 2px solid rgba(200, 88, 42, 0.5) !important;
+  outline: 2px solid rgba(196, 81, 31, 0.5) !important;
   outline-offset: 2px !important;
   border-radius: var(--ws-radius-sm);
 }
@@ -4542,7 +4542,7 @@ textarea.shopifyInput {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
-  color: #1f1714;
+  color: #20201e;
   letter-spacing: -0.025em;
 }
 
@@ -4612,8 +4612,8 @@ textarea.shopifyInput {
 .mmLanyardStrap {
   width: 34px;
   height: 62px;
-  background: linear-gradient(90deg, #a9461f 0%, #c8582a 50%, #a9461f 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(31, 23, 20, 0.18);
+  background: linear-gradient(90deg, #9a3d15 0%, #c4511f 50%, #9a3d15 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(32, 32, 30, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4653,7 +4653,7 @@ textarea.shopifyInput {
   border-radius: 5px 5px 7px 7px;
   background: linear-gradient(180deg, #e7e1d8 0%, #b7aea4 100%);
   border: 1px solid #968c82;
-  box-shadow: 0 2px 5px rgba(31, 23, 20, 0.2);
+  box-shadow: 0 2px 5px rgba(32, 32, 30, 0.2);
 }
 
 .mmLanyardCardWrap {
@@ -4675,8 +4675,8 @@ textarea.shopifyInput {
   background: #fffdf9;
   border: 1px solid #dccab8;
   box-shadow:
-    0 20px 44px -16px rgba(31, 23, 20, 0.28),
-    0 4px 12px rgba(31, 23, 20, 0.08),
+    0 20px 44px -16px rgba(32, 32, 30, 0.28),
+    0 4px 12px rgba(32, 32, 30, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   padding: 22px 20px 18px;
   display: flex;
@@ -4691,7 +4691,7 @@ textarea.shopifyInput {
   background: radial-gradient(
     circle at var(--gx, 50%) var(--gy, 30%),
     rgba(255, 255, 255, 0.45) 0%,
-    rgba(200, 88, 42, 0.06) 45%,
+    rgba(196, 81, 31, 0.06) 45%,
     transparent 72%
   );
   pointer-events: none;
@@ -4699,7 +4699,7 @@ textarea.shopifyInput {
 
 .mmLanyardBack {
   transform: rotateY(180deg);
-  background: linear-gradient(180deg, #fffdf9 0%, #faf5ec 100%);
+  background: linear-gradient(180deg, #fffdf9 0%, #faf8f4 100%);
 }
 
 .mmLanyardSlot {
@@ -4709,7 +4709,7 @@ textarea.shopifyInput {
   background: #eadfd3;
   border: 1px solid #d4c2af;
   margin: 0 auto 14px;
-  box-shadow: inset 0 1px 2px rgba(31, 23, 20, 0.14);
+  box-shadow: inset 0 1px 2px rgba(32, 32, 30, 0.14);
 }
 
 .mmLanyardHeader,
@@ -4737,7 +4737,7 @@ textarea.shopifyInput {
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 750;
-  color: #1f1714;
+  color: #20201e;
   letter-spacing: -0.02em;
 }
 
@@ -4767,14 +4767,14 @@ textarea.shopifyInput {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%);
+  background: linear-gradient(135deg, #c4511f 0%, #9a3d15 100%);
   color: #fffdf9;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 800;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 18px rgba(200, 88, 42, 0.28);
+  box-shadow: 0 8px 18px rgba(196, 81, 31, 0.28);
 }
 
 .mmLanyardName {
@@ -4782,7 +4782,7 @@ textarea.shopifyInput {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 750;
-  color: #1f1714;
+  color: #20201e;
   letter-spacing: -0.02em;
 }
 
@@ -4792,7 +4792,7 @@ textarea.shopifyInput {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .mmLanyardEmail {
@@ -4809,7 +4809,7 @@ textarea.shopifyInput {
 }
 
 .mmLanyardMetaBox {
-  background: #faf5ec;
+  background: #faf8f4;
   border: 1px solid #eadfd3;
   border-radius: 10px;
   padding: 7px 9px;
@@ -4830,7 +4830,7 @@ textarea.shopifyInput {
 .mmLanyardMetaBox b {
   font-size: 12px;
   font-weight: 700;
-  color: #1f1714;
+  color: #20201e;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4852,7 +4852,7 @@ textarea.shopifyInput {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
-  color: #a9461f;
+  color: #9a3d15;
   background: #fdf3ee;
   border: 1px solid #e9a47f;
   padding: 2px 8px;
@@ -4867,7 +4867,7 @@ textarea.shopifyInput {
   border-radius: 16px;
   background: #fffdf9;
   border: 1px solid #dccab8;
-  box-shadow: 0 8px 20px rgba(31, 23, 20, 0.08);
+  box-shadow: 0 8px 20px rgba(32, 32, 30, 0.08);
   display: grid;
   place-items: center;
 }
@@ -4895,7 +4895,7 @@ textarea.shopifyInput {
 .mmLanyardBackStore b {
   font-size: 14.5px;
   font-weight: 750;
-  color: #1f1714;
+  color: #20201e;
 }
 
 .mmLanyardBackStore span {
@@ -4922,14 +4922,14 @@ textarea.shopifyInput {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #c8582a;
+  color: #c4511f;
 }
 
 .mmProfileSectionHead h3 {
   margin: 0;
   font-size: 15px;
   font-weight: 700;
-  color: #1f1714;
+  color: #20201e;
 }
 
 .mmProfileInfoList {
@@ -4961,7 +4961,7 @@ textarea.shopifyInput {
 }
 
 .mmProfileInfoRow b {
-  color: #1f1714;
+  color: #20201e;
   font-weight: 650;
   text-align: right;
 }
@@ -4973,7 +4973,7 @@ textarea.shopifyInput {
   border-radius: 6px;
   background: #fdf3ee;
   border: 1px solid #e9a47f;
-  color: #a9461f;
+  color: #9a3d15;
   font-weight: 700;
 }
 
@@ -5020,7 +5020,7 @@ textarea.shopifyInput {
 /* Public /card verification page */
 .mmPublicCardPage {
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 0%, #fdf3ee 0%, #faf5ec 60%);
+  background: radial-gradient(circle at 50% 0%, #fdf3ee 0%, #faf8f4 60%);
   padding: 28px 18px 48px;
   display: flex;
   flex-direction: column;
@@ -5047,7 +5047,7 @@ textarea.shopifyInput {
 }
 
 .mmPublicCardBack:hover {
-  color: #c8582a;
+  color: #c4511f;
 }
 
 
@@ -5059,7 +5059,7 @@ textarea.shopifyInput {
   border-radius: 14px !important;
   background-color: #fffdf9 !important;
   border: 1px solid #eadfd3 !important;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 4px 16px -6px rgba(31, 23, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04), 0 4px 16px -6px rgba(32, 32, 30, 0.06) !important;
 }
 
 .spotlight-card.mmSpotPanel {
@@ -5067,7 +5067,7 @@ textarea.shopifyInput {
   border-radius: 16px !important;
   background-color: #fffdf9 !important;
   border: 1px solid #eadfd3 !important;
-  box-shadow: 0 1px 2px rgba(31, 23, 20, 0.04), 0 6px 20px -8px rgba(31, 23, 20, 0.07) !important;
+  box-shadow: 0 1px 2px rgba(32, 32, 30, 0.04), 0 6px 20px -8px rgba(32, 32, 30, 0.07) !important;
 }
 
 .mmChartModeToggle {
@@ -5075,7 +5075,7 @@ textarea.shopifyInput {
   align-items: center;
   padding: 3px;
   border-radius: 10px;
-  background: #faf5ec;
+  background: #faf8f4;
   border: 1px solid #eadfd3;
   gap: 2px;
 }
@@ -5098,8 +5098,8 @@ textarea.shopifyInput {
 
 .mmChartModeToggle button.isActive {
   background: #fffdf9;
-  color: #c8582a;
-  box-shadow: 0 1px 3px rgba(31, 23, 20, 0.08);
+  color: #c4511f;
+  box-shadow: 0 1px 3px rgba(32, 32, 30, 0.08);
 }
 
 .mmAreaChartWrap {
@@ -5119,7 +5119,7 @@ textarea.shopifyInput {
   position: absolute;
   top: 4px;
   transform: translateX(-50%);
-  background: #1f1714;
+  background: #20201e;
   color: #fffdf9;
   padding: 5px 10px;
   border-radius: 8px;
@@ -5128,7 +5128,7 @@ textarea.shopifyInput {
   align-items: center;
   gap: 1px;
   pointer-events: none;
-  box-shadow: 0 8px 20px rgba(31, 23, 20, 0.24);
+  box-shadow: 0 8px 20px rgba(32, 32, 30, 0.24);
   z-index: 4;
   white-space: nowrap;
 }
@@ -5177,7 +5177,7 @@ textarea.shopifyInput {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 750;
-  color: #1f1714;
+  color: #20201e;
   line-height: 1.1;
 }
 
@@ -5202,9 +5202,9 @@ textarea.shopifyInput {
 }
 
 .dashboardWorkspaceRankBadge.isGold {
-  background: linear-gradient(135deg, #c8582a 0%, #a9461f 100%) !important;
+  background: linear-gradient(135deg, #c4511f 0%, #9a3d15 100%) !important;
   color: #fffdf9 !important;
-  border-color: #a9461f !important;
+  border-color: #9a3d15 !important;
 }
 
 @media (max-width: 680px) {

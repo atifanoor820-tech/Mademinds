@@ -14,7 +14,7 @@ const lbl = { display: "grid", gap: 5, fontSize: 12.5, fontWeight: 600, color: "
 const pill = (bg, fg) => ({ fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 999, background: bg, color: fg, letterSpacing: ".02em" });
 
 const STATUS_STYLE = {
-  paid: pill("#e3f5ee", "#006e52"),
+  paid: pill("#e3f5ee", "#9a3d15"),
   pending: pill("#fff4e0", "#9a5b00"),
   failed: pill("#fde8eb", "#b4232f"),
   cancelled: pill("#eef0f5", "#5b6478"),
@@ -202,7 +202,7 @@ export default function PaymentGatewaysPanel() {
     <div style={{ display: "grid", gap: 20 }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#006e52", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
+        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -210,13 +210,13 @@ export default function PaymentGatewaysPanel() {
       <section style={card}>
         <div>
           <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: 8 }}>
-            <CreditCard size={17} color="#008060" /> Online payments
+            <CreditCard size={17} color="#c4511f" /> Online payments
           </h2>
           <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "#5b6478", maxWidth: 680 }}>
             Connect your own payment account. Paste the API keys from your gateway dashboard and money goes straight to you.
             An order is marked <b>paid</b> only after the gateway confirms it, and you get a dashboard alert + email for every payment.
           </p>
-          <p style={{ margin: "8px 0 0", fontSize: 12.5, fontWeight: 650, color: activeCount ? "#006e52" : "#9a5b00" }}>
+          <p style={{ margin: "8px 0 0", fontSize: 12.5, fontWeight: 650, color: activeCount ? "#9a3d15" : "#9a5b00" }}>
             {activeCount ? `${activeCount} payment method${activeCount > 1 ? "s" : ""} live at checkout.` : "No gateway connected — checkout offers COD / bank transfer only."}
           </p>
         </div>
@@ -229,7 +229,7 @@ export default function PaymentGatewaysPanel() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                   <strong style={{ fontSize: 15 }}>{entry.label}</strong>
                   {g ? (
-                    <span style={g.isActive ? pill("#e3f5ee", "#006e52") : pill("#eef0f5", "#5b6478")}>
+                    <span style={g.isActive ? pill("#e3f5ee", "#9a3d15") : pill("#eef0f5", "#5b6478")}>
                       {g.isActive ? (g.mode === "live" ? "LIVE" : "TEST") : "OFF"}
                     </span>
                   ) : null}
@@ -312,9 +312,9 @@ export default function PaymentGatewaysPanel() {
                   cursor: "pointer",
                   fontWeight: 700,
                   fontSize: 13,
-                  border: form.mode === m ? "1.5px solid #008060" : "1px solid #e5e8f0",
+                  border: form.mode === m ? "1.5px solid #c4511f" : "1px solid #e5e8f0",
                   background: form.mode === m ? "#ecf6f3" : "#fff",
-                  color: form.mode === m ? "#006e52" : "#2d3444",
+                  color: form.mode === m ? "#9a3d15" : "#2d3444",
                 }}
               >
                 {m === "test" ? "Test / sandbox (no real money)" : "Live (real payments)"}

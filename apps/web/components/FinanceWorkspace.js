@@ -248,7 +248,7 @@ export default function FinanceWorkspace({ currentAdminUser, showTitle = true, i
     return (
       <div className="fin-shell">
         <div className="fin-card" style={{ textAlign: "center", padding: "56px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}>
-          <Loader2 size={26} className="fin-spin" style={{ color: "#008060" }} />
+          <Loader2 size={26} className="fin-spin" style={{ color: "#c4511f" }} />
           <b style={{ fontSize: "15px" }}>Loading Finances...</b>
           <span className="fin-muted" style={{ fontSize: "12.5px" }}>Fetching accounts, ledger, and profit statements</span>
         </div>

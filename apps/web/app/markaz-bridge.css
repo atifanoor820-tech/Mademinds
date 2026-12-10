@@ -27,9 +27,9 @@
   --cream-70: color-mix(in srgb, var(--mm-bg) 72%, transparent);
   --cream-line: color-mix(in srgb, var(--mm-bg) 16%, transparent);
 
-  --brand-rgb: 82 229 171;
-  --peach-rgb: 12 42 32;
-  --peach-2-rgb: 82 229 171;
+  --brand-rgb: 224 106 53;
+  --peach-rgb: 58 36 23;
+  --peach-2-rgb: 224 106 53;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 44px -18px rgba(0, 0, 0, 0.65);
@@ -44,31 +44,22 @@
 }
 
 /* Accent RGB triplets for rgb(var(--brand-rgb) / a) expressions */
-.mm-landing.mz-bridge[data-theme="dark"][data-accent="ember"] { --brand-rgb: 255 138 76; --peach-2-rgb: 255 138 76; --peach-rgb: 44 24 13; }
-.mm-landing.mz-bridge[data-theme="dark"][data-accent="rose"] { --brand-rgb: 255 111 156; --peach-2-rgb: 255 111 156; --peach-rgb: 44 17 24; }
-.mm-landing.mz-bridge[data-theme="dark"][data-accent="sky"] { --brand-rgb: 92 157 255; --peach-2-rgb: 92 157 255; --peach-rgb: 14 27 48; }
-.mm-landing.mz-bridge[data-theme="dark"][data-accent="graphite"] { --brand-rgb: 207 207 203; --peach-2-rgb: 207 207 203; --peach-rgb: 34 34 33; }
-
 .mm-landing.mz-bridge[data-theme="light"] {
-  --brand-rgb: 14 159 114;
-  --peach-2-rgb: 14 159 114;
-  --peach-rgb: 223 245 236;
+  --brand-rgb: 196 81 31;
+  --peach-2-rgb: 196 81 31;
+  --peach-rgb: 244 217 202;
   --shadow-sm: 0 1px 2px rgba(11, 12, 12, 0.06), 0 4px 14px -6px rgba(11, 12, 12, 0.12);
   --shadow-md: 0 2px 4px rgba(11, 12, 12, 0.05), 0 18px 40px -18px rgba(11, 12, 12, 0.24);
   --shadow-lg: 0 4px 10px rgba(11, 12, 12, 0.06), 0 30px 60px -24px rgba(11, 12, 12, 0.3);
 }
-.mm-landing.mz-bridge[data-theme="light"][data-accent="ember"] { --brand-rgb: 226 89 27; --peach-2-rgb: 226 89 27; }
-.mm-landing.mz-bridge[data-theme="light"][data-accent="rose"] { --brand-rgb: 226 58 110; --peach-2-rgb: 226 58 110; }
-.mm-landing.mz-bridge[data-theme="light"][data-accent="sky"] { --brand-rgb: 42 114 234; --peach-2-rgb: 42 114 234; }
-.mm-landing.mz-bridge[data-theme="light"][data-accent="graphite"] { --brand-rgb: 34 34 32; --peach-2-rgb: 34 34 32; }
 
 /* Page body behind the shell */
 body:has(.mz-bridge) {
-  background: #030605;
+  background: #20201e;
 }
 
 html[data-dash-theme="light"] body:has(.mz-bridge) {
-  background: #f6f6f3;
+  background: #faf8f4;
 }
 
 /* Headings & copy follow the landing type scale */

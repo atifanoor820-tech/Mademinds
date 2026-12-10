@@ -2,31 +2,31 @@
    MadeMinds — design tokens
    ========================================================== */
 :root {
-  --cream: #faf5ec;
+  --cream: #faf8f4;
   --white: #fffdf9;
-  --peach: #f7ded0;
+  --peach: #f4d9ca;
   --peach-2: #e9a47f;
-  --brand-dark: #a9461f;
-  --brand: #c8582a;
-  --brand-rgb: 200 88 42;
-  --peach-rgb: 247 222 208;
+  --brand-dark: #9a3d15;
+  --brand: #c4511f;
+  --brand-rgb: 196 81 31;
+  --peach-rgb: 244 217 202;
   --peach-2-rgb: 233 164 127;
   --tint: #f4e6dc;
   --wash-1: #fdf3ee;
   --wash-2: #fbe2d5;
   --stage: #f2e3d7;
-  --ink: #1f1714;
+  --ink: #20201e;
 
-  --ink-72: rgba(31, 23, 20, 0.72);
-  --ink-55: rgba(31, 23, 20, 0.55);
-  --line: rgba(31, 23, 20, 0.12);
-  --line-strong: rgba(31, 23, 20, 0.2);
-  --cream-70: rgba(250, 245, 236, 0.7);
-  --cream-line: rgba(250, 245, 236, 0.14);
+  --ink-72: rgba(32, 32, 30, 0.72);
+  --ink-55: rgba(32, 32, 30, 0.55);
+  --line: rgba(32, 32, 30, 0.12);
+  --line-strong: rgba(32, 32, 30, 0.2);
+  --cream-70: rgba(250, 248, 244, 0.7);
+  --cream-line: rgba(250, 248, 244, 0.14);
 
-  --shadow-sm: 0 1px 2px rgba(31, 23, 20, 0.06), 0 4px 14px -6px rgba(31, 23, 20, 0.12);
-  --shadow-md: 0 2px 4px rgba(31, 23, 20, 0.05), 0 18px 40px -18px rgba(31, 23, 20, 0.28);
-  --shadow-lg: 0 4px 10px rgba(31, 23, 20, 0.06), 0 30px 60px -24px rgba(31, 23, 20, 0.35);
+  --shadow-sm: 0 1px 2px rgba(32, 32, 30, 0.06), 0 4px 14px -6px rgba(32, 32, 30, 0.12);
+  --shadow-md: 0 2px 4px rgba(32, 32, 30, 0.05), 0 18px 40px -18px rgba(32, 32, 30, 0.28);
+  --shadow-lg: 0 4px 10px rgba(32, 32, 30, 0.06), 0 30px 60px -24px rgba(32, 32, 30, 0.35);
 
   --r-sm: 12px;
   --r-md: 14px;
@@ -196,7 +196,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 }
 .btn--primary:hover {
   --bg: var(--ink);
-  box-shadow: 0 14px 28px -14px rgba(31, 23, 20, 0.7);
+  box-shadow: 0 14px 28px -14px rgba(32, 32, 30, 0.7);
 }
 .btn--ghost {
   --bg: transparent;
@@ -361,9 +361,9 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   inset: 0 0 auto;
   z-index: 100;
   padding: calc(22px - 10px * var(--p)) 0;
-  background: rgba(250, 245, 236, var(--p));
-  box-shadow: 0 1px 0 rgba(31, 23, 20, calc(0.08 * var(--p))),
-    0 calc(12px * var(--p)) calc(32px * var(--p)) -16px rgba(31, 23, 20, calc(0.35 * var(--p)));
+  background: rgba(250, 248, 244, var(--p));
+  box-shadow: 0 1px 0 rgba(32, 32, 30, calc(0.08 * var(--p))),
+    0 calc(12px * var(--p)) calc(32px * var(--p)) -16px rgba(32, 32, 30, calc(0.35 * var(--p)));
 }
 .nav__inner {
   display: flex;
@@ -414,7 +414,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 }
 .nav__links a:hover {
   color: var(--ink);
-  background: rgba(31, 23, 20, 0.06);
+  background: rgba(32, 32, 30, 0.06);
 }
 .nav__actions {
   display: flex;
@@ -697,7 +697,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   --art: var(--ink);
 }
 .scard--cream {
-  --media: rgba(31, 23, 20, 0.06);
+  --media: rgba(32, 32, 30, 0.06);
   --art: var(--brand-dark);
 }
 .scard--dark {
@@ -925,7 +925,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(31, 23, 20, 0.06);
+  background: rgba(32, 32, 30, 0.06);
   color: var(--ink-55);
   margin-bottom: 22px;
   transition: background-color 0.5s, color 0.5s;
@@ -1095,7 +1095,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   grid-template-columns: repeat(3, 1fr);
   padding: 4px;
   border-radius: 12px;
-  background: rgba(31, 23, 20, 0.07);
+  background: rgba(32, 32, 30, 0.07);
 }
 .seg__thumb {
   position: absolute;
@@ -1145,7 +1145,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .bar__track {
   height: 14px;
   border-radius: 7px;
-  background: rgba(31, 23, 20, 0.07);
+  background: rgba(32, 32, 30, 0.07);
   overflow: hidden;
 }
 .bar__fill {
@@ -1298,7 +1298,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .mock {
   --hero-bg: var(--peach);
   --hero-fg: var(--ink);
-  --tile: rgba(31, 23, 20, 0.06);
+  --tile: rgba(32, 32, 30, 0.06);
   --art: var(--brand);
   background: var(--cream);
   border-radius: var(--r-lg);
@@ -1313,7 +1313,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   --art: var(--brand);
 }
 .mock--cream {
-  --hero-bg: rgba(31, 23, 20, 0.06);
+  --hero-bg: rgba(32, 32, 30, 0.06);
   --tile: var(--peach);
 }
 .mock--olive {
@@ -1342,7 +1342,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   gap: 6px;
   font: 500 11px/1 var(--font-b);
   color: var(--ink-55);
-  background: rgba(31, 23, 20, 0.05);
+  background: rgba(32, 32, 30, 0.05);
   padding: 6px 10px;
   border-radius: 7px;
 }
@@ -1435,7 +1435,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .global__hint {
   text-align: center;
   font-size: 13px;
-  color: rgba(250, 245, 236, 0.45);
+  color: rgba(250, 248, 244, 0.45);
   margin-top: 8px;
 }
 .global h2 {
@@ -1566,7 +1566,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .stat > span:last-child {
   display: block;
   font-size: 14px;
-  color: rgba(250, 245, 236, 0.6);
+  color: rgba(250, 248, 244, 0.6);
   margin-top: 10px;
 }
 .countries {
@@ -1587,7 +1587,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .country:hover,
 .country.is-focus,
 .country:focus-visible {
-  background: rgba(250, 245, 236, 0.06);
+  background: rgba(250, 248, 244, 0.06);
   border-color: rgb(var(--peach-rgb) / 0.45);
   transform: translateX(6px);
 }
@@ -1617,7 +1617,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 }
 .country__hubs {
   font-size: 13px;
-  color: rgba(250, 245, 236, 0.55);
+  color: rgba(250, 248, 244, 0.55);
   margin-top: 3px;
   white-space: nowrap;
   overflow: hidden;
@@ -1634,7 +1634,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   display: block;
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgba(250, 245, 236, 0.5);
+  color: rgba(250, 248, 244, 0.5);
   margin-top: 5px;
 }
 
@@ -1734,7 +1734,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   border-right: 0;
 }
 .ttab:hover {
-  background: rgba(31, 23, 20, 0.04);
+  background: rgba(32, 32, 30, 0.04);
 }
 .ttab__bar {
   display: block;
@@ -2056,7 +2056,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid rgba(250, 245, 236, 0.35);
+  border: 2px solid rgba(250, 248, 244, 0.35);
   border-top-color: var(--cream);
   animation: spin 0.7s linear infinite;
 }
@@ -2149,7 +2149,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   margin-top: 20px;
   max-width: 340px;
   font-size: 15px;
-  color: rgba(250, 245, 236, 0.6);
+  color: rgba(250, 248, 244, 0.6);
 }
 .footer__cols {
   display: grid;
@@ -2166,7 +2166,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
 .footer__cols a {
   display: block;
   font-size: 15px;
-  color: rgba(250, 245, 236, 0.75);
+  color: rgba(250, 248, 244, 0.75);
   padding: 5px 0;
   transition: color 0.2s, transform 0.3s var(--ease);
 }
@@ -2183,7 +2183,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   align-items: center;
   gap: 12px;
   font-size: 15px;
-  color: rgba(250, 245, 236, 0.75);
+  color: rgba(250, 248, 244, 0.75);
 }
 .footer__countries li span {
   font: 600 11px/1 var(--font-d);
@@ -2203,7 +2203,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   gap: 16px;
   padding: 28px 0;
   font-size: 14px;
-  color: rgba(250, 245, 236, 0.5);
+  color: rgba(250, 248, 244, 0.5);
 }
 .footer__bottom div {
   display: flex;
@@ -2457,7 +2457,7 @@ html.js [data-reveal="scale"]:not([data-shown]) {
   padding: 16px 18px;
   margin-bottom: 28px;
   border-radius: var(--r-sm);
-  background: rgba(31, 23, 20, 0.05);
+  background: rgba(32, 32, 30, 0.05);
   font-size: 15px;
   color: var(--ink-72);
 }

@@ -125,12 +125,12 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
 
         {paid ? (
           <>
-            <CheckCircle2 size={48} color="#008060" style={{ margin: "0 auto" }} />
+            <CheckCircle2 size={48} color="#c4511f" style={{ margin: "0 auto" }} />
             <h1 style={{ margin: 0, fontSize: 22, color: "#11141c" }}>Payment received</h1>
             <p style={{ margin: 0, fontSize: 14, color: "#5a6376" }}>
               We received <b>{amount}</b> for order <b>{order.orderNumber}</b>. A confirmation is on its way.
             </p>
-            <a href={order.trackingUrl} style={{ ...btn, background: "#008060", color: "#fff" }}>
+            <a href={order.trackingUrl} style={{ ...btn, background: "#c4511f", color: "#fff" }}>
               <MapPin size={15} /> Track your order
             </a>
           </>

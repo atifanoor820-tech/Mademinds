@@ -507,7 +507,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                         <td>
                           {o.recommendedCarrier ? (
                             <div>
-                              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "3px 8px", borderRadius: "6px", background: "#ecf6f3", color: "#008060", fontWeight: 650, fontSize: "12px" }}>
+                              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "3px 8px", borderRadius: "6px", background: "#ecf6f3", color: "#c4511f", fontWeight: 650, fontSize: "12px" }}>
                                 {o.recommendedCarrier.name}
                               </span>
                               <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "2px" }}>
@@ -784,7 +784,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
             ) : (
               <div style={{ display: "grid", gap: "8px" }}>
                 {timelineShipment.events.map((ev) => (
-                  <div key={ev.id} style={{ padding: "10px", borderLeft: "3px solid #008060", background: "#f7f7f7", borderRadius: "4px" }}>
+                  <div key={ev.id} style={{ padding: "10px", borderLeft: "3px solid #c4511f", background: "#f7f7f7", borderRadius: "4px" }}>
                     <div style={{ fontSize: "12px", fontWeight: 700 }}>{ev.rawStatus || ev.status}</div>
                     <div style={{ fontSize: "12px", color: "#2d3444" }}>{ev.description}</div>
                     <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "2px" }}>

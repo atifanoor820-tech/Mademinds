@@ -295,7 +295,7 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
                 width: "100%",
                 padding: "10px",
                 borderRadius: "8px",
-                background: "#008060",
+                background: "#c4511f",
                 color: "#fff",
                 fontWeight: 700,
                 border: "none",

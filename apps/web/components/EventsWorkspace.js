@@ -288,7 +288,7 @@ function Overview({ analytics = {}, counts = {}, health, onSettings, onOpenTests
         <div className="eventsWorkspaceFunnel">
           {funnelSteps.map((step) => {
             const pct = maxFunnel > 0 ? (step.count / maxFunnel) * 100 : 0;
-            const barColor = step.event === "Purchase" ? "#008060" : "#303030";
+            const barColor = step.event === "Purchase" ? "#c4511f" : "#303030";
 
             return (
               <div className="eventsWorkspaceFunnelStep" key={step.name}>

@@ -4,19 +4,19 @@
    ========================================================================== */
 
 .fin-shell {
-  --fin-bg: #faf5ec;
+  --fin-bg: #faf8f4;
   --fin-surface: #ffffff;
   --fin-soft: #fcf8f2;
   --fin-line: #eadfd3;
   --fin-line-strong: #dccab8;
-  --fin-ink: #1f1714;
+  --fin-ink: #20201e;
   --fin-ink-2: #382c26;
   --fin-muted: #74635a;
-  --fin-brand: #c8582a;
-  --fin-brand-hover: #a9461f;
+  --fin-brand: #c4511f;
+  --fin-brand-hover: #9a3d15;
   --fin-brand-soft: #fdf3ee;
-  --fin-primary: #c8582a;
-  --fin-primary-hover: #a9461f;
+  --fin-primary: #c4511f;
+  --fin-primary-hover: #9a3d15;
   --fin-good: #047857;
   --fin-good-bg: #ecfdf5;
   --fin-good-line: #a7f3d0;
@@ -710,7 +710,7 @@
 }
 
 .fin-bar-rev { background: #d4d4d4; }
-.fin-bar-profit { background: #008060; }
+.fin-bar-profit { background: #c4511f; }
 .fin-bar-loss { background: #c4320a; }
 
 .fin-chartLabel {
@@ -775,7 +775,7 @@
   border-radius: 3px;
 }
 
-.fin-meterFill-in { background: #008060; }
+.fin-meterFill-in { background: #c4511f; }
 .fin-meterFill-out { background: #c4320a; }
 .fin-meterFill-brand { background: #303030; }
 

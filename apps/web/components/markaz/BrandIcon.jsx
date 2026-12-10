@@ -18,7 +18,7 @@ export function siteIcon(site, via = "g") {
     : `https://www.google.com/s2/favicons?domain=${site}&sz=128`;
 }
 
-export default function BrandIcon({ icon, site, via, text, color = "#1F1714", size = 32, label = "" }) {
+export default function BrandIcon({ icon, site, via, text, color = "#20201e", size = 32, label = "" }) {
   const style = { width: size, height: size };
   if (icon) {
     const light = lum(icon.hex) > 0.72;
@@ -34,7 +34,7 @@ export default function BrandIcon({ icon, site, via, text, color = "#1F1714", si
     return (
       <span className="bicon" style={style} title={label}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={siteIcon(site, via)} alt="" width={size} height={size} loading="lazy" decoding="async" />
+        <img src={siteIcon(site, via)} alt={label ? `${label} logo` : `${site} logo`} width={size} height={size} loading="lazy" decoding="async" />
       </span>
     );
   }

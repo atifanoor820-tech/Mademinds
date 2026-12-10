@@ -276,6 +276,15 @@
   gap: 16px;
 }
 
+/* Theme name sits above the laptop */
+.thl-card__top {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 0 6px;
+  align-items: center;
+}
+
 .thl-card h2 {
   margin: 0;
   font-family: var(--mm-font-display);
@@ -294,7 +303,7 @@
 }
 
 .thl-card p {
-  margin: 12px 0 14px;
+  margin: 0 0 14px;
   max-width: 46ch;
   font-size: 14.5px;
   line-height: 1.6;

@@ -298,7 +298,7 @@ export default function MessagingAutomationsPanel() {
     <div style={{ display: "grid", gap: "18px" }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#006e52", padding: "10px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
+        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "10px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -359,7 +359,7 @@ export default function MessagingAutomationsPanel() {
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                       <div>
                         <strong style={{ fontSize: "14px", color: "#11141c" }}>{rule.name}</strong>{" "}
-                        <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#008060" }}>
+                        <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#c4511f" }}>
                           {TRIGGER_LABELS[rule.triggerEvent] || rule.triggerEvent}
                         </span>{" "}
                         <span style={{ fontSize: "11px", fontWeight: 600, textTransform: "uppercase", color: "#5b6478" }}>
@@ -477,7 +477,7 @@ export default function MessagingAutomationsPanel() {
                 <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid #e3e3e3" }}>
                   <div>
                     <strong style={{ fontSize: "13.5px" }}>{c.name}</strong>{" "}
-                    <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#008060", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#c4511f", textTransform: "uppercase" }}>
                       {c.channel} · {c.segmentSlug}
                     </span>
                     <div style={{ fontSize: "12px", color: "#5b6478", marginTop: "3px" }}>
@@ -559,7 +559,7 @@ export default function MessagingAutomationsPanel() {
             {accounts.map((acc) => (
               <div key={acc.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid #e3e3e3" }}>
                 <div>
-                  <strong>{acc.name}</strong> · <span style={{ fontSize: "12px", color: "#008060", fontWeight: 600 }}>{acc.provider}</span>
+                  <strong>{acc.name}</strong> · <span style={{ fontSize: "12px", color: "#c4511f", fontWeight: 600 }}>{acc.provider}</span>
                   {acc.sandboxMode && <span style={{ marginLeft: "6px", fontSize: "11px", color: "#b45309" }}>(Sandbox)</span>}
                   <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "3px" }}>
                     Inbound COD Bot Webhook: <code>{acc.webhookPath}</code>
@@ -610,7 +610,7 @@ export default function MessagingAutomationsPanel() {
                     <td style={{ padding: "9px 10px", whiteSpace: "nowrap", color: "#5b6478" }}>
                       {new Date(d.createdAt).toLocaleString()}
                     </td>
-                    <td style={{ padding: "9px 10px", textTransform: "uppercase", fontWeight: 650, color: d.direction === "inbound" ? "#047857" : "#008060" }}>
+                    <td style={{ padding: "9px 10px", textTransform: "uppercase", fontWeight: 650, color: d.direction === "inbound" ? "#047857" : "#c4511f" }}>
                       {d.direction} · {d.channel}
                     </td>
                     <td style={{ padding: "9px 10px", fontFamily: "monospace" }}>{d.recipient}</td>

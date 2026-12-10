@@ -553,7 +553,7 @@ function paintCommerceScreen(canvas, palette, fontFamily, markImg = null, screen
     const mw = mh * ratio;
     ctx.drawImage(markImg, win.x + 20, win.y + 48, mw, mh);
   } else {
-    ctx.fillStyle = rgba([200, 88, 42]);
+    ctx.fillStyle = rgba([196, 81, 31]);
     ctx.beginPath();
     ctx.arc(win.x + 30, win.y + 58, 9, 0, Math.PI * 2);
     ctx.fill();

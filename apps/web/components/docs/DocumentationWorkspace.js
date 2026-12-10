@@ -431,7 +431,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                   {sec.cards.map((c) => (
                     <div key={c.title} className="cosDocsCard">
                       <div className="cosDocsCardTitle">
-                        <CheckCircle2 size={14} color="#008060" />
+                        <CheckCircle2 size={14} color="#c4511f" />
                         <span>{c.title}</span>
                       </div>
                       <div className="cosDocsCardDesc">{c.desc}</div>
@@ -559,7 +559,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                       onClick={() => copyQuickValue("sfk", liveStoreInfo.storefrontAccessKey)}
                       title="Copy Storefront Key"
                     >
-                      {copiedKeyId === "sfk" ? <Check size={12} color="#008060" /> : <Copy size={12} />}
+                      {copiedKeyId === "sfk" ? <Check size={12} color="#c4511f" /> : <Copy size={12} />}
                     </button>
                   </div>
                 </div>
@@ -574,7 +574,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                       onClick={() => copyQuickValue("base", baseUrl)}
                       title="Copy Base URL"
                     >
-                      {copiedKeyId === "base" ? <Check size={12} color="#008060" /> : <Copy size={12} />}
+                      {copiedKeyId === "base" ? <Check size={12} color="#c4511f" /> : <Copy size={12} />}
                     </button>
                   </div>
                 </div>

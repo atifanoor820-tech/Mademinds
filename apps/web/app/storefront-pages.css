@@ -68,7 +68,7 @@
 .sfOption button[aria-pressed="true"] { border-color: var(--sf-ink); box-shadow: inset 0 0 0 1px var(--sf-ink); font-weight: 700; }
 .sfOption button[data-out] { color: var(--sf-muted, #8a93a6); text-decoration: line-through; }
 .sfOption i { width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 0 1px var(--sf-line-strong, #d1d6e2); }
-.sfStock { width: fit-content; padding: 4px 11px; border-radius: 999px; background: #ecf6f3; color: #006e52; font-size: 12.5px; font-weight: 650; }
+.sfStock { width: fit-content; padding: 4px 11px; border-radius: 999px; background: #ecf6f3; color: #9a3d15; font-size: 12.5px; font-weight: 650; }
 .sfStock[data-out] { background: #fef2f2; color: #b91c1c; }
 .sfBuy { display: flex; flex-wrap: wrap; gap: 10px; }
 .sfBuy .sfBtn { flex: 1 1 150px; }
@@ -130,7 +130,7 @@
 .sfRate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .sfRate label:has(input:focus-visible) { outline: 2px solid var(--sf-accent); }
 .sfRate > span { margin-inline-start: 10px; font-size: 14px; }
-.sfSent { padding: 13px 15px; border-radius: 12px; background: #ecf6f3; color: #006e52; font-size: 14px; font-weight: 600; }
+.sfSent { padding: 13px 15px; border-radius: 12px; background: #ecf6f3; color: #9a3d15; font-size: 14px; font-weight: 600; }
 .sfError { padding: 11px 14px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13.5px; }
 @media (max-width: 560px) { .sfReviewForm { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
 

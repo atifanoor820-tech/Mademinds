@@ -19,7 +19,7 @@ export default function Audience() {
             <article className="zaud__card" key={a.t} data-reveal style={{ "--i": i }}>
               <div className="zaud__media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(PHOTOS[i], 600, 460)} alt="" loading="lazy" decoding="async" />
+                <img src={photo(PHOTOS[i], 600, 460)} alt={a.t} loading="lazy" decoding="async" />
               </div>
               <h3>{a.t}</h3>
               <p>{a.d}</p>

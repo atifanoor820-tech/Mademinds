@@ -616,7 +616,7 @@ export default function AnalyticsSuiteWorkspace() {
                         <span>{st.count} orders ({st.conversionPct}%)</span>
                       </div>
                       <div style={{ height: "6px", background: "#ededed", borderRadius: "3px", overflow: "hidden" }}>
-                        <div style={{ width: `${Math.min(100, st.conversionPct)}%`, height: "100%", background: "#008060", borderRadius: "3px" }} />
+                        <div style={{ width: `${Math.min(100, st.conversionPct)}%`, height: "100%", background: "#c4511f", borderRadius: "3px" }} />
                       </div>
                     </div>
                   ))}
@@ -1044,7 +1044,7 @@ export default function AnalyticsSuiteWorkspace() {
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
                         <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Blended MER (Store ROAS)</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#008060", marginTop: "3px" }}>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#c4511f", marginTop: "3px" }}>
                           {m.mer ?? m.blendedRoas}x
                         </div>
                         <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
@@ -1102,7 +1102,7 @@ export default function AnalyticsSuiteWorkspace() {
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
                         <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Meta CAPI &amp; Signal Quality</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#008060", marginTop: "3px" }}>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#c4511f", marginTop: "3px" }}>
                           {capi.totalEvents > 0 ? `${capi.estimatedEmqScore}/10 EMQ` : "Ready"}
                         </div>
                         <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>

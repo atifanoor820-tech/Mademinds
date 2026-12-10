@@ -8,7 +8,7 @@ import BrandLoader from "../components/BrandLoader";
 const PUBLIC_ROUTES = [
   "about", "features", "how-it-works", "integrations", "pricing", "start", "stores", "themes",
   "login", "signup", "landing", "markaz", "docs", "developer-docs", "platform",
-  "invite", "pay", "payment", "track", "store",
+  "invite", "pay", "payment", "track", "store", "terms", "privacy", "refund-policy",
 ];
 
 function isPublicPath(pathname = "/") {

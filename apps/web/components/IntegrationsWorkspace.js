@@ -186,7 +186,7 @@ POST ${safeBase}/api/v1/orders`;
 <!-- 2. Any element with data-cos-buy opens the Express COD Checkout Modal -->
 <button
   data-cos-buy="${safeSku}"
-  style="padding:12px 22px;background:#008060;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;"
+  style="padding:12px 22px;background:#c4511f;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;"
 >
   Order ${safeTitle} — Cash on Delivery
 </button>
@@ -803,7 +803,7 @@ export default function IntegrationsWorkspace() {
             borderRadius: "10px",
             background: statusTone === "error" ? "#fef2f2" : "#ecf6f3",
             border: statusTone === "error" ? "1px solid #fecaca" : "1px solid #bfe5d9",
-            color: statusTone === "error" ? "#b91c1c" : "#006e52",
+            color: statusTone === "error" ? "#b91c1c" : "#9a3d15",
             marginBottom: "16px",
             fontSize: "13px",
             fontWeight: 550,
@@ -818,7 +818,7 @@ export default function IntegrationsWorkspace() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap", marginBottom: "14px" }}>
           <div>
             <h3 style={{ margin: 0, display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-              <Code2 size={17} color="#008060" /> Connect Custom Landing Page &amp; Website
+              <Code2 size={17} color="#c4511f" /> Connect Custom Landing Page &amp; Website
             </h3>
             <p style={{ fontSize: "12.5px", color: "#5b6478", margin: "4px 0 0", lineHeight: 1.5 }}>
               Every business workspace has its own isolated <b>Unique Store Key</b>. Connect any custom website or landing page (Antigravity, HTML, Next.js, React, Angular, PHP, or no-code builders) via REST APIs or the 2-line widget.
@@ -942,7 +942,7 @@ export default function IntegrationsWorkspace() {
           <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
             <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>1-Key Storefront Token</div>
             <div style={{ fontSize: "12px", fontWeight: 700, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#008060" }}>
+              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#c4511f" }}>
                 {storeInfo?.storefrontAccessKey ? `${storeInfo.storefrontAccessKey.slice(0, 18)}...` : activeStoreSlug || "—"}
               </code>
               <button
@@ -960,7 +960,7 @@ export default function IntegrationsWorkspace() {
           <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
             <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>Unique Store Slug</div>
             <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#008060" }}>{activeStoreSlug || "—"}</code>
+              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#c4511f" }}>{activeStoreSlug || "—"}</code>
               <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("slug", activeStoreSlug)}>
                 {copiedField === "slug" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
               </button>
@@ -1056,7 +1056,7 @@ export default function IntegrationsWorkspace() {
       {/* 2. CONNECT A PLATFORM */}
       <div style={cardStyle}>
         <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-          <Plug size={16} color="#008060" /> Connect a sales channel
+          <Plug size={16} color="#c4511f" /> Connect a sales channel
         </h3>
         <p style={{ fontSize: "13px", color: "#5b6478", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
           Pick your platform, follow the steps, and paste the credentials. Everything is verified before saving and encrypted at rest.
@@ -1083,7 +1083,7 @@ export default function IntegrationsWorkspace() {
                       borderRadius: "10px",
                       cursor: "pointer",
                       background: selected ? "#ecf6f3" : "#ffffff",
-                      border: selected ? "1.5px solid #008060" : "1px solid #e3e3e3",
+                      border: selected ? "1.5px solid #c4511f" : "1px solid #e3e3e3",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
@@ -1118,7 +1118,7 @@ export default function IntegrationsWorkspace() {
                       href={activePlatform.setup.docsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", marginTop: "10px", fontSize: "12px", color: "#008060" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", marginTop: "10px", fontSize: "12px", color: "#c4511f" }}
                     >
                       {activePlatform.displayName} documentation <ExternalLink size={12} />
                     </a>
@@ -1283,7 +1283,7 @@ export default function IntegrationsWorkspace() {
       {/* 4. SCOPED SERVER-TO-SERVER API KEYS */}
       <div style={cardStyle}>
         <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-          <KeyRound size={16} color="#008060" /> Server-to-Server Scoped API Keys (PHP / Node / Python Backends)
+          <KeyRound size={16} color="#c4511f" /> Server-to-Server Scoped API Keys (PHP / Node / Python Backends)
         </h3>
         <p style={{ fontSize: "13px", color: "#5b6478", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
           Generate store-scoped secret Bearer keys (<code>Authorization: Bearer cos_live_...</code>) for backend servers to read private inventory or push admin orders. Never expose <code>cos_live_</code> keys in browser JS.

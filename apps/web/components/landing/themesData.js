@@ -7,7 +7,7 @@ export const THEMES = [
     id: "nikey",
     name: "Nikey",
     url: "https://heros-kd3z.vercel.app/nikey/",
-    domain: "heros-kd3z.vercel.app/nikey",
+    domain: "nikey · demo store",
     category: "streetwear",
     blurb: "Hanging-rail hero, shop-the-look pins, a 3D sneaker wheel and editorial sliders.",
     tags: ["Hanging rail", "Shop the look", "3D wheel"],
@@ -18,7 +18,7 @@ export const THEMES = [
     id: "bustaniya",
     name: "Bustaniya",
     url: "https://heros-kd3z.vercel.app/bustaniya/",
-    domain: "heros-kd3z.vercel.app/bustaniya",
+    domain: "bustaniya · demo store",
     category: "fashion",
     blurb: "Elegant kurti storefront with colour variants, lookbook gallery and quick-view cart.",
     tags: ["Colour variants", "Lookbook", "COD checkout"],
@@ -29,7 +29,7 @@ export const THEMES = [
     id: "vitrine",
     name: "Vitrine",
     url: "https://heros-kd3z.vercel.app/vitrine/",
-    domain: "heros-kd3z.vercel.app/vitrine",
+    domain: "vitrine · demo store",
     category: "3d",
     blurb: "A walk-in virtual 3D boutique — drag to look around and shop straight off the rail.",
     tags: ["Virtual 3D store", "Drag to explore", "Spotlights"],
@@ -40,7 +40,7 @@ export const THEMES = [
     id: "holey",
     name: "Holey",
     url: "https://heros-kd3z.vercel.app/donuts/",
-    domain: "heros-kd3z.vercel.app/donuts",
+    domain: "holey · demo store",
     category: "food",
     blurb: "Playful bakery theme — build a box of six, pick a pickup slot and order ahead.",
     tags: ["Build-a-box", "Pickup slots", "Order ahead"],
@@ -51,7 +51,7 @@ export const THEMES = [
     id: "meva",
     name: "Meva",
     url: "https://heros-kd3z.vercel.app/meva/",
-    domain: "heros-kd3z.vercel.app/meva",
+    domain: "meva · demo store",
     category: "food",
     blurb: "Dry-fruit house — weight variants, a build-your-own gift box and pack-date freshness labels.",
     tags: ["Gift box builder", "Weight variants", "Freshness dates"],
@@ -66,6 +66,14 @@ export const PALETTE_ROLES = [
   { key: "background", label: "Background", hint: "Page and section backgrounds" },
   { key: "text", label: "Text", hint: "Headings, body copy and icons" },
   { key: "accent", label: "Accent / buttons", hint: "Buttons, links, badges and the announcement bar" },
+];
+
+/* Extra ready colour sets (not tied to a theme design) offered in the store editor. */
+export const BRAND_SETS = [
+  { id: "madminds", name: "MadMinds", palette: { background: "#FAF8F4", text: "#20201E", accent: "#C4511F" } },
+  { id: "madminds-peach", name: "MadMinds Peach", palette: { background: "#F4D9CA", text: "#20201E", accent: "#C4511F" } },
+  { id: "madminds-sage", name: "MadMinds Sage", palette: { background: "#FFFFFF", text: "#20201E", accent: "#A9B8A2" } },
+  { id: "madminds-dark", name: "MadMinds Dark", palette: { background: "#20201E", text: "#FAF8F4", accent: "#C4511F" } },
 ];
 
 export const CATEGORIES = [

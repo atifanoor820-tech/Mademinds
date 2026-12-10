@@ -30,13 +30,13 @@
   background: var(--ink);
   border-color: var(--ink);
   color: var(--cream);
-  box-shadow: 0 10px 22px -14px rgba(31, 23, 20, 0.8);
+  box-shadow: 0 10px 22px -14px rgba(32, 32, 30, 0.8);
 }
 .dtab__count {
   font: 600 11.5px/1 var(--font-b);
   padding: 4px 7px;
   border-radius: 999px;
-  background: rgba(31, 23, 20, 0.06);
+  background: rgba(32, 32, 30, 0.06);
   color: var(--ink-55);
   transition: background-color 0.25s, color 0.25s;
 }
@@ -74,7 +74,7 @@
 .dcard:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(31, 23, 20, 0.16);
+  border-color: rgba(32, 32, 30, 0.16);
 }
 .dcard__cover {
   position: relative;
@@ -208,7 +208,7 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(31, 23, 20, 0.045);
+  background: rgba(32, 32, 30, 0.045);
   font-size: 13px;
   transition: background-color 0.25s, color 0.25s;
 }
@@ -225,7 +225,7 @@
   transition: color 0.25s;
 }
 .dcard__visit:hover .dcard__domain {
-  color: rgba(250, 245, 236, 0.65);
+  color: rgba(250, 248, 244, 0.65);
 }
 .dcard__cta {
   flex: none;

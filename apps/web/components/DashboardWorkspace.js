@@ -172,8 +172,8 @@ function SalesAreaChart({ data = [] }) {
       >
         <defs>
           <linearGradient id="mmSalesGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--dash-accent, #52e5ab)" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="var(--dash-accent, #52e5ab)" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="var(--dash-accent, #e06a35)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--dash-accent, #e06a35)" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -198,7 +198,7 @@ function SalesAreaChart({ data = [] }) {
           <path
             d={linePath}
             fill="none"
-            stroke="var(--dash-accent, #52e5ab)"
+            stroke="var(--dash-accent, #e06a35)"
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -212,13 +212,13 @@ function SalesAreaChart({ data = [] }) {
               x2={activePt.x}
               y1={padTop}
               y2={padTop + innerH}
-              stroke="var(--dash-accent, #52e5ab)"
+              stroke="var(--dash-accent, #e06a35)"
               strokeOpacity="0.4"
               strokeDasharray="3 3"
               strokeWidth="1.2"
             />
             <circle cx={activePt.x} cy={activePt.y} r="6.5" fill="var(--dash-accent-soft, #0c2a20)" />
-            <circle cx={activePt.x} cy={activePt.y} r="4" fill="var(--dash-accent, #52e5ab)" stroke="var(--dash-surface, #0b1210)" strokeWidth="2" />
+            <circle cx={activePt.x} cy={activePt.y} r="4" fill="var(--dash-accent, #e06a35)" stroke="var(--dash-surface, #262624)" strokeWidth="2" />
           </g>
         )}
 
@@ -266,7 +266,7 @@ function FulfilmentDonut({ counts = {}, total = 0, palette = {} }) {
     .filter(([, c]) => c > 0)
     .map(([stage, count]) => {
       const len = (count / safeTotal) * circumference;
-      const seg = { stage, count, len, offset, color: palette[stage] || "#c8582a" };
+      const seg = { stage, count, len, offset, color: palette[stage] || "#c4511f" };
       offset += len;
       return seg;
     });
@@ -851,7 +851,7 @@ export default function DashboardWorkspace({
         {/* Store Orders */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#c8582a"
+          spotlightColor="#c4511f"
           intensity={0.18}
           borderGlow={0.75}
           spotlightSize={220}
@@ -1152,7 +1152,7 @@ export default function DashboardWorkspace({
         {/* Sales & Revenue Velocity Chart */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#c8582a"
+          spotlightColor="#c4511f"
           intensity={0.14}
           borderGlow={0.65}
           spotlightSize={280}
@@ -1272,7 +1272,7 @@ export default function DashboardWorkspace({
                             className="dashboardWorkspacePipelineSegment"
                             style={{
                               width: `${widthPct}%`,
-                              background: palette[stage] || "#c8582a",
+                              background: palette[stage] || "#c4511f",
                             }}
                             title={`${stage}: ${count} (${Math.round(widthPct)}%)`}
                           />
@@ -1319,7 +1319,7 @@ export default function DashboardWorkspace({
         {/* Top Selling Products with ReactBits AnimatedList */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#c8582a"
+          spotlightColor="#c4511f"
           intensity={0.14}
           borderGlow={0.65}
           spotlightSize={280}
@@ -1343,7 +1343,7 @@ export default function DashboardWorkspace({
             <AnimatedList
               items={topProducts}
               theme="light"
-              accentColor="#c8582a"
+              accentColor="#c4511f"
               frame={false}
               width="100%"
               maxHeight={340}
@@ -1388,7 +1388,7 @@ export default function DashboardWorkspace({
         {/* Regional Demand (Cities) */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#c8582a"
+          spotlightColor="#c4511f"
           intensity={0.14}
           borderGlow={0.65}
           spotlightSize={280}
@@ -1411,7 +1411,7 @@ export default function DashboardWorkspace({
                   <div key={idx} className="dashboardWorkspaceCityRow">
                     <div className="dashboardWorkspaceCityInfo">
                       <div className="dashboardWorkspaceCityName">
-                        <MapPin size={14} color="#c8582a" />
+                        <MapPin size={14} color="#c4511f" />
                         <strong>{c.city}</strong>
                       </div>
                       <div className="dashboardWorkspaceCityValues">

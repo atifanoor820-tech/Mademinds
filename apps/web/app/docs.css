@@ -11,7 +11,7 @@
   --docs-text: #09090b;
   --docs-text-secondary: #52525b;
   --docs-text-muted: #71717a;
-  --docs-accent: #008060;
+  --docs-accent: #c4511f;
   --docs-accent-soft: #ecfdf5;
   --docs-accent-border: #bbf7d0;
   --docs-code-bg: #0c0e14;
@@ -124,7 +124,7 @@
 .cosDocsSearchInput:focus {
   background: #ffffff;
   border-color: var(--docs-accent);
-  box-shadow: 0 0 0 3px rgba(0, 128, 96, 0.1);
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.1);
 }
 
 .cosDocsSearchKbd {

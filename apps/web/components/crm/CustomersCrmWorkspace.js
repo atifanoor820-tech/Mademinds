@@ -1073,7 +1073,7 @@ export default function CustomersCrmWorkspace() {
                         borderRadius: "7px",
                         fontSize: "12.5px",
                         fontWeight: drawerTab === t.id ? 700 : 600,
-                        border: drawerTab === t.id ? "1px solid #008060" : "1px solid #e3e3e3",
+                        border: drawerTab === t.id ? "1px solid #c4511f" : "1px solid #e3e3e3",
                         background: drawerTab === t.id ? "#ecf6f3" : "#fff",
                         color: drawerTab === t.id ? "#3730a3" : "#465066",
                         cursor: "pointer",
@@ -1145,7 +1145,7 @@ export default function CustomersCrmWorkspace() {
                         </div>
                       ) : (
                         profileData.addresses.map((addr) => (
-                          <div key={addr.id} style={{ padding: "12px", border: addr.isDefault ? "1.5px solid #008060" : "1px solid #e3e3e3", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px" }}>
+                          <div key={addr.id} style={{ padding: "12px", border: addr.isDefault ? "1.5px solid #c4511f" : "1px solid #e3e3e3", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px" }}>
                             <div>
                               <div style={{ fontWeight: 700, fontSize: "13.5px" }}>
                                 {addr.label} — {addr.fullName}

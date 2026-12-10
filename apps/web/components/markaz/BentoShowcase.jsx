@@ -64,7 +64,7 @@ export default function BentoShowcase() {
           gap={12}
           radius={20}
           theme="light"
-          glowColor="#c8582a"
+          glowColor="#c4511f"
           enableBorderGlow
           enableSpotlight
           spotlightRadius={300}

@@ -34,7 +34,7 @@ function formatMinor(amountMinor, currencyCode = "USD") {
 
 function StatusBadge({ status }) {
   const map = {
-    active: { bg: "#ecf6f3", color: "#008060", border: "#bfe5d9", label: "Active" },
+    active: { bg: "#ecf6f3", color: "#c4511f", border: "#bfe5d9", label: "Active" },
     paid: { bg: "#ecfdf5", color: "#047857", border: "#a7f3d0", label: "Paid" },
     trialing: { bg: "#f3f5fa", color: "#2d3444", border: "#d4d9e6", label: "Trialing" },
     under_review: { bg: "#fffbeb", color: "#b45309", border: "#fde68a", label: "Under Review" },
@@ -73,7 +73,7 @@ function QuotaMeterCard({ label, metric }) {
       ? "#dc2626"
       : metric.status === "grace_overage" || metric.status === "warning"
         ? "#d97706"
-        : "#008060";
+        : "#c4511f";
 
   return (
     <div
@@ -332,7 +332,7 @@ export default function BillingSettingsPanel() {
           style={{
             background: "#ecf6f3",
             border: "1px solid #bfe5d9",
-            color: "#006e52",
+            color: "#9a3d15",
             padding: "11px 14px",
             borderRadius: "10px",
             fontSize: "13px",
@@ -363,7 +363,7 @@ export default function BillingSettingsPanel() {
       >
         <div style={{ display: "grid", gap: "6px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#008060" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#c4511f" }}>
               Current Subscription
             </span>
             <StatusBadge status={sub?.status || "trialing"} />
@@ -451,7 +451,7 @@ export default function BillingSettingsPanel() {
                     fontWeight: 650,
                     cursor: "pointer",
                     background: billingCycle === opt.id ? "#ffffff" : "transparent",
-                    color: billingCycle === opt.id ? "#008060" : "#5b6478",
+                    color: billingCycle === opt.id ? "#c4511f" : "#5b6478",
                     boxShadow: billingCycle === opt.id ? "0 1px 3px rgba(17,20,28,0.08)" : "none",
                   }}
                 >
@@ -482,7 +482,7 @@ export default function BillingSettingsPanel() {
                 style={{
                   borderRadius: "12px",
                   padding: "18px",
-                  border: plan.recommended ? "1.5px solid #008060" : "1px solid #e3e3e3",
+                  border: plan.recommended ? "1.5px solid #c4511f" : "1px solid #e3e3e3",
                   background: plan.recommended ? "#f8faff" : "#ffffff",
                   display: "flex",
                   flexDirection: "column",
@@ -494,7 +494,7 @@ export default function BillingSettingsPanel() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                     <strong style={{ fontSize: "15.5px", color: "#11141c" }}>{plan.name}</strong>
                     {plan.recommended && (
-                      <span style={{ fontSize: "10.5px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#008060", color: "#ffffff" }}>
+                      <span style={{ fontSize: "10.5px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#c4511f", color: "#ffffff" }}>
                         Popular
                       </span>
                     )}
@@ -511,7 +511,7 @@ export default function BillingSettingsPanel() {
                   <ul style={{ margin: "4px 0 0", padding: 0, listStyle: "none", display: "grid", gap: "6px" }}>
                     {(plan.features || []).map((f) => (
                       <li key={f} style={{ display: "flex", alignItems: "flex-start", gap: "7px", fontSize: "12px", color: "#2d3444" }}>
-                        <Check size={14} color="#008060" style={{ flexShrink: 0, marginTop: "2px" }} />
+                        <Check size={14} color="#c4511f" style={{ flexShrink: 0, marginTop: "2px" }} />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -545,7 +545,7 @@ export default function BillingSettingsPanel() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h3 style={{ margin: 0, fontSize: "15.5px", fontWeight: 700, color: "#11141c", display: "flex", alignItems: "center", gap: "8px" }}>
-            <Receipt size={16} color="#008060" /> Billing History &amp; Invoices ({invoices.length})
+            <Receipt size={16} color="#c4511f" /> Billing History &amp; Invoices ({invoices.length})
           </h3>
         </div>
 
@@ -669,9 +669,9 @@ export default function BillingSettingsPanel() {
                   gap: "7px",
                   padding: "10px 12px",
                   borderRadius: "10px",
-                  border: paymentTab === "card" ? "1.5px solid #008060" : "1px solid #e3e3e3",
+                  border: paymentTab === "card" ? "1.5px solid #c4511f" : "1px solid #e3e3e3",
                   background: paymentTab === "card" ? "#ecf6f3" : "#ffffff",
-                  color: paymentTab === "card" ? "#008060" : "#2d3444",
+                  color: paymentTab === "card" ? "#c4511f" : "#2d3444",
                   fontSize: "13px",
                   fontWeight: 650,
                   cursor: "pointer",
@@ -690,9 +690,9 @@ export default function BillingSettingsPanel() {
                   gap: "7px",
                   padding: "10px 12px",
                   borderRadius: "10px",
-                  border: paymentTab === "bank_transfer" ? "1.5px solid #008060" : "1px solid #e3e3e3",
+                  border: paymentTab === "bank_transfer" ? "1.5px solid #c4511f" : "1px solid #e3e3e3",
                   background: paymentTab === "bank_transfer" ? "#ecf6f3" : "#ffffff",
-                  color: paymentTab === "bank_transfer" ? "#008060" : "#2d3444",
+                  color: paymentTab === "bank_transfer" ? "#c4511f" : "#2d3444",
                   fontSize: "13px",
                   fontWeight: 650,
                   cursor: "pointer",
@@ -706,14 +706,14 @@ export default function BillingSettingsPanel() {
               <form onSubmit={handleCardCheckout} style={{ display: "grid", gap: "12px" }}>
                 {paymentConfig.stripeConfigured ? (
                   <div style={{ padding: "14px", background: "#f3f5fa", borderRadius: "10px", border: "1px solid #e3e3e3", fontSize: "13px", color: "#2d3444", lineHeight: 1.5 }}>
-                    <ShieldCheck size={16} color="#008060" style={{ verticalAlign: "middle", marginRight: "6px" }} />
+                    <ShieldCheck size={16} color="#c4511f" style={{ verticalAlign: "middle", marginRight: "6px" }} />
                     You will be redirected to Stripe&apos;s encrypted checkout page to pay{" "}
                     <strong>{formatMinor(getPlanDisplayMinor(selectedPlan), currencyCode)}</strong>. Your plan activates immediately on completion.
                   </div>
                 ) : (
                   <>
                     <div style={{ padding: "10px 12px", background: "#f3f5fa", borderRadius: "8px", border: "1px solid #e3e3e3", fontSize: "12px", color: "#5b6478" }}>
-                      <ShieldCheck size={14} color="#008060" style={{ verticalAlign: "middle", marginRight: "5px" }} />
+                      <ShieldCheck size={14} color="#c4511f" style={{ verticalAlign: "middle", marginRight: "5px" }} />
                       Direct Card Checkout active (only masked last-4 digits are recorded; connect <code>STRIPE_SECRET_KEY</code> for live Stripe redirect).
                     </div>
                     <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>
@@ -794,7 +794,7 @@ export default function BillingSettingsPanel() {
                   }}
                 >
                   <div style={{ fontWeight: 700, color: "#11141c", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <Building2 size={14} color="#008060" /> Transfer Details
+                    <Building2 size={14} color="#c4511f" /> Transfer Details
                   </div>
                   <div style={{ display: "grid", gap: "4px", color: "#2d3444" }}>
                     <div><strong>Account Title:</strong> {bankDetails.bankAccountTitle || "CommerceOS Technologies"}</div>
@@ -802,7 +802,7 @@ export default function BillingSettingsPanel() {
                     {bankDetails.accountNumber && (
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <span><strong>Account #:</strong> <code>{bankDetails.accountNumber}</code></span>
-                        <button type="button" onClick={() => copyText("acc", bankDetails.accountNumber)} style={{ background: "none", border: "none", color: "#008060", cursor: "pointer", padding: 0 }}>
+                        <button type="button" onClick={() => copyText("acc", bankDetails.accountNumber)} style={{ background: "none", border: "none", color: "#c4511f", cursor: "pointer", padding: 0 }}>
                           {copiedField === "acc" ? <Check size={13} /> : <Copy size={13} />}
                         </button>
                       </div>
@@ -810,7 +810,7 @@ export default function BillingSettingsPanel() {
                     {bankDetails.iban && (
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <span><strong>IBAN:</strong> <code>{bankDetails.iban}</code></span>
-                        <button type="button" onClick={() => copyText("iban", bankDetails.iban)} style={{ background: "none", border: "none", color: "#008060", cursor: "pointer", padding: 0 }}>
+                        <button type="button" onClick={() => copyText("iban", bankDetails.iban)} style={{ background: "none", border: "none", color: "#c4511f", cursor: "pointer", padding: 0 }}>
                           {copiedField === "iban" ? <Check size={13} /> : <Copy size={13} />}
                         </button>
                       </div>

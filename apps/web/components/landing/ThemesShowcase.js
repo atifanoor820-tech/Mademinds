@@ -63,6 +63,17 @@ function ThemesContent({ theme, accent }) {
           <div className="thl-grid">
             {list.map((t) => (
               <article key={t.id} className="thl-card">
+                <div className="thl-card__head thl-card__top">
+                  <div>
+                    <h2>{t.name}</h2>
+                    <span className="thl-card__cat">{CAT_LABEL[t.category]}</span>
+                  </div>
+                  <div className="thl-swatches" aria-label="Theme colours">
+                    {t.swatches.map((c) => (
+                      <i key={c} style={{ background: c }} title={c} />
+                    ))}
+                  </div>
+                </div>
                 <div className="thl-card__stage">
                   <ThemeLaptop3D
                     video={`/themes/${t.id}.webm`}
@@ -78,17 +89,6 @@ function ThemesContent({ theme, accent }) {
                   </button>
                 </div>
                 <div className="thl-card__meta">
-                  <div className="thl-card__head">
-                    <div>
-                      <h2>{t.name}</h2>
-                      <span className="thl-card__cat">{CAT_LABEL[t.category]}</span>
-                    </div>
-                    <div className="thl-swatches" aria-label="Theme colours">
-                      {t.swatches.map((c) => (
-                        <i key={c} style={{ background: c }} title={c} />
-                      ))}
-                    </div>
-                  </div>
                   <p>{t.blurb}</p>
                   <ul className="thl-tags">
                     {t.tags.map((tag) => (

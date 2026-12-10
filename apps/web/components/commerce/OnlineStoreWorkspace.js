@@ -384,7 +384,7 @@ function SeoPanel({ seo, reload }) {
               borderRadius: "10px",
               background: "#ecf6f3",
               border: "1px solid #bfe5d9",
-              color: "#006e52",
+              color: "#9a3d15",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

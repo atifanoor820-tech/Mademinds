@@ -328,7 +328,7 @@ export function CourierOperationsPanel() {
                     padding: "1px 6px",
                     borderRadius: "999px",
                     background: t.active ? "#ecf6f3" : "#f3f5fa",
-                    color: t.active ? "#008060" : "#6b7488",
+                    color: t.active ? "#c4511f" : "#6b7488",
                   }}
                 >
                   {t.count}
@@ -521,7 +521,7 @@ export function CourierOperationsPanel() {
                         height: "40px",
                         borderRadius: "10px",
                         background: "#ecf6f3",
-                        color: "#008060",
+                        color: "#c4511f",
                         display: "grid",
                         placeItems: "center",
                         margin: "0 auto 10px",
@@ -796,7 +796,7 @@ export function CouriersPanel() {
                               padding: "1px 7px",
                               borderRadius: "999px",
                               background: "#ecf6f3",
-                              color: "#008060",
+                              color: "#c4511f",
                               border: "1px solid #bfe5d9",
                             }}
                           >
@@ -903,7 +903,7 @@ export function CouriersPanel() {
                         height: "40px",
                         borderRadius: "10px",
                         background: "#ecf6f3",
-                        color: "#008060",
+                        color: "#c4511f",
                         display: "grid",
                         placeItems: "center",
                         margin: "0 auto 10px",

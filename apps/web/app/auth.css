@@ -5,15 +5,15 @@
 
 .cosAuthRoot {
   --bg: var(--dash-bg, #fffdf9);
-  --panel: var(--dash-surface-2, #faf5ec);
-  --ink: var(--dash-ink, #1f1714);
+  --panel: var(--dash-surface-2, #faf8f4);
+  --ink: var(--dash-ink, #20201e);
   --ink-2: var(--dash-ink-2, #4a3b34);
   --muted: var(--dash-muted, #74635a);
   --muted-2: var(--dash-faint, #96847a);
   --border: var(--dash-border, #eadfd3);
   --border-strong: var(--dash-border-strong, #dccab8);
-  --brand: var(--dash-accent, #c8582a);
-  --brand-hover: var(--dash-accent-hover, #a9461f);
+  --brand: var(--dash-accent, #c4511f);
+  --brand-hover: var(--dash-accent-hover, #9a3d15);
   --brand-soft: var(--dash-accent-soft, #fdf3ee);
   --brand-border: color-mix(in srgb, var(--brand) 42%, transparent);
   --danger-bg: var(--dash-danger-bg, #fef2f2);
@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
   background:
-    radial-gradient(70% 45% at 0% 0%, color-mix(in srgb, var(--dash-accent, #52e5ab) 14%, transparent), transparent 70%),
+    radial-gradient(70% 45% at 0% 0%, color-mix(in srgb, var(--dash-accent, #e06a35) 14%, transparent), transparent 70%),
     var(--dash-rail, #070d0b);
   color: var(--ink);
   font-family: var(--font-body);
@@ -139,7 +139,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--dash-accent, #52e5ab);
+  background: var(--dash-accent, #e06a35);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -175,7 +175,7 @@
 }
 
 .cosAuthStep--done:not(:last-child)::before {
-  background: var(--dash-accent, #52e5ab);
+  background: var(--dash-accent, #e06a35);
 }
 
 .cosAuthStepDot {
@@ -191,13 +191,13 @@
 }
 
 .cosAuthStep--active .cosAuthStepDot {
-  border-color: var(--dash-accent, #52e5ab);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dash-accent, #52e5ab) 16%, transparent);
+  border-color: var(--dash-accent, #e06a35);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dash-accent, #e06a35) 16%, transparent);
 }
 
 .cosAuthStep--done .cosAuthStepDot {
-  border-color: var(--dash-accent, #52e5ab);
-  background: var(--dash-accent, #52e5ab);
+  border-color: var(--dash-accent, #e06a35);
+  background: var(--dash-accent, #e06a35);
 }
 
 .cosAuthStepText b {

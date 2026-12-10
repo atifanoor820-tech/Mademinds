@@ -21,7 +21,7 @@ const SORTS = [
   { id: "low", label: "Price: low to high" },
   { id: "high", label: "Price: high to low" },
 ];
-const accentOf = (store) => (/^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060");
+const accentOf = (store) => (/^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#c4511f");
 const categoriesOf = (p) => (Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category]).filter(Boolean);
 
 function sortProducts(list, sort) {

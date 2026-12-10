@@ -67,7 +67,7 @@ function Builder() {
             </div>
             <div className="bld__hero">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo("kurtaWoman", 720, 360)} alt="" loading="lazy" />
+              <img src={photo("kurtaWoman", 720, 360)} alt="Woman wearing an embroidered kurta" loading="lazy" />
               <div>
                 <p>Summer Lawn &apos;26</p>
                 <span>Shop the edit</span>
@@ -82,7 +82,7 @@ function Builder() {
               ].map(([p, n, pr]) => (
                 <div key={n}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo(p, 240, 240)} alt="" loading="lazy" />
+                  <img src={photo(p, 240, 240)} alt={n} loading="lazy" />
                   <p>{n}</p>
                   <b>{pr}</b>
                 </div>
@@ -354,7 +354,7 @@ function Analytics() {
             ].map(([p, n, u]) => (
               <li key={n}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(p, 80, 80)} alt="" loading="lazy" />
+                <img src={photo(p, 80, 80)} alt={n} loading="lazy" />
                 <b>{n}</b>
                 <span>{u}</span>
               </li>

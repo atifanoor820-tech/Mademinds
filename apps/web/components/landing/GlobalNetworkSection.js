@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import createGlobe from "cobe";
 import { Flag, Globe2 } from "lucide-react";
 import { Reveal } from "./LandingSections";
+import { initialsOf, teamMembers } from "../../lib/siteInfo";
 
 const HUBS = [
   {
@@ -94,19 +95,10 @@ const STARS = [
   { x: 5, y: 28, s: 1.6, o: 0.4 },
 ];
 
-const TEAM_AVATARS = [
-  { initials: "AK", photo: "https://images.pexels.com/photos/18788183/pexels-photo-18788183.jpeg?auto=compress&cs=tinysrgb&w=200" },
-  { initials: "TR", photo: "https://images.pexels.com/photos/36763381/pexels-photo-36763381.jpeg?auto=compress&cs=tinysrgb&w=200" },
-  { initials: "SM", photo: "https://images.pexels.com/photos/35495792/pexels-photo-35495792.jpeg?auto=compress&cs=tinysrgb&w=200" },
-  { initials: "DL", photo: "https://images.pexels.com/photos/5088236/pexels-photo-5088236.jpeg?auto=compress&cs=tinysrgb&w=200" },
-];
 
 const ACCENT_RGB = {
+  madminds: [0.88, 0.42, 0.21],
   jade: [0.32, 0.9, 0.67],
-  ember: [1.0, 0.54, 0.3],
-  rose: [1.0, 0.44, 0.61],
-  sky: [0.36, 0.62, 1.0],
-  graphite: [0.85, 0.85, 0.83],
 };
 
 // Matches cobe's exact spherical-to-screen projection (phi, theta, scale=1, offset)
@@ -148,7 +140,7 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
     titleLine1: "A Remote-First Team",
     titleLine2: "with a Global Vision",
     stat1: "Worldwide Markets",
-    stat2: "Dedicated Experts",
+    stat2: "Team members",
     stat3: "Currencies & 5 Languages",
   };
   const canvasRef = useRef(null);
@@ -156,6 +148,7 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
   const pointerRef = useRef({ dragging: false, startX: 0, startPhi: 0 });
   const phiRef = useRef(4.15); // Starts centered nicely on Europe / Middle East / South Asia
   const targetPhiRef = useRef(null);
+  const team = teamMembers();
   const [activeHub, setActiveHub] = useState("dubai");
 
   const ticks = useMemo(() => {
@@ -325,22 +318,30 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
 
                 <span aria-hidden="true" className="mm-global-divider" />
 
-                <div className="mm-global-stat">
-                  <div className="mm-global-stat__top">
-                    <span className="mm-global-avatars" aria-hidden="true">
-                      {TEAM_AVATARS.map((a) => (
-                        <i key={a.initials}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={a.photo} alt="" loading="lazy" decoding="async" />
-                        </i>
-                      ))}
-                    </span>
-                    <strong>40+</strong>
-                  </div>
-                  <span>{g.stat2}</span>
-                </div>
+                {team.length ? (
+                  <>
+                    <div className="mm-global-stat">
+                      <div className="mm-global-stat__top">
+                        <span className="mm-global-avatars">
+                          {team.slice(0, 4).map((m) => (
+                            <i key={m.name} title={`${m.name}, ${m.role}`}>
+                              {m.photo ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={m.photo} alt={`${m.name}, ${m.role}`} loading="lazy" decoding="async" />
+                              ) : (
+                                <span className="mm-global-avatar-initials">{initialsOf(m.name)}</span>
+                              )}
+                            </i>
+                          ))}
+                        </span>
+                        <strong>{team.length}</strong>
+                      </div>
+                      <span>{g.stat2}</span>
+                    </div>
 
-                <span aria-hidden="true" className="mm-global-divider" />
+                    <span aria-hidden="true" className="mm-global-divider" />
+                  </>
+                ) : null}
 
                 <div className="mm-global-stat">
                   <div className="mm-global-stat__top">
@@ -427,7 +428,7 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
                 >
                   <span className="mm-globe-pin__photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={hub.photo} alt="" loading="lazy" decoding="async" />
+                    <img src={hub.photo} alt={`${hub.name} skyline`} loading="lazy" decoding="async" />
                   </span>
                   <span className="mm-globe-pin__pill">
                     {hub.isHq ? <Flag size={11} strokeWidth={2.4} /> : null}

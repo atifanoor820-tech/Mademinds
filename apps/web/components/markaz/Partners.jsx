@@ -3,7 +3,7 @@
 import { siteIcon } from "./BrandIcon";
 import { useLang } from "@/i18n";
 
-/* Partner / affiliation strip. Logos load from each organisation's own site icon.
+/* Organisations Nexthorne (Pvt) Ltd is registered with (not partner programmes). Logos load from each organisation's own site icon.
    For sharper artwork, put official files in /public/partners/ and set `logo`. */
 const PARTNERS = [
   { short: "PSEB", name: "Pakistan Software Export Board", site: "pseb.org.pk", logo: null },
@@ -11,11 +11,11 @@ const PARTNERS = [
 ];
 
 const TITLE = {
-  en: "Our partners",
-  es: "Nuestros socios",
-  ar: "شركاؤنا",
-  ur: "ہمارے پارٹنرز",
-  hi: "हमारे पार्टनर्स",
+  en: "Registered with",
+  es: "Registrados en",
+  ar: "مسجّلون لدى",
+  ur: "رجسٹرڈ",
+  hi: "पंजीकृत",
 };
 
 export default function Partners() {
@@ -29,7 +29,7 @@ export default function Partners() {
             {PARTNERS.map((p) => (
               <li key={p.short} className="partner">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.logo || siteIcon(p.site)} alt="" className="partner__icon" width="48" height="48" />
+                <img src={p.logo || siteIcon(p.site)} alt={`${p.name} logo`} className="partner__icon" width="48" height="48" />
                 <span className="partner__text">
                   <b>{p.short}</b>
                   <span>{p.name}</span>

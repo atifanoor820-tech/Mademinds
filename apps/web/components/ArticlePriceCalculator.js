@@ -361,7 +361,7 @@ export default function ArticlePriceCalculator({
         ? { label: "Tight", color: "#b45309", bg: "#fffbeb", border: "#fde68a" }
         : netMarginPercent <= 45
           ? { label: "Healthy", color: "#047857", bg: "#ecfdf5", border: "#d1fae5" }
-          : { label: "High", color: "#008060", bg: "#ecf6f3", border: "#bfe5d9" };
+          : { label: "High", color: "#c4511f", bg: "#ecf6f3", border: "#bfe5d9" };
 
   function fmt(val) {
     return `${sym}${Math.round(Number(val || 0)).toLocaleString()}`;

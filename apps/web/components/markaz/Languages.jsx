@@ -89,7 +89,7 @@ export default function Languages() {
               <div className="lphone__ship">{s.ship}</div>
               <div className="lphone__img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo("kurtaMan", 600, 640)} alt="" loading="lazy" decoding="async" />
+                <img src={photo("kurtaMan", 600, 640)} alt="Man wearing a linen kurta" loading="lazy" decoding="async" />
                 <span className="lphone__dots" dir="ltr">
                   <i className="is-on" />
                   <i />

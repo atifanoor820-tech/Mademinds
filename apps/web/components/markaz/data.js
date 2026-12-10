@@ -82,11 +82,11 @@ export const testimonials = [
     stat: "68% of sales in Arabic",
   },
   {
-    quote: "I sell pottery, not software. Setting up took an afternoon, and VAT for UK and EU buyers just… works. Fifty quid well spent.",
+    quote: "I sell pottery, not software. Setting up was quick, and VAT for UK and EU buyers just… works. Fifty quid well spent.",
     name: "Hannah Okafor",
     store: "Clay & Kiln",
     place: "Manchester, GB",
-    stat: "Live in 4 hours",
+    stat: "Live in about 72 hours",
   },
   {
     quote: "Files are delivered the instant payment clears. I woke up to sales from Sydney I didn't have to touch.",

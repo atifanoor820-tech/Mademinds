@@ -8,7 +8,7 @@ export const LANDING_COPY = {
   en: {
     dir: "ltr",
     header: {
-      tagline: "Powered by Nexthorne PVT LTD",
+      tagline: "A product of Nexthorne (Pvt) Ltd",
       launch: "Launch",
       store: "store",
       signIn: "Sign in",
@@ -36,7 +36,7 @@ export const LANDING_COPY = {
       toOpen: "to open",
       seeInAction: "See it in action",
     },
-    trusted: "Verified & registered with leading global platforms & chambers of commerce",
+    trusted: "Registered with the Pakistan Software Export Board, SECP and local chambers of commerce",
     liveProjects: {
       phrases: [
         "Sell everywhere people shop.",
@@ -54,7 +54,7 @@ export const LANDING_COPY = {
         {
           num: "1",
           plateLabel: "Your storefronts & channels",
-          title: "Launch your catalog in one afternoon",
+          title: "Your store built and live in about 72 hours",
           body: "Pick your store category, connect a custom domain with instant SSL, and publish in five languages with localized currencies.",
         },
         {
@@ -82,7 +82,7 @@ export const LANDING_COPY = {
         ["Pricing", "$50 one time", "Monthly subscription", "Subscription plans", "Subscription plans"],
         ["Product upload", "We upload your catalogue", "You add every product", "You add every product", "You add every product"],
         ["Time to launch", "About 72 hours", "Depends on your setup", "Depends on your setup", "Depends on your setup"],
-        ["Main markets", "US, UK, GCC, Pakistan, Canada, Australia", "Global", "Saudi Arabia & GCC", "Saudi Arabia & GCC"],
+        ["Main markets", "US, UK, UAE, Saudi Arabia, Pakistan, Canada, Australia", "Global", "Saudi Arabia & GCC", "Saudi Arabia & GCC"],
         ["Support", "A dedicated person on WhatsApp", "Help center & chat", "Help center & support team", "Help center & support team"],
       ],
     },
@@ -91,7 +91,7 @@ export const LANDING_COPY = {
       titleLine1: "A Remote-First Team",
       titleLine2: "with a Global Vision",
       stat1: "Worldwide Markets",
-      stat2: "Dedicated Experts",
+      stat2: "Team members",
       stat3: "Currencies & 5 Languages",
     },
     integrations: {
@@ -112,7 +112,7 @@ export const LANDING_COPY = {
         },
         {
           title: "Zero revenue share",
-          body: "Funds settle directly from your payment processor or courier to your bank. We never hold payouts or take a cut.",
+          body: "We take no percentage of your sales — sell $100 or $100,000, our fee stays the same. Money goes straight from your payment processor or courier to your bank; they charge their own standard fees, and we never hold your payouts.",
         },
         {
           title: "Custom domain & SSL",
@@ -132,35 +132,11 @@ export const LANDING_COPY = {
           quote:
             "I was paying more for my old store subscription than for fabric. MadeMinds cost me one month of that — and our kurtas now ship to Toronto and Dubai every week.",
         },
-        {
-          initials: "TR",
-          name: "Tariq Al-Rashid",
-          role: "Operations Lead · Verve Tech, Jeddah",
-          stat: "68% of sales in Arabic RTL",
-          quote:
-            "Proper Arabic storefront, mirrored cleanly, local cards and COD at checkout. Our customers finally trust ordering directly instead of messaging on WhatsApp.",
-        },
-        {
-          initials: "SM",
-          name: "Sana Mirza",
-          role: "Director · Noor Leather, London",
-          stat: "Live in 4 hours · Zero monthly bill",
-          quote:
-            "I sell leather goods, not software. Setting up our storefront and courier rules took one afternoon, and UK VAT plus multi-currency checkout just works.",
-        },
-        {
-          initials: "DL",
-          name: "Daniel Lim",
-          role: "Co-founder · Oakline Roasters, Toronto",
-          stat: "41% fewer support tickets",
-          quote:
-            "Orders, inventory, tracking portals, and settlements finally sit in one calm workspace. We closed five separate SaaS tabs the day we moved.",
-        },
       ],
     },
     pricing: {
       title: "Pay once for your store, or scale your whole team",
-      lead: "Every plan includes zero platform transaction fees, private tenant data, and instant SSL by default.",
+      lead: "Every plan includes zero revenue share — MadeMinds takes no percentage of your sales; only your payment processor and courier charge their usual fees — plus private tenant data and instant SSL.",
       billYearly: "Bill ERP yearly",
       saveBadge: "Save 20%",
       plans: [
@@ -206,8 +182,8 @@ export const LANDING_COPY = {
           desc: "For high-volume teams running multiple storefronts, warehouses, and custom ERP automation.",
           priceMonthly: "$49",
           priceYearly: "$39",
-          unitMonthly: "per month",
-          unitYearly: "per month · billed yearly",
+          unitMonthly: "per month · billed monthly, cancel anytime",
+          unitYearly: "per month · billed yearly ($468/yr) · $49/mo if billed monthly",
           cta: "Start team workspace",
           href: "/signup",
           featured: false,
@@ -270,13 +246,16 @@ export const LANDING_COPY = {
         {
           q: "What if I change my mind after launching?",
           a: "Every $50 store comes with an unconditional 14-day full refund. If MadeMinds isn't the cleanest way you've ever run your store, send one message and we refund you in full.",
-          sources: [{ label: "Launch risk-free", href: "/start" }],
+          sources: [
+            { label: "Refund policy", href: "/refund-policy" },
+            { label: "Launch risk-free", href: "/start" },
+          ],
         },
       ],
     },
     closing: {
       title: "Close the laptop with every order already dispatched",
-      sub: "Launch your storefront in one afternoon, connect your couriers and start taking orders across seven markets. $50 once — 14-day full refund.",
+      sub: "Get your storefront live in about 72 hours, connect your couriers and start taking orders across seven markets. $50 once — 14-day full refund.",
       ctaPrimary: "Launch your store — $50",
       ctaSecondary: "Open workspace",
     },
@@ -284,7 +263,7 @@ export const LANDING_COPY = {
       blurb: "The commerce workspace where any store goes live for a single $50. Built for operators who would rather invest in inventory than software subscriptions.",
       details:
         "MadeMinds CommerceOS unifies custom multilingual storefronts, multi-warehouse inventory ledgers, automated COD risk verification, regional courier booking, and real-time P&L settlements inside one tenant-isolated platform — engineered for fast-growing e-commerce brands across North America, Europe, GCC, and South Asia.",
-      credentialsLabel: "Registrations & Verified Partners",
+      credentialsLabel: "Company registrations",
       marketsLabel: "Operating & Selling In",
       markets: [
         { code: "US", name: "United States" },
@@ -311,7 +290,7 @@ export const LANDING_COPY = {
   ar: {
     dir: "rtl",
     header: {
-      tagline: "Powered by Nexthorne PVT LTD",
+      tagline: "من منتجات Nexthorne (Pvt) Ltd",
       launch: "أطلق",
       store: "متجرك",
       signIn: "تسجيل الدخول",
@@ -339,7 +318,7 @@ export const LANDING_COPY = {
       toOpen: "للفتح",
       seeInAction: "شاهده يعمل",
     },
-    trusted: "معتمدون ومسجّلون لدى أبرز المنصات العالمية وغرف التجارة",
+    trusted: "مسجّلون لدى مجلس تصدير البرمجيات الباكستاني وهيئة SECP وغرف التجارة المحلية",
     liveProjects: {
       phrases: [
         "بِع في كل مكان يتسوق فيه عملاؤك.",
@@ -357,7 +336,7 @@ export const LANDING_COPY = {
         {
           num: "١",
           plateLabel: "واجهات متجرك وقنواتك",
-          title: "أطلق كتالوجك في ظهر يوم واحد",
+          title: "متجرك جاهز ومنشور خلال 72 ساعة تقريبًا",
           body: "اختر فئة متجرك، اربط نطاقك الخاص مع شهادة SSL فورية، وانشر بخمس لغات مع عملات محلية.",
         },
         {
@@ -385,7 +364,7 @@ export const LANDING_COPY = {
         ["التسعير", "50$ لمرة واحدة", "اشتراك شهري", "باقات اشتراك", "باقات اشتراك"],
         ["رفع المنتجات", "نرفع كتالوجك كاملًا", "تضيف كل منتج بنفسك", "تضيف كل منتج بنفسك", "تضيف كل منتج بنفسك"],
         ["وقت الإطلاق", "حوالي 72 ساعة", "حسب إعدادك", "حسب إعدادك", "حسب إعدادك"],
-        ["الأسواق الرئيسية", "أمريكا، بريطانيا، الخليج، باكستان، كندا، أستراليا", "عالمي", "السعودية والخليج", "السعودية والخليج"],
+        ["الأسواق الرئيسية", "أمريكا، بريطانيا، الإمارات، السعودية، باكستان، كندا، أستراليا", "عالمي", "السعودية والخليج", "السعودية والخليج"],
         ["الدعم", "شخص مخصص على واتساب", "مركز مساعدة ومحادثة", "مركز مساعدة وفريق دعم", "مركز مساعدة وفريق دعم"],
       ],
     },
@@ -394,7 +373,7 @@ export const LANDING_COPY = {
       titleLine1: "فريق عالمي يعمل عن بُعد",
       titleLine2: "برؤية تجارية بلا حدود",
       stat1: "أسواق رئيسية",
-      stat2: "خبيرًا متفرغًا",
+      stat2: "أعضاء الفريق",
       stat3: "عملة و ٥ لغات",
     },
     integrations: {
@@ -415,7 +394,7 @@ export const LANDING_COPY = {
         },
         {
           title: "٠٪ عمولة على المبيعات",
-          body: "الأموال تصل مباشرة من بوابة الدفع أو شركة الشحن إلى حسابك البنكي — لا نحتجز أرباحك أبدًا.",
+          body: "لا نأخذ أي نسبة من مبيعاتك — سواء بعت بـ 100$ أو 100,000$ تبقى رسومنا كما هي. تصل الأموال مباشرة من بوابة الدفع أو شركة الشحن إلى حسابك البنكي، وهي تتقاضى رسومها المعتادة، ولا نحتجز أرباحك أبدًا.",
         },
         {
           title: "نطاقك الخاص مع SSL مجاني",
@@ -434,30 +413,6 @@ export const LANDING_COPY = {
           stat: "٣.٢× نمو الطلبات في ٦ أشهر",
           quote:
             "كنت أدفع لاشتراك متجري القديم أكثر مما أدفع للأقمشة. MadeMinds كلّفني قيمة شهر واحد فقط — ومنتجاتنا تصل الآن إلى دبي وتورونتو أسبوعيًا.",
-        },
-        {
-          initials: "TR",
-          name: "طارق الراشد",
-          role: "مدير العمليات · فيرف تك، جدة",
-          stat: "٦٨٪ من المبيعات بالواجهة العربية",
-          quote:
-            "متجر عربي احترافي بترتيب يمين-إلى-يسار مثالي، بطاقات محلية ودفع عند الاستلام. عملاؤنا يطلبون الآن مباشرة بثقة كاملة.",
-        },
-        {
-          initials: "SM",
-          name: "سناء ميرزا",
-          role: "مديرة · نور للجلود، لندن",
-          stat: "انطلق في ٤ ساعات · ٠$ شهريًا",
-          quote:
-            "أنا أبيع المنتجات الجلدية لا البرمجيات. إعداد المتجر وقواعد الشحن استغرق ظهر يوم واحد، وضرائب بريطانيا تعمل تلقائيًا.",
-        },
-        {
-          initials: "DL",
-          name: "دانيال ليم",
-          role: "شريك مؤسس · أوكلاين، تورونتو",
-          stat: "٤١٪ أقل في تذاكر الدعم",
-          quote:
-            "الطلبات والمخزون وبوابات التتبع والتسويات أصبحت أخيرًا في شاشة واحدة هادئة. أغلقنا خمسة اشتراكات منفصلة فور انتقالنا.",
         },
       ],
     },
@@ -509,8 +464,8 @@ export const LANDING_COPY = {
           desc: "للفرق كبيرة الحجم التي تدير عدة متاجر ومستودعات وأتمتة مخصصة.",
           priceMonthly: "$49",
           priceYearly: "$39",
-          unitMonthly: "شهريًا",
-          unitYearly: "شهريًا · يُدفع سنويًا",
+          unitMonthly: "شهريًا · يُدفع شهريًا ويمكن الإلغاء في أي وقت",
+          unitYearly: "شهريًا · يُدفع سنويًا (468$ في السنة) · 49$ شهريًا عند الدفع الشهري",
           cta: "ابدأ مساحة الفريق",
           href: "/signup",
           featured: false,
@@ -579,7 +534,7 @@ export const LANDING_COPY = {
     },
     closing: {
       title: "أغلق الحاسوب وكل طلباتك قد شُحنت بالفعل",
-      sub: "أطلق متجرك خلال ظهر يوم واحد، اربط شركات الشحن وابدأ باستقبال الطلبات في سبعة أسواق. 50$ لمرة واحدة مع ضمان استرداد ١٤ يومًا.",
+      sub: "أطلق متجرك خلال 72 ساعة تقريبًا، اربط شركات الشحن وابدأ باستقبال الطلبات في سبعة أسواق. 50$ لمرة واحدة مع ضمان استرداد ١٤ يومًا.",
       ctaPrimary: "أطلق متجرك — 50$",
       ctaSecondary: "افتح لوحة التحكم",
     },
@@ -587,7 +542,7 @@ export const LANDING_COPY = {
       blurb: "منصة التجارة التي ينطلق عليها أي متجر بدفعة واحدة 50$. مبنية لأصحاب العلامات الذين يفضلون الاستثمار في البضاعة بدل اشتراكات البرمجيات.",
       details:
         "يوحّد MadeMinds CommerceOS واجهات المتاجر متعددة اللغات، إدارة المخزون عبر عدة مستودعات، تأكيد طلبات الدفع عند الاستلام، الربط الآلي مع شركات الشحن، وتسويات الأرباح الفورية في منصة واحدة معزولة بالكامل لخدمة العلامات التجارية في الخليج وأوروبا وأمريكا وجنوب آسيا.",
-      credentialsLabel: "التسجيلات الرسمية والشركاء المعتمدون",
+      credentialsLabel: "تسجيلات الشركة",
       marketsLabel: "الأسواق التي نعمل ونبيع فيها",
       markets: [
         { code: "US", name: "الولايات المتحدة" },
@@ -614,7 +569,7 @@ export const LANDING_COPY = {
   es: {
     dir: "ltr",
     header: {
-      tagline: "Powered by Nexthorne PVT LTD",
+      tagline: "Un producto de Nexthorne (Pvt) Ltd",
       launch: "Lanzar",
       store: "tienda",
       signIn: "Iniciar sesión",
@@ -642,7 +597,7 @@ export const LANDING_COPY = {
       toOpen: "para abrir",
       seeInAction: "Verlo en acción",
     },
-    trusted: "Verificados y registrados con plataformas globales y cámaras de comercio",
+    trusted: "Registrados en la Junta de Exportación de Software de Pakistán, la SECP y cámaras de comercio locales",
     liveProjects: {
       phrases: [
         "Vende donde compran tus clientes.",
@@ -660,7 +615,7 @@ export const LANDING_COPY = {
         {
           num: "1",
           plateLabel: "Tus tiendas y canales",
-          title: "Publica tu catálogo en una tarde",
+          title: "Tu tienda lista y publicada en unas 72 horas",
           body: "Elige tu categoría, conecta tu dominio propio con SSL automático y publica en cinco idiomas con monedas locales.",
         },
         {
@@ -688,7 +643,7 @@ export const LANDING_COPY = {
         ["Precio", "$50 una sola vez", "Suscripción mensual", "Planes de suscripción", "Planes de suscripción"],
         ["Carga de productos", "Subimos tu catálogo", "Subes cada producto", "Subes cada producto", "Subes cada producto"],
         ["Tiempo hasta publicar", "Unas 72 horas", "Depende de tu configuración", "Depende de tu configuración", "Depende de tu configuración"],
-        ["Mercados principales", "EE. UU., Reino Unido, Golfo, Pakistán, Canadá, Australia", "Global", "Arabia Saudí y Golfo", "Arabia Saudí y Golfo"],
+        ["Mercados principales", "EE. UU., Reino Unido, EAU, Arabia Saudí, Pakistán, Canadá, Australia", "Global", "Arabia Saudí y Golfo", "Arabia Saudí y Golfo"],
         ["Soporte", "Una persona dedicada por WhatsApp", "Centro de ayuda y chat", "Centro de ayuda y equipo de soporte", "Centro de ayuda y equipo de soporte"],
       ],
     },
@@ -697,7 +652,7 @@ export const LANDING_COPY = {
       titleLine1: "Un Equipo Remoto",
       titleLine2: "con Visión Global",
       stat1: "Mercados Principales",
-      stat2: "Expertos Dedicados",
+      stat2: "Miembros del equipo",
       stat3: "Monedas y 5 Idiomas",
     },
     integrations: {
@@ -718,7 +673,7 @@ export const LANDING_COPY = {
         },
         {
           title: "0% comisión sobre ventas",
-          body: "El dinero va directo del procesador o courier a tu cuenta bancaria. Nunca retenemos tus fondos.",
+          body: "No nos quedamos con ningún porcentaje de tus ventas: vendas $100 o $100.000, nuestra tarifa es la misma. El dinero va directo del procesador o courier a tu banco; ellos cobran sus tarifas habituales y nunca retenemos tus fondos.",
         },
         {
           title: "Dominio propio y SSL gratis",
@@ -737,30 +692,6 @@ export const LANDING_COPY = {
           stat: "3.2× pedidos en 6 meses",
           quote:
             "Pagaba más por mi suscripción anterior que por tela. MadeMinds me costó lo de un mes — y hoy enviamos a Toronto y Dubái cada semana.",
-        },
-        {
-          initials: "TR",
-          name: "Tariq Al-Rashid",
-          role: "Operaciones · Verve Tech, Yeda",
-          stat: "68% de ventas en árabe RTL",
-          quote:
-            "Tienda en árabe perfectamente espejada, tarjetas locales y pago contra entrega. Nuestros clientes por fin compran directo con confianza.",
-        },
-        {
-          initials: "SM",
-          name: "Sana Mirza",
-          role: "Directora · Noor Leather, Londres",
-          stat: "En vivo en 4 horas · $0/mes",
-          quote:
-            "Vendo artículos de cuero, no software. Configurar la tienda y reglas de envío tomó una tarde y el IVA del Reino Unido funciona solo.",
-        },
-        {
-          initials: "DL",
-          name: "Daniel Lim",
-          role: "Cofundador · Oakline Roasters, Toronto",
-          stat: "41% menos tickets de soporte",
-          quote:
-            "Pedidos, inventario, rastreo y liquidaciones finalmente viven en un solo lugar. Cerramos cinco herramientas distintas el primer día.",
         },
       ],
     },
@@ -812,8 +743,8 @@ export const LANDING_COPY = {
           desc: "Para equipos de alto volumen con múltiples tiendas, almacenes y automatización ERP.",
           priceMonthly: "$49",
           priceYearly: "$39",
-          unitMonthly: "al mes",
-          unitYearly: "al mes · facturado anual",
+          unitMonthly: "al mes · facturación mensual, cancela cuando quieras",
+          unitYearly: "al mes · facturado anual ($468/año) · $49/mes con pago mensual",
           cta: "Crear espacio de equipo",
           href: "/signup",
           featured: false,
@@ -882,7 +813,7 @@ export const LANDING_COPY = {
     },
     closing: {
       title: "Cierra el portátil con todos los pedidos ya despachados",
-      sub: "Lanza tu tienda en una tarde, conecta tus couriers y comienza a vender en siete mercados. $50 una sola vez — 14 días de reembolso total.",
+      sub: "Lanza tu tienda en unas 72 horas, conecta tus couriers y comienza a vender en siete mercados. $50 una sola vez — 14 días de reembolso total.",
       ctaPrimary: "Lanza tu tienda — $50",
       ctaSecondary: "Abrir panel",
     },
@@ -890,7 +821,7 @@ export const LANDING_COPY = {
       blurb: "La plataforma donde cualquier tienda sale en vivo por $50 una sola vez. Creada para marcas que prefieren invertir en inventario y no en suscripciones.",
       details:
         "MadeMinds CommerceOS unifica tiendas multilingües, inventario multialmacén, verificación automática contra entrega (COD), reserva directa de couriers y conciliación de ganancias en vivo dentro de una plataforma aislada para marcas en Norteamérica, Europa, el Golfo y Asia del Sur.",
-      credentialsLabel: "Registros Oficiales y Socios Verificados",
+      credentialsLabel: "Registros de la empresa",
       marketsLabel: "Operando y Vendiendo En",
       markets: [
         { code: "US", name: "Estados Unidos" },

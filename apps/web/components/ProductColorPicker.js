@@ -15,7 +15,7 @@ export default function ProductColorPicker({
   const [searchQuery, setSearchQuery] = useState("");
   
   // Custom color picker state
-  const [customHex, setCustomHex] = useState("#008060");
+  const [customHex, setCustomHex] = useState("#c4511f");
   const [customName, setCustomName] = useState("Forest Green");
   const [customNameEdited, setCustomNameEdited] = useState(false);
 

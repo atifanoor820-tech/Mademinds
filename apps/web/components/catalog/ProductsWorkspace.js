@@ -276,7 +276,7 @@ export default function ProductsWorkspace({
   }, [products, tab, categoryFilter, sortBy]);
 
   const productStatusVisual = [
-    { label: "Active", value: activeCount, color: "#008060" },
+    { label: "Active", value: activeCount, color: "#c4511f" },
     { label: "Low / Out of stock", value: lowStockCount + outOfStockCount, color: "#c58a17" },
     { label: "Missing cost", value: missingCostCount, color: "#c4320a" },
     { label: "Draft / Archived", value: draftCount + archivedCount, color: "#a3a3a3" },
@@ -285,7 +285,7 @@ export default function ProductsWorkspace({
   const collectionVisual = collections.slice(0, 6).map((collection, index) => ({
     label: collection,
     value: nonArchivedProducts.filter((product) => (product.category || productCollection(product)) === collection).length,
-    color: index === 0 ? "#008060" : "#303030",
+    color: index === 0 ? "#c4511f" : "#303030",
   }));
 
   function exportProducts() {
@@ -657,7 +657,7 @@ export default function ProductsWorkspace({
             onClick={() => setCategoryFilter("ALL")}
             style={{
               cursor: "pointer",
-              background: categoryFilter === "ALL" ? "#008060" : undefined,
+              background: categoryFilter === "ALL" ? "#c4511f" : undefined,
               color: categoryFilter === "ALL" ? "#fff" : undefined,
               fontWeight: categoryFilter === "ALL" ? 700 : 500,
             }}
@@ -673,7 +673,7 @@ export default function ProductsWorkspace({
                 onClick={() => setCategoryFilter(activeCol ? "ALL" : collection)}
                 style={{
                   cursor: "pointer",
-                  background: activeCol ? "#008060" : undefined,
+                  background: activeCol ? "#c4511f" : undefined,
                   color: activeCol ? "#fff" : undefined,
                   fontWeight: activeCol ? 700 : 500,
                 }}
@@ -842,7 +842,7 @@ export default function ProductsWorkspace({
                           </small>
                         )}
                         {Array.isArray(product.categories) && product.categories.length > 1 && (
-                          <small style={{ fontSize: "11px", color: "#008060", fontWeight: 600 }}>
+                          <small style={{ fontSize: "11px", color: "#c4511f", fontWeight: 600 }}>
                             +{product.categories.length - 1} more collection{product.categories.length > 2 ? "s" : ""}
                           </small>
                         )}
@@ -1278,7 +1278,7 @@ export function ProductEditorModal({
                           borderRadius: "7px",
                           border: "1px solid #bfe5d9",
                           background: productAiDetecting ? "#ecf6f3" : "#f5f7ff",
-                          color: "#008060",
+                          color: "#c4511f",
                           fontSize: "12px",
                           fontWeight: 600,
                           cursor: productAiDetecting ? "wait" : "pointer",
@@ -1592,9 +1592,9 @@ export function ProductEditorModal({
                         gap: "6px",
                         padding: "5px 12px",
                         borderRadius: "7px",
-                        border: "1px solid #008060",
+                        border: "1px solid #c4511f",
                         background: "#f0fdf4",
-                        color: "#008060",
+                        color: "#c4511f",
                         fontSize: "12px",
                         fontWeight: "750",
                         cursor: "pointer",

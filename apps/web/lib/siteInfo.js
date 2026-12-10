@@ -1,0 +1,82 @@
+/*
+ * Public facts about MadeMinds shown on the marketing site (footer, WhatsApp button,
+ * team, legal pages). Edit them here; every page reads from this one file.
+ *
+ * Anything left empty is simply not shown, so nothing made-up ever reaches the site.
+ */
+export const SITE_INFO = {
+  brand: "MadeMinds",
+
+  // Registered company that owns and bills for MadeMinds.
+  company: {
+    legalName: "Nexthorne (Private) Limited",
+    shortName: "Nexthorne PVT LTD",
+    // Shown in the footer so visitors understand who "Nexthorne" is.
+    explainer: "MadeMinds is a product of Nexthorne (Private) Limited, the registered company that builds, runs and bills for it.",
+    country: "Pakistan",
+    registrationNo: "", // e.g. SECP company registration number
+    address: "",
+  },
+
+  contact: {
+    // WhatsApp number in international format, digits only, e.g. "923001234567".
+    // NEXT_PUBLIC_WHATSAPP_NUMBER overrides it without a code change.
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+    whatsappMessage: "Hi MadeMinds, I'd like to know more about getting my store built.",
+    email: "hello@mademinds.com",
+  },
+
+  // The one launch-time claim used across the site.
+  launchTime: "about 72 hours",
+
+  // Refund window for the $50 store, used by the refund page and footer link.
+  refundDays: 14,
+
+  // The real team. Put photos in /public/team/ and set `photo: "/team/name.jpg"`.
+  // Members without a name are not shown.
+  team: [
+    { name: "", role: "", photo: "" },
+    { name: "", role: "", photo: "" },
+    { name: "", role: "", photo: "" },
+    { name: "", role: "", photo: "" },
+    { name: "", role: "", photo: "" },
+    { name: "", role: "", photo: "" },
+  ],
+};
+
+export function whatsappNumber() {
+  return String(SITE_INFO.contact.whatsapp || "").replace(/\D/g, "");
+}
+
+export function whatsappLink(message = SITE_INFO.contact.whatsappMessage) {
+  const n = whatsappNumber();
+  if (!n) return "";
+  return `https://wa.me/${n}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
+
+export function whatsappDisplay() {
+  const n = whatsappNumber();
+  return n ? `+${n}` : "";
+}
+
+export function teamMembers() {
+  return SITE_INFO.team.filter((m) => m && String(m.name || "").trim());
+}
+
+export function initialsOf(name = "") {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
+}
+
+// Public marketing pages opt back in to search engines (the root layout keeps the dashboard noindex).
+export const PUBLIC_ROBOTS = { index: true, follow: true, "max-image-preview": "large" };
+
+// Marketing pages listed in sitemap.xml.
+export const PUBLIC_PAGES = [
+  "/", "/about", "/features", "/how-it-works", "/integrations", "/pricing", "/start", "/themes",
+  "/docs", "/terms", "/privacy", "/refund-policy",
+];

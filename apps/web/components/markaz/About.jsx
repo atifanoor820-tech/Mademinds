@@ -22,9 +22,9 @@ export default function About() {
         </div>
         <div className="about__photos" data-reveal="right" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo("pottery", 640, 760)} alt="" className="about__ph about__ph--a" loading="lazy" />
+          <img src={photo("pottery", 640, 760)} alt="Handmade pottery sold by a MadeMinds seller" className="about__ph about__ph--a" loading="lazy" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo("kurtaWoman", 520, 620)} alt="" className="about__ph about__ph--b" loading="lazy" />
+          <img src={photo("kurtaWoman", 520, 620)} alt="Woman wearing an embroidered kurta from a MadeMinds fashion store" className="about__ph about__ph--b" loading="lazy" />
         </div>
       </div>
 

@@ -76,7 +76,7 @@ export default function BackendHealthPanel() {
               <span>{Math.round((okCount / totalCount) * 100)}%</span>
             </div>
             <div style={{ height: "8px", borderRadius: "999px", background: "#e3e3e3", overflow: "hidden" }}>
-              <div style={{ width: `${Math.round((okCount / totalCount) * 100)}%`, height: "100%", background: "#008060" }} />
+              <div style={{ width: `${Math.round((okCount / totalCount) * 100)}%`, height: "100%", background: "#c4511f" }} />
             </div>
             <small style={{ color: "#6b7488", fontSize: "12px" }}>{okCount} passing · {warnCount} warnings · {failCount} errors</small>
           </div>
@@ -86,7 +86,7 @@ export default function BackendHealthPanel() {
               <span>{Math.round((Number(securitySummary.passed || 0) / secTotal) * 100)}%</span>
             </div>
             <div style={{ height: "8px", borderRadius: "999px", background: "#e3e3e3", overflow: "hidden" }}>
-              <div style={{ width: `${Math.round((Number(securitySummary.passed || 0) / secTotal) * 100)}%`, height: "100%", background: "#008060" }} />
+              <div style={{ width: `${Math.round((Number(securitySummary.passed || 0) / secTotal) * 100)}%`, height: "100%", background: "#c4511f" }} />
             </div>
             <small style={{ color: "#6b7488", fontSize: "12px" }}>{securitySummary.passed || 0} of {secTotal} security controls enforced</small>
           </div>

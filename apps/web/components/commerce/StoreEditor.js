@@ -34,7 +34,7 @@ import { BUTTON_SHAPES, contrast, FONTS, themeDesign } from "../../lib/storeDesi
 import { blankValues, draftPatch, goLivePatch, isBlankHome, previewStore, publishPatch, storeDrafts, valuesFromSettings } from "../../lib/storeDraft";
 import { hasOwnCard } from "../../lib/storeCard";
 import { STORE_PAGE_BY_ID, STORE_PAGES } from "../../lib/storePages";
-import { PALETTE_ROLES, THEMES } from "../landing/themesData";
+import { BRAND_SETS, PALETTE_ROLES, THEMES } from "../landing/themesData";
 import { api } from "./commerceUi";
 import { createSection, newSectionId, placeSection, SECTION_BY_TYPE, SECTION_GROUPS, SECTION_TYPES } from "./storeSections";
 import { ColourField, ImageField, ItemsField, LinkField, LinksField, SectionField, SelectField, TextField, Toggle } from "./StoreEditorFields";
@@ -426,7 +426,7 @@ export default function StoreEditor({ publicSlug, open: opened = {}, onClose }) 
           {theme ? (
             <>
               <div className="sePalettes" role="group" aria-label="Ready colour sets">
-                {THEMES.map((t) => (
+                {[...BRAND_SETS, ...THEMES].map((t) => (
                   <button key={t.id} type="button" onClick={() => update((v) => ({ storeTheme: { ...v.storeTheme, colors: { ...t.palette } } }))} aria-label={`${t.name} colours`} title={`${t.name} colours`}>
                     {PALETTE_ROLES.map(({ key }) => (
                       <i key={key} style={{ background: t.palette[key] }} />

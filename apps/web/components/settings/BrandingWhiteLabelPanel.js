@@ -20,7 +20,7 @@ import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
 
 const ACCENT_PRESETS = [
-  { name: "Royal Cobalt", hex: "#008060" },
+  { name: "Royal Cobalt", hex: "#c4511f" },
   { name: "Obsidian Ink", hex: "#11141C" },
   { name: "Indigo Studio", hex: "#4338CA" },
   { name: "Ocean Slate", hex: "#0369A1" },
@@ -85,7 +85,7 @@ function BrandAssetUploader({
           gap: "12px",
           padding: "12px",
           borderRadius: "10px",
-          border: dragging ? "1.5px dashed #008060" : "1px dashed #cfd6e3",
+          border: dragging ? "1.5px dashed #c4511f" : "1px dashed #cfd6e3",
           background: dragging ? "#ecf6f3" : "#fafbfd",
           transition: "border-color 0.15s ease, background 0.15s ease",
         }}
@@ -223,7 +223,7 @@ export default function BrandingWhiteLabelPanel() {
     tagline: "",
     logoUrl: "",
     faviconUrl: "",
-    accentColor: "#008060",
+    accentColor: "#c4511f",
     customDomain: "",
     emailSenderName: "",
     replyToEmail: "",
@@ -250,7 +250,7 @@ export default function BrandingWhiteLabelPanel() {
         tagline: b.tagline || "",
         logoUrl: resolveRealAssetUrl(b.logoUrl),
         faviconUrl: resolveRealAssetUrl(b.faviconUrl),
-        accentColor: b.accentColor || "#008060",
+        accentColor: b.accentColor || "#c4511f",
         customDomain: b.customDomain || "",
         emailSenderName: b.emailSenderName || "",
         replyToEmail: b.replyToEmail || "",
@@ -344,7 +344,7 @@ export default function BrandingWhiteLabelPanel() {
   }
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const activeAccent = /^#[0-9a-fA-F]{6}$/.test(form.accentColor) ? form.accentColor : "#008060";
+  const activeAccent = /^#[0-9a-fA-F]{6}$/.test(form.accentColor) ? form.accentColor : "#c4511f";
   const realLogo = resolveRealAssetUrl(form.logoUrl);
   const realFavicon = resolveRealAssetUrl(form.faviconUrl);
 
@@ -360,7 +360,7 @@ export default function BrandingWhiteLabelPanel() {
           style={{
             background: "#ecf6f3",
             border: "1px solid #bfe5d9",
-            color: "#006e52",
+            color: "#9a3d15",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -533,7 +533,7 @@ export default function BrandingWhiteLabelPanel() {
                 fontWeight: 700,
                 padding: "2px 8px",
                 borderRadius: "999px",
-                background: form.hidePoweredBy ? "#008060" : "#e5e8f0",
+                background: form.hidePoweredBy ? "#c4511f" : "#e5e8f0",
                 color: form.hidePoweredBy ? "#ffffff" : "#465066",
                 whiteSpace: "nowrap",
               }}
@@ -708,7 +708,7 @@ export default function BrandingWhiteLabelPanel() {
                     <Sparkles size={10} /> Powered by CommerceOS
                   </span>
                 ) : (
-                  <span style={{ fontSize: "11px", color: "#008060", fontWeight: 600 }}>
+                  <span style={{ fontSize: "11px", color: "#c4511f", fontWeight: 600 }}>
                     White-label footer (badge hidden)
                   </span>
                 )}
@@ -734,7 +734,7 @@ export default function BrandingWhiteLabelPanel() {
                     fontSize: "11.5px",
                     fontWeight: 700,
                     background: domainMeta.domainVerified ? "#ecf6f3" : "#fffbeb",
-                    color: domainMeta.domainVerified ? "#006e52" : "#b45309",
+                    color: domainMeta.domainVerified ? "#9a3d15" : "#b45309",
                     border: `1px solid ${domainMeta.domainVerified ? "#bfe5d9" : "#fde68a"}`,
                   }}
                 >

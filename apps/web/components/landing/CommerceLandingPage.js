@@ -32,7 +32,8 @@ export const COMMERCE_LANDING_ENDPOINTS = {
 
 export default function CommerceLandingPage() {
   const [theme, setTheme] = useState("dark");
-  const [accent, setAccent] = useState("jade");
+  // MadMinds is the only colour theme; only light/dark can be switched.
+  const accent = "madminds";
   const [lang, setLang] = useState("en");
   // Save preferences only after the saved ones were read, so mount never overwrites them.
   const [prefsLoaded, setPrefsLoaded] = useState(false);
@@ -40,12 +41,8 @@ export default function CommerceLandingPage() {
   useEffect(() => {
     try {
       const savedTheme = window.localStorage.getItem("mm-landing-theme");
-      const savedAccent = window.localStorage.getItem("mm-landing-accent");
       const savedLang = window.localStorage.getItem("mm-lang");
       if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
-      if (savedAccent && ["jade", "ember", "rose", "sky", "graphite"].includes(savedAccent)) {
-        setAccent(savedAccent);
-      }
       if (savedLang && ["en", "ar", "es"].includes(savedLang)) {
         setLang(savedLang);
       }
@@ -111,9 +108,8 @@ export default function CommerceLandingPage() {
             <ArrowRight size={16} strokeWidth={1.85} aria-hidden="true" />
           </Link>
           <p className="mm-scroll-hint">
-            {copy.hero.scroll}
             <ArrowDown size={14} strokeWidth={1.6} aria-hidden="true" />
-            {copy.hero.toOpen}
+            <span>{`${copy.hero.scroll} ${copy.hero.toOpen}`}</span>
           </p>
         </LaptopStage>
 
@@ -158,12 +154,7 @@ export default function CommerceLandingPage() {
 
       <LandingFooter theme={theme} copy={copy} />
 
-      <FloatingThemeControls
-        theme={theme}
-        setTheme={setTheme}
-        accent={accent}
-        setAccent={setAccent}
-      />
+      <FloatingThemeControls theme={theme} setTheme={setTheme} />
     </div>
   );
 }

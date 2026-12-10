@@ -747,7 +747,7 @@ export default function PluginsWorkspace({ currentAdminUser }) {
                         <div className="pluginColorPickerRow">
                           <input
                             type="color"
-                            value={currentValue || "#008060"}
+                            value={currentValue || "#c4511f"}
                             onChange={(e) =>
                               setDrawerSettings((prev) => ({
                                 ...prev,

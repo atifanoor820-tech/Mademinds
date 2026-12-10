@@ -260,7 +260,7 @@ export default function StorefrontHubPanel() {
     <div style={{ display: "grid", gap: "20px" }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#006e52", padding: "11px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
+        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "11px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -270,7 +270,7 @@ export default function StorefrontHubPanel() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: "8px" }}>
-              <KeyRound size={17} color="#008060" /> 1-Key Storefront Connection
+              <KeyRound size={17} color="#c4511f" /> 1-Key Storefront Connection
             </h2>
             <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#5b6478" }}>
               Connect any external storefront (Next.js, React, Vue, Mobile App, or HTML) to <strong>{info?.storeName}</strong> with one publishable key — loads full product details, variants, stock, reviews, collections, coupons &amp; live COD/Card checkout.
@@ -288,7 +288,7 @@ export default function StorefrontHubPanel() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "12px" }}>
           <div style={{ padding: "14px", borderRadius: "10px", background: "#f3f5fa", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#008060" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#c4511f" }}>
               Publishable Storefront Key (X-Storefront-Key)
             </span>
             <code style={{ fontSize: "12.5px", color: "#11141c", wordBreak: "break-all", fontWeight: 700 }}>
@@ -317,7 +317,7 @@ export default function StorefrontHubPanel() {
           </div>
 
           <div style={{ padding: "14px", borderRadius: "10px", background: "#f3f5fa", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#008060" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#c4511f" }}>
               1-Call Bootstrap Endpoint (Store + Products + Collections)
             </span>
             <code style={{ fontSize: "12.5px", color: "#11141c", wordBreak: "break-all" }}>
@@ -355,7 +355,7 @@ export default function StorefrontHubPanel() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: "8px" }}>
-              <Store size={17} color="#008060" /> Customer Portals, Checkout Links &amp; Coupons
+              <Store size={17} color="#c4511f" /> Customer Portals, Checkout Links &amp; Coupons
             </h2>
             <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#5b6478" }}>
               Manage shareable 1-click checkout links, discount coupons, and your customer tracking &amp; returns portals for <strong>{info?.storeName}</strong>.
@@ -368,7 +368,7 @@ export default function StorefrontHubPanel() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "12px" }}>
           <div style={{ padding: "14px", borderRadius: "10px", background: "#f3f5fa", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#008060" }}>Public Order Tracking Portal</span>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#c4511f" }}>Public Order Tracking Portal</span>
             <code style={{ fontSize: "13px", color: "#11141c" }}>{info?.trackingPath || "/track"}</code>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <button type="button" className="shopifyRowBtn" onClick={() => copyAbsolute("tr", "/track")}>
@@ -381,7 +381,7 @@ export default function StorefrontHubPanel() {
           </div>
 
           <div style={{ padding: "14px", borderRadius: "10px", background: "#f3f5fa", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
-            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#008060" }}>Self-Service Returns Portal</span>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", color: "#c4511f" }}>Self-Service Returns Portal</span>
             <code style={{ fontSize: "13px", color: "#11141c" }}>/returns</code>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <button type="button" className="shopifyRowBtn" onClick={() => copyAbsolute("ret", "/returns")}>
@@ -399,7 +399,7 @@ export default function StorefrontHubPanel() {
       <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px 22px", display: "grid", gap: "16px" }}>
         <div>
           <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c", display: "flex", alignItems: "center", gap: "8px" }}>
-            <Link2 size={16} color="#008060" /> Shareable 1-Click Checkout Links (WhatsApp &amp; Instagram DM)
+            <Link2 size={16} color="#c4511f" /> Shareable 1-Click Checkout Links (WhatsApp &amp; Instagram DM)
           </h3>
           <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#5b6478" }}>
             Generate an express order link to close chat sales immediately with automatic stock reservation.
@@ -463,7 +463,7 @@ export default function StorefrontHubPanel() {
               <div key={l.id} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "8px", border: "1px solid #e3e3e3" }}>
                 <div>
                   <strong style={{ fontSize: "13.5px", color: "#11141c" }}>{l.title}</strong>{" "}
-                  <span style={{ fontSize: "11.5px", padding: "2px 7px", borderRadius: "999px", background: l.status === "active" ? "#ecf6f3" : "#f3f5fa", color: l.status === "active" ? "#008060" : "#5b6478", fontWeight: 650 }}>
+                  <span style={{ fontSize: "11.5px", padding: "2px 7px", borderRadius: "999px", background: l.status === "active" ? "#ecf6f3" : "#f3f5fa", color: l.status === "active" ? "#c4511f" : "#5b6478", fontWeight: 650 }}>
                     {l.status} · {l.usedCount}/{l.maxUses} used
                   </span>
                   <div style={{ fontSize: "12px", color: "#5b6478", marginTop: "2px" }}>
@@ -489,7 +489,7 @@ export default function StorefrontHubPanel() {
       <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px 22px", display: "grid", gap: "16px" }}>
         <div>
           <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c", display: "flex", alignItems: "center", gap: "8px" }}>
-            <Tag size={16} color="#008060" /> Storefront Discount Coupons ({coupons.length})
+            <Tag size={16} color="#c4511f" /> Storefront Discount Coupons ({coupons.length})
           </h3>
         </div>
 
@@ -527,7 +527,7 @@ export default function StorefrontHubPanel() {
             {coupons.map((c) => (
               <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "8px", border: "1px solid #e3e3e3" }}>
                 <div>
-                  <strong style={{ fontFamily: "monospace", color: "#008060", fontSize: "13.5px" }}>{c.code}</strong>{" "}
+                  <strong style={{ fontFamily: "monospace", color: "#c4511f", fontSize: "13.5px" }}>{c.code}</strong>{" "}
                   <span style={{ fontSize: "12.5px", color: "#2d3444", fontWeight: 600 }}>
                     {c.discountType === "percentage" ? `${c.discountValue}% off` : `${money(c.discountValue, currency)} off`}
                   </span>

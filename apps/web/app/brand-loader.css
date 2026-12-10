@@ -1,8 +1,8 @@
 /* Centred logo loader for landing-style pages (dark / light follow the landing theme) */
 .mmLoader {
-  --ld-bg: #030605;
-  --ld-glow: rgba(13, 103, 78, 0.55);
-  --ld-ring: #52e5ab;
+  --ld-bg: #20201e;
+  --ld-glow: rgba(122, 52, 21, 0.55);
+  --ld-ring: #e06a35;
   --ld-track: rgba(255, 255, 255, 0.08);
   --ld-text: rgba(236, 244, 240, 0.55);
   position: fixed;
@@ -18,17 +18,12 @@
 }
 
 html[data-dash-theme="light"] .mmLoader {
-  --ld-bg: #f6f6f3;
-  --ld-glow: rgba(14, 159, 114, 0.14);
-  --ld-ring: #0e9f72;
+  --ld-bg: #faf8f4;
+  --ld-glow: rgba(196, 81, 31, 0.14);
+  --ld-ring: #c4511f;
   --ld-track: rgba(11, 12, 12, 0.08);
   --ld-text: rgba(11, 12, 12, 0.5);
 }
-
-html[data-dash-accent="ember"] .mmLoader { --ld-ring: #ff8a4c; }
-html[data-dash-accent="rose"] .mmLoader { --ld-ring: #ff6f9c; }
-html[data-dash-accent="sky"] .mmLoader { --ld-ring: #5c9dff; }
-html[data-dash-accent="graphite"] .mmLoader { --ld-ring: #cfcfcb; }
 
 .mmLoader__mark {
   position: relative;

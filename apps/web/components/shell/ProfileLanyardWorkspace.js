@@ -69,7 +69,7 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
     ctx.restore();
   }
 
-  ctx.fillStyle = "#1f1714";
+  ctx.fillStyle = "#20201e";
   ctx.font = "700 44px Inter, system-ui, sans-serif";
   ctx.fillText("MadeMinds", 164, 162);
 
@@ -97,7 +97,7 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
 
   const avGrad = ctx.createLinearGradient(0, 270, 0, 490);
   avGrad.addColorStop(0, "#d96b3d");
-  avGrad.addColorStop(1, "#a9461f");
+  avGrad.addColorStop(1, "#9a3d15");
   drawRoundedRect(ctx, (W - 210) / 2, 270, 210, 210, 54);
   ctx.fillStyle = avGrad;
   ctx.fill();
@@ -108,11 +108,11 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
   ctx.fillText(initials, W / 2, 405);
 
   // Name, Role, Email
-  ctx.fillStyle = "#1f1714";
+  ctx.fillStyle = "#20201e";
   ctx.font = "800 58px Inter, system-ui, sans-serif";
   ctx.fillText(String(name || "Workspace Owner").slice(0, 24), W / 2, 575);
 
-  ctx.fillStyle = "#c8582a";
+  ctx.fillStyle = "#c4511f";
   ctx.font = "700 30px Inter, system-ui, sans-serif";
   ctx.fillText(String(role || "STORE OWNER").toUpperCase(), W / 2, 632);
 
@@ -142,7 +142,7 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
     const by = gy + row * (bh + 32);
 
     drawRoundedRect(ctx, bx, by, bw, bh, 26);
-    ctx.fillStyle = "#faf5ec";
+    ctx.fillStyle = "#faf8f4";
     ctx.fill();
     ctx.strokeStyle = "#eadfd3";
     ctx.lineWidth = 3;
@@ -153,7 +153,7 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
     ctx.font = "700 24px Inter, system-ui, sans-serif";
     ctx.fillText(b.label, bx + 28, by + 56);
 
-    ctx.fillStyle = "#1f1714";
+    ctx.fillStyle = "#20201e";
     ctx.font = "700 34px Inter, system-ui, sans-serif";
     ctx.fillText(String(b.value || "—").slice(0, 18), bx + 28, by + 118);
   });
@@ -172,7 +172,7 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
   ctx.fillText("Drag to swing · Click to flip for QR", 72, 1300);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "#c8582a";
+  ctx.fillStyle = "#c4511f";
   ctx.font = "700 26px Inter, system-ui, sans-serif";
   ctx.fillText("MADEMINDS ID", W - 72, 1300);
 
@@ -187,7 +187,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
   canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = "#faf5ec";
+  ctx.fillStyle = "#faf8f4";
   ctx.fillRect(0, 0, W, H);
 
   // Header
@@ -201,7 +201,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
   }
 
   ctx.textAlign = "left";
-  ctx.fillStyle = "#1f1714";
+  ctx.fillStyle = "#20201e";
   ctx.font = "700 38px Inter, system-ui, sans-serif";
   ctx.fillText("Store Verification", 156, 158);
 
@@ -213,7 +213,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
   ctx.stroke();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#a9461f";
+  ctx.fillStyle = "#9a3d15";
   ctx.font = "700 26px monospace";
   ctx.fillText(memberId, W - 186, 152);
 
@@ -228,7 +228,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
   const qrUrl = await QRCode.toDataURL(shareUrl || "https://mademinds.app", {
     width: 580,
     margin: 1,
-    color: { dark: "#1f1714", light: "#fffdf9" },
+    color: { dark: "#20201e", light: "#fffdf9" },
   });
   const qrImg = await loadImg(qrUrl);
   if (qrImg) {
@@ -237,7 +237,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
 
   // Store info
   ctx.textAlign = "center";
-  ctx.fillStyle = "#1f1714";
+  ctx.fillStyle = "#20201e";
   ctx.font = "800 50px Inter, system-ui, sans-serif";
   ctx.fillText(String(storeName || "Verified Store").slice(0, 24), W / 2, 1055);
 
@@ -252,7 +252,7 @@ async function renderBackBadgeTexture({ name, storeName, workspaceName, memberId
   ctx.lineTo(W - 72, 1230);
   ctx.stroke();
 
-  ctx.fillStyle = "#c8582a";
+  ctx.fillStyle = "#c4511f";
   ctx.font = "700 28px Inter, system-ui, sans-serif";
   ctx.fillText("Scan QR code to verify store & owner", W / 2, 1300);
 
@@ -291,7 +291,7 @@ export function LanyardBadgeCard({
           frontImage={textures.front}
           backImage={textures.back}
           cardColor="#fffdf9"
-          strapColor="#c8582a"
+          strapColor="#c4511f"
           finish="glossy"
           metal="silver"
           orientation="portrait"
@@ -349,7 +349,7 @@ export default function ProfileLanyardWorkspace({
     QRCode.toDataURL(shareUrl, {
       width: 512,
       margin: 2,
-      color: { dark: "#1f1714", light: "#fffdf9" },
+      color: { dark: "#20201e", light: "#fffdf9" },
     })
       .then(setQrDownloadUrl)
       .catch(() => {});

@@ -77,7 +77,7 @@ function openBulkThermalLabels(selectedShipments) {
     * { box-sizing: border-box; }
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; background: #f3f5fa; color: #11141c; }
     .toolbar { max-width: 4in; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; }
-    .btn { background: #008060; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .btn { background: #c4511f; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
     .thermal-page { width: 4in; min-height: 5.75in; background: #fff; border: 2px solid #11141c; padding: 14px; margin: 0 auto 16px; page-break-after: always; display: flex; flex-direction: column; gap: 10px; }
     .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #11141c; padding-bottom: 8px; }
     .carrier { font-size: 16px; font-weight: 700; text-transform: uppercase; }
@@ -147,12 +147,12 @@ function openPrintableManifest(manifest, manifestOrders = []) {
     .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; font-size: 13px; }
     .sig-line { border-top: 1px solid #11141c; padding-top: 6px; margin-top: 38px; }
     .no-print { margin-top: 22px; text-align: right; }
-    .btn { background: #008060; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .btn { background: #c4511f; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
     @media print { .no-print { display: none; } }
   </style></head><body>
     <div class="hdr">
       <div>
-        <div style="font-size:11px;font-weight:700;color:#008060;letter-spacing:0.6px">WAREHOUSE COURIER HANDOVER LOAD-SHEET</div>
+        <div style="font-size:11px;font-weight:700;color:#c4511f;letter-spacing:0.6px">WAREHOUSE COURIER HANDOVER LOAD-SHEET</div>
         <h1 style="margin:4px 0 0;font-size:22px">${escapeHtml(manifest.manifestNumber)}</h1>
       </div>
       <div style="text-align:right;font-size:13px">
@@ -455,7 +455,7 @@ export default function DispatchDeskPanel({
           style={{
             background: "#ecf6f3",
             border: "1px solid #bfe5d9",
-            color: "#006e52",
+            color: "#9a3d15",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -476,7 +476,7 @@ export default function DispatchDeskPanel({
               style={{ padding: "18px", display: "grid", gap: "12px", alignContent: "start" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Route size={16} color="#008060" />
+                <Route size={16} color="#c4511f" />
                 <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Add Smart Routing Rule</h3>
               </div>
               <p style={{ margin: 0, fontSize: "12.5px", color: "#5b6478" }}>
@@ -590,7 +590,7 @@ export default function DispatchDeskPanel({
               style={{ padding: "18px", display: "grid", gap: "12px", alignContent: "start" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Sparkles size={16} color="#008060" />
+                <Sparkles size={16} color="#c4511f" />
                 <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Live Routing Simulator</h3>
               </div>
               <p style={{ margin: 0, fontSize: "12.5px", color: "#5b6478" }}>
@@ -651,7 +651,7 @@ export default function DispatchDeskPanel({
                     fontSize: "13px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#008060", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#c4511f", textTransform: "uppercase" }}>
                     Recommended Carrier
                   </div>
                   <div style={{ fontSize: "16px", fontWeight: 700, color: "#11141c", marginTop: "2px" }}>
@@ -698,7 +698,7 @@ export default function DispatchDeskPanel({
                           <span
                             style={{
                               background: "#ecf6f3",
-                              color: "#008060",
+                              color: "#c4511f",
                               fontWeight: 700,
                               padding: "3px 8px",
                               borderRadius: "6px",
@@ -767,7 +767,7 @@ export default function DispatchDeskPanel({
           <section className="adminCard" style={{ padding: "18px", display: "grid", gap: "14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Barcode size={18} color="#008060" />
+                <Barcode size={18} color="#c4511f" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Warehouse Scan-to-Pack Station</h3>
                   <div style={{ fontSize: "12px", color: "#5b6478" }}>
@@ -851,7 +851,7 @@ export default function DispatchDeskPanel({
                         fontSize: "11px",
                         fontWeight: 700,
                         background: "#ecf6f3",
-                        color: "#008060",
+                        color: "#c4511f",
                       }}
                     >
                       {scanResult.order.orderStatus}
@@ -861,7 +861,7 @@ export default function DispatchDeskPanel({
                     style={{
                       fontSize: "12.5px",
                       fontWeight: 700,
-                      color: scanResult.scanMatched ? "#008060" : "#b91c1c",
+                      color: scanResult.scanMatched ? "#c4511f" : "#b91c1c",
                     }}
                   >
                     {scanResult.scanMatched
@@ -880,7 +880,7 @@ export default function DispatchDeskPanel({
                         padding: "8px 10px",
                         borderRadius: "8px",
                         background: it.matched ? "#ecf6f3" : "#ffffff",
-                        border: `1px solid ${it.matched ? "#008060" : "#e3e3e3"}`,
+                        border: `1px solid ${it.matched ? "#c4511f" : "#e3e3e3"}`,
                         fontSize: "13px",
                       }}
                     >
@@ -902,7 +902,7 @@ export default function DispatchDeskPanel({
           <section className="adminCard" style={{ padding: "18px", display: "grid", gap: "14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Truck size={18} color="#008060" />
+                <Truck size={18} color="#c4511f" />
                 <div>
                   <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>
                     Bulk 4&times;6 Thermal Labels &amp; Handover Load-Sheets
@@ -963,7 +963,7 @@ export default function DispatchDeskPanel({
                         </td>
                         <td>
                           <b>#{s.order_number}</b>
-                          <div style={{ fontFamily: "monospace", fontSize: "12px", color: "#008060" }}>
+                          <div style={{ fontFamily: "monospace", fontSize: "12px", color: "#c4511f" }}>
                             {s.courier_tracking_number}
                           </div>
                         </td>
@@ -1058,7 +1058,7 @@ export default function DispatchDeskPanel({
                   ) : (
                     manifests.map((m) => (
                       <tr key={m.id}>
-                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "#008060" }}>
+                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "#c4511f" }}>
                           {m.manifestNumber}
                         </td>
                         <td>

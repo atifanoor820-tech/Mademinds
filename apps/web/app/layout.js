@@ -29,11 +29,11 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-dash-theme="dark" data-dash-accent="jade" suppressHydrationWarning>
+    <html lang="en" data-dash-theme="dark" data-dash-accent="madminds" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: "(function(){var d=document.documentElement;d.classList.add('js');try{var dt=localStorage.getItem('mm-landing-theme');if(dt==='dark'||dt==='light'){d.setAttribute('data-dash-theme',dt);}var da=localStorage.getItem('mm-landing-accent');if(da){d.setAttribute('data-dash-accent',da);}var l=localStorage.getItem('mm-lang');if(l){d.lang=l;d.dir=(l==='ar'||l==='ur')?'rtl':'ltr';}var th=localStorage.getItem('mm-theme');if(th){var v=JSON.parse(th).vars;for(var k in v)d.style.setProperty(k,v[k]);}}catch(e){}})()",
+            __html: "(function(){var d=document.documentElement;d.classList.add('js');try{var dt=localStorage.getItem('mm-landing-theme');if(dt==='dark'||dt==='light'){d.setAttribute('data-dash-theme',dt);}var l=localStorage.getItem('mm-lang');if(l){d.lang=l;d.dir=(l==='ar'||l==='ur')?'rtl':'ltr';}}catch(e){}})()",
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

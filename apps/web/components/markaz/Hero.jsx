@@ -70,7 +70,7 @@ export default function Hero() {
 
                 <div className="mmHero__photoWrap mmHero29__photoWrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo("rack", 1600, 980)} alt="" fetchPriority="high" decoding="async" />
+                  <img src={photo("rack", 1600, 980)} alt="Clothing rack in a boutique store" fetchPriority="high" decoding="async" />
 
                   <div className="mmHero__badgeTop">
                     <span className="mmHero__badgeDot" />

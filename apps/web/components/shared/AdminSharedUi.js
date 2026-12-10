@@ -173,7 +173,7 @@ export function VisualDonut({ title, subtitle, items = [], centerLabel = "", cen
                     cy={size / 2}
                     r={radius}
                     fill="none"
-                    stroke={item.color || "#008060"}
+                    stroke={item.color || "#c4511f"}
                     strokeWidth={strokeWidth}
                     strokeDasharray={`${dashLen} ${gapLen}`}
                     strokeDashoffset={offset}
@@ -195,7 +195,7 @@ export function VisualDonut({ title, subtitle, items = [], centerLabel = "", cen
             return (
               <div key={`${item.label}-${index}`} className="legendItem">
                 <div className="legendLabelGroup">
-                  <i style={{ background: item.color || "#008060" }} />
+                  <i style={{ background: item.color || "#c4511f" }} />
                   <span>{item.label}</span>
                 </div>
                 <div className="legendValueGroup">
@@ -212,7 +212,7 @@ export function VisualDonut({ title, subtitle, items = [], centerLabel = "", cen
   );
 }
 
-export function VisualProgress({ label, value, helper, color = "#008060" }) {
+export function VisualProgress({ label, value, helper, color = "#c4511f" }) {
   return (
     <div className="visualProgress">
       <div>

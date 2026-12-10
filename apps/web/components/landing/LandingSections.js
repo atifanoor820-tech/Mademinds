@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { siFacebook, siGoogle, siMeta, siSalla, siShopify } from "simple-icons";
+import { siSalla, siShopify } from "simple-icons";
 import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  BadgeCheck,
   BarChart3,
   BookOpen,
   Box,
@@ -22,7 +21,6 @@ import {
   MessageSquare,
   Moon,
   Package,
-  Palette,
   Play,
   RefreshCw,
   ShieldCheck,
@@ -40,6 +38,8 @@ import Flag from "../markaz/Flag";
 import { CountryFlag, siteIcon } from "../markaz/BrandIcon";
 import { LANDING_COPY, LANDING_LANGUAGES } from "./landingCopy";
 import { THEMES, CAT_LABEL } from "./themesData";
+import WhatsAppButton from "../WhatsAppButton";
+import { SITE_INFO, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
 
 // ============================================================================
 // Shared Visual Helpers (Real MadeMinds Logo, Scroll Reveal, 3D Tilt Card)
@@ -311,64 +311,11 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 }
 
 // ============================================================================
-// Official Full-Color Vector Marks (Meta & Google 4-Color)
-// ============================================================================
-
-function OfficialMetaMark({ size = 34 }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <defs>
-        <linearGradient id="mmMetaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#0064E0" />
-          <stop offset="50%" stopColor="#0082FB" />
-          <stop offset="100%" stopColor="#38BDF8" />
-        </linearGradient>
-      </defs>
-      <path d={siMeta.path} fill="url(#mmMetaGrad)" />
-    </svg>
-  );
-}
-
-function OfficialGoogleMark({ size = 32 }) {
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <path
-        fill="#EA4335"
-        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-      />
-      <path
-        fill="#4285F4"
-        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-      />
-      <path
-        fill="#FBBC05"
-        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-      />
-      <path
-        fill="#34A853"
-        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-      />
-    </svg>
-  );
-}
-
-// ============================================================================
 // Section 2: Trusted Partners & Official Registrations Marquee
 // ============================================================================
 
+// Only organisations MadeMinds / Nexthorne is actually registered with. No partner programmes are claimed.
 const TRUSTED_PARTNERS = [
-  {
-    id: "meta",
-    name: "Meta",
-    sub: "Official Business Partner",
-    kind: "meta",
-  },
-  {
-    id: "google",
-    name: "Google",
-    sub: "Official Verified Partner",
-    kind: "google",
-  },
   {
     id: "pseb",
     name: "PSEB",
@@ -408,21 +355,15 @@ export function TrustedMarquee({ copy = LANDING_COPY.en }) {
               className="mm-marquee-item mm-marquee-partner"
             >
               <span className="mm-marquee-logo-box">
-                {item.kind === "meta" ? (
-                  <OfficialMetaMark size={38} />
-                ) : item.kind === "google" ? (
-                  <OfficialGoogleMark size={34} />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.logo || siteIcon(item.site)}
-                    alt=""
-                    width={42}
-                    height={42}
-                    loading="eager"
-                    decoding="async"
-                  />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.logo || siteIcon(item.site)}
+                  alt={`${item.name} logo`}
+                  width={42}
+                  height={42}
+                  loading="eager"
+                  decoding="async"
+                />
               </span>
               <span className="mm-marquee-partner-text">
                 <strong>{item.name}</strong>
@@ -720,7 +661,7 @@ export function CompareSection({ copy = LANDING_COPY.en }) {
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                   src={`https://www.google.com/s2/favicons?domain=${col.site}&sz=128`}
-                                  alt=""
+                                  alt={`${col.name} logo`}
                                   width={20}
                                   height={20}
                                   loading="lazy"
@@ -917,17 +858,11 @@ export function SecurityGrid({ copy = LANDING_COPY.en }) {
 // Section 7: Editorial Testimonials (#customers)
 // ============================================================================
 
-const CUSTOMER_AVATARS = {
-  AK: "https://images.pexels.com/photos/18788183/pexels-photo-18788183.jpeg?auto=compress&cs=tinysrgb&w=320",
-  TR: "https://images.pexels.com/photos/36763381/pexels-photo-36763381.jpeg?auto=compress&cs=tinysrgb&w=320",
-  SM: "https://images.pexels.com/photos/35495792/pexels-photo-35495792.jpeg?auto=compress&cs=tinysrgb&w=320",
-  DL: "https://images.pexels.com/photos/5088236/pexels-photo-5088236.jpeg?auto=compress&cs=tinysrgb&w=320",
-};
-
+// Only real customers who agreed to be quoted. Each story shows its own quote;
+// set `photo` (e.g. "/customers/amina.jpg") only with the customer's own photo, otherwise initials are shown.
 export function CustomerQuotes({ copy = LANDING_COPY.en }) {
-  const [index, setIndex] = useState(0);
   const c = copy.customers;
-  const current = c.stories[index] || c.stories[0];
+  if (!c.stories?.length) return null;
 
   return (
     <section id="customers" aria-labelledby="customers-title" className="mm-section">
@@ -943,44 +878,36 @@ export function CustomerQuotes({ copy = LANDING_COPY.en }) {
           </Reveal>
         </div>
 
-        <div className="mm-quotes-grid">
-          <div>
-            <blockquote key={`${current.name}-${index}`} className="mm-blockquote">
-              “{current.quote}”
-            </blockquote>
-            <div className="mm-quote-stat">
-              <Sparkles size={14} />
-              {current.stat}
+        {c.stories.map((story) => (
+          <figure key={story.name} className="mm-quotes-grid mm-quote-figure">
+            <div>
+              <blockquote className="mm-blockquote">“{story.quote}”</blockquote>
+              {story.stat ? (
+                <div className="mm-quote-stat">
+                  <Sparkles size={14} aria-hidden="true" />
+                  {story.stat}
+                </div>
+              ) : null}
             </div>
-          </div>
 
-          <div className="mm-authors-list" role="tablist" aria-label="Customer stories">
-            {c.stories.map((story, idx) => (
-              <button
-                key={story.initials}
-                type="button"
-                role="tab"
-                aria-selected={idx === index}
-                onClick={() => setIndex(idx)}
-                className={`mm-author-btn ${idx === index ? "is-active" : ""}`}
-              >
-                <span className="mm-avatar">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={CUSTOMER_AVATARS[story.initials] || CUSTOMER_AVATARS.AK}
-                    alt={story.name}
-                    loading="lazy"
-                    decoding="async"
-                  />
+            <figcaption className="mm-authors-list">
+              <span className="mm-author-btn is-active">
+                <span className="mm-avatar mm-avatar--initials">
+                  {story.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={story.photo} alt={`Photo of ${story.name}`} loading="lazy" decoding="async" />
+                  ) : (
+                    <span aria-hidden="true">{story.initials}</span>
+                  )}
                 </span>
                 <span>
                   <span className="mm-author-name">{story.name}</span>
                   <span className="mm-author-role">{story.role}</span>
                 </span>
-              </button>
-            ))}
-          </div>
-        </div>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
@@ -991,7 +918,8 @@ export function CustomerQuotes({ copy = LANDING_COPY.en }) {
 // ============================================================================
 
 export function PricingSection({ copy = LANDING_COPY.en }) {
-  const [yearly, setYearly] = useState(true);
+  // Monthly first, so the ERP plan shows its real month-to-month price ($49) by default.
+  const [yearly, setYearly] = useState(false);
   const pr = copy.pricing;
 
   return (
@@ -1159,29 +1087,15 @@ const FOOTER_CREDENTIALS = [
     id: "lcci",
     title: "LCCI Member",
     subtitle: "Lahore Chamber of Commerce & Industry",
-    tag: "Verified Chamber Member",
+    tag: "Chamber Member",
     logo: "/partners/lcci.png",
   },
   {
     id: "fcci",
     title: "FCCI Member",
     subtitle: "Faisalabad Chamber of Commerce & Industry",
-    tag: "Verified Chamber Member",
+    tag: "Chamber Member",
     site: "fcci.com.pk",
-  },
-  {
-    id: "meta",
-    title: "Meta Verified",
-    subtitle: "Meta Business & Commerce Partner",
-    tag: "Verified",
-    icon: siMeta,
-  },
-  {
-    id: "google",
-    title: "Google Verified",
-    subtitle: "Google Partner & Cloud Commerce",
-    tag: "Verified",
-    icon: siGoogle,
   },
 ];
 
@@ -1245,39 +1159,62 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                   <li><Link href="/about">About</Link></li>
                   <li><a href={`${anchorBase}#global`}>{copy.header.menu[3].label}</a></li>
                   <li><a href={`${anchorBase}#security`}>{copy.header.menu[5].label}</a></li>
-                  <li><Link href="/pricing">14-Day Refund</Link></li>
+                </ul>
+              </div>
+              <div>
+                <p className="mm-footer-col-title">Legal</p>
+                <ul className="mm-footer-col-list">
+                  <li><Link href="/terms">Terms of service</Link></li>
+                  <li><Link href="/privacy">Privacy policy</Link></li>
+                  <li><Link href="/refund-policy">{SITE_INFO.refundDays}-day refund policy</Link></li>
                 </ul>
               </div>
             </nav>
           </div>
 
-          {/* Registrations & Verified Partners (PSEB, FCCI, Meta Verified, Google) */}
+          {/* Contact */}
+          <div className="mm-footer-contact">
+            <p className="mm-footer-section-kicker">Contact us</p>
+            <ul className="mm-footer-contact-list">
+              {whatsappLink() ? (
+                <li>
+                  <MessageSquare size={15} aria-hidden="true" />
+                  <span>WhatsApp</span>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" dir="ltr">
+                    {whatsappDisplay()}
+                  </a>
+                </li>
+              ) : null}
+              {SITE_INFO.contact.email ? (
+                <li>
+                  <Mail size={15} aria-hidden="true" />
+                  <span>Email</span>
+                  <a href={`mailto:${SITE_INFO.contact.email}`}>{SITE_INFO.contact.email}</a>
+                </li>
+              ) : null}
+            </ul>
+          </div>
+
+          {/* Registrations of Nexthorne (Private) Limited (PSEB, SECP, LCCI, FCCI) */}
           <div className="mm-footer-trust-wrap">
-            <p className="mm-footer-section-kicker">{f.credentialsLabel || "Registrations & Verified Partners"}</p>
+            <p className="mm-footer-section-kicker">{f.credentialsLabel || "Company registrations"}</p>
             <div className="mm-footer-trust-grid">
               {FOOTER_CREDENTIALS.map((cred) => (
                 <div key={cred.id} className="mm-footer-badge-card">
                   <span className="mm-footer-badge-icon">
-                    {cred.id === "meta" ? (
-                      <OfficialMetaMark size={30} />
-                    ) : cred.id === "google" ? (
-                      <OfficialGoogleMark size={26} />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={cred.logo || siteIcon(cred.site)}
-                        alt=""
-                        width={34}
-                        height={34}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cred.logo || siteIcon(cred.site)}
+                      alt={`${cred.subtitle} logo`}
+                      width={34}
+                      height={34}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </span>
                   <div className="mm-footer-badge-text">
                     <div className="mm-footer-badge-title">
                       <strong>{cred.title}</strong>
-                      <BadgeCheck size={14} className="mm-footer-verified-check" aria-hidden="true" />
                     </div>
                     <span>{cred.subtitle}</span>
                   </div>
@@ -1301,7 +1238,11 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
 
           <div className="mm-footer-bottom">
             <p className="mm-footer-copy">{f.rights}</p>
-            <p className="mm-footer-copy">Powered by Nexthorne PVT LTD</p>
+            <p className="mm-footer-copy">
+              {SITE_INFO.company.explainer}
+              {SITE_INFO.company.registrationNo ? ` Company registration no. ${SITE_INFO.company.registrationNo}.` : ""}
+              {SITE_INFO.company.address ? ` ${SITE_INFO.company.address}.` : ""}
+            </p>
           </div>
         </div>
 
@@ -1317,77 +1258,21 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
 // Floating Bottom-Right Theme & Accent Controls
 // ============================================================================
 
-const ACCENTS = [
-  { id: "jade", label: "Jade", desc: "Aurora green", swatch: "#10b981" },
-  { id: "ember", label: "Ember", desc: "Warm amber", swatch: "#f97316" },
-  { id: "rose", label: "Rose", desc: "Coral pink", swatch: "#f43f5e" },
-  { id: "sky", label: "Sky", desc: "Cobalt blue", swatch: "#3b82f6" },
-  { id: "graphite", label: "Graphite", desc: "Pure monochrome", swatch: "#737373" },
-];
-
-export function FloatingThemeControls({ theme, setTheme, accent, setAccent }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
-    };
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
+// MadMinds is the only colour theme, so the controls only switch light / dark.
+export function FloatingThemeControls({ theme, setTheme }) {
   return (
-    <div ref={wrapRef} className="mm-floating-tools">
-      {open ? (
-        <div role="dialog" aria-label="Accent color" className="mm-accent-popover">
-          <p style={{ margin: "4px 10px 8px", fontSize: 12, color: "var(--mm-muted-fg)" }}>Accent palette</p>
-          {ACCENTS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={accent === item.id}
-              className="mm-accent-option"
-              onClick={() => {
-                setAccent(item.id);
-                setOpen(false);
-              }}
-            >
-              <span className="mm-accent-swatch" style={{ background: item.swatch }} />
-              <span>
-                <span style={{ display: "block", fontSize: 13.5, fontWeight: 500 }}>{item.label}</span>
-                <span style={{ display: "block", fontSize: 11.5, color: "var(--mm-muted-fg)" }}>{item.desc}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      <button
-        type="button"
-        aria-label="Choose accent color"
-        className="mm-tool-btn"
-        onClick={() => setOpen((v) => !v)}
-      >
-        <Palette size={17} />
-      </button>
-
-      <button
-        type="button"
-        aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="mm-tool-btn"
-        onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-      >
-        {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-      </button>
-    </div>
+    <>
+      <WhatsAppButton />
+      <div className="mm-floating-tools">
+        <button
+          type="button"
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          className="mm-tool-btn"
+          onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+        >
+          {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
+      </div>
+    </>
   );
 }

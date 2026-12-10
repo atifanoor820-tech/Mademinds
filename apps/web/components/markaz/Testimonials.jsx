@@ -43,7 +43,7 @@ export default function Testimonials() {
           <figure className="zstory" key={x.store} data-reveal style={{ "--i": i }}>
             <div className="zstory__media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo(PHOTOS[i], 400, 400)} alt="" loading="lazy" decoding="async" />
+              <img src={photo(PHOTOS[i], 400, 400)} alt={`Product from ${x.store}`} loading="lazy" decoding="async" />
               <span className="zstory__brand">{x.store}</span>
             </div>
             <div className="zstory__body">

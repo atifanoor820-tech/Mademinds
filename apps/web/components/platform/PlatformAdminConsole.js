@@ -34,13 +34,13 @@ function Pill({ status }) {
   const styles = {
     active: { bg: "#ecfdf5", color: "#047857", border: "#a7f3d0" },
     paid: { bg: "#ecfdf5", color: "#047857", border: "#a7f3d0" },
-    trialing: { bg: "#fdf3ee", color: "#a9461f", border: "#e9a47f" },
+    trialing: { bg: "#fdf3ee", color: "#9a3d15", border: "#e9a47f" },
     under_review: { bg: "#fffbeb", color: "#b45309", border: "#fde68a" },
-    pending: { bg: "#faf5ec", color: "#5c4b43", border: "#dccab8" },
+    pending: { bg: "#faf8f4", color: "#5c4b43", border: "#dccab8" },
     suspended: { bg: "#fff1f2", color: "#be123c", border: "#fecdd3" },
     rejected: { bg: "#fff1f2", color: "#be123c", border: "#fecdd3" },
     past_due: { bg: "#fff1f2", color: "#be123c", border: "#fecdd3" },
-    cancelled: { bg: "#faf5ec", color: "#74635a", border: "#dccab8" },
+    cancelled: { bg: "#faf8f4", color: "#74635a", border: "#dccab8" },
   };
   const s = styles[String(status || "").toLowerCase()] || styles.pending;
   return (
@@ -72,7 +72,7 @@ function UsageBar({ used = 0, max = 1, label }) {
     <div style={{ display: "grid", gap: "3px", minWidth: "110px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#5c4b43" }}>
         <span>{label}</span>
-        <strong style={{ color: warn ? "#be123c" : "#1f1714", fontVariantNumeric: "tabular-nums" }}>
+        <strong style={{ color: warn ? "#be123c" : "#20201e", fontVariantNumeric: "tabular-nums" }}>
           {used}/{max ?? "—"}
         </strong>
       </div>
@@ -82,7 +82,7 @@ function UsageBar({ used = 0, max = 1, label }) {
             width: `${pct}%`,
             height: "100%",
             borderRadius: "999px",
-            background: warn ? "#dc2626" : "#c8582a",
+            background: warn ? "#dc2626" : "#c4511f",
           }}
         />
       </div>
@@ -333,7 +333,7 @@ export default function PlatformAdminConsole() {
 
   if (tenant?.loading) {
     return (
-      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf5ec", color: "#74635a" }}>
+      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf8f4", color: "#74635a" }}>
         <span>
           <Loader2 size={18} style={{ verticalAlign: "middle", marginRight: "8px" }} />
           Loading MadeMinds Platform Console...
@@ -344,7 +344,7 @@ export default function PlatformAdminConsole() {
 
   if (!tenant?.authenticated) {
     return (
-      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf5ec", padding: "24px" }}>
+      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf8f4", padding: "24px" }}>
         <div
           style={{
             maxWidth: 440,
@@ -356,11 +356,11 @@ export default function PlatformAdminConsole() {
             textAlign: "center",
             display: "grid",
             gap: 14,
-            boxShadow: "0 18px 40px -20px rgba(31, 23, 20, 0.16)",
+            boxShadow: "0 18px 40px -20px rgba(32, 32, 30, 0.16)",
           }}
         >
           <img src="/mark.png" alt="MadeMinds" style={{ width: 40, height: 40, borderRadius: 10, margin: "0 auto" }} />
-          <h1 style={{ margin: 0, fontSize: 21, color: "#1f1714", fontFamily: "var(--font-display)" }}>
+          <h1 style={{ margin: 0, fontSize: 21, color: "#20201e", fontFamily: "var(--font-display)" }}>
             MadeMinds Platform Super-Admin
           </h1>
           <p style={{ margin: 0, fontSize: 13.5, color: "#74635a" }}>
@@ -376,7 +376,7 @@ export default function PlatformAdminConsole() {
 
   if (!isSuperAdmin) {
     return (
-      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf5ec", padding: "24px" }}>
+      <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#faf8f4", padding: "24px" }}>
         <div
           style={{
             maxWidth: 460,
@@ -388,11 +388,11 @@ export default function PlatformAdminConsole() {
             textAlign: "center",
             display: "grid",
             gap: 14,
-            boxShadow: "0 18px 40px -20px rgba(31, 23, 20, 0.16)",
+            boxShadow: "0 18px 40px -20px rgba(32, 32, 30, 0.16)",
           }}
         >
           <ShieldAlert size={36} color="#dc2626" style={{ margin: "0 auto" }} />
-          <h1 style={{ margin: 0, fontSize: 21, color: "#1f1714", fontFamily: "var(--font-display)" }}>
+          <h1 style={{ margin: 0, fontSize: 21, color: "#20201e", fontFamily: "var(--font-display)" }}>
             Platform Super-Admin Only
           </h1>
           <p style={{ margin: 0, fontSize: 13.5, color: "#74635a", lineHeight: 1.5 }}>
@@ -407,7 +407,7 @@ export default function PlatformAdminConsole() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#faf5ec", color: "#1f1714", fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
+    <main style={{ minHeight: "100vh", background: "#faf8f4", color: "#20201e", fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
       {/* Top Header */}
       <header
         style={{
@@ -428,7 +428,7 @@ export default function PlatformAdminConsole() {
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <img src="/mark.png" alt="MadeMinds" style={{ width: 30, height: 30, borderRadius: 8 }} />
           <div>
-            <div style={{ fontSize: "15.5px", fontWeight: 750, color: "#1f1714", letterSpacing: "-0.02em", fontFamily: "var(--font-display)" }}>
+            <div style={{ fontSize: "15.5px", fontWeight: 750, color: "#20201e", letterSpacing: "-0.02em", fontFamily: "var(--font-display)" }}>
               MadeMinds Platform Super-Admin
             </div>
             <div style={{ fontSize: "11.5px", color: "#74635a" }}>
@@ -457,7 +457,7 @@ export default function PlatformAdminConsole() {
 
         {/* KPI Spotlight Cards */}
         <section className="dashboardWorkspaceKpis" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-          <SpotlightCard theme="light" spotlightColor="#c8582a" intensity={0.18} borderGlow={0.75} className="dashboardWorkspaceKpiCard ordersKpi mmSpotKpi">
+          <SpotlightCard theme="light" spotlightColor="#c4511f" intensity={0.18} borderGlow={0.75} className="dashboardWorkspaceKpiCard ordersKpi mmSpotKpi">
             <div className="dashboardWorkspaceKpiHead">
               <span className="dashboardWorkspaceKpiTitle">Brand Workspaces</span>
               <div className="dashboardWorkspaceKpiIcon orders"><Building2 size={15} /></div>
@@ -477,7 +477,7 @@ export default function PlatformAdminConsole() {
               <span className="dashboardWorkspaceKpiTitle">Pending Bank Transfers</span>
               <div className="dashboardWorkspaceKpiIcon receivable"><Receipt size={15} /></div>
             </div>
-            <div className="dashboardWorkspaceKpiValue" style={{ color: (overview?.pendingBankTransfers || 0) > 0 ? "#b45309" : "#1f1714" }}>
+            <div className="dashboardWorkspaceKpiValue" style={{ color: (overview?.pendingBankTransfers || 0) > 0 ? "#b45309" : "#20201e" }}>
               <CountUp to={Number(overview?.pendingBankTransfers || 0)} separator="," duration={0.8} trigger="mount" />
             </div>
             <div className="dashboardWorkspaceKpiFoot">
@@ -559,13 +559,13 @@ export default function PlatformAdminConsole() {
         {tab === "workspaces" && (
           <section className="adminCard" style={{ padding: "20px", display: "grid", gap: "14px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", flex: "1 1 260px", maxWidth: "380px", background: "#faf5ec", border: "1px solid #dccab8", borderRadius: "9px", padding: "0 11px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", flex: "1 1 260px", maxWidth: "380px", background: "#faf8f4", border: "1px solid #dccab8", borderRadius: "9px", padding: "0 11px" }}>
                 <Search size={14} color="#74635a" />
                 <input
                   value={wsSearch}
                   onChange={(e) => setWsSearch(e.target.value)}
                   placeholder="Search brand name, slug, or plan..."
-                  style={{ border: "none", outline: "none", background: "transparent", padding: "8px 0", width: "100%", fontSize: "13px", color: "#1f1714" }}
+                  style={{ border: "none", outline: "none", background: "transparent", padding: "8px 0", width: "100%", fontSize: "13px", color: "#20201e" }}
                 />
               </div>
               <select className="shopifySelect" value={wsStatus} onChange={(e) => setWsStatus(e.target.value)} style={{ height: "36px", padding: "0 10px" }}>
@@ -592,13 +592,13 @@ export default function PlatformAdminConsole() {
                   {workspaces.map((ws) => (
                     <tr key={ws.id} style={{ borderBottom: "1px solid #f4ede3" }}>
                       <td style={{ padding: "12px" }}>
-                        <strong style={{ color: "#1f1714" }}>{ws.name}</strong>
+                        <strong style={{ color: "#20201e" }}>{ws.name}</strong>
                         <div style={{ fontSize: "11.5px", color: "#74635a" }}>
                           {ws.slug} · {ws.defaultCurrency}
                         </div>
                       </td>
                       <td style={{ padding: "12px", textTransform: "capitalize" }}>
-                        <strong style={{ color: "#c8582a" }}>{ws.subscription?.planCode || ws.planTier}</strong>
+                        <strong style={{ color: "#c4511f" }}>{ws.subscription?.planCode || ws.planTier}</strong>
                         <div style={{ fontSize: "11.5px", color: "#74635a" }}>
                           {ws.subscription?.billingCycle || "monthly"} · {ws.subscription?.paymentMethod || "card"}
                         </div>
@@ -695,7 +695,7 @@ export default function PlatformAdminConsole() {
                     <tr key={inv.id} style={{ borderBottom: "1px solid #f4ede3" }}>
                       <td style={{ padding: "10px 12px" }}>
                         <strong style={{ fontFamily: "monospace", fontSize: "12px" }}>{inv.invoiceNumber}</strong>
-                        <div style={{ fontSize: "12.5px", color: "#1f1714", fontWeight: 600 }}>{inv.workspaceName}</div>
+                        <div style={{ fontSize: "12.5px", color: "#20201e", fontWeight: 600 }}>{inv.workspaceName}</div>
                       </td>
                       <td style={{ padding: "10px 12px", textTransform: "capitalize" }}>
                         <strong>{inv.planCode}</strong> ({inv.billingCycle})
@@ -703,18 +703,18 @@ export default function PlatformAdminConsole() {
                       <td style={{ padding: "10px 12px", fontSize: "12px", color: "#382c26" }}>
                         {inv.paymentMethod === "bank_transfer" ? (
                           <div>
-                            <Landmark size={12} color="#c8582a" style={{ verticalAlign: "middle", marginRight: "4px" }} />
+                            <Landmark size={12} color="#c4511f" style={{ verticalAlign: "middle", marginRight: "4px" }} />
                             <strong>{inv.bankName}</strong> · Ref: <code>{inv.bankReference}</code>
                             <div style={{ color: "#74635a" }}>Sender: {inv.bankSenderName || "—"}</div>
                             {inv.receiptUrl && (
-                              <a href={inv.receiptUrl} target="_blank" rel="noreferrer" style={{ color: "#c8582a", fontWeight: 650 }}>
+                              <a href={inv.receiptUrl} target="_blank" rel="noreferrer" style={{ color: "#c4511f", fontWeight: 650 }}>
                                 View Receipt →
                               </a>
                             )}
                           </div>
                         ) : (
                           <div>
-                            <CreditCard size={12} color="#c8582a" style={{ verticalAlign: "middle", marginRight: "4px" }} />
+                            <CreditCard size={12} color="#c4511f" style={{ verticalAlign: "middle", marginRight: "4px" }} />
                             Card {inv.cardLast4 ? `(${inv.cardBrand || "Card"} •••• ${inv.cardLast4})` : `(${inv.provider})`}
                           </div>
                         )}
@@ -775,27 +775,27 @@ export default function PlatformAdminConsole() {
               <SpotlightCard
                 key={plan.code}
                 theme="light"
-                spotlightColor="#c8582a"
+                spotlightColor="#c4511f"
                 intensity={0.16}
                 borderGlow={0.7}
                 className="mmSpotPanel"
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                  <strong style={{ fontSize: 17, fontFamily: "var(--font-display)", color: "#1f1714" }}>{plan.name}</strong>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 999, background: "#fdf3ee", color: "#a9461f", border: "1px solid #e9a47f" }}>
+                  <strong style={{ fontSize: 17, fontFamily: "var(--font-display)", color: "#20201e" }}>{plan.name}</strong>
+                  <span style={{ fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 999, background: "#fdf3ee", color: "#9a3d15", border: "1px solid #e9a47f" }}>
                     {planSubscriberCounts[plan.code] || 0} workspaces
                   </span>
                 </div>
                 <p style={{ margin: "6px 0 12px", fontSize: 12.5, color: "#74635a", lineHeight: 1.45 }}>{plan.tagline}</p>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 12 }}>
-                  <strong style={{ fontSize: 26, fontFamily: "var(--font-display)", color: "#1f1714" }}>
+                  <strong style={{ fontSize: 26, fontFamily: "var(--font-display)", color: "#20201e" }}>
                     {formatMinor(plan.monthlyPriceUsdMinor, "USD")}
                   </strong>
                   <span style={{ fontSize: 12, color: "#74635a" }}>
                     / mo · {formatMinor(plan.monthlyPricePkrMinor, "PKR")}
                   </span>
                 </div>
-                <div style={{ display: "grid", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#faf5ec", border: "1px solid #eadfd3", fontSize: 12 }}>
+                <div style={{ display: "grid", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#faf8f4", border: "1px solid #eadfd3", fontSize: 12 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span style={{ color: "#74635a" }}>Max Stores</span>
                     <b>{plan.limits.maxStores}</b>
@@ -827,7 +827,7 @@ export default function PlatformAdminConsole() {
             }}
           >
             <div>
-              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#1f1714" }}>
+              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#20201e" }}>
                 SaaS Payment Methods &amp; Official Bank Account
               </h3>
               <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#74635a" }}>
@@ -835,7 +835,7 @@ export default function PlatformAdminConsole() {
               </p>
             </div>
 
-            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", padding: "12px", background: "#faf5ec", borderRadius: "10px", border: "1px solid #eadfd3" }}>
+            <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", padding: "12px", background: "#faf8f4", borderRadius: "10px", border: "1px solid #eadfd3" }}>
               <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>
                 <input
                   type="checkbox"
@@ -935,7 +935,7 @@ export default function PlatformAdminConsole() {
             style={{ width: "min(520px, 100%)", background: "#fffdf9", borderRadius: "16px", border: "1px solid #eadfd3", padding: "22px", display: "grid", gap: "12px", boxShadow: "0 24px 60px rgba(31,23,20,0.22)" }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "17px", color: "#1f1714", fontFamily: "var(--font-display)" }}>
+              <h3 style={{ margin: 0, fontSize: "17px", color: "#20201e", fontFamily: "var(--font-display)" }}>
                 Manage {editingWs.name}
               </h3>
               <button type="button" className="shopifyRowBtn" onClick={() => setEditingWs(null)}><X size={16} /></button>
@@ -1032,7 +1032,7 @@ export default function PlatformAdminConsole() {
             style={{ width: "min(440px, 100%)", background: "#fffdf9", borderRadius: "16px", border: "1px solid #eadfd3", padding: "22px", display: "grid", gap: "12px" }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "16px", color: "#1f1714" }}>Reject Transfer {rejectingInvoice.invoiceNumber}</h3>
+              <h3 style={{ margin: 0, fontSize: "16px", color: "#20201e" }}>Reject Transfer {rejectingInvoice.invoiceNumber}</h3>
               <button type="button" className="shopifyRowBtn" onClick={() => setRejectingInvoice(null)}><X size={16} /></button>
             </div>
             <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600 }}>

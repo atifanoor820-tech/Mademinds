@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity, BarChart3, BookOpen, Boxes, Calculator, Check, ChevronDown, ChevronRight, ExternalLink, Globe, Landmark, LayoutDashboard, LogOut, Menu, Moon,
-  Package, Palette, Phone, Plug, Plus, RotateCcw, Search, Settings, ShoppingBag, Sparkles, Sun, Tags, Truck, User, Users, X,
+  Package, Phone, Plug, Plus, RotateCcw, Search, Settings, ShoppingBag, Sparkles, Sun, Tags, Truck, User, Users, X,
   BadgePercent, Braces, FileText, Gift, Layers, Mail, Rss, Star
 } from "lucide-react";
 import { hasPermission } from "@commerce-os/shared";
@@ -284,19 +284,14 @@ export default function AdminDashboard({ initialSection = "" }) {
   const [activity, setActivity] = useState([]);
   const [openBranches, setOpenBranches] = useState({});
   const [dashTheme, setDashTheme] = useState("dark");
-  const [dashAccent, setDashAccent] = useState("jade");
-  const [accentMenuOpen, setAccentMenuOpen] = useState(false);
-  const accentMenuRef = useRef(null);
+  // MadMinds is the only colour theme; only light/dark can be switched.
+  const dashAccent = "madminds";
   const [tableDensity, setTableDensity] = useState(() => (typeof window !== "undefined" && localStorage.getItem("commerceos-admin-table-density")) || "comfortable");
 
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem("mm-landing-theme");
-      const savedAccent = localStorage.getItem("mm-landing-accent");
       if (savedTheme === "dark" || savedTheme === "light") setDashTheme(savedTheme);
-      if (savedAccent && ["jade", "ember", "rose", "sky", "graphite"].includes(savedAccent)) {
-        setDashAccent(savedAccent);
-      }
     } catch {
       // ignore storage errors
     }
@@ -312,24 +307,6 @@ export default function AdminDashboard({ initialSection = "" }) {
       // ignore storage errors
     }
   }, [dashTheme, dashAccent]);
-
-  useEffect(() => {
-    if (!accentMenuOpen) return;
-    const onDown = (e) => {
-      if (accentMenuRef.current && !accentMenuRef.current.contains(e.target)) {
-        setAccentMenuOpen(false);
-      }
-    };
-    const onKey = (e) => {
-      if (e.key === "Escape") setAccentMenuOpen(false);
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [accentMenuOpen]);
   const [confirmModalState, setConfirmModalState] = useState({
     isOpen: false,
     title: "",
@@ -1793,20 +1770,7 @@ export default function AdminDashboard({ initialSection = "" }) {
     }
   }
 
-  const dashAccentHexMap = {
-    jade: dashTheme === "dark" ? "#52e5ab" : "#0e9f72",
-    ember: dashTheme === "dark" ? "#ff8a4c" : "#e2591b",
-    rose: dashTheme === "dark" ? "#ff6f9c" : "#e23a6e",
-    sky: dashTheme === "dark" ? "#5c9dff" : "#2a72ea",
-    graphite: dashTheme === "dark" ? "#e4e4e0" : "#222220",
-  };
-  const dashAccentsList = [
-    { id: "jade", label: "Jade", swatch: "#10b981" },
-    { id: "ember", label: "Ember", swatch: "#f97316" },
-    { id: "rose", label: "Rose", swatch: "#f43f5e" },
-    { id: "sky", label: "Sky", swatch: "#3b82f6" },
-    { id: "graphite", label: "Graphite", swatch: "#737373" },
-  ];
+  const dashAccentHex = dashTheme === "dark" ? "#e06a35" : "#c4511f";
 
   return (
     <main className="adminShell" data-theme={dashTheme} data-accent={dashAccent}>
@@ -1856,7 +1820,7 @@ export default function AdminDashboard({ initialSection = "" }) {
             defaultActive={active}
             onSelect={(value) => navigateAdminSection(value)}
             color={dashTheme === "dark" ? "#cfd6d2" : "#0b0c0c"}
-            accentColor={dashAccentHexMap[dashAccent] || "#52e5ab"}
+            accentColor={dashAccentHex}
             lineColor={dashTheme === "dark" ? "rgba(255,255,255,0.14)" : "#d5d6d0"}
             width="100%"
             rowHeight={34}
@@ -2045,16 +2009,7 @@ export default function AdminDashboard({ initialSection = "" }) {
                 <span>Platform Admin</span>
               </a>
             )}
-            <div className="wsDashThemeControls" ref={accentMenuRef}>
-              <button
-                type="button"
-                className="wsDashThemeBtn"
-                onClick={() => setAccentMenuOpen((v) => !v)}
-                aria-label="Choose workspace accent palette"
-                title="Accent palette"
-              >
-                <Palette size={14} />
-              </button>
+            <div className="wsDashThemeControls">
               <button
                 type="button"
                 className="wsDashThemeBtn"
@@ -2064,25 +2019,6 @@ export default function AdminDashboard({ initialSection = "" }) {
               >
                 {dashTheme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
               </button>
-              {accentMenuOpen && (
-                <div className="wsDashAccentPopover" role="menu" aria-label="Workspace accent palette">
-                  {dashAccentsList.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`wsDashAccentOption ${dashAccent === item.id ? "isActive" : ""}`}
-                      onClick={() => {
-                        setDashAccent(item.id);
-                        setAccentMenuOpen(false);
-                      }}
-                    >
-                      <span className="wsDashAccentDot" style={{ background: item.swatch }} />
-                      <span>{item.label}</span>
-                      {dashAccent === item.id && <Check size={13} style={{ marginLeft: "auto" }} />}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
             <button
               type="button"

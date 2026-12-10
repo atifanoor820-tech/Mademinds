@@ -218,7 +218,7 @@ export default function Global() {
                   <div key={x.cc} className={`xcard ${pos === 0 ? "is-front" : ""}`} style={{ "--pos": pos }} dir={x.dir}>
                     <div className="xcard__img">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={photo(x.photo, 440, 520)} alt="" decoding="async" />
+                      <img src={photo(x.photo, 440, 520)} alt={x.product || "Product photo"} decoding="async" />
                       <span className={`xcard__badge ${x.was ? "is-sale" : ""}`}>{x.badge}</span>
                       <span className="xcard__wish">
                         <Icon name="heart" size={14} />

@@ -95,8 +95,8 @@ export default function ThemeLaptop3D({ video, poster, label, themeKey = "" }) {
       laptop.setFinish(isDay);
       laptop.setShadow(isDay ? 0.42 : 0.18);
       laptop.paintLegends(style.fontFamily || "Inter, system-ui, sans-serif");
-      const haze = readColor(style, "--stage-haze", "#9aeccd");
-      const glow = readColor(style, "--stage-glow", "#0d674e");
+      const haze = readColor(style, "--stage-haze", "#f4d9ca");
+      const glow = readColor(style, "--stage-glow", "#7a3415");
       envTexture?.dispose();
       envTexture = buildStudioEnvironment(
         renderer,
@@ -233,7 +233,7 @@ export default function ThemeLaptop3D({ video, poster, label, themeKey = "" }) {
   return (
     <div ref={hostRef} className="th3d" role="img" aria-label={label}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="th3d__fallback" src={poster} alt="" aria-hidden="true" />
+      <img className="th3d__fallback" src={poster} alt={label || "Store theme preview"} />
     </div>
   );
 }

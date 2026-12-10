@@ -190,7 +190,7 @@ export default function ShippingZonesPanel() {
     <div style={{ display: "grid", gap: 20 }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#006e52", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
+        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -199,7 +199,7 @@ export default function ShippingZonesPanel() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: 8 }}>
-              <Truck size={17} color="#008060" /> Shipping zones &amp; rates
+              <Truck size={17} color="#c4511f" /> Shipping zones &amp; rates
             </h2>
             <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "#5b6478", maxWidth: 640 }}>
               Charge different delivery fees by city or country. At checkout the most specific zone wins (city → country → rest of

@@ -54,7 +54,7 @@ export default function SelfServiceReturnsPortal() {
   const [reason, setReason] = useState("");
   const [submittedRma, setSubmittedRma] = useState(null);
 
-  const accentColor = lookupData?.store?.accentColor || "#008060";
+  const accentColor = lookupData?.store?.accentColor || "#c4511f";
 
   async function handleLookup(e) {
     e.preventDefault();
@@ -361,7 +361,7 @@ export default function SelfServiceReturnsPortal() {
                   gap: "8px",
                 }}
               >
-                <div style={{ fontWeight: 800, fontSize: "14px", color: "#006e52" }}>
+                <div style={{ fontWeight: 800, fontSize: "14px", color: "#9a3d15" }}>
                   Existing Return Requests for #{lookupData.order.orderNumber}
                 </div>
                 {lookupData.existingReturns.map((r) => (
@@ -390,7 +390,7 @@ export default function SelfServiceReturnsPortal() {
                         padding: "3px 10px",
                         borderRadius: "999px",
                         background: "#ecf6f3",
-                        color: "#006e52",
+                        color: "#9a3d15",
                         fontWeight: 700,
                         fontSize: "12px",
                       }}

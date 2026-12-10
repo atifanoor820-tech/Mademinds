@@ -686,7 +686,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   const orderStatusVisual = orderStatusCounts.filter((item) => item.label !== "Total Orders" && item.count > 0).map((item) => ({
     label: item.label,
     value: item.count,
-    color: item.label === "Delivered" ? "#008060" : item.label === "Booked" ? "#52606d" : item.label === "Unbooked" ? "#c58a17" : item.label === "Attempted" ? "#2a6f97" : item.label === "Returned" ? "#c4320a" : item.label === "Cancelled" ? "#a3a3a3" : "#52606d",
+    color: item.label === "Delivered" ? "#c4511f" : item.label === "Booked" ? "#52606d" : item.label === "Unbooked" ? "#c58a17" : item.label === "Attempted" ? "#2a6f97" : item.label === "Returned" ? "#c4320a" : item.label === "Cancelled" ? "#a3a3a3" : "#52606d",
   }));
   // Delivered only: the chart is labelled "delivered order value", and counting
   // cancelled and returned parcels here inflated every city's revenue.
@@ -697,7 +697,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   }, {})).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, value], index) => ({
     label,
     value,
-    color: index === 0 ? "#008060" : "#303030",
+    color: index === 0 ? "#c4511f" : "#303030",
   }));
 
   function updateLocalOrder(orderId, changes) {
@@ -1110,7 +1110,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
           {bulkFeedback && (
             <div className="wsNoticeBanner" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
               <span>{bulkFeedback}</span>
-              <button type="button" onClick={() => setBulkFeedback("")} aria-label="Dismiss notice" style={{ border: "none", background: "transparent", cursor: "pointer", color: "#006e52", display: "inline-flex" }}><X size={14} /></button>
+              <button type="button" onClick={() => setBulkFeedback("")} aria-label="Dismiss notice" style={{ border: "none", background: "transparent", cursor: "pointer", color: "#9a3d15", display: "inline-flex" }}><X size={14} /></button>
             </div>
           )}
 
@@ -1161,7 +1161,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 <span style={{ fontSize: "10.5px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase", letterSpacing: "0.05em" }}>Views</span>
                 {savedViews.map((v) => (
                   <span key={v.id} style={{ display: "inline-flex", alignItems: "center", gap: "5px", background: "#ecf6f3", border: "1px solid #bfe5d9", borderRadius: "999px", padding: "2px 9px", fontSize: "11.5px", fontWeight: 600 }}>
-                    <button type="button" onClick={() => applySavedView(v)} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#008060", fontWeight: 600, padding: 0 }}>{v.name}</button>
+                    <button type="button" onClick={() => applySavedView(v)} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#c4511f", fontWeight: 600, padding: 0 }}>{v.name}</button>
                     <button type="button" onClick={() => deleteSavedView(v.id)} title="Remove saved view" style={{ border: "none", background: "transparent", cursor: "pointer", color: "#6b7488", padding: 0, display: "inline-flex" }}><X size={11} /></button>
                   </span>
                 ))}
@@ -2538,9 +2538,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
     const slip = window.open("", "_blank", "width=760,height=900");
     if (!slip) return;
     slip.document.write(`<!doctype html><html><head><title>${escapePrintText(title)} ${escapePrintText(order.id)}</title><style>
-      body{font-family:Arial,sans-serif;margin:0;color:#008060;background:#fff}
+      body{font-family:Arial,sans-serif;margin:0;color:#c4511f;background:#fff}
       main{padding:32px}
-      header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #008060;padding-bottom:18px;margin-bottom:22px}
+      header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #c4511f;padding-bottom:18px;margin-bottom:22px}
       h1{margin:0;font-size:28px;letter-spacing:.02em}
       p{margin:4px 0;color:#5b6478;line-height:1.45}
       .box{border:1px solid #dde1eb;border-radius:10px;padding:16px;margin:14px 0}
@@ -3134,7 +3134,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                     value={item.name || item.title || ""}
                                     onChange={(e) => updateItemField(index, "name", e.target.value)}
                                     placeholder="Enter product name..."
-                                    style={{ padding: "5px 8px", fontSize: "12px", borderRadius: "5px", border: "1px solid #008060", marginTop: "4px", width: "100%" }}
+                                    style={{ padding: "5px 8px", fontSize: "12px", borderRadius: "5px", border: "1px solid #c4511f", marginTop: "4px", width: "100%" }}
                                   />
                                 )}
                               </td>
@@ -3627,7 +3627,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                     )}
                     {auditTimeline.map((entry, index) => (
                       <div key={entry.id || `audit-${index}`} className="shopifyTimelineItem">
-                        <div className="shopifyTimelineDot" style={{ background: "#008060" }} />
+                        <div className="shopifyTimelineDot" style={{ background: "#c4511f" }} />
                         <span className="shopifyTimelineText">
                           <b>{entry.action}</b>
                           {entry.actorRole ? ` · ${entry.actorRole}` : ""}
@@ -3689,7 +3689,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       style={{ flex: 1, justifyContent: "center", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", height: "34px" }}
                       title="Message customer on WhatsApp"
                     >
-                      <MessageSquare size={13} color="#008060" />
+                      <MessageSquare size={13} color="#c4511f" />
                       <span>WhatsApp</span>
                     </a>
                   )}
@@ -3736,7 +3736,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
               <div className="shopifySectionCard">
                 <div className="shopifySectionHeader">
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <ShieldAlert size={16} color="#008060" />
+                    <ShieldAlert size={16} color="#c4511f" />
                     <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>COD Risk Shield</h3>
                   </div>
                   {jevCodShield?.ok ? (
@@ -3791,7 +3791,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         }}
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: "5px", fontWeight: 700, marginBottom: "3px" }}>
-                          <Sparkles size={12} color="#008060" />
+                          <Sparkles size={12} color="#c4511f" />
                           <span>{jevCodShield.recommendedActionLabel || jevCodShield.recommendedAction}</span>
                         </div>
                         {Array.isArray(jevCodShield.reasons) && jevCodShield.reasons.length > 0 && (
@@ -3857,7 +3857,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         className="shopifyRowBtn"
                         disabled={jevCodScanning || !order.rawId}
                         onClick={handleRunJevCodScan}
-                        style={{ whiteSpace: "nowrap", color: "#008060", borderColor: "#bfe5d9", background: "#f8faff", display: "inline-flex", alignItems: "center", gap: "5px" }}
+                        style={{ whiteSpace: "nowrap", color: "#c4511f", borderColor: "#bfe5d9", background: "#f8faff", display: "inline-flex", alignItems: "center", gap: "5px" }}
                       >
                         {jevCodScanning ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
                         <span>{jevCodScanning ? "Scanning..." : "Scan Risk"}</span>
@@ -3885,7 +3885,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 <div style={{ marginBottom: "12px", padding: "12px", background: "#f7f7f7", borderRadius: "9px", border: "1px solid #eef1f7" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
                     <span style={{ fontSize: "11px", fontWeight: 700, color: "#5b6478", textTransform: "uppercase", letterSpacing: "0.05em", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                      <Warehouse size={13} color="#008060" />
+                      <Warehouse size={13} color="#c4511f" />
                       {tracking ? "Dispatch Origin" : "Ship From & Return Warehouse"}
                     </span>
                     {!tracking && pickupLoading && <span style={{ fontSize: "10.5px", color: "#6b7488" }}>Loading...</span>}
@@ -4012,7 +4012,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   ) : (
                     <div style={{ marginTop: "6px", display: "flex", flexDirection: "column", gap: "8px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        <code style={{ fontSize: "13px", fontWeight: 700, color: "#006e52", background: "#ecf6f3", border: "1px solid #bfe5d9", padding: "5px 9px", borderRadius: "7px", flex: 1 }}>
+                        <code style={{ fontSize: "13px", fontWeight: 700, color: "#9a3d15", background: "#ecf6f3", border: "1px solid #bfe5d9", padding: "5px 9px", borderRadius: "7px", flex: 1 }}>
                           {tracking}
                         </code>
                         <button
@@ -4278,7 +4278,7 @@ function OrderTable({
                   aria-label="Select all orders"
                   checked={rows.length > 0 && rows.every((row) => selectedOrderIds.includes(row.id))}
                   onChange={onToggleSelectAll}
-                  style={{ accentColor: "#008060", width: "15px", height: "15px", cursor: "pointer" }}
+                  style={{ accentColor: "#c4511f", width: "15px", height: "15px", cursor: "pointer" }}
                 />
               </th>
             )}
@@ -4349,7 +4349,7 @@ function OrderTable({
                         aria-label={`Select order ${order.id}`}
                         checked={isSelected}
                         onChange={() => onToggleSelectOrder(order.id)}
-                        style={{ accentColor: "#008060", width: "15px", height: "15px", cursor: "pointer" }}
+                        style={{ accentColor: "#c4511f", width: "15px", height: "15px", cursor: "pointer" }}
                       />
                     </td>
                   )}

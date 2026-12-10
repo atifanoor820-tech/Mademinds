@@ -56,7 +56,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
   const brand = store?.branding || {};
   const brandName = brand.brandName || store?.name || "Storefront";
   const tagline = brand.tagline || "";
-  const accent = /^#[0-9a-fA-F]{6}$/.test(brand.accentColor || "") ? brand.accentColor : "#008060";
+  const accent = /^#[0-9a-fA-F]{6}$/.test(brand.accentColor || "") ? brand.accentColor : "#c4511f";
   // Colours from Online store → Themes (falls back to the default light design).
   const themeColors = store?.theme?.colors || {};
   const hex = (v) => (/^#[0-9a-fA-F]{6}$/.test(v || "") ? v : "");
