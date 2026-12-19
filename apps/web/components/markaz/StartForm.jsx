@@ -1,14 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import { countries } from "./data";
 import { useLang } from "@/i18n";
+import { usePricing } from "@/lib/usePricing";
+import { fill, pricingCopy } from "../pricing/pricingCopy";
+import { Amount } from "../pricing/RegionalPlans";
 
 /* Store brief form (front-end only — wire `submit` to your backend / CRM). */
 export default function StartForm() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const s = t.pages.start;
+  const pricing = pricingCopy(lang);
+  const { quote, failed } = usePricing();
+  // The plan picked on the pricing page: /start?plan=growth
+  const [plan, setPlan] = useState("launch");
+  const price = quote?.plans[plan];
+  useEffect(() => {
+    const picked = new URLSearchParams(window.location.search).get("plan");
+    if (Object.hasOwn(pricing.plans, picked || "")) setPlan(picked);
+  }, [pricing]);
   const [state, setState] = useState("idle"); // idle | sending | done
   const [errors, setErrors] = useState({});
   const [form, setForm] = useState({ name: "", email: "", phone: "", business: "", sells: "", market: "", notes: "" });
@@ -83,6 +95,11 @@ export default function StartForm() {
                         {t.global.countries[c.code]}
                       </option>
                     ))}
+                    {["IN", "EU"].map((code) => (
+                      <option key={code} value={code}>
+                        {new Intl.DisplayNames([lang], { type: "region" }).of(code)}
+                      </option>
+                    ))}
                   </select>
                 )}
               </div>
@@ -111,9 +128,18 @@ export default function StartForm() {
             ))}
           </ol>
           <div className="sform-side__price">
-            <b>$50</b>
-            <span>{t.pricing.once}</span>
-            <em>{t.pricing.sub}</em>
+            <p>{pricing.plans[plan].name}</p>
+            {failed ? (
+              <em>{pricing.failed}</em>
+            ) : (
+              <>
+                <b>
+                  <Amount value={price?.setup} />
+                </b>
+                <span>{pricing.setup}</span>
+                <em>{price ? fill(pricing.plusMonthly, { price: price.monthly }) : null}</em>
+              </>
+            )}
           </div>
         </aside>
       </div>

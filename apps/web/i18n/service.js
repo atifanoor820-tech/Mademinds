@@ -8,7 +8,7 @@ const service = {
       pillTag: "New",
       pill: "We build your store for you — no DIY",
       sub: "Tell us what you sell. Our team designs, builds and launches your complete online store — products, payments, shipping and all — for a single **$50**. No monthly bill. No building it yourself.",
-      ctaPrimary: "Get my store built — $50",
+      ctaPrimary: "Get my store built",
       trust: ["Built by our team in ~72 hours", "No monthly fees", "14-day full refund"],
     },
     steps: {
@@ -16,7 +16,7 @@ const service = {
       lead: "Other platforms hand you a builder and wish you luck. We hand you a finished store.",
       items: [
         { title: "Share your business", body: "Fill a 5-minute brief — what you sell, your brand and your markets. Send product photos and prices." },
-        { title: "Pay $50. Once.", body: "One payment covers the build, hosting, domain setup and every future update." },
+        { title: "Pay half to start", body: "50% of the setup fee starts the build. The rest and your first month are due at launch." },
         { title: "Our team builds it", body: "Designers set up your theme, upload products and connect payments, shipping and tax for your country." },
         { title: "Review and go live", body: "You approve the store, we launch it on your domain and walk you through the dashboard." },
       ],
@@ -25,16 +25,6 @@ const service = {
       title: "Built by our team. Run by you.",
       lead: "We set everything up — then you manage orders, payments and growth from one simple dashboard.",
       tab0: { title: "Store setup, done for you", body: "Our designers build your theme, pages and products — you just approve." },
-    },
-    pricing: {
-      list: [
-        "Store designed & built by our team",
-        "Product upload & setup included",
-        "Hosting, SSL and custom domain",
-        "Checkout in 38 currencies",
-        "Storefronts in 5 languages",
-        "Every future update",
-      ],
     },
     faqBuild: {
       q: "Do I have to build the store myself?",
@@ -66,7 +56,7 @@ const service = {
       pillTag: "Nuevo",
       pill: "Construimos tu tienda por ti — sin hacerlo tú",
       sub: "Cuéntanos qué vendes. Nuestro equipo diseña, construye y lanza tu tienda online completa — productos, pagos y envíos incluidos — por un único pago de **$50**. Sin cuotas mensuales. Sin tener que construirla tú.",
-      ctaPrimary: "Quiero mi tienda — $50",
+      ctaPrimary: "Quiero mi tienda",
       trust: ["Lista en ~72 horas por nuestro equipo", "Sin cuotas mensuales", "Reembolso total en 14 días"],
     },
     steps: {
@@ -74,7 +64,7 @@ const service = {
       lead: "Otras plataformas te dan un editor y te desean suerte. Nosotros te entregamos una tienda terminada.",
       items: [
         { title: "Cuéntanos tu negocio", body: "Rellena un formulario de 5 minutos — qué vendes, tu marca y tus mercados. Envía fotos y precios." },
-        { title: "Paga $50. Una vez.", body: "Un solo pago cubre la construcción, el hosting, el dominio y todas las actualizaciones." },
+        { title: "Paga la mitad para empezar", body: "Con el 50% del pago inicial empezamos. El resto y el primer mes se pagan al publicar." },
         { title: "Nuestro equipo la construye", body: "Diseñamos tu tienda, subimos tus productos y conectamos pagos, envíos e impuestos de tu país." },
         { title: "Revisa y publica", body: "Apruebas la tienda, la lanzamos en tu dominio y te enseñamos a usar el panel." },
       ],
@@ -83,16 +73,6 @@ const service = {
       title: "La construye nuestro equipo. La gestionas tú.",
       lead: "Nosotros lo configuramos todo — tú gestionas pedidos, pagos y crecimiento desde un panel sencillo.",
       tab0: { title: "Tienda configurada por nosotros", body: "Nuestros diseñadores crean tu tema, páginas y productos — tú solo apruebas." },
-    },
-    pricing: {
-      list: [
-        "Tienda diseñada y construida por nuestro equipo",
-        "Carga de productos incluida",
-        "Hosting, SSL y dominio propio",
-        "Checkout en 38 monedas",
-        "Tiendas en 5 idiomas",
-        "Todas las actualizaciones futuras",
-      ],
     },
     faqBuild: {
       q: "¿Tengo que construir la tienda yo mismo?",
@@ -124,7 +104,7 @@ const service = {
       pillTag: "جديد",
       pill: "نبني متجرك بالنيابة عنك — بدون أن تفعلها بنفسك",
       sub: "أخبرنا ماذا تبيع. يصمم فريقنا متجرك الإلكتروني المتكامل ويبنيه ويطلقه — المنتجات والمدفوعات والشحن — مقابل **50$** لمرة واحدة. بلا رسوم شهرية. وبلا عناء البناء.",
-      ctaPrimary: "ابنوا متجري — 50$",
+      ctaPrimary: "ابنوا متجري",
       trust: ["يبنيه فريقنا خلال ~72 ساعة", "بلا رسوم شهرية", "استرداد كامل خلال 14 يومًا"],
     },
     steps: {
@@ -132,7 +112,7 @@ const service = {
       lead: "المنصات الأخرى تعطيك أداة بناء وتتمنى لك التوفيق. نحن نسلّمك متجرًا جاهزًا.",
       items: [
         { title: "شاركنا تفاصيل نشاطك", body: "املأ نموذجًا في 5 دقائق — ماذا تبيع وعلامتك وأسواقك. أرسل صور المنتجات والأسعار." },
-        { title: "ادفع 50$. مرة واحدة.", body: "دفعة واحدة تغطي البناء والاستضافة وإعداد النطاق وكل التحديثات القادمة." },
+        { title: "ادفع النصف للبدء", body: "نبدأ البناء بعد 50% من رسوم الإعداد، والباقي مع الشهر الأول عند الإطلاق." },
         { title: "فريقنا يبني المتجر", body: "يصمم فريقنا القالب، ويرفع المنتجات، ويربط الدفع والشحن والضرائب لبلدك." },
         { title: "راجع وانطلق", body: "توافق على المتجر، فنطلقه على نطاقك ونشرح لك لوحة التحكم." },
       ],
@@ -141,16 +121,6 @@ const service = {
       title: "يبنيه فريقنا. وتديره أنت.",
       lead: "نجهّز كل شيء — ثم تدير الطلبات والمدفوعات والنمو من لوحة تحكم واحدة بسيطة.",
       tab0: { title: "إعداد المتجر علينا", body: "يبني مصممونا القالب والصفحات والمنتجات — وأنت توافق فقط." },
-    },
-    pricing: {
-      list: [
-        "متجر يصممه ويبنيه فريقنا",
-        "رفع المنتجات والإعداد مشمول",
-        "استضافة وSSL ونطاق خاص",
-        "الدفع بـ 38 عملة",
-        "واجهات متاجر بخمس لغات",
-        "كل التحديثات القادمة",
-      ],
     },
     faqBuild: {
       q: "هل عليّ بناء المتجر بنفسي؟",
@@ -182,7 +152,7 @@ const service = {
       pillTag: "نیا",
       pill: "آپ کا اسٹور ہم بناتے ہیں — خود بنانے کی ضرورت نہیں",
       sub: "ہمیں بتائیں آپ کیا بیچتے ہیں۔ ہماری ٹیم آپ کا مکمل آن لائن اسٹور ڈیزائن کرتی، بناتی اور لانچ کرتی ہے — پروڈکٹس، ادائیگیاں اور شپنگ سمیت — صرف ایک بار **$50** میں۔ کوئی ماہانہ بل نہیں۔ خود بنانے کا جھنجھٹ نہیں۔",
-      ctaPrimary: "میرا اسٹور بنوائیں — $50",
+      ctaPrimary: "میرا اسٹور بنوائیں",
       trust: ["ہماری ٹیم ~72 گھنٹوں میں بناتی ہے", "کوئی ماہانہ فیس نہیں", "14 دن میں مکمل رقم واپس"],
     },
     steps: {
@@ -190,7 +160,7 @@ const service = {
       lead: "دوسرے پلیٹ فارم آپ کو بلڈر تھما کر گڈ لک کہہ دیتے ہیں۔ ہم آپ کو تیار اسٹور دیتے ہیں۔",
       items: [
         { title: "اپنے کاروبار کا بتائیں", body: "5 منٹ کا فارم بھریں — آپ کیا بیچتے ہیں، برانڈ اور مارکیٹس۔ پروڈکٹ کی تصاویر اور قیمتیں بھیجیں۔" },
-        { title: "$50 ادا کریں۔ ایک بار۔", body: "ایک ادائیگی میں اسٹور بنانا، ہوسٹنگ، ڈومین سیٹ اپ اور آئندہ تمام اپڈیٹس شامل۔" },
+        { title: "آدھی رقم سے شروع کریں", body: "سیٹ اپ فیس کے 50% سے کام شروع۔ باقی رقم اور پہلا مہینہ لانچ پر۔" },
         { title: "ہماری ٹیم اسٹور بناتی ہے", body: "ڈیزائنرز تھیم سیٹ کرتے، پروڈکٹس اپلوڈ کرتے اور آپ کے ملک کی ادائیگی، شپنگ اور ٹیکس جوڑتے ہیں۔" },
         { title: "دیکھیں اور لائیو ہوں", body: "آپ اسٹور منظور کریں، ہم اسے آپ کے ڈومین پر لانچ کر کے ڈیش بورڈ سمجھا دیتے ہیں۔" },
       ],
@@ -199,16 +169,6 @@ const service = {
       title: "ہماری ٹیم بناتی ہے۔ آپ چلاتے ہیں۔",
       lead: "ہم سب کچھ سیٹ کرتے ہیں — پھر آپ آرڈرز، ادائیگیاں اور کاروبار ایک آسان ڈیش بورڈ سے سنبھالتے ہیں۔",
       tab0: { title: "اسٹور سیٹ اپ ہماری ذمہ داری", body: "ہمارے ڈیزائنرز تھیم، پیجز اور پروڈکٹس بناتے ہیں — آپ صرف منظوری دیں۔" },
-    },
-    pricing: {
-      list: [
-        "ہماری ٹیم کا ڈیزائن اور تیار کردہ اسٹور",
-        "پروڈکٹ اپلوڈ اور سیٹ اپ شامل",
-        "ہوسٹنگ، SSL اور اپنا ڈومین",
-        "38 کرنسیوں میں چیک آؤٹ",
-        "5 زبانوں میں اسٹور",
-        "آئندہ تمام اپڈیٹس",
-      ],
     },
     faqBuild: {
       q: "کیا مجھے اسٹور خود بنانا پڑے گا؟",
@@ -240,7 +200,7 @@ const service = {
       pillTag: "नया",
       pill: "आपका स्टोर हम बनाते हैं — खुद बनाने की ज़रूरत नहीं",
       sub: "हमें बताइए आप क्या बेचते हैं। हमारी टीम आपका पूरा ऑनलाइन स्टोर डिज़ाइन करती है, बनाती है और लॉन्च करती है — प्रोडक्ट्स, पेमेंट और शिपिंग समेत — सिर्फ़ एक बार **$50** में। कोई मासिक बिल नहीं। खुद बनाने का झंझट नहीं।",
-      ctaPrimary: "मेरा स्टोर बनवाएँ — $50",
+      ctaPrimary: "मेरा स्टोर बनवाएँ",
       trust: ["हमारी टीम ~72 घंटे में बनाती है", "कोई मासिक फ़ीस नहीं", "14 दिन में पूरा रिफ़ंड"],
     },
     steps: {
@@ -248,7 +208,7 @@ const service = {
       lead: "दूसरे प्लेटफ़ॉर्म आपको बिल्डर थमाकर शुभकामनाएँ दे देते हैं। हम आपको तैयार स्टोर देते हैं।",
       items: [
         { title: "अपने बिज़नेस के बारे में बताएँ", body: "5 मिनट का फ़ॉर्म भरें — आप क्या बेचते हैं, ब्रांड और बाज़ार। प्रोडक्ट फ़ोटो और कीमतें भेजें।" },
-        { title: "$50 चुकाएँ। एक बार।", body: "एक पेमेंट में स्टोर बनाना, होस्टिंग, डोमेन सेटअप और आगे के सभी अपडेट शामिल।" },
+        { title: "आधी रकम से शुरू करें", body: "सेटअप फ़ीस के 50% से काम शुरू। बाकी रकम और पहला महीना लॉन्च पर।" },
         { title: "हमारी टीम स्टोर बनाती है", body: "डिज़ाइनर थीम सेट करते हैं, प्रोडक्ट्स अपलोड करते हैं और आपके देश के पेमेंट, शिपिंग और टैक्स जोड़ते हैं।" },
         { title: "देखें और लाइव हों", body: "आप स्टोर अप्रूव करें, हम उसे आपके डोमेन पर लॉन्च करके डैशबोर्ड समझा देते हैं।" },
       ],
@@ -257,16 +217,6 @@ const service = {
       title: "हमारी टीम बनाती है। आप चलाते हैं।",
       lead: "हम सब कुछ सेट करते हैं — फिर आप ऑर्डर, पेमेंट और ग्रोथ एक आसान डैशबोर्ड से संभालते हैं।",
       tab0: { title: "स्टोर सेटअप हमारी ज़िम्मेदारी", body: "हमारे डिज़ाइनर थीम, पेज और प्रोडक्ट्स बनाते हैं — आप बस अप्रूव करें।" },
-    },
-    pricing: {
-      list: [
-        "हमारी टीम का डिज़ाइन और तैयार किया स्टोर",
-        "प्रोडक्ट अपलोड और सेटअप शामिल",
-        "होस्टिंग, SSL और अपना डोमेन",
-        "38 करेंसी में चेकआउट",
-        "5 भाषाओं में स्टोरफ़्रंट",
-        "आगे के सभी अपडेट",
-      ],
     },
     faqBuild: {
       q: "क्या मुझे स्टोर खुद बनाना होगा?",

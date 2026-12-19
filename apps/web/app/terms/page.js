@@ -13,14 +13,14 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of service"
-      updated="10 December 2026"
+      updated="20 December 2026"
       current="/terms"
       intro={`These terms are an agreement between you and ${legalName} ("MadeMinds", "we", "us"), the company that runs MadeMinds. By creating an account, ordering a store or using the MadeMinds dashboard, you agree to them.`}
     >
       <h2>1. What MadeMinds provides</h2>
       <p>
         MadeMinds builds online stores for sellers and gives them a dashboard to run orders, inventory, couriers and payments.
-        For the MadeMinds Store plan our team designs and sets up your store, uploads your catalogue and launches it, usually in{" "}
+        Our team designs and sets up your store, uploads the number of products included in your plan and launches it, usually in{" "}
         {SITE_INFO.launchTime} after we have your products, photos and details. Hosting, SSL and platform updates are included.
       </p>
 
@@ -34,23 +34,39 @@ export default function TermsPage() {
       <h2>3. Prices and payment</h2>
       <ul>
         <li>
-          <strong>MadeMinds Store:</strong> $50, paid once. There is no monthly fee for a standard store.
+          <strong>Plans:</strong> Launch, Growth and Scale each have a one-time setup fee and a monthly fee. The prices and limits
+          are on our <Link href="/pricing">pricing page</Link>, in the currency of your country.
         </li>
         <li>
-          <strong>Multi-Brand ERP:</strong> $49 a month billed monthly, or $39 a month billed yearly ($468 a year). It renews
-          automatically until you cancel.
+          <strong>Paying monthly:</strong> 50% of the setup fee is due to start. The other 50% and your first month are due at
+          launch. After that the monthly fee is paid in advance each month.
+        </li>
+        <li>
+          <strong>Annual bundle:</strong> setup and 12 months together, paid 50% to start and 50% at launch.
+        </li>
+        <li>
+          <strong>Commitment:</strong> the minimum term is 6 months, starting on day {SITE_INFO.tryDays + 1} after launch.
+        </li>
+        <li>
+          <strong>Price changes:</strong> your monthly fee is fixed in your agreement. We give at least 30 days&apos; notice of any
+          change.
+        </li>
+        <li>
+          <strong>Plan limits:</strong> we tell you at 80% of a limit and give you a 14-day grace period. Orders are never blocked.
+          Going over your product, staff or storage limit needs an add-on or a bigger plan.
         </li>
         <li>
           <strong>No revenue share:</strong> we take no percentage of your sales. Payment processors and couriers you connect
           charge their own fees under their own terms, and those payments go to them directly.
         </li>
-        <li>Prices are in US dollars unless shown otherwise. Taxes may be added where the law requires.</li>
+        <li>Prices exclude any applicable taxes.</li>
+        <li>Orders placed before 20 December 2026 keep the price and terms that applied when you paid.</li>
       </ul>
 
       <h2>4. Refunds</h2>
       <p>
-        Every $50 store comes with a {SITE_INFO.refundDays}-day full refund. The details are in our{" "}
-        <Link href="/refund-policy">refund policy</Link>.
+        The setup fee is non-refundable. In the first {SITE_INFO.tryDays} days after launch you can cancel the monthly plan with no
+        further commitment. The details are in our <Link href="/refund-policy">refund policy</Link>.
       </p>
 
       <h2>5. Your store and your content</h2>
@@ -84,7 +100,7 @@ export default function TermsPage() {
 
       <h2>8. Ending the service</h2>
       <ul>
-        <li>You can stop using MadeMinds at any time and ask us to export your data.</li>
+        <li>After the minimum term you can stop using MadeMinds at any time. You can export your data whenever you like.</li>
         <li>
           We may suspend or close an account that breaks these terms or the law, or doesn&apos;t pay. Where possible we&apos;ll
           warn you first and give you time to export your data.

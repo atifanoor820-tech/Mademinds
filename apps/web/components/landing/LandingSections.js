@@ -39,6 +39,8 @@ import { CountryFlag, siteIcon } from "../markaz/BrandIcon";
 import { LANDING_COPY, LANDING_LANGUAGES } from "./landingCopy";
 import { THEMES, CAT_LABEL } from "./themesData";
 import WhatsAppButton from "../WhatsAppButton";
+import RegionalPlans from "../pricing/RegionalPlans";
+import { pricingCopy } from "../pricing/pricingCopy";
 import { SITE_INFO, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
 
 // ============================================================================
@@ -914,13 +916,11 @@ export function CustomerQuotes({ copy = LANDING_COPY.en }) {
 }
 
 // ============================================================================
-// Section 8: Clean 3-Tier Pricing (#pricing)
+// Section 8: Plans in the visitor's own currency (#pricing)
 // ============================================================================
 
-export function PricingSection({ copy = LANDING_COPY.en }) {
-  // Monthly first, so the ERP plan shows its real month-to-month price ($49) by default.
-  const [yearly, setYearly] = useState(false);
-  const pr = copy.pricing;
+export function PricingSection({ lang = "en" }) {
+  const pr = pricingCopy(lang);
 
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="mm-section">
@@ -936,54 +936,11 @@ export function PricingSection({ copy = LANDING_COPY.en }) {
           </Reveal>
         </div>
 
-        <div className="mm-billing-row">
-          <button
-            type="button"
-            role="switch"
-            aria-checked={yearly}
-            aria-label={pr.billYearly}
-            className="mm-switch"
-            onClick={() => setYearly((v) => !v)}
-          >
-            <span className="mm-switch__thumb" />
-          </button>
-          <span style={{ fontSize: 15 }}>{pr.billYearly}</span>
-          <span className="mm-save-pill">{pr.saveBadge}</span>
-        </div>
-
-        <div className="mm-pricing-grid">
-          {pr.plans.map((plan, idx) => (
-            <Reveal key={plan.name} delay={idx * 0.06} className="h-full">
-              <TiltSurface className={`mm-price-card ${plan.featured ? "is-featured" : ""}`}>
-                {plan.featured ? <span aria-hidden="true" className="mm-card-hairline" /> : null}
-                <div className="mm-price-head">
-                  <h3>{plan.name}</h3>
-                  {plan.badge ? <span className="mm-save-pill">{plan.badge}</span> : null}
-                </div>
-                <p className="mm-price-desc">{plan.desc}</p>
-
-                <div className="mm-price-amount">
-                  <span className="mm-price-val">{yearly ? plan.priceYearly : plan.priceMonthly}</span>
-                  <span className="mm-price-unit">{yearly ? plan.unitYearly : plan.unitMonthly}</span>
-                </div>
-
-                <Link href={plan.href} className="mm-price-cta">
-                  {plan.cta}
-                  <ArrowRight size={15} />
-                </Link>
-
-                <ul className="mm-price-list">
-                  {plan.features.map((feat) => (
-                    <li key={feat}>
-                      <Check size={16} className="mm-price-check" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </TiltSurface>
-            </Reveal>
-          ))}
-        </div>
+        <RegionalPlans lang={lang} />
+        <Link href="/pricing" className="mm-plans__more">
+          {pr.seeAll}
+          <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -1166,7 +1123,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                 <ul className="mm-footer-col-list">
                   <li><Link href="/terms">Terms of service</Link></li>
                   <li><Link href="/privacy">Privacy policy</Link></li>
-                  <li><Link href="/refund-policy">{SITE_INFO.refundDays}-day refund policy</Link></li>
+                  <li><Link href="/refund-policy">Refund policy</Link></li>
                 </ul>
               </div>
             </nav>

@@ -123,7 +123,7 @@ export default function CommerceLandingPage() {
           <IntegrationsHub copy={copy} />
           <SecurityGrid copy={copy} />
           <CustomerQuotes copy={copy} />
-          <PricingSection copy={copy} />
+          <PricingSection lang={lang} />
           <SplitFaqSection copy={copy} />
         </div>
 

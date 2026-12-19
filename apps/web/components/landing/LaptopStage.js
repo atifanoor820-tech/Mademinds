@@ -1272,7 +1272,7 @@ function paintCommerceScreen(canvas, palette, fontFamily, markImg = null, screen
     }
   }
   drawText("Live · 7 Markets", 30, dockY + 26, { size: 12.5, weight: 500, color: rgba(WHITE, 0.85) });
-  drawText("Zero monthly fees", 30, dockY + 43, { size: 12, color: rgba(WHITE, 0.48) });
+  drawText("Zero revenue share", 30, dockY + 43, { size: 12, color: rgba(WHITE, 0.48) });
   drawText("2:42 PM", width - 30, dockY + 26, { size: 12.5, weight: 500, color: rgba(WHITE, 0.85), align: "right" });
   drawText("MadeMinds OS", width - 30, dockY + 43, { size: 12, color: rgba(WHITE, 0.48), align: "right" });
 

@@ -111,7 +111,7 @@ function ThemesContent({ theme, accent }) {
           <div className="thl-cta">
             <div>
               <h3>Want a theme made just for your brand?</h3>
-              <p>Tell us what you sell — we design, build and launch a custom store in about 72 hours.</p>
+              <p>Tell us what you sell — we design, build and launch a custom store in 5–7 working days.</p>
             </div>
             <Link href="/start" className="mm-hero-cta" style={{ marginTop: 0 }}>
               Launch your store <ArrowRight size={16} strokeWidth={1.85} />

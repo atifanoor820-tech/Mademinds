@@ -5,7 +5,7 @@ import Pricing from "@/components/markaz/Pricing";
 import Compare from "@/components/markaz/Compare";
 import Faq from "@/components/markaz/Faq";
 
-export const metadata = { title: "Pricing", description: "One payment of $50. No monthly bill — store build, hosting and updates included.", robots: PUBLIC_ROBOTS };
+export const metadata = { title: "Pricing", description: "Launch, Growth and Scale plans: one setup fee and a small monthly fee, with the store build, hosting and admin panel included.", robots: PUBLIC_ROBOTS };
 
 export default function PricingPage() {
   return (

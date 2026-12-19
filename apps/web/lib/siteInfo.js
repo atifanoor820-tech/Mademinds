@@ -21,16 +21,16 @@ export const SITE_INFO = {
   contact: {
     // WhatsApp number in international format, digits only, e.g. "923001234567".
     // NEXT_PUBLIC_WHATSAPP_NUMBER overrides it without a code change.
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923713310372",
     whatsappMessage: "Hi MadeMinds, I'd like to know more about getting my store built.",
     email: "hello@mademinds.com",
   },
 
   // The one launch-time claim used across the site.
-  launchTime: "about 72 hours",
+  launchTime: "5–7 working days",
 
-  // Refund window for the $50 store, used by the refund page and footer link.
-  refundDays: 14,
+  // Days after launch in which a client can cancel the monthly plan with no commitment.
+  tryDays: 30,
 
   // The real team. Put photos in /public/team/ and set `photo: "/team/name.jpg"`.
   // Members without a name are not shown.

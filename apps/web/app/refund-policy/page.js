@@ -1,84 +1,65 @@
+import Link from "next/link";
 import LegalPage, { ContactLines } from "../../components/legal/LegalPage";
 import { PUBLIC_ROBOTS, SITE_INFO } from "../../lib/siteInfo";
 
-const DAYS = SITE_INFO.refundDays;
+const DAYS = SITE_INFO.tryDays;
 
 export const metadata = {
   title: "Refund policy",
-  description: `MadeMinds ${DAYS}-day full refund: ask within ${DAYS} days of paying the $50 store fee and we refund all of it, no questions asked.`,
+  description: `When MadeMinds fees can be refunded: cancel the monthly plan in the first ${DAYS} days after launch, first month free if we launch late, and the setup fee is non-refundable.`,
   robots: PUBLIC_ROBOTS,
 };
 
 export default function RefundPolicyPage() {
   return (
     <LegalPage
-      title={`${DAYS}-day refund policy`}
-      updated="10 December 2026"
+      title="Refund and cancellation policy"
+      updated="20 December 2026"
       current="/refund-policy"
-      intro={`If MadeMinds isn't right for you, you can have your money back. Here is exactly how the ${DAYS}-day refund works.`}
+      intro="What you can cancel, what we refund and what we don't, so there are no surprises after you pay."
     >
       <div className="mm-legal__box">
         <p>
-          <strong>The short version:</strong> ask within {DAYS} days of paying the $50 store fee and we refund the full $50.
-          No forms, no questions, no deductions.
+          <strong>The short version:</strong> the setup fee is non-refundable, because it pays for work we have already done. If
+          you&apos;re not happy in the first {DAYS} days after launch, you can cancel the monthly plan with no further commitment.
         </p>
       </div>
 
-      <h2>1. What is covered</h2>
-      <ul>
-        <li>The one-time $50 MadeMinds Store payment — refunded in full.</li>
-        <li>
-          The first payment of a Multi-Brand ERP subscription (monthly or yearly) — refunded in full if you ask within {DAYS} days
-          of that first payment.
-        </li>
-      </ul>
-
-      <h2>2. The {DAYS}-day window</h2>
+      <h2>1. Try it before you pay</h2>
       <p>
-        The {DAYS} days start on the date your payment goes through (the date on your receipt) and include weekends and holidays.
-        Day 1 is the day after you pay. Your request counts as on time if it reaches us by the end of day {DAYS}, even if we
-        process it later.
-      </p>
-      <p>
-        You don&apos;t need to give a reason, and it doesn&apos;t matter whether your store has already been built or published.
+        After a demo call you get 7 days of free access to a demo admin panel. You can add products, test a cash-on-delivery
+        order and see the reports before you decide.
       </p>
 
-      <h2>3. How to ask for a refund</h2>
-      <p>Send us one message with the email address or phone number you paid with:</p>
+      <h2>2. Setup fee</h2>
+      <p>The setup fee covers designing and building your store. It is non-refundable.</p>
+
+      <h2>3. The first {DAYS} days after launch</h2>
+      <p>
+        If you&apos;re not happy in the first {DAYS} days after your store goes live, tell us and we cancel the monthly plan. You
+        owe nothing further and you can take a full CSV export of your data.
+      </p>
+
+      <h2>4. If we launch late</h2>
+      <p>
+        If your store isn&apos;t live within 7 working days of us receiving your content, and the delay is our fault, your first
+        month is free.
+      </p>
+
+      <h2>5. After {DAYS} days</h2>
+      <p>The minimum commitment is 6 months, starting on day {DAYS + 1} after launch.</p>
+
+      <h2>6. How to cancel</h2>
+      <p>Send us one message with the email address or phone number on your account:</p>
       <ContactLines />
 
-      <h2>4. How you get the money back</h2>
-      <ul>
-        <li>We refund to the same card, wallet or account you paid with.</li>
-        <li>We send the refund within 5 business days of your request and confirm it to you by email or WhatsApp.</li>
-        <li>
-          Your bank or payment provider may take a few more days to show it. MadeMinds keeps no part of the $50, but we can&apos;t
-          refund fees your own bank charged you (for example currency-conversion fees).
-        </li>
-      </ul>
+      <h2>7. Orders placed before 20 December 2026</h2>
+      <p>Earlier orders keep the price and refund terms that applied when you paid.</p>
 
-      <h2>5. What happens to your store</h2>
+      <h2>8. Your legal rights</h2>
       <p>
-        After the refund your store is taken offline. Before that, you can ask us to export your products, orders and customer
-        list so you keep your data. A custom domain you bought from another registrar stays yours.
-      </p>
-
-      <h2>6. After {DAYS} days</h2>
-      <ul>
-        <li>The $50 store payment is not refundable after {DAYS} days. There is no monthly fee to cancel.</li>
-        <li>
-          Multi-Brand ERP subscriptions can be cancelled at any time. Cancelling stops the next charge and you keep access until
-          the end of the period you already paid for. Past periods are not refunded.
-        </li>
-        <li>
-          Fees charged by your payment processor or courier on your sales go to them, not to MadeMinds, so we can&apos;t refund
-          those.
-        </li>
-      </ul>
-
-      <h2>7. Your legal rights</h2>
-      <p>
-        This policy adds to, and does not reduce, any rights you have under the consumer law of your country.
+        This policy adds to, and does not reduce, any rights you have under the consumer law of your country. See also our{" "}
+        <Link href="/terms">terms of service</Link>.
       </p>
     </LegalPage>
   );

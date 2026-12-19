@@ -1,0 +1,262 @@
+/* Plans, limits and add-ons (components/pricing). The plan cards reuse .mm-price-* from landing-stage.css. */
+
+.mm-plans .mm-billing-row {
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+
+.mm-plans__market {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: 24px;
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 14px;
+  color: var(--mm-muted-fg);
+}
+
+.mm-plans__market a {
+  color: var(--mm-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mm-plans .mm-price-amount {
+  flex-wrap: wrap;
+}
+
+.mm-plans .mm-price-val {
+  font-size: clamp(34px, 3.4vw, 44px);
+  white-space: nowrap;
+}
+
+.mm-price-second {
+  margin: 10px 0 0;
+  font-size: 17px;
+  color: var(--mm-fg);
+}
+
+.mm-price-steps {
+  margin: 20px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--mm-fg) 7%, transparent);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.mm-price-steps > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mm-price-steps dt {
+  color: var(--mm-muted-fg);
+}
+
+.mm-price-steps dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-plans .mm-price-list li {
+  align-items: flex-start;
+}
+
+.mm-plans .mm-price-check,
+.mm-pd .mm-price-check {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Holds the space of a price that is still loading, so nothing jumps. */
+.mm-amount-wait {
+  color: transparent;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mm-fg) 10%, transparent);
+  user-select: none;
+}
+
+.mm-plans__fine {
+  margin: 20px 0 0;
+  font-size: 13.5px;
+  color: var(--mm-muted-fg);
+}
+
+.mm-plans__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--mm-fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mm-landing[dir="rtl"] .mm-plans__more svg {
+  transform: scaleX(-1);
+}
+
+/* ---------- /pricing details ---------- */
+.mm-plans-sec.section {
+  padding-top: 0;
+}
+
+.mm-pd h2 {
+  margin: 72px 0 20px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.mm-pd h3 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.mm-pd__pair {
+  display: grid;
+  gap: 20px;
+}
+
+.mm-pd__panel {
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-card);
+}
+
+.mm-pd__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mm-pd__checks li {
+  display: flex;
+  gap: 10px;
+}
+
+.mm-pd__scroll {
+  overflow-x: auto;
+  border-radius: 24px;
+  border: 1px solid var(--mm-border);
+  background: var(--mm-card);
+}
+
+.mm-pd__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.mm-pd__table th,
+.mm-pd__table td {
+  width: 25%;
+  padding: 13px 20px;
+  border-top: 1px solid var(--mm-border);
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.mm-pd__table thead th {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mm-pd__table thead th,
+.mm-pd__table thead td {
+  border-top: 0;
+}
+
+.mm-pd__table tbody th {
+  color: var(--mm-muted-fg);
+}
+
+.mm-pd__table .mm-pd__group th {
+  padding-top: 26px;
+  font-weight: 600;
+  color: var(--mm-fg);
+}
+
+.mm-pd__note,
+.mm-pd__lead {
+  max-width: 75ch;
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--mm-muted-fg);
+}
+
+.mm-pd__lead {
+  margin: -8px 0 20px;
+  font-size: 16px;
+}
+
+.mm-pd__addons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  column-gap: 48px;
+}
+
+.mm-pd__addons li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--mm-border);
+  font-size: 15px;
+}
+
+.mm-pd__addons strong {
+  display: block;
+  font-weight: 500;
+}
+
+.mm-pd__addons em {
+  font-style: normal;
+  font-size: 13.5px;
+  color: var(--mm-muted-fg);
+}
+
+.mm-pd__addons bdi {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-pd__terms {
+  margin: 0;
+  display: grid;
+  gap: 24px 48px;
+}
+
+.mm-pd__terms dt {
+  font-weight: 500;
+}
+
+.mm-pd__terms dd {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mm-muted-fg);
+}
+
+@media (min-width: 860px) {
+  .mm-pd__pair,
+  .mm-pd__addons,
+  .mm-pd__terms {
+    grid-template-columns: 1fr 1fr;
+  }
+}
