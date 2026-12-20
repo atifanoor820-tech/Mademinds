@@ -1,3 +1,4 @@
+import "../dashboard-css";
 import AuthPortal from "../../components/auth/AuthPortal";
 
 export const metadata = {

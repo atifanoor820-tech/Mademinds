@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import AppLink from "@/components/shared/AppLink";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import Flag from "./Flag";
@@ -12,7 +13,7 @@ export function BrandLogo({ light = false }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={light ? "/logo-light.png" : "/logo.png"}
+      src={light ? "/logo-light.webp" : "/logo.webp"}
       alt="MadeMinds"
       width="1354"
       height="285"
@@ -241,9 +242,9 @@ export default function Nav() {
         </nav>
         <div className="nav__actions">
           <LangSwitcher />
-          <Link href="/login" className="nav__login">
+          <AppLink href="/login" className="nav__login">
             {t.nav.signIn}
-          </Link>
+          </AppLink>
           <Link href="/start" className="btn btn--primary btn--sm nav__cta">
             {t.nav.start}
           </Link>

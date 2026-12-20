@@ -1,3 +1,4 @@
+import "../../dashboard-css";
 import { headers } from "next/headers";
 import { StoreBaseProvider } from "../../../components/storefront/StoreBase";
 import { getSeo, layoutMetadata } from "../../../lib/storeSeo";

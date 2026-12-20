@@ -1,5 +1,6 @@
 "use client";
 
+import "../dashboard-css";
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

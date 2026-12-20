@@ -1,3 +1,4 @@
+import "../dashboard-css";
 import SelfServiceReturnsPortal from "../../components/storefront/SelfServiceReturnsPortal";
 
 export const metadata = {

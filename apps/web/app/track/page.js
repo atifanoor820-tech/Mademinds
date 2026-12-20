@@ -1,3 +1,4 @@
+import "../dashboard-css";
 import OrderTrackingPortal from "../../components/storefront/OrderTrackingPortal";
 
 export const metadata = {

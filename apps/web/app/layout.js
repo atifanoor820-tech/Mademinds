@@ -1,8 +1,5 @@
-import "./admin.css";
-import "./finance-overview.css";
-import "./workspace-theme.css";
-import "./commerce.css";
-import "./dashboard-stage-theme.css";
+import "./fonts.css";
+import "./public-base.css";
 import StylesheetGuard from "../components/StylesheetGuard";
 import { TenantProvider } from "../lib/tenantContext";
 
@@ -36,13 +33,7 @@ export default function RootLayout({ children }) {
             __html: "(function(){var d=document.documentElement;d.classList.add('js');try{var dt=localStorage.getItem('mm-landing-theme');if(dt==='dark'||dt==='light'){d.setAttribute('data-dash-theme',dt);}var l=localStorage.getItem('mm-lang');if(l){d.lang=l;d.dir=(l==='ar'||l==='ur')?'rtl':'ltr';}}catch(e){}})()",
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
-        />
+        <link rel="preload" href="/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <StylesheetGuard />

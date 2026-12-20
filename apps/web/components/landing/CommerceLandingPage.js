@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import AppLink from "@/components/shared/AppLink";
 import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import "../../app/landing-stage.css";
 import LaptopStage from "./LaptopStage";
@@ -77,7 +78,6 @@ export default function CommerceLandingPage() {
   }, [lang, prefsLoaded]);
 
   const copy = LANDING_COPY[lang] || LANDING_COPY.en;
-  const themeKey = `${theme}-${accent}`;
 
   return (
     <div className="mm-landing" data-theme={theme} data-accent={accent} lang={lang} dir={copy.dir}>
@@ -91,7 +91,6 @@ export default function CommerceLandingPage() {
           mode="open"
           screenView="overview"
           brandWord="MadeMinds"
-          themeKey={themeKey}
           action={
             <a href="#product" className="mm-watch-btn">
               <Play size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
@@ -134,7 +133,6 @@ export default function CommerceLandingPage() {
           mode="close"
           screenView="analytics"
           brandWord="MadeMinds"
-          themeKey={themeKey}
         >
           <h2 id="cta-title" className="mm-close-title">
             {copy.closing.title}
@@ -145,9 +143,9 @@ export default function CommerceLandingPage() {
               {copy.closing.ctaPrimary}
               <ArrowRight size={16} strokeWidth={1.85} aria-hidden="true" />
             </Link>
-            <Link href="/workspace" className="mm-close-cta-secondary">
+            <AppLink href="/workspace" className="mm-close-cta-secondary">
               {copy.closing.ctaSecondary}
-            </Link>
+            </AppLink>
           </div>
         </LaptopStage>
       </main>

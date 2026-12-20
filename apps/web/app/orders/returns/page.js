@@ -1,3 +1,4 @@
+import "../../dashboard-css";
 import AdminClientWrapper from "../../../components/AdminClientWrapper";
 
 export const metadata = {

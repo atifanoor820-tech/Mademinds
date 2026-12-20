@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import createGlobe from "cobe";
 import { Flag, Globe2 } from "lucide-react";
 import { Reveal } from "./LandingSections";
+import { whenNear } from "../../lib/whenIdle";
 import { initialsOf, teamMembers } from "../../lib/siteInfo";
 
 const HUBS = [
@@ -163,98 +163,116 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
 
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-    const accentVec = ACCENT_RGB[accent] || ACCENT_RGB.jade;
-    const theta = 0.34;
-    let width = Math.max(canvas.offsetWidth, 320);
+    const startGlobe = (createGlobe) => {
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+      const accentVec = ACCENT_RGB[accent] || ACCENT_RGB.jade;
+      const theta = 0.34;
+      let width = Math.max(canvas.offsetWidth, 320);
 
-    const globe = createGlobe(canvas, {
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      width: width * 2,
-      height: width * 2,
-      phi: phiRef.current,
-      theta,
-      dark: 0.92,
-      diffuse: 1.85,
-      mapSamples: 32000,
-      mapBrightness: 10.5,
-      mapBaseBrightness: 0.08,
-      baseColor: [0.1, 0.64, 0.54],
-      markerColor: [1.0, 0.9, 0.62],
-      glowColor: [0.14, 0.68, 0.56],
-      arcColor: [0.98, 0.97, 0.9],
-      arcWidth: 0.62,
-      arcHeight: 0.26,
-      scale: 1.0,
-      markers: CITY_LIGHTS,
-      arcs: ARCS.map((a) => ({
-        from: a.from,
-        to: a.to,
-        color: [0.98, 0.97, 0.9],
-      })),
-    });
-
-    const onResize = () => {
-      if (!canvas) return;
-      width = Math.max(canvas.offsetWidth, 320);
-      globe.update({ width: width * 2, height: width * 2 });
-    };
-    window.addEventListener("resize", onResize);
-
-    let rafId = 0;
-    let inView = true;
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry?.isIntersecting ?? true;
-      },
-      { rootMargin: "120px" }
-    );
-    io.observe(canvas);
-
-    const frame = () => {
-      rafId = requestAnimationFrame(frame);
-      if (!inView || document.hidden) return;
-
-      if (!pointerRef.current.dragging) {
-        if (targetPhiRef.current !== null) {
-          const diff = targetPhiRef.current - phiRef.current;
-          if (Math.abs(diff) < 0.004) {
-            phiRef.current = targetPhiRef.current;
-            targetPhiRef.current = null;
-          } else {
-            phiRef.current += diff * 0.065;
-          }
-        } else if (!reducedMotion) {
-          phiRef.current += 0.0022;
-        }
-      }
-
-      globe.update({ phi: phiRef.current, theta });
-
-      // Update floating HTML hub pin badges to track the exact 3D surface coordinates
-      HUBS.forEach((hub) => {
-        const el = pinRefs.current[hub.id];
-        if (!el) return;
-        const proj = projectHub(hub.lat, hub.lng, phiRef.current, theta, 0.82, 0);
-        el.style.left = `${(proj.u * 100).toFixed(2)}%`;
-        el.style.top = `${(proj.v * 100).toFixed(2)}%`;
-        const vis = proj.visible && proj.v < 0.62;
-        el.style.opacity = vis ? `${Math.min(1, (proj.z - 0.14) * 2.4).toFixed(3)}` : "0";
-        el.style.pointerEvents = vis ? "auto" : "none";
-        el.style.transform = `translate(-50%, -100%) scale(${vis ? (0.88 + proj.z * 0.14).toFixed(3) : "0.78"})`;
+      const globe = createGlobe(canvas, {
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        width: width * 2,
+        height: width * 2,
+        phi: phiRef.current,
+        theta,
+        dark: 0.92,
+        diffuse: 1.85,
+        mapSamples: 32000,
+        mapBrightness: 10.5,
+        mapBaseBrightness: 0.08,
+        baseColor: [0.1, 0.64, 0.54],
+        markerColor: [1.0, 0.9, 0.62],
+        glowColor: [0.14, 0.68, 0.56],
+        arcColor: [0.98, 0.97, 0.9],
+        arcWidth: 0.62,
+        arcHeight: 0.26,
+        scale: 1.0,
+        markers: CITY_LIGHTS,
+        arcs: ARCS.map((a) => ({
+          from: a.from,
+          to: a.to,
+          color: [0.98, 0.97, 0.9],
+        })),
       });
+
+      const onResize = () => {
+        if (!canvas) return;
+        width = Math.max(canvas.offsetWidth, 320);
+        globe.update({ width: width * 2, height: width * 2 });
+      };
+      window.addEventListener("resize", onResize);
+
+      let rafId = 0;
+      let inView = true;
+
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry?.isIntersecting ?? true;
+        },
+        { rootMargin: "120px" }
+      );
+      io.observe(canvas);
+
+      const frame = () => {
+        rafId = requestAnimationFrame(frame);
+        if (!inView || document.hidden) return;
+
+        if (!pointerRef.current.dragging) {
+          if (targetPhiRef.current !== null) {
+            const diff = targetPhiRef.current - phiRef.current;
+            if (Math.abs(diff) < 0.004) {
+              phiRef.current = targetPhiRef.current;
+              targetPhiRef.current = null;
+            } else {
+              phiRef.current += diff * 0.065;
+            }
+          } else if (!reducedMotion) {
+            phiRef.current += 0.0022;
+          }
+        }
+
+        globe.update({ phi: phiRef.current, theta });
+
+        // Update floating HTML hub pin badges to track the exact 3D surface coordinates
+        HUBS.forEach((hub) => {
+          const el = pinRefs.current[hub.id];
+          if (!el) return;
+          const proj = projectHub(hub.lat, hub.lng, phiRef.current, theta, 0.82, 0);
+          el.style.left = `${(proj.u * 100).toFixed(2)}%`;
+          el.style.top = `${(proj.v * 100).toFixed(2)}%`;
+          const vis = proj.visible && proj.v < 0.62;
+          el.style.opacity = vis ? `${Math.min(1, (proj.z - 0.14) * 2.4).toFixed(3)}` : "0";
+          el.style.pointerEvents = vis ? "auto" : "none";
+          el.style.transform = `translate(-50%, -100%) scale(${vis ? (0.88 + proj.z * 0.14).toFixed(3) : "0.78"})`;
+        });
+      };
+
+      rafId = requestAnimationFrame(frame);
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        window.removeEventListener("resize", onResize);
+        globe.destroy();
+      };
     };
 
-    rafId = requestAnimationFrame(frame);
-
+    // The globe is far down the page: fetch and start it only when the visitor gets close.
+    let cancelled = false;
+    let stopGlobe = null;
+    const cancelNear = whenNear(canvas, () => {
+      import("cobe")
+        .then(({ default: createGlobe }) => {
+          if (!cancelled) stopGlobe = startGlobe(createGlobe);
+        })
+        .catch((error) => console.error("Globe did not load:", error));
+    });
     return () => {
-      cancelAnimationFrame(rafId);
-      io.disconnect();
-      window.removeEventListener("resize", onResize);
-      globe.destroy();
+      cancelled = true;
+      cancelNear();
+      stopGlobe?.();
     };
   }, [theme, accent]);
 

@@ -11,7 +11,7 @@ import { THEMES, CATEGORIES, CAT_LABEL } from "./themesData";
 import LiveDemo from "./ThemeLiveDemo";
 
 
-function ThemesContent({ theme, accent }) {
+function ThemesContent() {
   const [cat, setCat] = useState("all");
   const [open, setOpen] = useState(null);
   const list = useMemo(() => (cat === "all" ? THEMES : THEMES.filter((t) => t.category === cat)), [cat]);
@@ -21,7 +21,6 @@ function ThemesContent({ theme, accent }) {
     const id = new URLSearchParams(window.location.search).get("demo");
     if (id && THEMES.some((t) => t.id === id)) setOpen(id);
   }, []);
-  const themeKey = `${theme}-${accent}`;
 
   return (
     <>
@@ -61,7 +60,7 @@ function ThemesContent({ theme, accent }) {
       <section className="mm-section thl-section">
         <div className="mm-container">
           <div className="thl-grid">
-            {list.map((t) => (
+            {list.map((t, i) => (
               <article key={t.id} className="thl-card">
                 <div className="thl-card__head thl-card__top">
                   <div>
@@ -77,9 +76,9 @@ function ThemesContent({ theme, accent }) {
                 <div className="thl-card__stage">
                   <ThemeLaptop3D
                     video={`/themes/${t.id}.webm`}
-                    poster={`/themes/${t.id}.jpg`}
+                    poster={`/themes/${t.id}.webp`}
                     label={`${t.name} store playing on a laptop`}
-                    themeKey={themeKey}
+                    eager={i < 2}
                   />
                   <div className="thl-card__url">
                     <span className="thl-live-dot" /> {t.domain}
@@ -126,5 +125,9 @@ function ThemesContent({ theme, accent }) {
 }
 
 export default function ThemesShowcase() {
-  return <LandingShell>{({ theme, accent }) => <ThemesContent theme={theme} accent={accent} />}</LandingShell>;
+  return (
+    <LandingShell>
+      <ThemesContent />
+    </LandingShell>
+  );
 }

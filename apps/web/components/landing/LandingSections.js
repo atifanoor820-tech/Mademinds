@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import AppLink from "@/components/shared/AppLink";
 import { siSalla, siShopify } from "simple-icons";
 import {
   ArrowRight,
@@ -35,7 +36,7 @@ import {
   Zap,
 } from "lucide-react";
 import Flag from "../markaz/Flag";
-import { CountryFlag, siteIcon } from "../markaz/BrandIcon";
+import { CountryFlag } from "../markaz/BrandIcon";
 import { LANDING_COPY, LANDING_LANGUAGES } from "./landingCopy";
 import { THEMES, CAT_LABEL } from "./themesData";
 import WhatsAppButton from "../WhatsAppButton";
@@ -51,7 +52,7 @@ export function BrandMark({ size = 22 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/mark.png"
+      src="/mark.webp"
       alt="MadeMinds"
       width={Math.round(size * 1.48)}
       height={size}
@@ -65,7 +66,7 @@ export function MadeMindsLogo({ light = true, height = 22 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={light ? "/logo-light.png" : "/logo.png"}
+      src={light ? "/logo-light.webp" : "/logo.webp"}
       alt="MadeMinds"
       width={1354}
       height={285}
@@ -300,12 +301,12 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 
         <div className="mm-menu-divider" />
         <div className="mm-menu-footer-actions">
-          <Link href="/login" className="mm-menu-btn mm-menu-btn--ghost" onClick={() => setMenuOpen(false)}>
+          <AppLink href="/login" className="mm-menu-btn mm-menu-btn--ghost" onClick={() => setMenuOpen(false)}>
             {h.signIn}
-          </Link>
-          <Link href="/workspace" className="mm-menu-btn mm-menu-btn--primary" onClick={() => setMenuOpen(false)}>
+          </AppLink>
+          <AppLink href="/workspace" className="mm-menu-btn mm-menu-btn--primary" onClick={() => setMenuOpen(false)}>
             {h.workspace}
-          </Link>
+          </AppLink>
         </div>
       </aside>
     </>
@@ -322,25 +323,25 @@ const TRUSTED_PARTNERS = [
     id: "pseb",
     name: "PSEB",
     sub: "Pakistan Software Export Board",
-    site: "pseb.org.pk",
+    logo: "/partners/pseb.png",
   },
   {
     id: "secp",
     name: "SECP",
     sub: "Securities & Exchange Commission",
-    logo: "/partners/secp.png",
+    logo: "/partners/secp.webp",
   },
   {
     id: "lcci",
     name: "Lahore Chamber of Commerce",
     sub: "LCCI Member",
-    logo: "/partners/lcci.png",
+    logo: "/partners/lcci.webp",
   },
   {
     id: "fcci",
     name: "Faisalabad Chamber of Commerce",
     sub: "FCCI Member",
-    site: "fcci.com.pk",
+    logo: "/partners/fcci.png",
   },
 ];
 
@@ -359,7 +360,7 @@ export function TrustedMarquee({ copy = LANDING_COPY.en }) {
               <span className="mm-marquee-logo-box">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={item.logo || siteIcon(item.site)}
+                  src={item.logo}
                   alt={`${item.name} logo`}
                   width={42}
                   height={42}
@@ -397,7 +398,7 @@ export function ProductShowcase({ copy = LANDING_COPY.en }) {
       className={`mm-live-card mm-live-card--wide ${activeIdx === idx ? "is-active" : ""}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/themes/${t.id}.jpg`} alt={`${t.name} theme`} className="mm-live-card__img" />
+      <img src={`/themes/${t.id}-sm.webp`} srcSet={`/themes/${t.id}-sm.webp 800w, /themes/${t.id}.webp 1440w`} sizes="(max-width: 900px) 100vw, 600px" alt={`${t.name} theme`} className="mm-live-card__img" loading="lazy" decoding="async" />
       <div className="mm-live-card__scrim" aria-hidden="true" />
       <div className="mm-live-card__top" dir="ltr">
         <span className="mm-live-badge">
@@ -466,7 +467,7 @@ export function ProductShowcase({ copy = LANDING_COPY.en }) {
                   </div>
                   <div className="mm-phone-screen">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/themes/${mid.id}.jpg`} alt={`${mid.name} theme on mobile`} />
+                    <img src={`/themes/${mid.id}.webp`} alt={`${mid.name} theme on mobile`} loading="lazy" decoding="async" />
                   </div>
                   <div className="mm-phone-foot">
                     <div>
@@ -1007,12 +1008,15 @@ export function SplitFaqSection({ copy = LANDING_COPY.en }) {
               <span style={{ fontSize: 12, color: "var(--mm-muted-fg)", marginInlineEnd: 4 }}>
                 {f.sourcesLabel}
               </span>
-              {activeFaq.sources.map((src) => (
-                <Link key={src.label} href={src.href} className="mm-source-pill">
-                  <BookOpen size={13} />
-                  {src.label}
-                </Link>
-              ))}
+              {activeFaq.sources.map((src) => {
+                const SourceLink = src.href === "/workspace" ? AppLink : Link;
+                return (
+                  <SourceLink key={src.label} href={src.href} className="mm-source-pill">
+                    <BookOpen size={13} />
+                    {src.label}
+                  </SourceLink>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -1031,28 +1035,28 @@ const FOOTER_CREDENTIALS = [
     title: "PSEB Registered",
     subtitle: "Pakistan Software Export Board",
     tag: "Registered IT Export Co.",
-    site: "pseb.org.pk",
+    logo: "/partners/pseb.png",
   },
   {
     id: "secp",
     title: "SECP Registered",
     subtitle: "Securities & Exchange Commission of Pakistan",
     tag: "Incorporated PVT LTD",
-    logo: "/partners/secp.png",
+    logo: "/partners/secp.webp",
   },
   {
     id: "lcci",
     title: "LCCI Member",
     subtitle: "Lahore Chamber of Commerce & Industry",
     tag: "Chamber Member",
-    logo: "/partners/lcci.png",
+    logo: "/partners/lcci.webp",
   },
   {
     id: "fcci",
     title: "FCCI Member",
     subtitle: "Faisalabad Chamber of Commerce & Industry",
     tag: "Chamber Member",
-    site: "fcci.com.pk",
+    logo: "/partners/fcci.png",
   },
 ];
 
@@ -1095,7 +1099,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
               <div>
                 <p className="mm-footer-col-title">{f.cols.platform}</p>
                 <ul className="mm-footer-col-list">
-                  <li><Link href="/workspace">{copy.header.workspace}</Link></li>
+                  <li><AppLink href="/workspace">{copy.header.workspace}</AppLink></li>
                   <li><Link href="/themes">{copy.header.extraLinks[0].label}</Link></li>
                   <li><Link href="/features">Features</Link></li>
                   <li><Link href="/start">{copy.header.launch}</Link></li>
@@ -1105,9 +1109,9 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                 <p className="mm-footer-col-title">{f.cols.developers}</p>
                 <ul className="mm-footer-col-list">
                   <li><Link href="/docs">{copy.header.extraLinks[1].label}</Link></li>
-                  <li><Link href="/developer-docs">Storefront SDK</Link></li>
+                  <li><AppLink href="/developer-docs">Storefront SDK</AppLink></li>
                   <li><Link href="/integrations">{copy.header.menu[4].label}</Link></li>
-                  <li><Link href="/login">{copy.header.signIn}</Link></li>
+                  <li><AppLink href="/login">{copy.header.signIn}</AppLink></li>
                 </ul>
               </div>
               <div>
@@ -1161,7 +1165,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                   <span className="mm-footer-badge-icon">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={cred.logo || siteIcon(cred.site)}
+                      src={cred.logo}
                       alt={`${cred.subtitle} logo`}
                       width={34}
                       height={34}

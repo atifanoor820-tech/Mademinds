@@ -61,7 +61,7 @@ export default function Compare() {
                       <span className="vs__brand">
                         {col.key === "mm" ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src="/mark.png" alt="MadeMinds logo" className="vs__mark" />
+                          <img src="/mark.webp" alt="MadeMinds logo" className="vs__mark" />
                         ) : (
                           <BrandIcon icon={col.icon} site={col.site} size={26} label={col.name} />
                         )}

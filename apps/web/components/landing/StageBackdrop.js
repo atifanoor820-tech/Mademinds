@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenIdle, whenNear } from "../../lib/whenIdle";
 
 const VERTEX_SHADER = `#version 300 es
 in vec2 aPosition;
@@ -213,205 +214,222 @@ export function StageGrain() {
   return <div ref={ref} aria-hidden="true" className="mm-stage__grain" />;
 }
 
-export default function StageBackdrop({ linkRef, seed = 4.2, themeKey = "" }) {
+/** Draws the moving light behind the laptop into `host`. Follows theme changes by itself. Returns a cleanup function. */
+function mountBackdrop(host, linkRef, seed) {
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+
+  const gl = canvas.getContext("webgl2", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    powerPreference: "low-power",
+  });
+  if (!gl) return;
+
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+  const prog = gl.createProgram();
+  const buf = gl.createBuffer();
+
+  const destroy = () => {
+    gl.deleteBuffer(buf);
+    gl.deleteProgram(prog);
+    if (vs) gl.deleteShader(vs);
+    if (fs) gl.deleteShader(fs);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.remove();
+  };
+
+  if (!vs || !fs || !prog) {
+    destroy();
+    return;
+  }
+
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    destroy();
+    return;
+  }
+
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const posLoc = gl.getAttribLocation(prog, "aPosition");
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "uRes");
+  const uCss = gl.getUniformLocation(prog, "uCss");
+  const uTime = gl.getUniformLocation(prog, "uTime");
+  const uOriginX = gl.getUniformLocation(prog, "uOriginX");
+  const uOriginY = gl.getUniformLocation(prog, "uOriginY");
+  const uProgress = gl.getUniformLocation(prog, "uProgress");
+  const colorLocs = COLOR_MAP.map(([name]) => gl.getUniformLocation(prog, name));
+
+  const curColors = new Float32Array(COLOR_MAP.length * 3);
+  const targetColors = new Float32Array(COLOR_MAP.length * 3);
+
+  const readThemeColors = () => {
+    const style = getComputedStyle(host);
+    COLOR_MAP.forEach(([, cssVar], idx) => {
+      parseCssColorToRgb01(style.getPropertyValue(cssVar), targetColors, idx * 3);
+    });
+  };
+
+  let cssW = 1;
+  let cssH = 1;
+  let timeVal = seed;
+  let rafId = 0;
+  let lastFrame = 0;
+  let lastStep = 0;
+  let inView = true;
+  const frameInterval = 1000 / 30;
+
+  const draw = () => {
+    const link = linkRef?.current;
+    const ox = link && link.originX >= 0 ? link.originX : cssW * 0.5;
+    const oy = link && link.originY >= 0 ? link.originY : cssH * 0.93;
+    const progVal = link ? link.progress : 0;
+
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform2f(uCss, cssW, cssH);
+    gl.uniform1f(uTime, timeVal);
+    gl.uniform1f(uOriginX, ox);
+    gl.uniform1f(uOriginY, oy);
+    gl.uniform1f(uProgress, progVal);
+
+    for (let i = 0; i < colorLocs.length; i += 1) {
+      const j = i * 3;
+      gl.uniform3f(colorLocs[i], curColors[j], curColors[j + 1], curColors[j + 2]);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const tick = (now) => {
+    rafId = requestAnimationFrame(tick);
+    const elapsed = now - lastFrame;
+    if (elapsed < frameInterval - 1) return;
+    lastFrame = now - Math.min(Math.max(elapsed - frameInterval, 0), frameInterval);
+    const dt = Math.min(now - lastStep, 80);
+    lastStep = now;
+
+    const lerpFactor = 1 - Math.pow(0.9, dt / (1000 / 60));
+    let colorMoving = false;
+    for (let i = 0; i < curColors.length; i += 1) {
+      const diff = targetColors[i] - curColors[i];
+      if (Math.abs(diff) > 0.002) {
+        curColors[i] += diff * lerpFactor;
+        colorMoving = true;
+      } else {
+        curColors[i] = targetColors[i];
+      }
+    }
+
+    if (reducedMotion) {
+      if (colorMoving) draw();
+      return;
+    }
+    timeVal += dt * 0.0007;
+    draw();
+  };
+
+  const syncLoop = () => {
+    if (inView && !document.hidden) {
+      if (!rafId) {
+        lastStep = lastFrame = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    } else {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      curColors.set(targetColors);
+      draw();
+    }
+  };
+
+  const resize = () => {
+    // Soft light only, so a small canvas stretched by CSS looks the same for a fraction of the GPU work.
+    const dpr = 0.6;
+    cssW = Math.max(1, host.clientWidth);
+    cssH = Math.max(1, host.clientHeight);
+    const w = Math.round(cssW * dpr);
+    const h = Math.round(cssH * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      draw();
+    }
+  };
+
+  readThemeColors();
+  curColors.set(targetColors);
+  host.append(canvas);
+  resize();
+  requestAnimationFrame(() => canvas.classList.add("is-ready"));
+
+  let resizeRaf = 0;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(resize);
+  });
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      inView = entry?.isIntersecting ?? false;
+      syncLoop();
+    },
+    { rootMargin: "160px" }
+  );
+  const rootNode = host.closest(".mm-landing") || document.documentElement;
+  const mo = new MutationObserver(() => {
+    readThemeColors();
+    if (!rafId) {
+      curColors.set(targetColors);
+      draw();
+    }
+  });
+
+  ro.observe(host);
+  io.observe(host);
+  mo.observe(rootNode, { attributes: true, attributeFilter: ["data-theme", "data-accent", "class", "style"] });
+  document.addEventListener("visibilitychange", syncLoop);
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    cancelAnimationFrame(resizeRaf);
+    ro.disconnect();
+    io.disconnect();
+    mo.disconnect();
+    document.removeEventListener("visibilitychange", syncLoop);
+    destroy();
+  };
+}
+
+export default function StageBackdrop({ linkRef, seed = 4.2 }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
-
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
-
-    const gl = canvas.getContext("webgl2", {
-      alpha: false,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: "low-power",
-    });
-    if (!gl) return;
-
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-    const prog = gl.createProgram();
-    const buf = gl.createBuffer();
-
-    const destroy = () => {
-      gl.deleteBuffer(buf);
-      gl.deleteProgram(prog);
-      if (vs) gl.deleteShader(vs);
-      if (fs) gl.deleteShader(fs);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-      canvas.remove();
-    };
-
-    if (!vs || !fs || !prog) {
-      destroy();
-      return;
-    }
-
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      destroy();
-      return;
-    }
-
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const posLoc = gl.getAttribLocation(prog, "aPosition");
-    gl.enableVertexAttribArray(posLoc);
-    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uCss = gl.getUniformLocation(prog, "uCss");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    const uOriginX = gl.getUniformLocation(prog, "uOriginX");
-    const uOriginY = gl.getUniformLocation(prog, "uOriginY");
-    const uProgress = gl.getUniformLocation(prog, "uProgress");
-    const colorLocs = COLOR_MAP.map(([name]) => gl.getUniformLocation(prog, name));
-
-    const curColors = new Float32Array(COLOR_MAP.length * 3);
-    const targetColors = new Float32Array(COLOR_MAP.length * 3);
-
-    const readThemeColors = () => {
-      const style = getComputedStyle(host);
-      COLOR_MAP.forEach(([, cssVar], idx) => {
-        parseCssColorToRgb01(style.getPropertyValue(cssVar), targetColors, idx * 3);
+    if (!host) return undefined;
+    let unmount = null;
+    let cancelIdle = () => {};
+    // Until then the CSS gradient on .mm-stage__backdrop shows.
+    const cancelNear = whenNear(host, () => {
+      cancelIdle = whenIdle(() => {
+        unmount = mountBackdrop(host, linkRef, seed);
       });
-    };
-
-    let cssW = 1;
-    let cssH = 1;
-    let timeVal = seed;
-    let rafId = 0;
-    let lastFrame = 0;
-    let lastStep = 0;
-    let inView = true;
-    const frameInterval = 1000 / 60;
-
-    const draw = () => {
-      const link = linkRef?.current;
-      const ox = link && link.originX >= 0 ? link.originX : cssW * 0.5;
-      const oy = link && link.originY >= 0 ? link.originY : cssH * 0.93;
-      const progVal = link ? link.progress : 0;
-
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform2f(uCss, cssW, cssH);
-      gl.uniform1f(uTime, timeVal);
-      gl.uniform1f(uOriginX, ox);
-      gl.uniform1f(uOriginY, oy);
-      gl.uniform1f(uProgress, progVal);
-
-      for (let i = 0; i < colorLocs.length; i += 1) {
-        const j = i * 3;
-        gl.uniform3f(colorLocs[i], curColors[j], curColors[j + 1], curColors[j + 2]);
-      }
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    const tick = (now) => {
-      rafId = requestAnimationFrame(tick);
-      const elapsed = now - lastFrame;
-      if (elapsed < frameInterval - 1) return;
-      lastFrame = now - Math.min(Math.max(elapsed - frameInterval, 0), frameInterval);
-      const dt = Math.min(now - lastStep, 50);
-      lastStep = now;
-
-      const lerpFactor = 1 - Math.pow(0.9, dt / frameInterval);
-      let colorMoving = false;
-      for (let i = 0; i < curColors.length; i += 1) {
-        const diff = targetColors[i] - curColors[i];
-        if (Math.abs(diff) > 0.002) {
-          curColors[i] += diff * lerpFactor;
-          colorMoving = true;
-        } else {
-          curColors[i] = targetColors[i];
-        }
-      }
-
-      if (reducedMotion) {
-        if (colorMoving) draw();
-        return;
-      }
-      timeVal += dt * 0.0007;
-      draw();
-    };
-
-    const syncLoop = () => {
-      if (inView && !document.hidden) {
-        if (!rafId) {
-          lastStep = lastFrame = performance.now();
-          rafId = requestAnimationFrame(tick);
-        }
-      } else {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-        curColors.set(targetColors);
-        draw();
-      }
-    };
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      cssW = Math.max(1, host.clientWidth);
-      cssH = Math.max(1, host.clientHeight);
-      const w = Math.round(cssW * dpr);
-      const h = Math.round(cssH * dpr);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-        draw();
-      }
-    };
-
-    readThemeColors();
-    curColors.set(targetColors);
-    host.append(canvas);
-    resize();
-    requestAnimationFrame(() => canvas.classList.add("is-ready"));
-
-    let resizeRaf = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(resize);
     });
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry?.isIntersecting ?? false;
-        syncLoop();
-      },
-      { rootMargin: "160px" }
-    );
-    const rootNode = host.closest(".mm-landing") || document.documentElement;
-    const mo = new MutationObserver(() => {
-      readThemeColors();
-      if (!rafId) {
-        curColors.set(targetColors);
-        draw();
-      }
-    });
-
-    ro.observe(host);
-    io.observe(host);
-    mo.observe(rootNode, { attributes: true, attributeFilter: ["data-theme", "data-accent", "class", "style"] });
-    document.addEventListener("visibilitychange", syncLoop);
-
     return () => {
-      cancelAnimationFrame(rafId);
-      cancelAnimationFrame(resizeRaf);
-      ro.disconnect();
-      io.disconnect();
-      mo.disconnect();
-      document.removeEventListener("visibilitychange", syncLoop);
-      destroy();
+      cancelNear();
+      cancelIdle();
+      unmount?.();
     };
-  }, [linkRef, seed, themeKey]);
+  }, [linkRef, seed]);
 
   return <div ref={hostRef} aria-hidden="true" className="mm-stage__backdrop" />;
 }

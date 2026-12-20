@@ -1,3 +1,4 @@
+import "../../dashboard-css";
 import CheckoutLinkPage from "../../../components/storefront/CheckoutLinkPage";
 
 export const metadata = {

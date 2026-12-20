@@ -1,3 +1,4 @@
+import "../../dashboard-css";
 import PaymentStatusView from "../../../components/storefront/PaymentStatusView";
 
 export const metadata = {

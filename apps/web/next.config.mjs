@@ -30,6 +30,7 @@ const nextConfig = {
         value: "max-age=31536000; includeSubDomains",
       });
     }
+    const staticHeaders = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
       {
         source: "/sdk/:path*",
@@ -43,6 +44,16 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Pictures, videos and theme files in /public: browsers keep them a day, then show the old copy while they check
+      // for a new one.
+      {
+        source: "/:dir(themes|partners|store-assets|projects)/:file+",
+        headers: staticHeaders,
+      },
+      { source: "/theme-runtime/:theme/assets/:file+", headers: staticHeaders },
+      { source: "/:file(mark|logo|logo-light|brand-mark).:ext(png|webp|svg)", headers: staticHeaders },
+      // Font files have a version in their name.
+      { source: "/fonts/:file+", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Store themes and uploaded storefront code are embedded by the storefront home page (same origin only); a later match wins.
       {
         source: "/:dir(theme-runtime|store-code)/:path*",

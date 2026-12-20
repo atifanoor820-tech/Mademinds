@@ -7,7 +7,7 @@ export default function BrandLoader() {
       <div className="mmLoader__mark">
         <span className="mmLoader__ring" aria-hidden="true" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/mark.png" alt="MadeMinds logo" width={74} height={50} className="mmLoader__img" />
+        <img src="/mark.webp" alt="MadeMinds logo" width={74} height={50} className="mmLoader__img" />
       </div>
     </div>
   );

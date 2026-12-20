@@ -1,3 +1,4 @@
+import "../dashboard-css";
 import PlatformAdminConsole from "../../components/platform/PlatformAdminConsole";
 
 export const metadata = {

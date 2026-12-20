@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import AppLink from "@/components/shared/AppLink";
 import Icon from "./Icon";
 import { PANEL_LIST } from "./Platform";
 import { useLang } from "@/i18n";
@@ -27,10 +27,10 @@ export default function FeatureRows() {
             <div className="zfeat__copy" data-reveal={i % 2 ? "right" : "left"}>
               <h3>{tabs[i].title}</h3>
               <p>{tabs[i].body}</p>
-              <Link href={`/platform?tab=${i}`} className="zfeat__link">
+              <AppLink href={`/platform?tab=${i}`} className="zfeat__link">
                 {learn}
                 <Icon name="arrowRight" size={16} />
-              </Link>
+              </AppLink>
             </div>
             <div className="zfeat__panel" data-reveal={i % 2 ? "left" : "right"} aria-hidden="true">
               <div className="zfeat__win" dir="ltr">

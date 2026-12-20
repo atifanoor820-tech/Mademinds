@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { isMarketingPath } from "./marketingRoutes";
 import { apiFetch, extractApiError, setActiveTenantHeaders } from "./apiClient";
 
 const TenantContext = createContext(null);
@@ -81,9 +83,12 @@ export function TenantProvider({ children }) {
     }
   }, []);
 
+  // Marketing pages do not need the session, so they do not wake the API. It loads on the first page that does.
+  const pathname = usePathname();
+  const needsSession = !isMarketingPath(pathname);
   useEffect(() => {
-    refreshContext();
-  }, [refreshContext]);
+    if (needsSession) refreshContext();
+  }, [needsSession, refreshContext]);
 
   // Real-time Server-Sent Events (SSE) subscription replacing legacy setInterval polling
   useEffect(() => {

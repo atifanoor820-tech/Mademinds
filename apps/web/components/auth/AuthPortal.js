@@ -29,7 +29,7 @@ function BrandMark() {
   return (
     <span className="cosAuthBrandMark" aria-hidden="true" style={{ background: "transparent", boxShadow: "none", padding: 0 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/mark.png" alt="MadeMinds" width={30} height={30} style={{ width: 30, height: 30, borderRadius: 8, objectFit: "cover" }} />
+      <img src="/mark.webp" alt="MadeMinds" width={30} height={30} style={{ width: 30, height: 30, borderRadius: 8, objectFit: "cover" }} />
     </span>
   );
 }
