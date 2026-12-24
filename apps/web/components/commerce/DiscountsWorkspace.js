@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { BadgePercent, Plus, Tag, Trash2, Truck, Zap } from "lucide-react";
+import { BadgePercent, FlaskConical, Package, Plus, Tag, Trash2, Truck, Zap } from "lucide-react";
+import OffersPanel from "./OffersPanel";
+import OfferTestsPanel from "./OfferTestsPanel";
 import {
   api,
   Badge,
@@ -366,10 +368,16 @@ export default function DiscountsWorkspace() {
         tabs={[
           { id: "automatic", label: `Automatic (${discounts.length})`, icon: Zap },
           { id: "codes", label: "Discount codes", icon: Tag },
+          { id: "offers", label: "Bundles & cart offers", icon: Package },
+          { id: "tests", label: "A/B tests", icon: FlaskConical },
         ]}
       />
       {tab === "codes" ? (
         <CouponsPanel currency={currency} />
+      ) : tab === "offers" ? (
+        <OffersPanel currency={currency} />
+      ) : tab === "tests" ? (
+        <OfferTestsPanel currency={currency} automatic={discounts} />
       ) : (
         <Card>
           {loading && !data ? (

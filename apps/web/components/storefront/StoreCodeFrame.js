@@ -16,7 +16,7 @@ export function storePath(base, path, origin) {
  * cart lines are rebuilt from the store's own products, so the code only decides what is in the cart and how many.
  * In the dashboard preview (no `cart`) nothing is saved and links to store pages are reported to `onLink`.
  */
-export default function StoreCodeFrame({ storeId, uploadId, title, base = "", cart = "", products = [], onLink, style }) {
+export default function StoreCodeFrame({ storeId, uploadId, title, base = "", cart = "", products = [], query = "", onLink, style }) {
   const frame = useRef(null);
   const live = useRef({});
   live.current = { products, onLink };
@@ -39,6 +39,6 @@ export default function StoreCodeFrame({ storeId, uploadId, title, base = "", ca
   }, [base, cart]);
 
   return (
-    <iframe ref={frame} src={`/store-code/${storeId}/${uploadId}/index.html`} title={title} sandbox={CODE_SANDBOX} allow="fullscreen" style={{ border: 0, display: "block", background: "#fff", ...style }} />
+    <iframe ref={frame} src={`/store-code/${storeId}/${uploadId}/index.html${query ? `?${query}` : ""}`} title={title} sandbox={CODE_SANDBOX} allow="fullscreen" style={{ border: 0, display: "block", background: "#fff", ...style }} />
   );
 }

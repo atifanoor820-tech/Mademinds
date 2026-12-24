@@ -7,27 +7,12 @@ import { formatTenantMoney } from "../../lib/formatCurrency";
 import StorefrontShell, { StorefrontSkeleton } from "./StorefrontShell";
 import { useStoreBase } from "./StoreBase";
 import { useStorefrontBootstrap } from "./StorefrontViews";
+import { sortedCountries } from "../../lib/countries";
+import { errorText } from "../../lib/apiError";
+import { storeDate, storeLang, t } from "../../lib/storeI18n";
+import { readCustomerToken, saveCustomerToken } from "../../lib/storeVisitor";
 
 /* Storefront customer accounts: sign in / sign up, order history, saved addresses, profile. */
-
-const tokenKey = (slug) => `mm-customer-token:${slug}`;
-
-export function readCustomerToken(slug) {
-  try {
-    return window.localStorage.getItem(tokenKey(slug)) || "";
-  } catch {
-    return "";
-  }
-}
-
-function saveCustomerToken(slug, token) {
-  try {
-    if (token) window.localStorage.setItem(tokenKey(slug), token);
-    else window.localStorage.removeItem(tokenKey(slug));
-  } catch {
-    // storage unavailable
-  }
-}
 
 async function accountApi(slug, path, { method = "GET", body, token } = {}) {
   const res = await fetch(`/api/v1/public/store/${encodeURIComponent(slug)}/account/${path}`, {
@@ -41,7 +26,7 @@ async function accountApi(slug, path, { method = "GET", body, token } = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(data?.error?.message || data?.message || "Something went wrong. Please try again.");
+    const err = new Error(errorText(data, t("Something went wrong. Please try again.")));
     err.status = res.status;
     throw err;
   }
@@ -135,36 +120,36 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
   return (
     <div style={{ ...S.card, maxWidth: 440, margin: "0 auto", width: "100%" }}>
       <h1 style={{ margin: "0 0 6px", fontSize: 24, fontWeight: 800, letterSpacing: "-0.02em" }}>
-        {mode === "login" ? "Sign in" : mode === "forgot" ? "Reset your password" : "Create account"}
+        {mode === "login" ? t("Sign in") : mode === "forgot" ? t("Reset your password") : t("Create account")}
       </h1>
       <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>
         {mode === "login"
-          ? `Welcome back to ${storeName}. Track orders and check out faster.`
+          ? t("Welcome back to {name}. Track orders and check out faster.", { name: storeName })
           : mode === "forgot"
-            ? "Enter your account email and we'll send you a link to choose a new password."
-            : `Save your addresses and see every order from ${storeName} in one place.`}
+            ? t("Enter your account email and we'll send you a link to choose a new password.")
+            : t("Save your addresses and see every order from {name} in one place.", { name: storeName })}
       </p>
       <form onSubmit={submit} style={{ display: "grid", gap: 14 }}>
         {mode === "register" && (
           <label style={S.label}>
-            Full name
+            {t("Full name")}
             <input style={S.input} required minLength={2} autoComplete="name" value={form.fullName} onChange={set("fullName")} />
           </label>
         )}
         <label style={S.label}>
-          Email
+          {t("Email")}
           <input style={S.input} type="email" required autoComplete="email" value={form.email} onChange={set("email")} />
         </label>
         {mode === "register" && (
           <label style={S.label}>
-            Phone (optional)
+            {t("Phone (optional)")}
             <input style={S.input} type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} />
           </label>
         )}
         {mode !== "forgot" && (
           <label style={S.label}>
             <span style={{ display: "flex", justifyContent: "space-between" }}>
-              Password
+              {t("Password")}
               {mode === "login" && (
                 <button
                   type="button"
@@ -174,7 +159,7 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
                   }}
                   style={{ background: "none", border: 0, padding: 0, color: accent, fontWeight: 600, cursor: "pointer", fontSize: 12.5 }}
                 >
-                  Forgot password?
+                  {t("Forgot password?")}
                 </button>
               )}
             </span>
@@ -184,7 +169,7 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
               required
               minLength={mode === "register" ? 8 : 1}
               autoComplete={mode === "register" ? "new-password" : "current-password"}
-              placeholder={mode === "register" ? "At least 8 characters" : ""}
+              placeholder={mode === "register" ? t("At least 8 characters") : ""}
               value={form.password}
               onChange={set("password")}
             />
@@ -193,11 +178,11 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
         {error && <div style={S.error}>{error}</div>}
         {notice && <div style={S.ok}>{notice}</div>}
         <button type="submit" disabled={busy} style={{ ...primaryBtn(accent), opacity: busy ? 0.7 : 1 }}>
-          {busy ? "Please wait…" : mode === "login" ? "Sign in" : mode === "forgot" ? "Send reset link" : "Create account"}
+          {busy ? t("Please wait…") : mode === "login" ? t("Sign in") : mode === "forgot" ? t("Send reset link") : t("Create account")}
         </button>
       </form>
       <p style={{ margin: "18px 0 0", fontSize: 13.5, color: "var(--sf-muted, #5a6376)", textAlign: "center" }}>
-        {mode === "register" ? "Already have an account? " : mode === "forgot" ? "Remembered it? " : "New here? "}
+        {mode === "register" ? t("Already have an account?") : mode === "forgot" ? t("Remembered it?") : t("New here?")}{" "}
         <button
           type="button"
           onClick={() => {
@@ -207,7 +192,7 @@ function AuthCard({ slug, accent, storeName, onSignedIn }) {
           }}
           style={{ background: "none", border: 0, padding: 0, color: accent, fontWeight: 700, cursor: "pointer", fontSize: 13.5 }}
         >
-          {mode === "login" ? "Create an account" : "Sign in"}
+          {mode === "login" ? t("Create an account") : t("Sign in")}
         </button>
       </p>
     </div>
@@ -241,12 +226,12 @@ function OrdersTab({ slug, token, accent, onExpired }) {
   }, [slug, token, onExpired]);
 
   if (error) return <div style={S.error}>{error}</div>;
-  if (!orders) return <div style={{ color: "var(--sf-muted, #5a6376)", fontSize: 14 }}>Loading orders…</div>;
+  if (!orders) return <div style={{ color: "var(--sf-muted, #5a6376)", fontSize: 14 }}>{t("Loading orders…")}</div>;
   if (!orders.length) {
     return (
       <div style={{ textAlign: "center", padding: "36px 12px", color: "var(--sf-muted, #5a6376)" }}>
         <Package size={30} />
-        <p style={{ margin: "10px 0 0", fontSize: 14 }}>No orders yet. Orders you place while signed in show up here.</p>
+        <p style={{ margin: "10px 0 0", fontSize: 14 }}>{t("No orders yet. Orders you place while signed in show up here.")}</p>
       </div>
     );
   }
@@ -257,10 +242,10 @@ function OrdersTab({ slug, token, accent, onExpired }) {
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <div>
               <div style={{ fontWeight: 800, fontSize: 15 }}>{o.orderNumber}</div>
-              <div style={{ fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>{new Date(o.createdAt).toLocaleDateString()}</div>
+              <div style={{ fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>{storeDate(o.createdAt)}</div>
             </div>
             <span style={{ fontSize: 12, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: "var(--sf-soft, #f4f6fb)", color: "var(--sf-ink-2, #2d3444)" }}>
-              {STATUS_LABEL[o.status] || o.status}
+              {t(STATUS_LABEL[o.status] || o.status)}
             </span>
           </div>
           <div style={{ display: "grid", gap: 4, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
@@ -276,12 +261,12 @@ function OrdersTab({ slug, token, accent, onExpired }) {
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--sf-line, #eef1f7)", paddingTop: 10, fontSize: 13.5, flexWrap: "wrap" }}>
             <span style={{ color: "var(--sf-muted, #5a6376)" }}>
-              Shipping{o.shippingRateName ? ` (${o.shippingRateName})` : ""}: {money(o.shippingMinor, o.currencyCode)}
+              {t("Shipping: {amount}", { amount: money(o.shippingMinor, o.currencyCode) })}{o.shippingRateName ? ` (${o.shippingRateName})` : ""}
             </span>
-            <strong>Total {money(o.totalMinor, o.currencyCode)}</strong>
+            <strong>{t("Total {amount}", { amount: money(o.totalMinor, o.currencyCode) })}</strong>
           </div>
           <Link href={`/track?ref=${encodeURIComponent(o.orderNumber)}`} style={{ fontSize: 13, color: accent, fontWeight: 700, textDecoration: "none" }}>
-            Track this order →
+            {t("Track this order")}
           </Link>
         </div>
       ))}
@@ -317,22 +302,22 @@ function AddressesTab({ slug, token, accent, account, onSaved }) {
 
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      {list.length === 0 && !draft && <p style={{ margin: 0, fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>No saved addresses yet.</p>}
+      {list.length === 0 && !draft && <p style={{ margin: 0, fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>{t("No saved addresses yet.")}</p>}
       {list.map((a) => (
         <div key={a.id} style={{ border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 14, display: "flex", justifyContent: "space-between", gap: 12 }}>
           <div style={{ fontSize: 13.5, lineHeight: 1.55, color: "var(--sf-ink-2, #2d3444)" }}>
-            <strong>{a.label || a.fullName || "Address"}</strong>
-            {a.isDefault && <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 700, color: accent }}>DEFAULT</span>}
+            <strong>{a.label || a.fullName || t("Address")}</strong>
+            {a.isDefault && <span style={{ marginInlineStart: 8, fontSize: 11, fontWeight: 700, color: accent }}>{t("DEFAULT")}</span>}
             <div>{[a.line1, a.line2].filter(Boolean).join(", ")}</div>
             <div>{[a.city, a.postalCode, a.countryCode].filter(Boolean).join(" · ")}</div>
             {a.phone && <div style={{ color: "var(--sf-muted, #5a6376)" }}>{a.phone}</div>}
           </div>
           <div style={{ display: "flex", gap: 6, alignItems: "flex-start" }}>
-            <button type="button" style={ghostBtn} onClick={() => setDraft({ ...EMPTY_ADDRESS, ...a })}>Edit</button>
+            <button type="button" style={ghostBtn} onClick={() => setDraft({ ...EMPTY_ADDRESS, ...a })}>{t("Edit")}</button>
             <button
               type="button"
               style={ghostBtn}
-              aria-label="Delete address"
+              aria-label={t("Delete address")}
               disabled={busy}
               onClick={() => persist(list.filter((x) => x.id !== a.id))}
             >
@@ -354,30 +339,30 @@ function AddressesTab({ slug, token, accent, account, onSaved }) {
           style={{ border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: 12, padding: 16, display: "grid", gap: 12 }}
         >
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
-            <label style={S.label}>Label<input style={S.input} placeholder="Home, Office…" value={draft.label} onChange={setD("label")} /></label>
-            <label style={S.label}>Full name<input style={S.input} value={draft.fullName} onChange={setD("fullName")} /></label>
-            <label style={S.label}>Phone<input style={S.input} type="tel" value={draft.phone} onChange={setD("phone")} /></label>
+            <label style={S.label}>{t("Label")}<input style={S.input} placeholder={t("Home, Office…")} value={draft.label} onChange={setD("label")} /></label>
+            <label style={S.label}>{t("Full name")}<input style={S.input} value={draft.fullName} onChange={setD("fullName")} /></label>
+            <label style={S.label}>{t("Phone")}<input style={S.input} type="tel" value={draft.phone} onChange={setD("phone")} /></label>
           </div>
-          <label style={S.label}>Address<input style={S.input} required minLength={4} value={draft.line1} onChange={setD("line1")} /></label>
-          <label style={S.label}>Apartment, area (optional)<input style={S.input} value={draft.line2} onChange={setD("line2")} /></label>
+          <label style={S.label}>{t("Address")}<input style={S.input} required minLength={4} value={draft.line1} onChange={setD("line1")} /></label>
+          <label style={S.label}>{t("Apartment, area (optional)")}<input style={S.input} value={draft.line2} onChange={setD("line2")} /></label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12 }}>
-            <label style={S.label}>City<input style={S.input} required minLength={2} value={draft.city} onChange={setD("city")} /></label>
-            <label style={S.label}>Postal code<input style={S.input} value={draft.postalCode} onChange={setD("postalCode")} /></label>
-            <label style={S.label}>Country (2 letters)<input style={S.input} maxLength={2} placeholder="PK" value={draft.countryCode} onChange={setD("countryCode")} /></label>
+            <label style={S.label}>{t("City")}<input style={S.input} required minLength={2} value={draft.city} onChange={setD("city")} /></label>
+            <label style={S.label}>{t("Postal code")}<input style={S.input} value={draft.postalCode} onChange={setD("postalCode")} /></label>
+            <label style={S.label}>{t("Country")}<select style={S.input} autoComplete="country" value={draft.countryCode} onChange={setD("countryCode")}><option value="" />{sortedCountries(storeLang()).map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
           </div>
           <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
-            <input type="checkbox" checked={Boolean(draft.isDefault)} onChange={setD("isDefault")} /> Use as default address
+            <input type="checkbox" checked={Boolean(draft.isDefault)} onChange={setD("isDefault")} /> {t("Use as default address")}
           </label>
           {error && <div style={S.error}>{error}</div>}
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="submit" disabled={busy} style={primaryBtn(accent)}>{busy ? "Saving…" : "Save address"}</button>
-            <button type="button" style={ghostBtn} onClick={() => setDraft(null)}>Cancel</button>
+            <button type="submit" disabled={busy} style={primaryBtn(accent)}>{busy ? t("Saving…") : t("Save address")}</button>
+            <button type="button" style={ghostBtn} onClick={() => setDraft(null)}>{t("Cancel")}</button>
           </div>
         </form>
       ) : (
         list.length < 10 && (
           <button type="button" style={{ ...ghostBtn, justifySelf: "start" }} onClick={() => setDraft({ ...EMPTY_ADDRESS })}>
-            <Plus size={14} /> Add address
+            <Plus size={14} /> {t("Add address")}
           </button>
         )
       )}
@@ -415,17 +400,17 @@ function ProfileTab({ slug, token, accent, account, onSaved }) {
           run(async () => {
             const d = await accountApi(slug, "profile", { method: "POST", token, body: form });
             onSaved(d.account);
-          }, "Profile saved.");
+          }, t("Profile saved."));
         }}
       >
-        <label style={S.label}>Email<input style={{ ...S.input, background: "var(--sf-soft, #f4f6fb)" }} value={account.email} disabled /></label>
-        <label style={S.label}>Full name<input style={S.input} required minLength={2} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></label>
-        <label style={S.label}>Phone<input style={S.input} type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
+        <label style={S.label}>{t("Email")}<input style={{ ...S.input, background: "var(--sf-soft, #f4f6fb)" }} value={account.email} disabled /></label>
+        <label style={S.label}>{t("Full name")}<input style={S.input} required minLength={2} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></label>
+        <label style={S.label}>{t("Phone")}<input style={S.input} type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></label>
         <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: "var(--sf-ink-2, #2d3444)" }}>
           <input type="checkbox" checked={form.marketingOptIn} onChange={(e) => setForm({ ...form, marketingOptIn: e.target.checked })} />
-          Email me about new products and offers
+          {t("Email me about new products and offers")}
         </label>
-        <button type="submit" disabled={busy} style={{ ...primaryBtn(accent), justifySelf: "start" }}>Save profile</button>
+        <button type="submit" disabled={busy} style={{ ...primaryBtn(accent), justifySelf: "start" }}>{t("Save profile")}</button>
       </form>
 
       <form
@@ -435,13 +420,13 @@ function ProfileTab({ slug, token, accent, account, onSaved }) {
           run(async () => {
             await accountApi(slug, "password", { method: "POST", token, body: pw });
             setPw({ currentPassword: "", newPassword: "" });
-          }, "Password changed. Other devices were signed out.");
+          }, t("Password changed. Other devices were signed out."));
         }}
       >
-        <strong style={{ fontSize: 14 }}>Change password</strong>
-        <label style={S.label}>Current password<input style={S.input} type="password" required autoComplete="current-password" value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} /></label>
-        <label style={S.label}>New password<input style={S.input} type="password" required minLength={8} autoComplete="new-password" value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} /></label>
-        <button type="submit" disabled={busy} style={{ ...ghostBtn, justifySelf: "start" }}>Update password</button>
+        <strong style={{ fontSize: 14 }}>{t("Change password")}</strong>
+        <label style={S.label}>{t("Current password")}<input style={S.input} type="password" required autoComplete="current-password" value={pw.currentPassword} onChange={(e) => setPw({ ...pw, currentPassword: e.target.value })} /></label>
+        <label style={S.label}>{t("New password")}<input style={S.input} type="password" required minLength={8} autoComplete="new-password" value={pw.newPassword} onChange={(e) => setPw({ ...pw, newPassword: e.target.value })} /></label>
+        <button type="submit" disabled={busy} style={{ ...ghostBtn, justifySelf: "start" }}>{t("Update password")}</button>
       </form>
 
       {msg.text && <div style={msg.type === "ok" ? S.ok : S.error}>{msg.text}</div>}
@@ -468,14 +453,14 @@ function VerifyBanner({ slug, token, accent, email }) {
     <div style={{ ...S.ok, background: "#fff8eb", borderColor: "#f5d9a8", color: "#7a4b00", display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
       <span>
         {state === "sent"
-          ? `We sent a new confirmation link to ${email}.`
+          ? t("We sent a new confirmation link to {email}.", { email })
           : state === "error"
             ? msg
-            : `Please confirm your email (${email}) — check your inbox for the link.`}
+            : t("Please confirm your email ({email}). Check your inbox for the link.", { email })}
       </span>
       {state !== "sent" && (
         <button type="button" onClick={resend} disabled={state === "sending"} style={{ ...ghostBtn, height: 32, borderColor: accent, color: accent }}>
-          {state === "sending" ? "Sending…" : "Resend link"}
+          {state === "sending" ? t("Sending…") : t("Resend link")}
         </button>
       )}
     </div>
@@ -502,15 +487,15 @@ export function StorefrontAccountActionView({ slug, action }) {
   const accountHref = `${base}/account`;
 
   useEffect(() => {
-    const t = tokenFromUrl();
-    setToken(t);
+    const link = tokenFromUrl();
+    setToken(link);
     if (action !== "verify") return;
-    if (!t) {
+    if (!link) {
       setState("error");
-      setError("This confirmation link is incomplete.");
+      setError(t("This confirmation link is incomplete."));
       return;
     }
-    accountApi(slug, "verify-email", { method: "POST", body: { token: t } })
+    accountApi(slug, "verify-email", { method: "POST", body: { token: link } })
       .then(() => setState("done"))
       .catch((err) => {
         setState("error");
@@ -522,7 +507,7 @@ export function StorefrontAccountActionView({ slug, action }) {
     e.preventDefault();
     setError("");
     if (password !== confirm) {
-      setError("The two passwords don't match.");
+      setError(t("The two passwords don't match."));
       return;
     }
     setState("working");
@@ -541,7 +526,7 @@ export function StorefrontAccountActionView({ slug, action }) {
   if (!data?.store) {
     return (
       <div style={{ padding: 48, textAlign: "center", fontFamily: "Inter, system-ui, sans-serif" }}>
-        Store not found. <Link href="/">Go home</Link>
+        {t("Store not found.")} <Link href="/">{t("Go home")}</Link>
       </div>
     );
   }
@@ -549,45 +534,45 @@ export function StorefrontAccountActionView({ slug, action }) {
   const accent = /^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060";
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title={action === "verify" ? "Confirm email" : "Reset password"}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={action === "verify" ? t("Confirm email") : t("Reset your password")}>
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "48px 24px 0" }}>
         <div style={{ ...S.card, maxWidth: 440, margin: "0 auto", width: "100%", display: "grid", gap: 14 }}>
           {action === "verify" ? (
             <>
               <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>
-                {state === "done" ? "Email confirmed" : state === "error" ? "Link not valid" : "Confirming…"}
+                {state === "done" ? t("Email confirmed") : state === "error" ? t("Link not valid") : t("Confirming…")}
               </h1>
-              {state === "done" && <div style={S.ok}>Thanks! Your email address is confirmed.</div>}
+              {state === "done" && <div style={S.ok}>{t("Thanks! Your email address is confirmed.")}</div>}
               {state === "error" && <div style={S.error}>{error}</div>}
               <Link href={accountHref} style={{ ...primaryBtn(accent), display: "grid", placeItems: "center", textDecoration: "none" }}>
-                Go to my account
+                {t("Go to my account")}
               </Link>
             </>
           ) : !token ? (
             <>
-              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Link not valid</h1>
-              <div style={S.error}>This reset link is incomplete. Request a new one from the sign-in page.</div>
+              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{t("Link not valid")}</h1>
+              <div style={S.error}>{t("This reset link is incomplete. Request a new one from the sign-in page.")}</div>
               <Link href={accountHref} style={{ ...primaryBtn(accent), display: "grid", placeItems: "center", textDecoration: "none" }}>
-                Back to sign in
+                {t("Back to sign in")}
               </Link>
             </>
           ) : (
             <form onSubmit={submitReset} style={{ display: "grid", gap: 14 }}>
-              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Choose a new password</h1>
+              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{t("Choose a new password")}</h1>
               <label style={S.label}>
-                New password
-                <input style={S.input} type="password" required minLength={8} autoComplete="new-password" placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} />
+                {t("New password")}
+                <input style={S.input} type="password" required minLength={8} autoComplete="new-password" placeholder={t("At least 8 characters")} value={password} onChange={(e) => setPassword(e.target.value)} />
               </label>
               <label style={S.label}>
-                Confirm new password
+                {t("Confirm new password")}
                 <input style={S.input} type="password" required minLength={8} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
               </label>
               {error && <div style={S.error}>{error}</div>}
-              {state === "done" && <div style={S.ok}>Password updated — signing you in…</div>}
+              {state === "done" && <div style={S.ok}>{t("Password updated. Signing you in…")}</div>}
               <button type="submit" disabled={state !== "idle"} style={{ ...primaryBtn(accent), opacity: state !== "idle" ? 0.7 : 1 }}>
-                {state === "working" ? "Saving…" : "Save new password"}
+                {state === "working" ? t("Saving…") : t("Save new password")}
               </button>
-              <p style={{ margin: 0, fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>You&apos;ll be signed out on every other device.</p>
+              <p style={{ margin: 0, fontSize: 12.5, color: "var(--sf-muted, #5a6376)" }}>{t("You'll be signed out on every other device.")}</p>
             </form>
           )}
         </div>
@@ -629,7 +614,7 @@ export default function StorefrontAccountView({ slug }) {
   if (!data?.store) {
     return (
       <div style={{ padding: 48, textAlign: "center", fontFamily: "Inter, system-ui, sans-serif" }}>
-        Store not found. <Link href="/">Go home</Link>
+        {t("Store not found.")} <Link href="/">{t("Go home")}</Link>
       </div>
     );
   }
@@ -654,7 +639,7 @@ export default function StorefrontAccountView({ slug }) {
   ];
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title="My account">
+    <StorefrontShell slug={slug} store={store} pages={pages} title={t("My account")}>
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "40px 24px 0", display: "grid", gap: 20 }}>
         {!account ? (
           <AuthCard
@@ -670,15 +655,15 @@ export default function StorefrontAccountView({ slug }) {
           <>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <div>
-                <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>My account</h1>
+                <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>{t("My account")}</h1>
                 <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--sf-muted, #5a6376)" }}>
-                  Signed in as {account.fullName || account.email}
+                  {t("Signed in as {name}", { name: account.fullName || account.email })}
                 </p>
               </div>
               <div style={{ display: "flex", gap: 8 }}>
-                <Link href={`${base}/products`} style={{ ...ghostBtn, textDecoration: "none" }}>Continue shopping</Link>
+                <Link href={`${base}/products`} style={{ ...ghostBtn, textDecoration: "none" }}>{t("Continue shopping")}</Link>
                 <button type="button" style={ghostBtn} onClick={logout}>
-                  <LogOut size={14} /> Sign out
+                  <LogOut size={14} /> {t("Sign out")}
                 </button>
               </div>
             </div>
@@ -708,7 +693,7 @@ export default function StorefrontAccountView({ slug }) {
                     marginBottom: -1,
                   }}
                 >
-                  <Icon size={15} /> {label}
+                  <Icon size={15} /> {t(label)}
                 </button>
               ))}
             </div>

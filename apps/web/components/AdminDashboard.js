@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity, BarChart3, BookOpen, Boxes, Calculator, Check, ChevronDown, ChevronRight, ExternalLink, Globe, Landmark, LayoutDashboard, LogOut, Menu, Moon,
   Package, Phone, Plug, Plus, RotateCcw, Search, Settings, ShoppingBag, Sparkles, Sun, Tags, Truck, User, Users, X,
-  BadgePercent, Braces, FileText, Gift, Layers, Mail, Rss, Star
+  BadgePercent, Braces, CalendarClock, FileText, Gift, Handshake, Heart, Languages, Layers, Mail, Rss, ShoppingCart, Star
 } from "lucide-react";
 import { hasPermission } from "@commerce-os/shared";
 import {
@@ -38,6 +38,12 @@ import ReviewsWorkspace from "./commerce/ReviewsWorkspace";
 import GiftCardsWorkspace from "./commerce/GiftCardsWorkspace";
 import DiscountsWorkspace from "./commerce/DiscountsWorkspace";
 import DraftOrdersWorkspace from "./commerce/DraftOrdersWorkspace";
+import AbandonedCartsWorkspace from "./commerce/AbandonedCartsWorkspace";
+import EmailCampaignsWorkspace from "./commerce/EmailCampaignsWorkspace";
+import ShopperInterestWorkspace from "./commerce/ShopperInterestWorkspace";
+import WholesaleWorkspace from "./commerce/WholesaleWorkspace";
+import MarketsWorkspace from "./commerce/MarketsWorkspace";
+import ReportExportsWorkspace from "./commerce/ReportExportsWorkspace";
 import OnlineStoreWorkspace from "./commerce/OnlineStoreWorkspace";
 import MetafieldsWorkspace from "./commerce/MetafieldsWorkspace";
 import SalesChannelsWorkspace from "./commerce/SalesChannelsWorkspace";
@@ -106,6 +112,12 @@ const navItems = [
   { name: "COD Queue", icon: Phone, section: "COMMERCE" },
   { name: "Returns & RMA", icon: RotateCcw, section: "COMMERCE" },
   { name: "Draft Orders", icon: FileText, section: "COMMERCE" },
+  { name: "Abandoned Carts", icon: ShoppingCart, section: "COMMERCE" },
+  { name: "Email Campaigns", icon: Mail, section: "COMMERCE" },
+  { name: "Wishlists & Stock Alerts", icon: Heart, section: "COMMERCE" },
+  { name: "Wholesale", icon: Handshake, section: "COMMERCE" },
+  { name: "Markets & Languages", icon: Languages, section: "COMMERCE" },
+  { name: "Scheduled Reports", icon: CalendarClock, section: "OVERVIEW" },
   { name: "Products", icon: Package, section: "COMMERCE" },
   { name: "Price Calculator", icon: Calculator, section: "COMMERCE" },
   { name: "Categories", icon: Tags, section: "COMMERCE" },
@@ -139,6 +151,12 @@ const navPermissionMap = {
   "Price Calculator": "products:read",
   Categories: "categories:read",
   "Draft Orders": "orders:read",
+  "Abandoned Carts": "orders:read",
+  "Email Campaigns": "customers:read",
+  "Wishlists & Stock Alerts": "products:read",
+  Wholesale: "customers:read",
+  "Markets & Languages": "settings:read",
+  "Scheduled Reports": "orders:export",
   Collections: "products:read",
   Reviews: "products:read",
   "Gift Cards": "orders:read",
@@ -168,6 +186,12 @@ const SECTION_ROUTES = {
   "Price Calculator": "/calculator",
   Categories: "/categories",
   "Draft Orders": "/orders/drafts",
+  "Abandoned Carts": "/abandoned-carts",
+  "Email Campaigns": "/email-campaigns",
+  "Wishlists & Stock Alerts": "/wishlists",
+  Wholesale: "/wholesale",
+  "Markets & Languages": "/markets",
+  "Scheduled Reports": "/report-exports",
   Collections: "/collections",
   Reviews: "/reviews",
   "Gift Cards": "/gift-cards",
@@ -783,6 +807,9 @@ export default function AdminDashboard({ initialSection = "" }) {
           customer: order.shipping_full_name || order.guest_name || "Guest",
           city: order.shipping_city || "—",
           total,
+          baseTotal: Number(order.base_total ?? total),
+          currencyCode: order.currencyCode || "",
+          exchangeRate: Number(order.exchange_rate) || 1,
           productSubtotal: subtotal,
           deliveryCharges: delivery,
           amountPayableInAdvance: advance,
@@ -986,6 +1013,7 @@ export default function AdminDashboard({ initialSection = "" }) {
       const productPayload = {
         name,
         description: form.get("description") || "",
+        sizeChart: form.get("sizeChart") || "",
         category: categoryVal,
         categories: allCategories,
         categoryPrices: cleanCategoryPrices,
@@ -1674,6 +1702,7 @@ export default function AdminDashboard({ initialSection = "" }) {
         { name: "COD Queue", label: "COD Verification" },
         { name: "Returns & RMA", label: "Returns & RMA" },
         { name: "Draft Orders", label: "Draft Orders" },
+        { name: "Abandoned Carts", label: "Abandoned Carts" },
       ],
     },
     {
@@ -1685,18 +1714,22 @@ export default function AdminDashboard({ initialSection = "" }) {
         { name: "Categories", label: "Categories" },
         { name: "Collections", label: "Collections" },
         { name: "Reviews", label: "Reviews" },
+        { name: "Wishlists & Stock Alerts", label: "Wishlists & Alerts" },
         { name: "Gift Cards", label: "Gift Cards" },
         { name: "Custom Fields", label: "Custom Fields" },
         { name: "Price Calculator", label: "Margin Calculator" },
       ],
     },
-    { name: "Customers", label: "Customers", icon: Users },
+    { name: "Customers", label: "Customers", icon: Users, children: [{ name: "Email Campaigns", label: "Email Campaigns" }, { name: "Wholesale", label: "Wholesale" }] },
     { name: "Discounts", label: "Discounts", icon: BadgePercent },
     {
       name: "Online Store",
       label: "Online Store",
       icon: Globe,
-      children: [{ name: "Sales Channels", label: "Sales Channels" }],
+      children: [
+        { name: "Sales Channels", label: "Sales Channels" },
+        { name: "Markets & Languages", label: "Markets & Languages" },
+      ],
     },
     {
       name: "Shipping Hub",
@@ -1712,7 +1745,10 @@ export default function AdminDashboard({ initialSection = "" }) {
       name: "Analytics",
       label: "Analytics",
       icon: BarChart3,
-      children: [{ name: "Events", label: "Tracking Events" }],
+      children: [
+        { name: "Events", label: "Tracking Events" },
+        { name: "Scheduled Reports", label: "Scheduled Reports" },
+      ],
     },
     { name: "Apps & Plugins", label: "Apps", icon: Sparkles },
     { name: "Email Templates", label: "Email Templates", icon: Mail },
@@ -2225,6 +2261,12 @@ export default function AdminDashboard({ initialSection = "" }) {
           {canAccessActive && active === "Returns & RMA" && <ReturnsRmaWorkspace />}
           {canAccessActive && active === "Customers" && <CustomersCrmWorkspace />}
           {canAccessActive && active === "Draft Orders" && <DraftOrdersWorkspace />}
+          {canAccessActive && active === "Abandoned Carts" && <AbandonedCartsWorkspace />}
+          {canAccessActive && active === "Email Campaigns" && <EmailCampaignsWorkspace />}
+          {canAccessActive && active === "Wishlists & Stock Alerts" && <ShopperInterestWorkspace />}
+          {canAccessActive && active === "Wholesale" && <WholesaleWorkspace />}
+          {canAccessActive && active === "Markets & Languages" && <MarketsWorkspace />}
+          {canAccessActive && active === "Scheduled Reports" && <ReportExportsWorkspace />}
           {canAccessActive && active === "Collections" && <CollectionsWorkspace />}
           {canAccessActive && active === "Reviews" && <ReviewsWorkspace />}
           {canAccessActive && active === "Gift Cards" && <GiftCardsWorkspace />}
@@ -2275,11 +2317,11 @@ export default function AdminDashboard({ initialSection = "" }) {
           style={{ position: "fixed", inset: 0, background: "rgba(17, 20, 28, 0.48)", backdropFilter: "blur(3px)", zIndex: 10200, display: "flex", justifyContent: "flex-end" }}
           onClick={(e) => { if (e.target === e.currentTarget) setShowIntegrationsDrawer(false); }}
         >
-          <div style={{ width: "min(760px, 100vw)", height: "100%", background: "#fafbfd", overflowY: "auto", padding: "24px", boxShadow: "-10px 0 36px rgba(17, 20, 28, 0.18)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px", paddingBottom: "14px", borderBottom: "1px solid #e3e3e3" }}>
+          <div style={{ width: "min(760px, 100vw)", height: "100%", background: "var(--ws-canvas)", overflowY: "auto", padding: "24px", boxShadow: "-10px 0 36px rgba(17, 20, 28, 0.18)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px", paddingBottom: "14px", borderBottom: "1px solid var(--ws-line)" }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: "19px", fontWeight: 700, color: "#11141c", letterSpacing: "-0.02em" }}>Connect Landing Page, Channels &amp; API Keys</h2>
-                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "#5b6478" }}>Follow step-by-step instructions, copy REST APIs or AI prompts, and manage scoped keys.</p>
+                <h2 style={{ margin: 0, fontSize: "19px", fontWeight: 700, color: "var(--ws-ink)", letterSpacing: "-0.02em" }}>Connect Your Website, Channels &amp; API Keys</h2>
+                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "var(--ws-muted)" }}>Copy an AI prompt or code for your website, connect sales channels and manage API keys.</p>
               </div>
               <button type="button" className="shopifyRowBtn" onClick={() => setShowIntegrationsDrawer(false)} aria-label="Close channels drawer"><X size={18} /></button>
             </div>

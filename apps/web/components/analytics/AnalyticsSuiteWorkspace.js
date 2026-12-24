@@ -8,6 +8,7 @@ import {
   CreditCard,
   Download,
   FileSpreadsheet,
+  Filter,
   Globe,
   Layers,
   Percent,
@@ -25,9 +26,11 @@ import {
 } from "lucide-react";
 import { apiFetch } from "../../lib/apiClient";
 import { formatTenantMoney, getActiveCurrencyCode } from "../../lib/formatCurrency";
+import StoreFunnelReport, { funnelCsv } from "./StoreFunnelReport";
 
 const REPORT_TABS = [
   { id: "salesOverTime", label: "Sales Over Time", icon: TrendingUp },
+  { id: "storeFunnel", label: "Store Funnel", icon: Filter },
   { id: "orderFunnel", label: "Order Funnel", icon: Layers },
   { id: "codAndRtoByCity", label: "COD & RTO by City", icon: Globe },
   { id: "productPerformance", label: "SKU Performance", icon: BarChart3 },
@@ -360,6 +363,8 @@ export default function AnalyticsSuiteWorkspace() {
         ["Date", "Orders", "Gross Sales", "Delivered Revenue", "Refunds", "Net Revenue"],
         (r.salesOverTime?.series || []).map((d) => [d.date, d.orders, d.grossSales, d.deliveredRevenue, d.refunds, d.netRevenue]),
       );
+    } else if (activeReport === "storeFunnel" && r.storeFunnel) {
+      downloadCsv("report-store-funnel.csv", ...funnelCsv(r.storeFunnel));
     } else if (activeReport === "codAndRtoByCity") {
       downloadCsv(
         "report-3-cod-rto-by-city.csv",
@@ -604,6 +609,8 @@ export default function AnalyticsSuiteWorkspace() {
                   </div>
                 </>
               )}
+
+              {activeReport === "storeFunnel" && r.storeFunnel && <StoreFunnelReport report={r.storeFunnel} />}
 
               {/* REPORT 2: ORDER FUNNEL */}
               {activeReport === "orderFunnel" && r.orderFunnel && (

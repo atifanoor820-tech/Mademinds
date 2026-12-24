@@ -4,6 +4,7 @@ import { and, desc, eq, gte } from "drizzle-orm";
 import { fromMinorUnits, toMinorUnits } from "@commerce-os/shared";
 import { DatabaseService } from "../../db";
 import { installedPlugins, pixelEvents, stores, webhookDeliveries } from "../../db/schema";
+import { funnelSteps, loadFunnelCounts } from "../growth/store-funnel";
 import { CryptoService } from "../../common/crypto.service";
 import { QueuesService } from "../../common/queues.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
@@ -334,7 +335,8 @@ export class PluginsAndEventsController {
 
     return this.dbService.withTenant(tenant.workspaceId, async (tx) => {
       const pixelScope = buildStoreScopeCondition(pixelEvents.workspaceId, pixelEvents.storeId, tenant);
-      const [rows, storeRows] = await Promise.all([
+      const [funnel, rows, storeRows] = await Promise.all([
+        loadFunnelCounts(tx, tenant, since, new Date()).then((c) => funnelSteps(c.all)),
         tx
           .select()
           .from(pixelEvents)
@@ -361,15 +363,17 @@ export class PluginsAndEventsController {
       );
       const hasTestEventCode = Boolean(domainSettings?.metaTestEventCode);
 
-      const delivered = rows.filter((r) => r.success).length;
-      const failed = rows.length - delivered;
+      // Rows from the browser were not sent on by us, so they say nothing about delivery.
+      const sent = rows.filter((r) => r.source === "server");
+      const delivered = sent.filter((r) => r.success).length;
+      const failed = sent.length - delivered;
       const counts: Record<string, number> = {};
       for (const r of rows) {
         counts[r.eventName] = (counts[r.eventName] || 0) + 1;
       }
 
-      const withPii = rows.filter((r) => r.emailHashed || r.phoneHashed).length;
-      const piiMatchPct = rows.length ? Math.round((withPii / rows.length) * 100) : 0;
+      const withPii = sent.filter((r) => r.emailHashed || r.phoneHashed).length;
+      const piiMatchPct = sent.length ? Math.round((withPii / sent.length) * 100) : 0;
 
       return {
         success: true,
@@ -378,7 +382,8 @@ export class PluginsAndEventsController {
           total: rows.length,
           delivered,
           failed,
-          successRate: rows.length ? Math.round((delivered / rows.length) * 100) : null,
+          sent: sent.length,
+          successRate: sent.length ? Math.round((delivered / sent.length) * 100) : null,
           counts,
           health: {
             configured: hasPixelId && hasCapiToken,
@@ -389,8 +394,20 @@ export class PluginsAndEventsController {
             status: hasPixelId && hasCapiToken ? "connected" : "not_configured",
           },
           analytics: {
-            capiDeliveryRate: rows.length ? Math.round((delivered / rows.length) * 1000) / 10 : null,
+            capiDeliveryRate: sent.length ? Math.round((delivered / sent.length) * 1000) / 10 : null,
             piiCoveragePercent: piiMatchPct,
+            // Counted by the store itself, with or without a pixel.
+            sessions: {
+              uniqueSessions: funnel[0].count,
+              uniqueVisitors: funnel[0].count,
+              viewSessions: funnel[1].count,
+              productViewRate: funnel[1].ofVisitsPct,
+              cartSessions: funnel[2].count,
+              addToCartRate: funnel[2].ofVisitsPct,
+              checkoutSessions: funnel[3].count,
+              purchaseSessions: funnel[4].count,
+              overallConversionRate: funnel[4].ofVisitsPct,
+            },
           },
         },
         events: rows.map((r) => ({

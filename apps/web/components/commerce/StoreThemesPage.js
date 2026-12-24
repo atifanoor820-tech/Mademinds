@@ -11,6 +11,7 @@ import { api, Banners, Card, Field, fmtDate, Modal, PanelSkeleton, useApiResourc
 import { importRepo, importSource, skippedText, StoreCodePreview, StoreImportDialog } from "./StoreCodeImport";
 import StoreEditor, { liveThemeName } from "./StoreEditor";
 import { MenuButton } from "./StoreEditorChrome";
+import ThemeMarketplace from "./ThemeMarketplace";
 
 const size = (bytes) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 const codeName = (upload) => importSource(upload)?.label || upload.name || "Imported code";
@@ -104,6 +105,17 @@ export default function StoreThemesPage({ publicSlug }) {
   const create = (what, name) => withRoom(() => setEditor({ create: what, name }));
   const duplicate = (name, values) =>
     withRoom(() => change("copy", () => patch(draftPatch(settings, { id: crypto.randomUUID(), name: `Copy of ${name}`.slice(0, 60), values })), "Copied. The copy is under “Not live yet”."));
+  /** Marketplace themes are saved first, so closing the editor does not lose them. */
+  async function install(name, values) {
+    if (full) {
+      withRoom();
+      return false;
+    }
+    const id = crypto.randomUUID();
+    const ok = await change("install", () => patch(draftPatch(settings, { id, name: name.slice(0, 60), values })), "");
+    if (ok) setEditor({ draft: id });
+    return ok;
+  }
   function publishDraft(draft) {
     if (!window.confirm(`Publish "${draft.name}"? It replaces "${liveCode ? codeName(liveCode) : designName}" on your live store.`)) return;
     change(
@@ -313,6 +325,8 @@ export default function StoreThemesPage({ publicSlug }) {
           ))}
         </div>
       </section>
+
+      <ThemeMarketplace settings={settings} storeName={settings.branding?.brandName || data.store?.name || ""} liveName={designName} drafts={drafts} busy={Boolean(busy)} onInstall={install} />
 
       {dialog?.kind === "import" && (
         <StoreImportDialog

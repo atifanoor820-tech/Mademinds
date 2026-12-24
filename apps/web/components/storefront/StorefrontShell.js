@@ -9,6 +9,14 @@ import { storeTitle } from "../../lib/storeTitle";
 import { onColour, shellDesign } from "../../lib/storeDesign";
 import { useStoreBase } from "./StoreBase";
 import { useStoreCart } from "./storeCart";
+import { StoreSwitcher, StoreTracking, useStoreOffers } from "./StoreExtras";
+import { formatTenantMoney } from "../../lib/formatCurrency";
+import { t, translateAll } from "../../lib/storeI18n";
+import { sized } from "../../lib/storeImage";
+import { pageSettings } from "../../lib/storePages";
+import StoreSideCart, { openSideCart } from "./StoreSideCart";
+import { NewsletterForm } from "./StoreSignups";
+import { WishlistLink } from "./storeWishlist";
 
 /** Link typed by the merchant: #anchor, /path, full URL, or a page of this store ("pages/about-us"). */
 /** Address for a link typed by the merchant. "#catalog" is the product list on the home page; without one, the products page. */
@@ -52,9 +60,10 @@ export function StorefrontSkeleton() {
   );
 }
 
-export default function StorefrontShell({ slug, store, pages = [], title = "", children }) {
+/** `products`: the open catalog, on pages where the cart may open at the side. */
+export default function StorefrontShell({ slug, store, pages = [], title = "", products = null, preview = false, children }) {
   const brand = store?.branding || {};
-  const brandName = brand.brandName || store?.name || "Storefront";
+  const brandName = brand.brandName || store?.name || t("Storefront");
   const tagline = brand.tagline || "";
   const accent = /^#[0-9a-fA-F]{6}$/.test(brand.accentColor || "") ? brand.accentColor : "#c4511f";
   // Colours from Online store → Themes (falls back to the default light design).
@@ -73,6 +82,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
   const darkPage = themed && onColour(pageBg) === "#ffffff";
   const palette = {
     "--sf-ink": ink,
+    "--sf-page": pageBg,
     "--sf-accent": accent,
     "--sf-on-accent": accentInk,
     ...(themed
@@ -92,6 +102,12 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
   const hidePoweredBy = Boolean(brand.hidePoweredBy);
   const announcements = Array.isArray(store?.announcements) ? store.announcements : [];
   const { count: cartCount } = useStoreCart(slug);
+  const { message: offerMessage, offers } = useStoreOffers(slug, store);
+  const cartPage = translateAll(pageSettings(store, "cart"));
+  const sideCart = Boolean(products) && cartPage.showSideCart;
+  const extras = pageSettings(store, "products"); // switches for the parts that are on every page
+  const lang = store?.language?.current;
+  const wholesale = store?.wholesale;
   const announcementText = announcements[0]
     ? (typeof announcements[0] === "string" ? announcements[0] : announcements[0]?.text || "")
     : "";
@@ -128,6 +144,15 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
     return () => titleWatch.disconnect();
   }, [store, brandName, realFavicon, title]);
 
+  useEffect(() => {
+    if (!lang) return undefined;
+    const before = document.documentElement.lang;
+    document.documentElement.lang = lang;
+    return () => {
+      document.documentElement.lang = before;
+    };
+  }, [lang]);
+
   const publishedPages = Array.isArray(pages) ? pages : [];
   const faqPage = publishedPages.find((p) => p.handle === "faqs" || p.handle === "faq");
   const aboutPage = publishedPages.find((p) => p.handle === "about-us" || p.handle === "about");
@@ -145,7 +170,17 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
         ...(design.buttonRadius ? { "--sf-radius": design.buttonRadius } : {}),
       }}
       className="sfShell"
+      lang={lang}
+      dir={store?.language?.dir}
     >
+      <StoreTracking slug={slug} store={store} />
+      {offerMessage && <div className="sfBar">{t(offerMessage)}</div>}
+      {wholesale && (
+        <div className="sfBar">
+          {t("Wholesale prices: {name}", { name: wholesale.name })}
+          {wholesale.minOrderMinor > 0 && <> · {t("Wholesale prices start at an order of {amount}.", { amount: formatTenantMoney(wholesale.minOrderMinor / 100, store.currencyCode) })}</>}
+        </div>
+      )}
       {design.fontHref && <link rel="stylesheet" href={design.fontHref} />}
       {design.headingFont && <style>{`.sfShell h1,.sfShell h2,.sfShell h3{font-family:${design.headingFont}${design.headingWeight ? `;font-weight:${design.headingWeight}!important` : ""}}`}</style>}
       {announcementText && (
@@ -188,7 +223,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
           <Link href={baseHref || "/"} style={{ display: "flex", alignItems: "center", gap: "12px", textDecoration: "none", color: "inherit" }}>
             {realLogo ? (
               <img
-                src={realLogo}
+                src={sized(realLogo, 160)}
                 alt={brandName}
                 style={{
                   width: 38,
@@ -237,10 +272,10 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
             {!headerMenu.length && (
               <>
                 <Link href={`${baseHref}/products`} style={{ color: navInk, textDecoration: "none" }}>
-                  Shop
+                  {t("Shop")}
                 </Link>
                 <Link href={`${baseHref}/blog`} style={{ color: navInk, textDecoration: "none" }}>
-                  Blog
+                  {t("Blog")}
                 </Link>
               </>
             )}
@@ -251,24 +286,32 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
             )}
             {!headerMenu.length && faqPage && (
               <Link href={`${baseHref}/pages/${faqPage.handle}`} style={{ color: navInk, textDecoration: "none" }}>
-                FAQs
+                {t("FAQs")}
               </Link>
             )}
             <Link href="/track" style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-              <MapPin size={14} /> Track Order
+              <MapPin size={14} /> {t("Track Order")}
             </Link>
             <Link href={`${baseHref}/account`} style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-              <User size={14} /> Account
+              <User size={14} /> {t("Account")}
             </Link>
+            {extras.showWishlist && <WishlistLink slug={slug} href={`${baseHref}/wishlist`} style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }} />}
             <Link href="/returns" style={{ color: mutedInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-              <RotateCcw size={14} /> Returns
+              <RotateCcw size={14} /> {t("Returns")}
             </Link>
+            <StoreSwitcher slug={slug} store={store} />
             <Link
               href={`${baseHref}/cart`}
-              aria-label={`Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`}
+              aria-label={t("Cart, {n} items", { n: cartCount })}
+              aria-haspopup={sideCart ? "dialog" : undefined}
+              onClick={(e) => {
+                if (!sideCart || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                openSideCart(slug);
+              }}
               style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "999px", background: accent, color: accentInk, textDecoration: "none" }}
             >
-              <ShoppingBag size={15} /> Cart
+              <ShoppingBag size={15} /> {t("Cart")}
               {cartCount > 0 && (
                 <span style={{ minWidth: 20, height: 20, padding: "0 6px", borderRadius: 999, background: accentInk, color: accent, fontSize: 11.5, fontWeight: 800, display: "inline-grid", placeItems: "center" }}>
                   {cartCount}
@@ -280,6 +323,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
       </header>
 
       <main style={{ flex: 1 }}>{children}</main>
+      {sideCart && <StoreSideCart slug={slug} base={baseHref} store={store} page={cartPage} products={products} offers={offers} />}
 
       <footer style={{ background: surface, borderTop: `1px solid ${line}`, marginTop: "64px" }}>
         <div
@@ -302,7 +346,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
 
           <div style={{ display: "grid", gap: "8px", alignContent: "start" }}>
             <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: mutedInk }}>
-              Storefront
+              {t("Storefront")}
             </strong>
             {footerMenu.map((l, i) => (
               <Link key={i} href={menuHref(l.href)} style={{ fontSize: "13px", color: navInk, textDecoration: "none" }}>
@@ -310,16 +354,16 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
               </Link>
             ))}
             <Link href={`${baseHref}/products`} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <ShoppingBag size={13} /> All products
+              <ShoppingBag size={13} /> {t("All products")}
             </Link>
             <Link href={`${baseHref}/blog`} style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <BookOpen size={13} /> Journal &amp; Blog
+              <BookOpen size={13} /> {t("Journal & Blog")}
             </Link>
           </div>
 
           <div style={{ display: "grid", gap: "8px", alignContent: "start" }}>
             <strong style={{ fontSize: "12.5px", textTransform: "uppercase", letterSpacing: "0.06em", color: mutedInk }}>
-              Pages &amp; Support
+              {t("Pages & Support")}
             </strong>
             {publishedPages.map((pg) => (
               <Link
@@ -331,12 +375,13 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
               </Link>
             ))}
             <Link href="/track" style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <ArrowRight size={13} /> Track Order
+              <ArrowRight size={13} /> {t("Track Order")}
             </Link>
             <Link href="/returns" style={{ fontSize: "13px", color: navInk, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <ArrowRight size={13} /> Self-Service Returns
+              <ArrowRight size={13} /> {t("Self-Service Returns")}
             </Link>
           </div>
+          {extras.showNewsletter && <NewsletterForm slug={slug} preview={preview} />}
         </div>
 
         <div
@@ -354,7 +399,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", c
             color: mutedInk,
           }}
         >
-          <span>© {new Date().getFullYear()} {brandName}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {brandName}. {t("All rights reserved.")}</span>
           {!hidePoweredBy && (
             <span
               style={{

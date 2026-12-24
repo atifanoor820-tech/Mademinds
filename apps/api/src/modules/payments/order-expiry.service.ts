@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
-import { and, asc, desc, eq, inArray, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, lt, or, sql } from "drizzle-orm";
 import { RedisService } from "../../common/redis.service";
 import { DatabaseService } from "../../db";
 import {
@@ -67,7 +67,7 @@ export class OrderExpiryService implements OnModuleInit, OnModuleDestroy {
           .innerJoin(stores, eq(orders.storeId, stores.id))
           .where(
             and(
-              inArray(orders.paymentMethod, ["card", "online"]),
+              or(inArray(orders.paymentMethod, ["card", "online"]), gt(orders.codAdvanceMinor, 0)),
               eq(orders.paymentStatus, "awaiting_payment"),
               eq(orders.orderStatus, "pending"),
               lt(orders.createdAt, new Date(now.getTime() - 15 * 60 * 1000)),
@@ -193,6 +193,8 @@ export class OrderExpiryService implements OnModuleInit, OnModuleDestroy {
             paymentStatus: "expired",
             cancelledAt: now,
             cancelReason: "Online payment was not completed in time.",
+            // The visitor details kept for the purchase event are not needed any more.
+            paymentSnapshot: sql`${orders.paymentSnapshot} - 'tracking'`,
             version: order.version + 1,
             updatedAt: now,
           })

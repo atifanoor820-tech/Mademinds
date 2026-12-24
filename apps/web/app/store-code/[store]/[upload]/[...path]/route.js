@@ -1,4 +1,5 @@
 import { internalApiUrl } from "../../../../../lib/internalApi.js";
+import { localizeStore, makeTranslator, pagePhrases } from "../../../../../lib/storeI18n.js";
 import { CODE_SANDBOX, withStoreData } from "../../../../../lib/storeCode.js";
 
 export const runtime = "nodejs";
@@ -32,12 +33,14 @@ export async function GET(request, context) {
     })
     .join("/");
   const api = `${internalApiUrl()}/api/v1/public`;
+  const wanted = new URL(request.url).searchParams;
+  const seen = new URLSearchParams(["lang", "market"].flatMap((k) => (/^[a-z0-9-]{1,40}$/i.test(wanted.get(k) || "") ? [[k, wanted.get(k)]] : [])));
   const isPage = /\.html?$/i.test(path);
 
   try {
     const [file, boot] = await Promise.all([
       fetch(`${api}/store-code/${store}/${upload}?path=${encodeURIComponent(path)}`, { cache: "no-store", signal: request.signal }),
-      isPage ? fetch(`${api}/store/${store}/bootstrap`, { cache: "no-store", signal: request.signal }) : null,
+      isPage ? fetch(`${api}/store/${store}/bootstrap?${seen}`, { cache: "no-store", signal: request.signal }) : null,
     ]);
     if (!file.ok) return text(file.status === 404 ? 404 : 502, file.status === 404 ? "Not found" : "Unavailable right now");
     const type = file.headers.get("content-type") || "application/octet-stream";
@@ -47,7 +50,7 @@ export async function GET(request, context) {
     if (!boot.ok) return text(boot.status === 404 ? 404 : 502, "The store is unavailable right now. Please try again shortly.");
     const { store: info, products = [], categories = [] } = await boot.json();
     // base "": links are store paths such as /cart; the storefront around the frame adds the rest.
-    const data = { slug: info.publicSlug || info.slug, base: "", store: info, products, categories };
+    const data = { slug: info.publicSlug || info.slug, base: "", store: localizeStore(info, makeTranslator(info.language)), products, categories, phrases: pagePhrases(info.language) };
     return new Response(withStoreData(await file.text(), data), {
       headers: {
         ...HEADERS,

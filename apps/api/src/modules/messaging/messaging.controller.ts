@@ -21,7 +21,9 @@ import { CryptoService } from "../../common/crypto.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
-import { DatabaseService } from "../../db";
+import { loadEntitlements, planLimitError } from "../../common/plan-limits";
+import { type AppDb, DatabaseService } from "../../db";
+import { addOptouts, optoutContact } from "../growth/cart-recovery";
 import {
   codVerifications,
   crmAutomationRules,
@@ -29,12 +31,14 @@ import {
   customerCommunications,
   customers,
   messageDispatches,
+  messageOptouts,
   messagingAccounts,
   notifications,
   orders,
   stores,
 } from "../../db/schema";
 import {
+  isStopReply,
   MessagingService,
   normalizePhoneLast10,
   parseCodReplyIntent,
@@ -139,7 +143,47 @@ const DEFAULT_AUTOMATION_TEMPLATES = [
     templateBody:
       "Hi {{customer_name}}, your {{store_name}} order #{{order_number}} was delivered! Thank you for shopping with us.",
   },
+  {
+    name: "Cart reminder 1 (after 1 hour)",
+    triggerEvent: "abandoned_checkout" as const,
+    channel: "whatsapp" as const,
+    delayMinutes: 60,
+    templateBody:
+      "Hi {{customer_name}}, you left {{items}} in your cart at {{store_name}}. Your cart is saved here: {{checkout_url}} (Reply STOP to get no more reminders.)",
+  },
+  {
+    name: "Cart reminder 2 (after 1 day)",
+    triggerEvent: "abandoned_checkout" as const,
+    channel: "whatsapp" as const,
+    delayMinutes: 1440,
+    templateBody:
+      "Hi {{customer_name}}, your {{store_name}} cart ({{total}}) is still waiting. Finish your order here: {{checkout_url}} (Reply STOP to get no more reminders.)",
+  },
+  {
+    name: "Cart reminder 3 (after 3 days)",
+    triggerEvent: "abandoned_checkout" as const,
+    channel: "whatsapp" as const,
+    delayMinutes: 4320,
+    templateBody:
+      "Hi {{customer_name}}, this is our last reminder about your {{store_name}} cart: {{checkout_url}} Any question? Just reply to this message.",
+  },
 ];
+
+/**
+ * Plans include one message per order event; more of them, and cart reminders, count against the plan.
+ * `adding` are the triggers of the rules about to be created.
+ */
+async function assertAutomationRoom(tx: AppDb, workspaceId: string, adding: string[]) {
+  const { planName, entitlements } = await loadEntitlements(tx, workspaceId);
+  const rules = await tx.select({ triggerEvent: crmAutomationRules.triggerEvent }).from(crmAutomationRules).where(eq(crmAutomationRules.workspaceId, workspaceId));
+  const cart = (t: string) => t === "abandoned_checkout";
+  const all = [...rules.map((r) => r.triggerEvent), ...adding];
+  const order = all.filter((t) => !cart(t));
+  if (adding.some(cart) && all.filter(cart).length > entitlements.maxCartReminders) throw planLimitError(planName, entitlements.maxCartReminders, "cart reminders");
+  if (adding.some((t) => !cart(t)) && order.length - new Set(order).size > entitlements.maxExtraAutomations) {
+    throw planLimitError(planName, entitlements.maxExtraAutomations, "extra order automations (one per order event is included)");
+  }
+}
 
 @Controller("api/v1")
 export class MessagingController {
@@ -321,8 +365,10 @@ export class MessagingController {
         .where(eq(crmAutomationRules.workspaceId, tenant.workspaceId));
       const existingTriggers = new Set(existing.map((e) => e.triggerEvent));
 
+      const { entitlements } = await loadEntitlements(tx, tenant.workspaceId);
+      let cartLeft = entitlements.maxCartReminders;
       const toInsert = DEFAULT_AUTOMATION_TEMPLATES.filter(
-        (t) => !existingTriggers.has(t.triggerEvent),
+        (t) => !existingTriggers.has(t.triggerEvent) && (t.triggerEvent !== "abandoned_checkout" || cartLeft-- > 0),
       );
       if (toInsert.length) {
         await tx.insert(crmAutomationRules).values(
@@ -333,6 +379,7 @@ export class MessagingController {
             triggerEvent: t.triggerEvent,
             channel: t.channel,
             templateBody: t.templateBody,
+            delayMinutes: "delayMinutes" in t ? t.delayMinutes : 0,
             isActive: true,
           })),
         );
@@ -353,6 +400,7 @@ export class MessagingController {
   async createAutomation(@CurrentTenant() tenant: TenantContext, @Body() rawBody: unknown) {
     const input = CreateAutomationSchema.parse(rawBody);
     return this.dbService.withTenant(tenant.workspaceId, async (tx) => {
+      await assertAutomationRoom(tx, tenant.workspaceId, [input.triggerEvent]);
       const [created] = await tx
         .insert(crmAutomationRules)
         .values({
@@ -422,7 +470,9 @@ export class MessagingController {
             tenant.storeId ? eq(customers.storeId, tenant.storeId) : undefined,
           ),
         );
+      const stopped = new Set((await tx.select({ storeId: messageOptouts.storeId, contact: messageOptouts.contact }).from(messageOptouts).where(eq(messageOptouts.workspaceId, tenant.workspaceId))).map((o) => `${o.storeId}:${o.contact}`));
       return all.filter((c) => {
+        if ([c.email, c.phone].some((contact) => contact && stopped.has(`${c.storeId}:${optoutContact(contact)}`))) return false;
         if (campaign.segmentSlug === "vip") return c.ordersCount >= 3 || c.lifetimeValueMinor >= 2500000;
         if (campaign.segmentSlug === "returning") return c.ordersCount >= 2;
         if (campaign.segmentSlug === "new") return c.ordersCount <= 1;
@@ -664,6 +714,12 @@ export class MessagingController {
     const senderLast10 = normalizePhoneLast10(senderPhone);
 
     const outcome = await this.dbService.withPlatformScope(async (tx) => {
+      if (isStopReply(messageText)) {
+        // One number serves every store of the workspace, so the opt-out covers all of them.
+        const wsStores = await tx.select({ id: stores.id }).from(stores).where(eq(stores.workspaceId, account.workspaceId));
+        for (const s of wsStores) await addOptouts(tx, account.workspaceId, s.id, [senderPhone]);
+      }
+
       // Find pending COD verification order matching explicit orderNumber or customer phone
       const pendingCods = await tx
         .select({

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Package, Search, ShoppingBag, Truck } from "lucide-react";
 import { formatTenantMoney } from "../../lib/formatCurrency";
@@ -11,6 +11,15 @@ import { useStoreBase } from "./StoreBase";
 import StoreReviews, { Stars } from "./StoreReviews";
 import { cartLine, useStoreCart } from "./storeCart";
 import { ProductCard, StorefrontHomeView, useStorefrontPage } from "./StorefrontViews";
+import { ProductOffers, useStoreOffers } from "./StoreExtras";
+import StoreQuestions from "./StoreQuestions";
+import { t, translateAll } from "../../lib/storeI18n";
+import { photo, sized } from "../../lib/storeImage";
+import { contentsOf, track, trackAdd } from "../../lib/tracking";
+import { chartRows, LOW_STOCK, saveViewed, SizeChart, StickyBuy, stockText, TrustBadges, useRecentlyViewed } from "./StoreCro";
+import { openSideCart } from "./StoreSideCart";
+import { StockAlertForm } from "./StoreSignups";
+import { WishlistButton, wishlistOn } from "./storeWishlist";
 
 /* Products page (also collections) and product page. Texts and switches come from Online store → Themes. */
 
@@ -29,6 +38,14 @@ function sortProducts(list, sort) {
   if (sort === "low") return [...list].sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
   if (sort === "high") return [...list].sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
   return list;
+}
+
+function TrackView({ slug, product }) {
+  useEffect(() => {
+    saveViewed(slug, product.id);
+    track("ViewContent", { valueMinor: Number(product.priceMinor || 0), contents: contentsOf([product]) });
+  }, [product.id]); // eslint-disable-line react-hooks/exhaustive-deps -- once per product
+  return null;
 }
 
 function Notice({ title, children }) {
@@ -61,6 +78,13 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${search ? `?${search}` : ""}`);
   }, [preview, query, category, sort]);
 
+  useEffect(() => {
+    const search = query.trim();
+    if (preview || search.length < 2) return undefined;
+    const timer = setTimeout(() => track("Search", { search }), 1200);
+    return () => clearTimeout(timer);
+  }, [preview, query]);
+
   const group = collection ? (data?.collections || []).find((c) => c.handle === collection) : null;
   const products = useMemo(() => {
     const all = (data?.products || []).filter((p) => !isSampleProduct(p));
@@ -81,18 +105,18 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
   if (!data?.store) return <StorefrontHomeView slug={slug} />;
 
   const { store, pages = [] } = data;
-  const page = pageSettings(store, "products");
+  const page = translateAll(pageSettings(store, "products"));
   const heading = group?.title || page.heading;
   const intro = group ? group.description : page.text;
   const missing = collection && !group;
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title={missing ? "Collection not found" : group?.seoTitle || heading}>
+    <StorefrontShell slug={slug} store={store} pages={pages} products={preview ? null : products} preview={preview} title={missing ? t("Collection not found") : group?.seoTitle || heading}>
       <div className="sfPage sfPage--wide">
         {missing ? (
-          <Notice title="Collection not found">
+          <Notice title={t("Collection not found")}>
             <Link className="sfBtn" href={`${base}/products`}>
-              See all products
+              {t("See all products")}
             </Link>
           </Notice>
         ) : (
@@ -105,10 +129,10 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
             {(page.showSearch || page.showSort || (page.showFilters && categories.length > 1)) && (
               <div className="sfTools">
                 {page.showFilters && categories.length > 1 && (
-                  <div className="sfChips" data-mm-field="showFilters" role="group" aria-label="Categories">
+                  <div className="sfChips" data-mm-field="showFilters" role="group" aria-label={t("Categories")}>
                     {["", ...categories].map((c) => (
                       <button key={c} type="button" aria-pressed={category === c} onClick={() => { setCategory(c); setLimit(PAGE_SIZE); }}>
-                        {c || "All"}
+                        {c || t("All")}
                       </button>
                     ))}
                   </div>
@@ -117,14 +141,14 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
                   {page.showSearch && (
                     <label className="sfSearch" data-mm-field="showSearch">
                       <Search size={15} aria-hidden="true" />
-                      <input type="search" value={query} placeholder="Search products" aria-label="Search products" onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_SIZE); }} />
+                      <input type="search" value={query} placeholder={t("Search products")} aria-label={t("Search products")} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_SIZE); }} />
                     </label>
                   )}
                   {page.showSort && (
-                    <select className="sfSelect" data-mm-field="showSort" value={sort} aria-label="Sort products" onChange={(e) => setSort(e.target.value)}>
+                    <select className="sfSelect" data-mm-field="showSort" value={sort} aria-label={t("Sort products")} onChange={(e) => setSort(e.target.value)}>
                       {SORTS.map((s) => (
                         <option key={s.id} value={s.id}>
-                          {s.label}
+                          {t(s.label)}
                         </option>
                       ))}
                     </select>
@@ -136,21 +160,21 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
             {shown.length ? (
               <div className="sfGrid" data-cols={page.columns} data-mm-field="columns">
                 {shown.slice(0, limit).map((p) => (
-                  <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape={page.imageShape} showStock={page.showStock} />
+                  <ProductCard key={p.id} store={store} preview={preview} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape={page.imageShape} showStock={page.showStock} />
                 ))}
               </div>
             ) : (
-              <Notice title={products.length ? "Nothing matches" : "No products yet"}>
+              <Notice title={products.length ? t("Nothing matches") : t("No products yet")}>
                 {products.length > 0 && (
                   <button type="button" className="sfBtn" onClick={() => { setQuery(""); setCategory(""); }}>
-                    Show everything
+                    {t("Show everything")}
                   </button>
                 )}
               </Notice>
             )}
             {shown.length > limit && (
               <button type="button" className="sfBtn sfBtn--line sfMore" onClick={() => setLimit(limit + PAGE_SIZE)}>
-                Show more ({shown.length - limit})
+                {t("Show more ({n})", { n: shown.length - limit })}
               </button>
             )}
           </>
@@ -161,6 +185,7 @@ export function StorefrontProductsView({ slug, preview = false, collection = "",
 }
 
 // =========================================================================== product
+const SIZE_RX = /size|مقاس|سائز/i;
 /** Option names shared by every variant ("Size", "Colour"), or [] when variants only have a title. */
 function optionNames(variants) {
   const names = Object.keys(variants[0]?.options || {});
@@ -175,28 +200,34 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const cart = useStoreCart(slug);
+  const { offers } = useStoreOffers(slug, data?.store);
+  const buttons = useRef(null);
 
   useEffect(() => {
     if (!added) return undefined;
-    const t = setTimeout(() => setAdded(false), 2600);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setAdded(false), 2600);
+    return () => clearTimeout(timer);
   }, [added]);
+
+  const products = useMemo(() => (data?.products || []).filter((p) => !isSampleProduct(p)), [data?.products]);
+  const openId = products.find((p) => p.slug === handle || p.sku === handle)?.id || "";
+  const viewed = useRecentlyViewed(slug, products, { except: openId, preview });
 
   if (loading) return <StorefrontSkeleton />;
   if (!data?.store) return <StorefrontHomeView slug={slug} />;
 
   const { store, pages = [] } = data;
-  const page = pageSettings(store, "product");
-  const products = (data.products || []).filter((p) => !isSampleProduct(p));
+  const page = translateAll(pageSettings(store, "product"));
+  const sideCart = pageSettings(store, "cart").showSideCart;
   const product = preview && !handle ? products.find((p) => p.inStock) || products[0] : products.find((p) => p.slug === handle || p.sku === handle);
 
   if (!product) {
     return (
-      <StorefrontShell slug={slug} store={store} pages={pages} title="Product unavailable">
+      <StorefrontShell slug={slug} store={store} pages={pages} title={t("Product unavailable")}>
         <div className="sfPage">
-          <Notice title={preview ? "Add a product to see this page" : "This product is no longer available"}>
+          <Notice title={preview ? "Add a product to see this page" : t("This product is no longer available")}>
             <Link className="sfBtn" href={`${base}/products`}>
-              See all products
+              {t("See all products")}
             </Link>
           </Notice>
         </div>
@@ -223,6 +254,14 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
         .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category) || Number(Boolean(b.inStock)) - Number(Boolean(a.inStock)))
         .slice(0, 4)
     : [];
+  // What is already in "You may also like" is not shown again.
+  const recent = page.showRecent ? viewed.filter((p) => preview || !related.includes(p)) : [];
+  const saving = page.showSavings && compare > price ? compare - price : 0;
+  // The product's own chart, or the one for all products that come in sizes.
+  const hasSizes = names.some((n) => SIZE_RX.test(n)) || product.sizes?.length > 0;
+  const chart = page.showSizeChart ? [product.sizeChart, hasSizes ? page.sizeChartText : ""].find((c) => chartRows(c).length) || "" : "";
+  const sizeName = names.find((n) => SIZE_RX.test(n)) || "";
+  const choice = variants.length > 1 ? active?.title || "" : "";
 
   function pickVariant(v) {
     if (!v) return;
@@ -238,27 +277,33 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
 
   function addToCart(goToCheckout) {
     if (preview || !left) return;
-    cart.add(cartLine(product, active), Math.min(qty, left));
+    const line = cartLine(product, active);
+    cart.add(line, Math.min(qty, left));
+    trackAdd(line, Math.min(qty, left));
     setQty(1);
     if (goToCheckout) window.location.assign(`${base}/checkout`);
-    else setAdded(true);
+    else {
+      setAdded(true);
+      if (sideCart) openSideCart(slug);
+    }
   }
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title={product.seoTitle || product.title}>
+    <StorefrontShell slug={slug} store={store} pages={pages} products={preview ? null : products} preview={preview} title={product.seoTitle || product.title}>
+      {!preview && <TrackView slug={slug} product={product} />}
       <div className="sfPage">
         <Link className="sfBack" href={`${base}/products`}>
-          <ArrowLeft size={14} /> All products
+          <ArrowLeft size={14} /> {t("All products")}
         </Link>
 
         <div className="sfProduct" data-side={page.imageSide}>
           <div className="sfGallery" data-mm-field="imageSide">
-            <div className="sfGallery__main">{mainPhoto ? <img src={mainPhoto} alt={product.title} /> : <Package size={38} />}</div>
+            <div className="sfGallery__main">{mainPhoto ? <img key={mainPhoto} {...photo(mainPhoto, { sizes: "(min-width: 820px) 520px, 100vw", max: 1280, first: true })} alt={product.title} /> : <Package size={38} />}</div>
             {images.length > 1 && (
               <div className="sfGallery__thumbs">
                 {images.map((src, i) => (
                   <button key={src} type="button" aria-label={`Photo ${i + 1}`} aria-pressed={src === mainPhoto} onClick={() => setPhoto(src)}>
-                    <img src={src} alt="" />
+                    <img src={sized(src, 160)} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
@@ -280,12 +325,17 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
             <div className="sfPrice">
               <b>{formatTenantMoney(price, currency)}</b>
               {compare > price && <s>{formatTenantMoney(compare, currency)}</s>}
+              {saving > 0 && (
+                <span className="sfSave" data-mm-field="showSavings">
+                  {t("You save {amount} ({n}%)", { amount: formatTenantMoney(saving, currency), n: Math.round((saving / compare) * 100) })}
+                </span>
+              )}
             </div>
 
             {names.map((name) => (
               <fieldset key={name} className="sfOption">
                 <legend>
-                  {name}: <span>{active.options[name]}</span>
+                  {t(name)}: <span>{active.options[name]}</span>
                 </legend>
                 {[...new Set(variants.map((v) => v.options[name]))].map((value) => {
                   const match = variants.find((v) => names.every((n) => v.options[n] === (n === name ? value : active.options[n])));
@@ -297,11 +347,12 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
                     </button>
                   );
                 })}
+                {chart && name === sizeName && <SizeChart text={chart} title={product.title} />}
               </fieldset>
             ))}
             {!names.length && variants.length > 1 && (
               <fieldset className="sfOption">
-                <legend>Option</legend>
+                <legend>{t("Option")}</legend>
                 {variants.map((v) => (
                   <button key={v.id} type="button" aria-pressed={v.id === active.id} data-out={v.inStock ? undefined : ""} onClick={() => pickVariant(v)}>
                     {v.title}
@@ -310,60 +361,90 @@ export function StorefrontProductView({ slug, handle = "", preview = false }) {
               </fieldset>
             )}
 
-            <div className="sfStock" data-mm-field="showStock" data-out={stock > 0 ? undefined : ""}>
-              {stock > 0 ? (page.showStock ? `${stock} in stock` : "In stock") : "Out of stock"}
+            {chart && !sizeName && <SizeChart text={chart} title={product.title} />}
+
+            <div className="sfStock" data-mm-field="showStock" data-out={stock > 0 ? undefined : ""} data-low={page.showStock && stock > 0 && stock <= LOW_STOCK ? "" : undefined}>
+              {stock > 0 ? (page.showStock ? stockText(stock) : t("In stock")) : t("Out of stock")}
             </div>
 
-            <div className="sfBuy">
+            <div className="sfBuy" ref={buttons}>
               <div className="sfQty">
-                <button type="button" aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty(qty - 1)}>
+                <button type="button" aria-label={t("Decrease quantity")} disabled={qty <= 1} onClick={() => setQty(qty - 1)}>
                   −
                 </button>
                 <span aria-live="polite">{qty}</span>
-                <button type="button" aria-label="Increase quantity" disabled={qty >= left} onClick={() => setQty(qty + 1)}>
+                <button type="button" aria-label={t("Increase quantity")} disabled={qty >= left} onClick={() => setQty(qty + 1)}>
                   +
                 </button>
               </div>
               <button type="button" data-mm-field="addText" className={page.showBuyNow ? "sfBtn sfBtn--line" : "sfBtn"} disabled={!left} onClick={() => addToCart(false)}>
-                <ShoppingBag size={16} /> {added ? "Added ✓" : page.addText}
+                <ShoppingBag size={16} /> {added ? t("Added ✓") : page.addText}
               </button>
               {page.showBuyNow && (
                 <button type="button" data-mm-field="buyText" className="sfBtn" disabled={!left} onClick={() => addToCart(true)}>
                   {page.buyText}
                 </button>
               )}
+              {wishlistOn(store) && <WishlistButton slug={slug} product={product} preview={preview} className="sfHeartBtn" />}
             </div>
-            {stock > 0 && !left && <p className="sfMuted">You already have all available units in your cart.</p>}
+            {stock <= 0 && active?.id && page.showStockAlert && <StockAlertForm key={active.id} slug={slug} store={store} variantId={active.id} preview={preview} />}
+            {stock > 0 && !left && <p className="sfMuted">{t("You already have all available units in your cart.")}</p>}
             {added && (
               <Link className="sfLink" href={`${base}/cart`}>
-                View cart ({cart.count}) →
+                {t("View cart ({n})", { n: cart.count })}
               </Link>
             )}
+            {page.showTrust && <TrustBadges store={store} />}
             {page.note && (
               <p className="sfNote" data-mm-field="note">
                 {page.note}
               </p>
             )}
             <p className="sfDelivery">
-              <Truck size={15} /> Delivery: {store.shipping?.estimatedDeliveryWindow || "3–5 business days"}
+              <Truck size={15} /> {t("Delivery: {time}", { time: store.shipping?.estimatedDeliveryWindow || t("3–5 business days") })}
             </p>
             {product.description && <p className="sfDescription">{product.description}</p>}
           </div>
         </div>
 
-        {page.showReviews && <StoreReviews slug={slug} productId={product.id} showForm={page.showReviewForm} preview={preview} />}
+        <ProductOffers offers={offers} product={product} products={products} currency={currency} cart={cart} preview={preview} onAdded={sideCart ? () => openSideCart(slug) : undefined} />
+
+        {page.showReviews && <StoreReviews slug={slug} productId={product.id} showForm={page.showReviewForm} photos={Boolean(store.features?.reviewPhotos)} preview={preview} />}
+        {page.showQuestions && <StoreQuestions slug={slug} productId={product.id} preview={preview} />}
 
         {related.length > 0 && (
           <section className="sfBlock">
             <h2 data-mm-field="relatedHeading">{page.relatedHeading}</h2>
             <div className="sfGrid" data-cols="4">
               {related.map((p) => (
-                <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape="portrait" showStock={false} />
+                <ProductCard key={p.id} store={store} preview={preview} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape="portrait" showStock={false} />
+              ))}
+            </div>
+          </section>
+        )}
+        {recent.length > 0 && (
+          <section className="sfBlock">
+            <h2 data-mm-field="recentHeading">{page.recentHeading}</h2>
+            <div className="sfGrid" data-cols="4">
+              {recent.map((p) => (
+                <ProductCard key={p.id} store={store} preview={preview} product={p} slug={slug} currency={store.currencyCode} accent={accentOf(store)} shape="portrait" showStock={false} />
               ))}
             </div>
           </section>
         )}
       </div>
+      {page.showStickyBar && left > 0 && (
+        <StickyBuy watch={buttons} price={formatTenantMoney(price, currency)} detail={choice}>
+          <button type="button" className={page.showBuyNow ? "sfBtn sfBtn--line" : "sfBtn"} aria-label={page.addText} onClick={() => addToCart(false)}>
+            <ShoppingBag size={18} /> {!page.showBuyNow && page.addText}
+          </button>
+          {page.showBuyNow && (
+            <button type="button" className="sfBtn" onClick={() => addToCart(true)}>
+              {page.buyText}
+            </button>
+          )}
+        </StickyBuy>
+      )}
     </StorefrontShell>
   );
 }

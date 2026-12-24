@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { pickShippingOption, quoteShipping, ZoneLike } from "./shipping-engine";
+import { deliveryHints, pickShippingOption, quoteShipping, ZoneLike } from "./shipping-engine";
 
 const zone = (over: Partial<ZoneLike>): ZoneLike => ({
   id: over.id || "z",
@@ -85,4 +85,20 @@ test("a picked rate id must exist in the quote", () => {
   assert.equal(pickShippingOption(q, "pk-exp")?.name, "Express");
   assert.equal(pickShippingOption(q, "pk-exp")?.codAvailable, false);
   assert.throws(() => pickShippingOption(q, "khi-std"), /not available/);
+});
+
+test("free delivery is only promised when it holds in the whole country", () => {
+  const flat = { feeMinor: 20000, freeFromMinor: 300000 };
+  assert.deepEqual(deliveryHints([], flat, "PK"), { freeFromMinor: 300000, areas: [] });
+  assert.equal(deliveryHints([], { ...flat, feeMinor: 0 }, "PK").freeFromMinor, 0, "delivery is free anyway");
+
+  const pk = zone({ id: "pk", countries: ["PK"], rates: [{ id: "a", name: "Standard", type: "flat", priceMinor: 25000, freeAboveMinor: 500000 }] });
+  const karachi = zone({ id: "khi", countries: ["PK"], cities: ["Karachi"], rates: [{ id: "b", name: "City", type: "flat", priceMinor: 15000, freeAboveMinor: 200000 }] });
+  const world = zone({ id: "row", rates: [{ id: "c", name: "World", type: "flat", priceMinor: 900000 }] });
+  assert.equal(deliveryHints([pk, karachi, world], flat, "PK").freeFromMinor, 500000, "the highest amount is true everywhere");
+  assert.equal(deliveryHints([pk, karachi, world], flat, "AE").freeFromMinor, 0, "never free there");
+  assert.equal(deliveryHints([pk, { ...karachi, rates: [{ id: "b", name: "City", type: "flat", priceMinor: 15000 }] }], flat, "PK").freeFromMinor, 0, "not in Karachi");
+  assert.equal(deliveryHints([zone({ rates: [{ id: "w", name: "Light", type: "weight", maxValue: 500, priceMinor: 1000, freeAboveMinor: 100 }] })], flat, "PK").freeFromMinor, 0, "depends on weight");
+  assert.equal(deliveryHints([zone({ rates: [{ id: "s", name: "Paid", type: "subtotal", priceMinor: 1000, maxValue: 99999 }, { id: "f", name: "Free", type: "subtotal", priceMinor: 0, minValue: 100000 }] })], flat, "PK").freeFromMinor, 100000);
+  assert.deepEqual(deliveryHints([karachi], flat, "PK").areas, [{ countries: ["PK"], cities: ["Karachi"] }]);
 });

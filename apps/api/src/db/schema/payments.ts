@@ -49,6 +49,7 @@ export const paymentSessions = pgTable(
     gatewayId: uuid("gateway_id").references(() => storePaymentGateways.id, { onDelete: "set null" }),
     provider: text("provider").$type<PaymentProvider>().notNull(),
     mode: text("mode").$type<"test" | "live">().notNull().default("test"),
+    purpose: text("purpose").$type<"order" | "cod_advance">().notNull().default("order"),
     amountMinor: bigint("amount_minor", { mode: "number" }).notNull(),
     currencyCode: text("currency_code").notNull(),
     status: text("status").$type<"pending" | "paid" | "failed" | "cancelled">().notNull().default("pending"),

@@ -20,6 +20,7 @@ import {
   SYSTEM_ROLE_DEFAULTS,
 } from "@commerce-os/shared";
 import { getEnv } from "../../config/env";
+import { trialSubscription } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import {
   apiKeys,
@@ -47,6 +48,7 @@ import {
 } from "../../db/schema";
 import { computeOnboardingProgress, isStoreDesigned } from "./onboarding-progress";
 import { CryptoService } from "../../common/crypto.service";
+import { prepareSettings } from "../growth/growth-settings";
 import { AuditService } from "../../common/audit.service";
 import { QueuesService } from "../../common/queues.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
@@ -157,17 +159,7 @@ export class WorkspacesController {
         status: "active",
       });
 
-      await tx.insert(subscriptions).values({
-        workspaceId: ws.id,
-        planCode: "starter",
-        billingCycle: "monthly",
-        paymentMethod: "card",
-        status: "trialing",
-        maxStores: 2,
-        maxMembers: 5,
-        maxMonthlyOrders: 1500,
-        trialEndsAt: new Date(Date.now() + 14 * 86400 * 1000),
-      });
+      await tx.insert(subscriptions).values(trialSubscription(ws.id));
       const [store] = await tx
         .insert(stores)
         .values({
@@ -446,15 +438,14 @@ export class WorkspacesController {
       if (!store) throw new BadRequestException("No accessible active store found.");
       assertStoreAllowed(tenant, store.id);
 
-      const nextSettings = { ...(store.settings || {}), ...(body.settings || {}) };
-      // Never store plaintext Meta CAPI token inside unencrypted settings
-      const domainSettings = nextSettings.domainSettings as Record<string, unknown> | undefined;
-      if (domainSettings && typeof domainSettings.metaCapiAccessToken === "string" && domainSettings.metaCapiAccessToken.trim() && !domainSettings.metaCapiAccessToken.startsWith("v1:")) {
-        domainSettings.metaCapiAccessTokenEncrypted = this.crypto.encryptJson({
-          token: domainSettings.metaCapiAccessToken.trim(),
-        });
-        delete domainSettings.metaCapiAccessToken;
-      }
+      const nextSettings = await prepareSettings(
+        tx,
+        tenant.workspaceId,
+        store.currencyCode || tenant.storeCurrency,
+        store.settings || {},
+        { ...(store.settings || {}), ...(body.settings || {}) },
+        this.crypto,
+      );
 
       const [updated] = await tx
         .update(stores)

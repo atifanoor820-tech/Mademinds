@@ -20,6 +20,7 @@ import { AuditService } from "../../common/audit.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
+import { assertPlanFeature } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import { customers, giftCards, giftCardTransactions, stores } from "../../db/schema";
 import { resolvePublicStoreByKey } from "../storefront/storefront.controller";
@@ -157,6 +158,7 @@ export class GiftCardsController {
     const created = await this.dbService.withTenant(
       tenant.workspaceId,
       async (tx) => {
+        await assertPlanFeature(tx, tenant.workspaceId, "giftCards", "gift cards");
         const [store] = await tx.select().from(stores).where(eq(stores.id, storeId)).limit(1);
         if (!store) throw new NotFoundException("Store not found.");
         if (input.customerId) {

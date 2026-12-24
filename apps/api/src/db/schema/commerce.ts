@@ -119,6 +119,7 @@ export const giftCards = pgTable(
     sourceOrderId: uuid("source_order_id").references(() => orders.id, { onDelete: "set null" }),
     expiresAt: ts("expires_at"),
     lastUsedAt: ts("last_used_at"),
+    batchId: uuid("batch_id"),
     createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
     createdAt: ts("created_at").notNull().defaultNow(),
     updatedAt: ts("updated_at").notNull().defaultNow(),

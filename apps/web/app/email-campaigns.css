@@ -1,0 +1,24 @@
+/* Email campaigns in the dashboard. Colours come from the workspace theme. */
+.ecEditor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 1100px) { .ecEditor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ecPreview { position: sticky; top: 16px; } }
+.ecPreview { display: grid; gap: 10px; }
+.ecPreview p { display: grid; gap: 2px; margin: 0; padding: 12px 14px; border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); background: var(--ws-subtle); color: var(--ws-ink); font-size: 14px; }
+.ecPreview p span { color: var(--ws-muted); font-size: 13px; }
+/* An email has its own light colours in every mail app, so the frame stays light in dark mode too. */
+.ecPreview iframe { width: 100%; height: min(72vh, 760px); border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); background: #f4f2ee; }
+.ecPicture { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ecPicture :is(img, span) { width: 96px; height: 64px; border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); background: var(--ws-subtle); color: var(--ws-muted); object-fit: cover; }
+.ecPicture span { display: grid; place-items: center; }
+.ecError { color: var(--ws-danger-strong); font-size: 12.5px; }
+.ecCheck { display: flex; gap: 10px; align-items: flex-start; color: var(--ws-ink); font-size: 14px; }
+.ecCheck input { margin-top: 3px; }
+.ecCheck small { display: block; margin-top: 2px; color: var(--ws-muted); font-size: 12.5px; }
+.ecCount { margin: 0; color: var(--ws-ink); font-weight: 600; }
+.ecWhen { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0; padding: 0; border: 0; color: var(--ws-ink); font-size: 14px; }
+.ecWhen legend { margin-bottom: 8px; font-weight: 600; }
+.ecWhen label { display: flex; gap: 6px; align-items: center; }
+.ecChoices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.ecChoices button { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); background: var(--ws-subtle); color: var(--ws-ink); font: inherit; text-align: start; cursor: pointer; }
+.ecChoices button:hover { border-color: var(--ws-ink); }
+.ecChoices span { color: var(--ws-muted); font-size: 13px; }
+.ecHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

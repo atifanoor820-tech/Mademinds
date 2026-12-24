@@ -5,7 +5,7 @@ import { SubscribeSchema } from "../commerce/reviews.controller";
 import { StoreAiRequestSchema, StoreAiService } from "./store-ai.service";
 
 test("email sign-up takes one normalised address only", () => {
-  assert.deepEqual(SubscribeSchema.parse({ email: " Sana@Example.TEST ", status: "x" }), { email: "sana@example.test" });
+  assert.deepEqual(SubscribeSchema.parse({ email: " Sana@Example.TEST ", status: "x" }), { email: "sana@example.test", source: "storefront" });
   for (const email of ["", "x", "a@b", { $ne: 1 }]) assert.equal(SubscribeSchema.safeParse({ email }).success, false);
 });
 

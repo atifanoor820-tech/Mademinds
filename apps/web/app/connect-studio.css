@@ -1,0 +1,57 @@
+/* Settings → Connect Your Website: the AI prompt maker. Uses the workspace theme tokens. */
+.cnStudio { background: var(--ws-surface); border: 1px solid var(--ws-line); border-radius: var(--ws-radius-lg); padding: 20px; margin-bottom: 16px; display: grid; gap: 20px; color: var(--ws-ink); }
+.cnStudio > * { min-width: 0; }
+.cnHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.cnHead > div { flex: 1 1 280px; }
+.cnHead h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ws-ink); }
+.cnHead p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--ws-muted); }
+.cnStudio a.shopifyBtnSecondary { text-decoration: none; }
+
+.cnStatus { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: var(--ws-radius-sm); border: 1px solid var(--ws-line); background: var(--ws-subtle); font-size: 13px; font-weight: 550; color: var(--ws-ink-2); }
+.cnStatus > svg { flex-shrink: 0; }
+.cnStatus > span { flex: 1; min-width: 0; line-height: 1.4; }
+.cnStatus .shopifyRowBtn { flex-shrink: 0; }
+/* Tints of the page's own surface, so the text stays readable in light and dark mode. */
+.cnStatus.is-ok { --cn-tone: #16a34a; }
+.cnStatus.is-empty { --cn-tone: var(--dash-warn, #b45309); }
+.cnStatus.is-error { --cn-tone: var(--dash-danger, #dc2626); }
+.cnStatus:is(.is-ok, .is-empty, .is-error) { background: color-mix(in srgb, var(--cn-tone) 10%, var(--ws-surface)); border-color: color-mix(in srgb, var(--cn-tone) 40%, var(--ws-surface)); }
+.cnStatus:is(.is-ok, .is-empty, .is-error) > svg { color: var(--cn-tone); }
+.cnSpin { animation: cnSpin 0.9s linear infinite; }
+@keyframes cnSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cnSpin { animation: none; } }
+
+.cnStep { display: grid; gap: 12px; }
+.cnStep h4 { margin: 0; font-size: 14px; font-weight: 650; color: var(--ws-ink); }
+.cnField { display: grid; gap: 5px; font-size: 12.5px; font-weight: 550; color: var(--ws-ink-2); }
+.cnField textarea { resize: vertical; min-height: 58px; }
+
+.cnChoices { display: grid; gap: 8px; }
+.cnChoices--goal { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.cnChoices--tool { grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); }
+.cnChoice { position: relative; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); background: var(--ws-surface); cursor: pointer; transition: border-color 0.12s, background-color 0.12s; }
+.cnChoices--goal .cnChoice { align-items: flex-start; }
+.cnChoice:hover { border-color: var(--ws-line-hover); }
+.cnChoice.isActive { border-color: var(--ws-brand); background: var(--ws-brand-soft); box-shadow: inset 0 0 0 1px var(--ws-brand); }
+.cnChoice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cnChoice:focus-within { outline: 2px solid var(--ws-brand); outline-offset: 2px; }
+.cnChoiceIcon { display: inline-flex; flex-shrink: 0; color: var(--ws-muted); }
+.cnChoices--goal .cnChoiceIcon { margin-top: 1px; }
+.cnChoice.isActive .cnChoiceIcon { color: var(--ws-brand); }
+.cnChoiceText { display: grid; gap: 2px; min-width: 0; }
+.cnChoiceText strong { font-size: 13px; font-weight: 650; color: var(--ws-ink); }
+.cnChoiceText small { font-size: 12px; line-height: 1.4; color: var(--ws-muted); }
+.cnToolGlyph { font: 700 12px/16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.cnHowTo { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ws-ink-2); }
+.cnActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cnWarn { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--dash-warn, #b45309); }
+.cnNote { font-size: 12px; color: var(--ws-muted); }
+
+.cnPreview summary, .cnManual summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--ws-ink-2); }
+.cnPreview summary::-webkit-details-marker, .cnManual summary::-webkit-details-marker { display: none; }
+.cnPreview summary svg, .cnManual summary svg { transition: transform 0.15s; }
+.cnPreview[open] summary svg, .cnManual[open] summary svg { transform: rotate(180deg); }
+.cnPreview pre, .cnManual pre { margin: 10px 0 0; padding: 14px; max-height: 380px; overflow: auto; border-radius: var(--ws-radius-sm); background: #20201e; color: #faf8f4; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cnManual { border-top: 1px solid var(--ws-line); padding-top: 16px; }
+.cnManual .cnActions { margin-top: 10px; }

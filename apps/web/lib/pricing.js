@@ -1,29 +1,15 @@
 /*
- * MadeMinds plan prices per market, plus the rules that pick a visitor's market.
+ * MadeMinds plan prices as the pricing page shows them. The amounts, and which country sees which
+ * market, are in packages/shared/src/plan-prices.ts, so billing in the dashboard charges the same.
  * Used on the server only (app/api/pricing), so each visitor is sent just their own market's prices.
- *
- * To change a price, edit REGIONS. Every amount is in whole units of the market's currency.
- *   setup  = one-time setup fee      monthly = fee per month
- *   annual = setup + 12 months, sold for the price of 10 months' fees
  */
-export const PLAN_IDS = ["launch", "growth", "scale"];
-export const DEFAULT_REGION = "US";
+import { DEFAULT_PLAN_REGION, PLAN_IDS, PLAN_REGIONS, cleanPlanCountry, planRegionForCountry } from "@commerce-os/shared";
 
-const plan = (setup, monthly, annual) => ({ setup, monthly, annual });
-
-const GULF_PLANS = { launch: plan(499, 59, 1089), growth: plan(999, 109, 2089), scale: plan(1999, 224, 4239) };
-
-export const REGIONS = {
-  PK: { currency: "PKR", symbol: "Rs ", locale: "en-IN", plans: { launch: plan(14990, 2499, 39990), growth: plan(29990, 3499, 64990), scale: plan(49990, 5999, 109990) } },
-  IN: { currency: "INR", symbol: "₹", locale: "en-IN", plans: { launch: plan(5499, 899, 14489), growth: plan(10999, 1299, 23989), scale: plan(17999, 1999, 37989) } },
-  AE: { currency: "AED", symbol: "AED ", locale: "en-US", plans: GULF_PLANS },
-  SA: { currency: "SAR", symbol: "SAR ", locale: "en-US", plans: GULF_PLANS },
-  EU: { currency: "EUR", symbol: "€", locale: "en-US", plans: { launch: plan(199, 19, 389), growth: plan(399, 39, 789), scale: plan(749, 74, 1489) } },
-  GB: { currency: "GBP", symbol: "£", locale: "en-US", plans: { launch: plan(174, 17, 344), growth: plan(349, 34, 689), scale: plan(649, 64, 1289) } },
-  US: { currency: "USD", symbol: "$", locale: "en-US", plans: { launch: plan(249, 24, 489), growth: plan(499, 49, 989), scale: plan(999, 99, 1989) } },
-  CA: { currency: "CAD", symbol: "CAD ", locale: "en-US", plans: { launch: plan(324, 29, 614), growth: plan(649, 59, 1239), scale: plan(1249, 119, 2439) } },
-  AU: { currency: "AUD", symbol: "AUD ", locale: "en-US", plans: { launch: plan(349, 34, 689), growth: plan(699, 69, 1389), scale: plan(1349, 134, 2689) } },
-};
+export { PLAN_IDS };
+export const DEFAULT_REGION = DEFAULT_PLAN_REGION;
+export const REGIONS = PLAN_REGIONS;
+export const cleanCountry = cleanPlanCountry;
+export const regionForCountry = planRegionForCountry;
 
 // per: "mo" = monthly, "hr" = hourly, none = one-time. `from` = starting price.
 const ADDONS = [
@@ -48,29 +34,6 @@ const ADDON_RATIO_FROM_US = { EU: 39 / 49, GB: 34 / 49, CA: 64 / 49, AU: 69 / 49
 function addonAmount(addon, region) {
   if (region === "AE" || region === "SA") return addon.GULF;
   return addon[region] ?? Math.round(addon.US * ADDON_RATIO_FROM_US[region]);
-}
-
-// EU and EEA members plus the European countries that are sold to in euros.
-const EUROPE = new Set(
-  "AD AL AT BA BE BG CH CY CZ DE DK EE ES EU FI FO FR GR HR HU IE IS IT LI LT LU LV MC ME MK MT NL NO PL PT RO RS SE SI SK SM VA XK".split(" "),
-);
-// Gulf countries without their own price list see the UAE one.
-const GULF = new Set(["KW", "QA", "BH", "OM"]);
-const UK = new Set(["GG", "JE", "IM", "GI"]);
-
-export function cleanCountry(raw) {
-  const code = String(raw || "").trim().toUpperCase();
-  // XX and T1 are Cloudflare's "unknown" and "Tor".
-  return /^[A-Z]{2}$/.test(code) && code !== "XX" ? code : "";
-}
-
-export function regionForCountry(country) {
-  const code = cleanCountry(country);
-  if (Object.hasOwn(REGIONS, code)) return code;
-  if (GULF.has(code)) return "AE";
-  if (UK.has(code)) return "GB";
-  if (EUROPE.has(code)) return "EU";
-  return DEFAULT_REGION;
 }
 
 const ZONE_COUNTRY = {

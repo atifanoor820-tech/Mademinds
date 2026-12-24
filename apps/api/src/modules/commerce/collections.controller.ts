@@ -17,6 +17,7 @@ import { z } from "zod";
 import { AuditService } from "../../common/audit.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import { collectionProducts, collections, products } from "../../db/schema";
 import type { CollectionRule } from "../../db/schema/commerce";
@@ -171,6 +172,7 @@ export class CollectionsController {
       async (tx) => {
         const [dupe] = await tx.select({ id: collections.id }).from(collections).where(and(eq(collections.storeId, storeId), eq(collections.handle, handle))).limit(1);
         if (dupe) throw new ConflictException(`A collection with the handle "${handle}" already exists.`);
+        await assertPlanRoom(tx, tenant.workspaceId, "maxCollections", { table: collections, label: "collections" });
         const [created] = await tx
           .insert(collections)
           .values({

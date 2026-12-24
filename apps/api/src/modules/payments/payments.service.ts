@@ -16,6 +16,7 @@ import {
 } from "../../db/schema";
 import type { PaymentAction, PaymentProvider } from "../../db/schema/payments";
 import { EmailTemplatesService } from "../commerce/email-templates.service";
+import { TrackingService } from "../growth/tracking.service";
 import { GATEWAYS, FetchLike, Creds, StartResult, VerifyResult, supportsCurrency } from "./gateway-adapters";
 
 export const ONLINE_METHODS = new Set(["card", "online"]);
@@ -44,6 +45,7 @@ export class PaymentsService {
     private readonly crypto: CryptoService,
     private readonly redis: RedisService,
     @Optional() private readonly emailTemplates?: EmailTemplatesService,
+    @Optional() private readonly tracking?: TrackingService,
   ) {}
 
   // ------------------------------------------------------------------ gateway lookup
@@ -93,7 +95,10 @@ export class PaymentsService {
     if (order.paymentStatus === "paid") throw new BadRequestException("This order is already paid.");
     if (order.orderStatus === "cancelled") throw new BadRequestException("This order was cancelled.");
 
-    const amountMinor = Math.max(0, Number(order.totalMinor || 0) - Number(order.advancePaidMinor || 0));
+    // A COD order only pays its advance online; the rest goes to the courier.
+    const isAdvance = Number(order.codAdvanceMinor || 0) > 0 && order.paymentMethod === "cod";
+    if (isAdvance && order.advanceVerifiedAt) throw new BadRequestException("The advance for this order is already paid.");
+    const amountMinor = isAdvance ? Number(order.codAdvanceMinor) : Math.max(0, Number(order.totalMinor || 0) - Number(order.advancePaidMinor || 0));
     if (amountMinor <= 0) throw new BadRequestException("Nothing left to pay on this order.");
 
     const gateway = await this.assertCanChargeOnline(workspaceId, storeId, order.currencyCode, params.provider);
@@ -113,6 +118,7 @@ export class PaymentsService {
           mode: gateway.mode,
           amountMinor,
           currencyCode: order.currencyCode,
+          purpose: isAdvance ? "cod_advance" : "order",
         }),
       storeId,
     );
@@ -125,7 +131,7 @@ export class PaymentsService {
         orderNumber: order.orderNumber,
         amountMinor,
         currencyCode: order.currencyCode,
-        description: `Order ${order.orderNumber}`,
+        description: isAdvance ? `Advance for order ${order.orderNumber}` : `Order ${order.orderNumber}`,
         customer: { name: String(snap.fullName || ""), email: snap.email || null, phone: snap.phone || null },
         returnUrl: paymentReturnUrl(sessionId),
         cancelUrl: paymentPageUrl(sessionId),
@@ -236,13 +242,17 @@ export class PaymentsService {
       const [order] = await tx.select().from(orders).where(eq(orders.id, session.orderId)).for("update").limit(1);
       if (!order) return null;
       const paidMinor = Math.min(Number(order.totalMinor || 0), Number(order.advancePaidMinor || 0) + Number(session.amountMinor));
+      const codLeft = session.purpose === "cod_advance" ? Math.max(0, Number(order.codDueMinor || 0) - Number(session.amountMinor)) : 0;
       const [updated] = await tx
         .update(orders)
         .set({
-          paymentStatus: "paid",
+          paymentStatus: codLeft > 0 ? "partially_paid" : "paid",
           paymentProofStatus: "verified",
           advancePaidMinor: paidMinor,
-          codDueMinor: 0,
+          advanceVerifiedAt: now,
+          codDueMinor: codLeft,
+          // Paying the advance is the confirmation, so nobody has to call this customer.
+          ...(session.purpose === "cod_advance" ? { codConfirmationStatus: "confirmed" } : {}),
           paymentReference: providerPaymentId || session.providerRef || order.paymentReference,
           orderStatus: order.orderStatus === "pending" || order.orderStatus === "awaiting_confirmation" ? "confirmed" : order.orderStatus,
           paymentSnapshot: {
@@ -278,7 +288,7 @@ export class PaymentsService {
           body:
             order.orderStatus === "cancelled"
               ? `${customerName} paid ${amount} via ${label} after the order was cancelled. Restore the order or refund the customer.`
-              : `${customerName} paid ${amount} for order ${order.orderNumber} via ${label}${session.mode === "test" ? " (test mode)" : ""}.`,
+              : `${customerName} paid ${amount} ${codLeft > 0 ? "in advance " : ""}for order ${order.orderNumber} via ${label}${session.mode === "test" ? " (test mode)" : ""}.${codLeft > 0 ? ` The courier collects ${session.currencyCode} ${(codLeft / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}.` : ""}`,
           actionUrl: "/orders",
         })
         .returning();
@@ -306,7 +316,7 @@ export class PaymentsService {
         type: "order.updated",
         workspaceId,
         storeId: session.storeId,
-        payload: { orderId: order.id, orderNumber: order.orderNumber, paymentStatus: "paid" },
+        payload: { orderId: order.id, orderNumber: order.orderNumber, paymentStatus: order.paymentStatus },
         occurredAt,
       })
       .catch(() => {});
@@ -318,6 +328,7 @@ export class PaymentsService {
       orderNumber: order.orderNumber,
       testMode: session.mode === "test",
     }).catch(() => {});
+    if (this.tracking && order.orderStatus !== "cancelled") void this.tracking.reportPurchase(workspaceId, session.storeId, order.id).catch(() => {});
     if (this.emailTemplates) {
       void this.emailTemplates.sendOrderEmail(workspaceId, session.storeId, "order_confirmation", order.id).catch(() => {});
     }

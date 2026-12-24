@@ -17,7 +17,9 @@ import type { FastifyReply } from "fastify";
 import { z } from "zod";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
+import { loadTranslator } from "../growth/translations";
 import { blogPosts, categories, collections, products, storePages, stores, urlRedirects } from "../../db/schema";
 import { publicStorePages } from "../store-design/store-content";
 import { resolveMediaUrl, resolvePublicStoreByKey } from "../storefront/storefront.controller";
@@ -134,6 +136,7 @@ export class ContentController {
     return this.dbService.withTenant(
       tenant.workspaceId,
       async (tx) => {
+        if (kind === "page") await assertPlanRoom(tx, tenant.workspaceId, "maxPages", { table: storePages, label: "pages" });
         const handle = await this.uniqueHandle(tx, kind, storeId, toHandle(input.handle || input.title, kind));
         const values: Record<string, unknown> = {
           workspaceId: tenant.workspaceId,
@@ -340,7 +343,7 @@ export class ContentController {
   // ---------------------------------------------------------- public
   @Get("public/store/:storeKey/blog")
   @PublicRoute()
-  async publicBlog(@Param("storeKey") storeKey: string, @Query("tag") tag = "", @Query("page") page = "1") {
+  async publicBlog(@Param("storeKey") storeKey: string, @Query("tag") tag = "", @Query("page") page = "1", @Query("lang") lang = "") {
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
     const pg = Math.max(1, Number(page) || 1);
     return this.dbService.withTenant(
@@ -364,7 +367,8 @@ export class ContentController {
           .orderBy(desc(blogPosts.publishedAt))
           .limit(12)
           .offset((pg - 1) * 12);
-        return { success: true, page: pg, posts: rows };
+        const translator = await loadTranslator(tx, store, lang, ["post"]);
+        return { success: true, page: pg, posts: rows.map((r) => translator.apply("post", r.id, r)) };
       },
       store.id,
     );
@@ -372,16 +376,18 @@ export class ContentController {
 
   @Get("public/store/:storeKey/blog/:handle")
   @PublicRoute()
-  async publicBlogPost(@Param("storeKey") storeKey: string, @Param("handle") handle: string) {
+  async publicBlogPost(@Param("storeKey") storeKey: string, @Param("handle") handle: string, @Query("lang") lang = "") {
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
-    const [post] = await this.dbService.withTenant(
+    const post = await this.dbService.withTenant(
       workspace.id,
-      (tx) =>
-        tx
+      async (tx) => {
+        const [row] = await tx
           .select()
           .from(blogPosts)
           .where(and(eq(blogPosts.storeId, store.id), eq(blogPosts.handle, toHandle(handle)), eq(blogPosts.status, "published"), sql`${blogPosts.publishedAt} <= now()`))
-          .limit(1),
+          .limit(1);
+        return row && (await loadTranslator(tx, store, lang, ["post"])).apply("post", row.id, row);
+      },
       store.id,
     );
     if (!post) throw new NotFoundException("Post not found.");
@@ -391,16 +397,18 @@ export class ContentController {
 
   @Get("public/store/:storeKey/pages/:handle")
   @PublicRoute()
-  async publicPage(@Param("storeKey") storeKey: string, @Param("handle") handle: string) {
+  async publicPage(@Param("storeKey") storeKey: string, @Param("handle") handle: string, @Query("lang") lang = "") {
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
-    const [page] = await this.dbService.withTenant(
+    const page = await this.dbService.withTenant(
       workspace.id,
-      (tx) =>
-        tx
+      async (tx) => {
+        const [row] = await tx
           .select()
           .from(storePages)
           .where(and(eq(storePages.storeId, store.id), eq(storePages.handle, toHandle(handle)), eq(storePages.status, "published")))
-          .limit(1),
+          .limit(1);
+        return row && (await loadTranslator(tx, store, lang, ["page"])).apply("page", row.id, row);
+      },
       store.id,
     );
     if (!page) throw new NotFoundException("Page not found.");

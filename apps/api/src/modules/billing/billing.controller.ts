@@ -9,37 +9,41 @@ import {
   Req,
   UnauthorizedException,
 } from "@nestjs/common";
-import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { FastifyRequest } from "fastify";
 import { z } from "zod";
 import {
-  computeNextPeriodEnd,
   evaluateQuotaMetric,
   generateInvoiceNumber,
-  getPlanPriceMinor,
   getSaasPlan,
+  isUnlimited,
+  PLAN_IDS,
+  planRegionForCountry,
+  quotePlanInvoice,
   SAAS_PLAN_LIST,
+  type PlanId,
 } from "@commerce-os/shared";
 import { AuditService } from "../../common/audit.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
+import { activatePlan, countRows, countSince, monthStartUtc, subscriptionEntitlements, trialSubscription } from "../../common/plan-limits";
 import { getEnv } from "../../config/env";
-import { DatabaseService } from "../../db";
+import { type AppDb, DatabaseService } from "../../db";
 import {
   billingInvoices,
+  collections,
   notifications,
   orders,
   platformBillingSettings,
+  products,
   stores,
   subscriptions,
   workspaceMembers,
-  workspaces,
 } from "../../db/schema";
 
 const CardCheckoutSchema = z.object({
-  planCode: z.enum(["starter", "growth", "scale", "enterprise"]),
+  planCode: z.enum(PLAN_IDS),
   billingCycle: z.enum(["monthly", "yearly"]).default("monthly"),
-  currencyCode: z.enum(["USD", "PKR"]).default("USD"),
   cardholderName: z.string().trim().min(2).max(120).optional(),
   cardLast4: z
     .string()
@@ -50,9 +54,8 @@ const CardCheckoutSchema = z.object({
 });
 
 const BankTransferSchema = z.object({
-  planCode: z.enum(["starter", "growth", "scale", "enterprise"]),
+  planCode: z.enum(PLAN_IDS),
   billingCycle: z.enum(["monthly", "yearly"]).default("monthly"),
-  currencyCode: z.enum(["USD", "PKR"]).default("USD"),
   bankName: z.string().trim().min(2, "Sending bank name is required.").max(120),
   bankReference: z.string().trim().min(3, "Transfer reference / transaction ID is required.").max(120),
   bankSenderName: z.string().trim().min(2, "Account holder / sender name is required.").max(120),
@@ -118,7 +121,8 @@ export class BillingController {
     const env = getEnv();
     const stripeConfigured = Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_SECRET_KEY.startsWith("sk_"));
     return {
-      cardGatewayEnabled: row?.cardGatewayEnabled ?? true,
+      // Without Stripe there is no real card payment: the built-in test form is only for development.
+      cardGatewayEnabled: (row?.cardGatewayEnabled ?? true) && (stripeConfigured || env.NODE_ENV !== "production"),
       stripeConfigured,
       bankTransferEnabled: row?.bankTransferEnabled ?? true,
       bankDetails: {
@@ -134,95 +138,22 @@ export class BillingController {
     };
   }
 
-  private async activateWorkspacePlan(
-    tx: any,
-    params: {
-      workspaceId: string;
-      planCode: string;
-      billingCycle: "monthly" | "yearly";
-      paymentMethod: "card" | "bank_transfer";
-      provider: string;
-      externalCustomerId?: string | null;
-      externalSubscriptionId?: string | null;
-      now?: Date;
-    },
-  ) {
-    const plan = getSaasPlan(params.planCode);
-    const now = params.now || new Date();
-    const periodEnd = computeNextPeriodEnd(now, params.billingCycle);
-
-    const [existingSub] = await tx
-      .select()
-      .from(subscriptions)
-      .where(eq(subscriptions.workspaceId, params.workspaceId))
+  /** Prices are the ones of the first store's country; the region is fixed at the first payment. */
+  private async billingRegion(tx: AppDb, workspaceId: string, sub?: typeof subscriptions.$inferSelect | null): Promise<string> {
+    if (sub?.billingRegion) return sub.billingRegion;
+    const [store] = await tx
+      .select({ country: stores.countryCode })
+      .from(stores)
+      .where(eq(stores.workspaceId, workspaceId))
+      .orderBy(asc(stores.createdAt))
       .limit(1);
+    return planRegionForCountry(store?.country);
+  }
 
-    let subRow;
-    if (existingSub) {
-      [subRow] = await tx
-        .update(subscriptions)
-        .set({
-          planCode: plan.code,
-          billingCycle: params.billingCycle,
-          paymentMethod: params.paymentMethod,
-          provider: params.provider,
-          status: "active",
-          maxStores: plan.limits.maxStores,
-          maxMembers: plan.limits.maxMembers,
-          maxMonthlyOrders: plan.limits.maxMonthlyOrders,
-          cancelAtPeriodEnd: false,
-          lastPaymentAt: now,
-          currentPeriodEnd: periodEnd,
-          gracePeriodEndsAt: null,
-          ...(params.externalCustomerId ? { externalCustomerId: params.externalCustomerId } : {}),
-          ...(params.externalSubscriptionId ? { externalSubscriptionId: params.externalSubscriptionId } : {}),
-          updatedAt: now,
-        })
-        .where(eq(subscriptions.id, existingSub.id))
-        .returning();
-    } else {
-      [subRow] = await tx
-        .insert(subscriptions)
-        .values({
-          workspaceId: params.workspaceId,
-          planCode: plan.code,
-          billingCycle: params.billingCycle,
-          paymentMethod: params.paymentMethod,
-          provider: params.provider,
-          status: "active",
-          maxStores: plan.limits.maxStores,
-          maxMembers: plan.limits.maxMembers,
-          maxMonthlyOrders: plan.limits.maxMonthlyOrders,
-          cancelAtPeriodEnd: false,
-          lastPaymentAt: now,
-          currentPeriodEnd: periodEnd,
-          ...(params.externalCustomerId ? { externalCustomerId: params.externalCustomerId } : {}),
-          ...(params.externalSubscriptionId ? { externalSubscriptionId: params.externalSubscriptionId } : {}),
-        })
-        .returning();
-    }
-
-    const [wsRow] = await tx
-      .select()
-      .from(workspaces)
-      .where(eq(workspaces.id, params.workspaceId))
-      .limit(1);
-
-    if (wsRow) {
-      await tx
-        .update(workspaces)
-        .set({
-          planTier: plan.code,
-          featureFlags: {
-            ...(wsRow.featureFlags || {}),
-            ...(plan.featureFlags.manufacturingEnabled ? { manufacturingEnabled: true } : {}),
-          },
-          updatedAt: now,
-        })
-        .where(eq(workspaces.id, params.workspaceId));
-    }
-
-    return { subscription: subRow, periodStart: now, periodEnd };
+  private async quote(tx: AppDb, workspaceId: string, planCode: PlanId, cycle: "monthly" | "yearly") {
+    const [sub] = await tx.select().from(subscriptions).where(eq(subscriptions.workspaceId, workspaceId)).limit(1);
+    const region = await this.billingRegion(tx, workspaceId, sub);
+    return { sub, pricing: quotePlanInvoice({ planCode, cycle, region, setupPaidPlan: sub?.setupPaidPlan }) };
   }
 
   @Get("billing/summary")
@@ -235,49 +166,21 @@ export class BillingController {
         .limit(1);
 
       if (!sub) {
-        const starter = getSaasPlan("starter");
+        // Only workspaces from before plans have no row, so they keep having no limits.
         [sub] = await tx
           .insert(subscriptions)
-          .values({
-            workspaceId: tenant.workspaceId,
-            planCode: starter.code,
-            billingCycle: "monthly",
-            paymentMethod: "card",
-            provider: "manual",
-            status: "trialing",
-            maxStores: starter.limits.maxStores,
-            maxMembers: starter.limits.maxMembers,
-            maxMonthlyOrders: starter.limits.maxMonthlyOrders,
-            trialEndsAt: computeNextPeriodEnd(new Date(), "monthly"),
-          })
+          .values({ ...trialSubscription(tenant.workspaceId), planLimits: { grandfathered: true } })
           .returning();
       }
 
-      const monthStart = new Date();
-      monthStart.setUTCDate(1);
-      monthStart.setUTCHours(0, 0, 0, 0);
-
-      const [[storeCountRow], [memberCountRow], [orderCountRow], invoices, paymentConfig] =
+      const [storesUsed, membersUsed, monthlyOrdersUsed, productsUsed, collectionsUsed, region, invoices, paymentConfig] =
         await Promise.all([
-          tx
-            .select({ count: sql<number>`count(*)::int` })
-            .from(stores)
-            .where(and(eq(stores.workspaceId, tenant.workspaceId), eq(stores.status, "active"))),
-          tx
-            .select({ count: sql<number>`count(*)::int` })
-            .from(workspaceMembers)
-            .where(
-              and(
-                eq(workspaceMembers.workspaceId, tenant.workspaceId),
-                eq(workspaceMembers.status, "active"),
-              ),
-            ),
-          tx
-            .select({ count: sql<number>`count(*)::int` })
-            .from(orders)
-            .where(
-              and(eq(orders.workspaceId, tenant.workspaceId), gte(orders.createdAt, monthStart)),
-            ),
+          countRows(tx, stores, tenant.workspaceId, eq(stores.status, "active")),
+          countRows(tx, workspaceMembers, tenant.workspaceId, eq(workspaceMembers.status, "active")),
+          countSince(tx, orders, tenant.workspaceId, monthStartUtc()),
+          countRows(tx, products, tenant.workspaceId, ne(products.status, "archived")),
+          countRows(tx, collections, tenant.workspaceId),
+          this.billingRegion(tx, tenant.workspaceId, sub),
           tx
             .select()
             .from(billingInvoices)
@@ -287,26 +190,38 @@ export class BillingController {
           this.getPlatformPaymentConfig(tx),
         ]);
 
-      const storesUsed = Number(storeCountRow?.count || 0);
-      const membersUsed = Number(memberCountRow?.count || 0);
-      const monthlyOrdersUsed = Number(orderCountRow?.count || 0);
-
+      const { planCode, entitlements } = subscriptionEntitlements(sub);
       const quota = {
         stores: evaluateQuotaMetric("Stores", storesUsed, sub.maxStores),
         members: evaluateQuotaMetric("Team members", membersUsed, sub.maxMembers),
         monthlyOrders: evaluateQuotaMetric("Monthly orders", monthlyOrdersUsed, sub.maxMonthlyOrders, {
           softOverage: true,
         }),
+        products: evaluateQuotaMetric("Products", productsUsed, entitlements.maxProducts),
+        collections: evaluateQuotaMetric("Collections", collectionsUsed, entitlements.maxCollections),
       };
 
-      const activePlan = getSaasPlan(sub.planCode);
+      const activePlan = getSaasPlan(planCode);
+      const quotes = Object.fromEntries(
+        PLAN_IDS.map((id) => [
+          id,
+          {
+            monthly: quotePlanInvoice({ planCode: id, cycle: "monthly", region, setupPaidPlan: sub.setupPaidPlan }),
+            yearly: quotePlanInvoice({ planCode: id, cycle: "yearly", region, setupPaidPlan: sub.setupPaidPlan }),
+          },
+        ]),
+      );
 
       return {
         success: true,
         subscription: sub,
         activePlan,
         quota,
+        entitlements,
+        grandfathered: sub.planLimits?.grandfathered === true,
         plans: SAAS_PLAN_LIST,
+        quotes,
+        unlimitedOrders: isUnlimited(sub.maxMonthlyOrders),
         paymentConfig,
         invoices,
       };
@@ -318,7 +233,6 @@ export class BillingController {
   async checkoutWithCard(@CurrentTenant() tenant: TenantContext, @Body() rawBody: unknown) {
     const input = CardCheckoutSchema.parse(rawBody);
     const plan = getSaasPlan(input.planCode);
-    const pricing = getPlanPriceMinor(plan.code, input.billingCycle, input.currencyCode);
     const env = getEnv();
 
     return this.dbService.withPlatformScope(async (tx) => {
@@ -326,12 +240,7 @@ export class BillingController {
       if (!paymentConfig.cardGatewayEnabled) {
         throw new BadRequestException("Card payments are currently disabled. Please use Bank Transfer.");
       }
-
-      const [existingSub] = await tx
-        .select()
-        .from(subscriptions)
-        .where(eq(subscriptions.workspaceId, tenant.workspaceId))
-        .limit(1);
+      const { sub: existingSub, pricing } = await this.quote(tx, tenant.workspaceId, input.planCode, input.billingCycle);
 
       const invoiceNumber = generateInvoiceNumber();
 
@@ -350,6 +259,8 @@ export class BillingController {
             status: "pending",
             currencyCode: pricing.currencyCode,
             amountMinor: pricing.amountMinor,
+            setupMinor: pricing.setupMinor,
+            region: pricing.region,
             createdBy: tenant.userId,
           })
           .returning();
@@ -370,7 +281,7 @@ export class BillingController {
         form.set("line_items[0][price_data][unit_amount]", String(pricing.amountMinor));
         form.set(
           "line_items[0][price_data][product_data][name]",
-          `CommerceOS ${plan.name} Plan (${input.billingCycle})`,
+          `MadeMinds ${plan.name} plan (${input.billingCycle})${pricing.setupMinor ? " incl. one-time setup" : ""}`,
         );
         form.set("metadata[invoiceId]", pendingInvoice.id);
         form.set("metadata[workspaceId]", tenant.workspaceId);
@@ -439,8 +350,9 @@ export class BillingController {
       }
 
       const now = new Date();
-      const activated = await this.activateWorkspacePlan(tx, {
+      const activated = await activatePlan(tx, {
         workspaceId: tenant.workspaceId,
+        region: pricing.region,
         planCode: plan.code,
         billingCycle: input.billingCycle,
         paymentMethod: "card",
@@ -461,6 +373,8 @@ export class BillingController {
           status: "paid",
           currencyCode: pricing.currencyCode,
           amountMinor: pricing.amountMinor,
+          setupMinor: pricing.setupMinor,
+          region: pricing.region,
           periodStart: activated.periodStart,
           periodEnd: activated.periodEnd,
           cardBrand: input.cardBrand || "Card",
@@ -517,19 +431,13 @@ export class BillingController {
   async submitBankTransfer(@CurrentTenant() tenant: TenantContext, @Body() rawBody: unknown) {
     const input = BankTransferSchema.parse(rawBody);
     const plan = getSaasPlan(input.planCode);
-    const pricing = getPlanPriceMinor(plan.code, input.billingCycle, input.currencyCode);
 
     return this.dbService.withPlatformScope(async (tx) => {
       const paymentConfig = await this.getPlatformPaymentConfig(tx);
       if (!paymentConfig.bankTransferEnabled) {
         throw new BadRequestException("Bank transfers are currently disabled. Please pay by Card.");
       }
-
-      const [existingSub] = await tx
-        .select()
-        .from(subscriptions)
-        .where(eq(subscriptions.workspaceId, tenant.workspaceId))
-        .limit(1);
+      const { sub: existingSub, pricing } = await this.quote(tx, tenant.workspaceId, input.planCode, input.billingCycle);
 
       const invoiceNumber = generateInvoiceNumber();
       const [invoice] = await tx
@@ -545,6 +453,8 @@ export class BillingController {
           status: "under_review",
           currencyCode: pricing.currencyCode,
           amountMinor: pricing.amountMinor,
+          setupMinor: pricing.setupMinor,
+          region: pricing.region,
           bankName: input.bankName,
           bankReference: input.bankReference,
           bankSenderName: input.bankSenderName,
@@ -660,8 +570,6 @@ export class BillingController {
     if (eventType === "checkout.session.completed") {
       const invoiceId = String(obj?.metadata?.invoiceId || "").trim();
       const workspaceId = String(obj?.metadata?.workspaceId || "").trim();
-      const planCode = String(obj?.metadata?.planCode || "starter").trim();
-      const billingCycle = obj?.metadata?.billingCycle === "yearly" ? "yearly" : "monthly";
 
       if (invoiceId && workspaceId) {
         await this.dbService.withPlatformScope(async (tx) => {
@@ -673,10 +581,12 @@ export class BillingController {
           if (!inv || inv.status === "paid") return;
 
           const now = new Date();
-          const activated = await this.activateWorkspacePlan(tx, {
+          const activated = await activatePlan(tx, {
             workspaceId,
-            planCode,
-            billingCycle,
+            // The invoice says what was paid for.
+            planCode: inv.planCode,
+            billingCycle: inv.billingCycle === "yearly" ? "yearly" : "monthly",
+            region: inv.region,
             paymentMethod: "card",
             provider: "stripe",
             externalCustomerId: obj.customer ? String(obj.customer) : null,
@@ -702,7 +612,7 @@ export class BillingController {
             category: "finance",
             severity: "success",
             title: `Card payment confirmed (${inv.invoiceNumber})`,
-            body: `Your ${getSaasPlan(planCode).name} subscription is now active.`,
+            body: `Your ${getSaasPlan(inv.planCode).name} subscription is now active.`,
             actionUrl: "/settings",
           });
         });

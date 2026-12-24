@@ -16,15 +16,20 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import type { FastifyRequest } from "fastify";
 import { z } from "zod";
 import { AuditService } from "../../common/audit.service";
+import { CryptoService } from "../../common/crypto.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
-import { DatabaseService } from "../../db";
+import { assertPlanRoom } from "../../common/plan-limits";
+import { type AppDb, DatabaseService } from "../../db";
 import { automaticDiscounts, collections, discountCoupons, products, productVariants } from "../../db/schema";
 import { calculateCouponDiscount, resolvePublicStoreByKey } from "../storefront/storefront.controller";
 import { allocateGiftCards, giftCardUsableReason, maskGiftCardCode } from "./commerce-engine";
 import { assertUuid, resolveActiveStoreId } from "./commerce-data";
-import { computeCartAutomaticDiscounts, lookupGiftCards } from "./checkout-extensions";
+import { codAdvanceMinor, readCodAdvance } from "../growth/cod-advance";
+import { recordExposure } from "../growth/experiments";
+import { convertAmount, customerTokenOf, loadPricing, priceLines, priceListApplies, PricingQuery, toBaseAmount } from "../growth/pricing-context";
+import { computeCartAutomaticDiscounts, localizeCoupon, lookupGiftCards } from "./checkout-extensions";
 
 const DiscountBase = z.object({
   title: z.string().trim().min(2, "Title is required.").max(120),
@@ -75,7 +80,20 @@ const CartPreviewSchema = z.object({
     .max(50),
   couponCode: z.string().trim().max(40).optional(),
   giftCardCodes: z.array(z.string().trim().min(4).max(40)).max(5).optional().default([]),
+  marketId: PricingQuery.shape.marketId,
+  countryCode: PricingQuery.shape.countryCode,
+  city: z.string().trim().max(80).optional(),
+  visitorId: z.string().trim().max(64).optional(),
+  /** Fee of the delivery option picked at checkout, for the shown total. Checkout works it out itself. */
+  shippingMinor: z.coerce.number().int().min(0).max(1_000_000_000).optional(),
 });
+
+const assertDiscountRoom = (tx: AppDb, workspaceId: string) =>
+  assertPlanRoom(tx, workspaceId, "maxAutomaticDiscounts", {
+    table: automaticDiscounts,
+    label: "active automatic discounts",
+    where: eq(automaticDiscounts.isActive, true),
+  });
 
 @Controller("api/v1")
 export class DiscountsController {
@@ -83,6 +101,7 @@ export class DiscountsController {
     private readonly dbService: DatabaseService,
     private readonly audit: AuditService,
     private readonly redis: RedisService,
+    private readonly crypto: CryptoService,
   ) {}
 
   @Get("discounts/automatic")
@@ -122,6 +141,7 @@ export class DiscountsController {
       tenant.workspaceId,
       async (tx) => {
         await this.assertTargets(tx, storeId, input.appliesTo, input.targetIds);
+        if (input.isActive !== false) await assertDiscountRoom(tx, tenant.workspaceId);
         const [created] = await tx
           .insert(automaticDiscounts)
           .values({
@@ -175,6 +195,7 @@ export class DiscountsController {
         };
         validateDiscount(merged as any);
         if (input.appliesTo || input.targetIds) await this.assertTargets(tx, storeId, merged.appliesTo, merged.targetIds);
+        if (input.isActive && !existing.isActive) await assertDiscountRoom(tx, tenant.workspaceId);
         const [updated] = await tx
           .update(automaticDiscounts)
           .set({
@@ -229,11 +250,19 @@ export class DiscountsController {
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
     const limit = await this.redis.checkRateLimit("public:cart-preview", `${store.id}:${req.ip}`, 120, 60);
     if (!limit.allowed) throw new HttpException("Too many requests.", HttpStatus.TOO_MANY_REQUESTS);
-    const currency = store.currencyCode || workspace.defaultCurrency;
 
     return this.dbService.withTenant(
       workspace.id,
       async (tx) => {
+        const pricing = await loadPricing(tx, {
+          store,
+          workspace,
+          query: input,
+          shipping: Boolean(input.countryCode),
+          customerToken: customerTokenOf(req.headers),
+          crypto: this.crypto,
+        });
+        const currency = pricing.currency;
         const variantIds = input.items.map((i) => i.variantId).filter(Boolean) as string[];
         const [vars, prods] = await Promise.all([
           variantIds.length
@@ -244,7 +273,7 @@ export class DiscountsController {
         const varById = new Map(vars.map((v) => [v.id, v]));
         const prodById = new Map(prods.map((p) => [p.id, p]));
 
-        const lines = input.items.map((i) => {
+        const catalogLines = input.items.map((i) => {
           const v = i.variantId ? varById.get(i.variantId) : undefined;
           const p = prodById.get(v?.productId || i.productId || "");
           if (!p || (i.variantId && !v)) throw new BadRequestException("One of the items in your cart is no longer available.");
@@ -257,9 +286,11 @@ export class DiscountsController {
             unitPriceMinor: Number(v?.priceMinor || p.basePriceMinor || 0),
           };
         });
+        const lines = priceLines(pricing, catalogLines);
         const subtotalMinor = lines.reduce((s, l) => s + l.unitPriceMinor * l.quantity, 0);
 
-        const auto = await computeCartAutomaticDiscounts(tx, store.id, lines);
+        const auto = await computeCartAutomaticDiscounts(tx, store.id, lines, { pricing, visitorId: input.visitorId });
+        if (auto.experiment && input.visitorId) await recordExposure(tx, workspace.id, auto.experiment, input.visitorId);
         let automaticMinor = auto.discountMinor;
         let couponMinor = 0;
         let coupon: { code: string; valid: boolean; message: string } | null = null;
@@ -268,7 +299,7 @@ export class DiscountsController {
           const [row] = await tx.select().from(discountCoupons).where(and(eq(discountCoupons.storeId, store.id), eq(discountCoupons.code, code))).limit(1);
           if (!row) coupon = { code, valid: false, message: `Coupon "${code}" is invalid.` };
           else {
-            const res = calculateCouponDiscount(row, subtotalMinor);
+            const res = calculateCouponDiscount(localizeCoupon(row, pricing), subtotalMinor);
             if (!res.valid) coupon = { code, valid: false, message: res.reason };
             else if (auto.combinesWithCoupons || res.discountMinor > automaticMinor) {
               if (!auto.combinesWithCoupons) automaticMinor = 0;
@@ -284,7 +315,8 @@ export class DiscountsController {
         const delivery = settings.deliverySettings || settings.delivery || {};
         const freeThreshold = Math.round(Number(delivery.freeDeliveryThreshold ?? delivery.freeShippingThreshold ?? 0) * 100);
         const flat = Math.round(Number(delivery.standardDeliveryFee ?? delivery.defaultDeliveryFee ?? 0) * 100);
-        const shippingMinor = auto.freeShipping || (freeThreshold > 0 && subtotalMinor >= freeThreshold) ? 0 : flat;
+        const standardFee = freeThreshold > 0 && toBaseAmount(pricing, subtotalMinor) >= freeThreshold ? 0 : convertAmount(pricing, flat);
+        const shippingMinor = auto.freeShipping ? 0 : (input.shippingMinor ?? standardFee);
         const totalMinor = Math.max(0, subtotalMinor - discountMinor + shippingMinor);
 
         const cards = await lookupGiftCards(tx, store.id, input.giftCardCodes);
@@ -310,6 +342,15 @@ export class DiscountsController {
         return {
           success: true,
           currencyCode: currency,
+          marketId: pricing.market?.id || "base",
+          priceList: pricing.priceList
+            ? {
+                name: pricing.priceList.name,
+                minOrderMinor: convertAmount(pricing, pricing.priceList.minOrderMinor),
+                applied: priceListApplies(pricing.priceList, catalogLines),
+              }
+            : null,
+          offerMessage: auto.experiment?.variant?.message || "",
           lines: lines.map((l) => ({ ...l, lineTotalMinor: l.unitPriceMinor * l.quantity })),
           subtotalMinor,
           automaticDiscounts: auto.applied.filter((a) => a.kind === "free_shipping" || automaticMinor > 0),
@@ -323,6 +364,12 @@ export class DiscountsController {
           giftCards: giftCardResults,
           giftCardAppliedMinor: alloc.appliedMinor,
           amountDueMinor: Math.max(0, totalMinor - alloc.appliedMinor),
+          // Only for the shopper's information: checkout works it out again with the final delivery fee.
+          codAdvanceMinor: codAdvanceMinor(
+            readCodAdvance(store.settings),
+            { city: input.city || "", dueMinor: Math.max(0, totalMinor - alloc.appliedMinor) },
+            (n) => convertAmount(pricing, n),
+          ),
         };
       },
       store.id,

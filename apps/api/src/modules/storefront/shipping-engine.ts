@@ -119,3 +119,34 @@ export function pickShippingOption(quote: ShippingQuote, rateId?: string | null)
   }
   return quote.options[0];
 }
+
+/** Cart value from which every option-picking shopper in this zone can get free delivery; 0 = always free, null = never. */
+function zoneFreeFrom(zone: ZoneLike): number | null {
+  const found = (zone.rates || [])
+    // Rates tied to a weight or an upper cart value may not be there for the cart in question.
+    .filter((r) => r?.name && r.type !== "weight" && r.maxValue == null)
+    .map((r) => {
+      const min = r.type === "subtotal" ? Math.max(0, Number(r.minValue || 0)) : 0;
+      if (!Number(r.priceMinor || 0)) return min;
+      return Number(r.freeAboveMinor || 0) > 0 ? Math.max(min, Number(r.freeAboveMinor)) : null;
+    })
+    .filter((n): n is number => n !== null);
+  return found.length ? Math.min(...found) : null;
+}
+
+/**
+ * What the store can say about delivery before the address is known: from which cart value it is free in the whole
+ * country (0 = nothing to promise), and the cities the merchant typed into the zones.
+ */
+export function deliveryHints(zones: ZoneLike[], flat: { feeMinor: number; freeFromMinor: number }, countryCode?: string | null) {
+  const active = zones.filter((z) => z.isActive).sort((a, b) => a.position - b.position);
+  if (!active.length) return { freeFromMinor: flat.feeMinor > 0 ? Math.max(0, flat.freeFromMinor) : 0, areas: [] };
+  const country = normalizeCountry(countryCode);
+  const base = active.map((zone) => ({ zone, score: zoneSpecificity(zone, country, "") })).filter((x) => x.score >= 0).sort((a, b) => b.score - a.score)[0]?.zone;
+  const byCity = active.filter((z) => z.cities?.length && (!z.countries?.length || z.countries.map(normalizeCountry).includes(country)));
+  const froms = [...(base ? [base] : []), ...byCity].map(zoneFreeFrom);
+  return {
+    freeFromMinor: froms.length && froms.every((n) => n !== null) ? Math.max(...(froms as number[])) : 0,
+    areas: active.map((z) => ({ countries: (z.countries || []).map(normalizeCountry), cities: (z.cities || []).slice(0, 400) })),
+  };
+}

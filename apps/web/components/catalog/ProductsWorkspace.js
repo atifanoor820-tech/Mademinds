@@ -1833,6 +1833,22 @@ export function ProductEditorModal({
                   )}
                 </div>
 
+                <div className="shopifyField">
+                  <label className="shopifyLabel" htmlFor="product-size-chart">Size chart (optional)</label>
+                  <textarea
+                    id="product-size-chart"
+                    name="sizeChart"
+                    className="shopifyTextarea"
+                    rows="4"
+                    maxLength={3000}
+                    defaultValue={editingProduct?.sizeChart || ""}
+                    placeholder={"Size | Chest | Length\nS | 36 | 40\nM | 38 | 41"}
+                  />
+                  <p className="shopifyCardSubtitle">
+                    One row per line, with | between the columns. Shoppers open it next to the sizes. Empty: the chart from Online store → Themes → Product page is used.
+                  </p>
+                </div>
+
                 {/* Outfit, Bottom & Style Pairing Options (Adaptive by Category) */}
                 {(() => {
                   const isCoordCategory = (productCategory || "").toLowerCase().includes("coord") || (productCategory || "").toLowerCase().includes("co-ord");

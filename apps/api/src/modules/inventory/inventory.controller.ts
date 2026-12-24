@@ -13,6 +13,7 @@ import {
 } from "@nestjs/common";
 import { and, desc, eq, gte, inArray, isNull, ne, sql } from "drizzle-orm";
 import { fromMinorUnits, toMinorUnits } from "@commerce-os/shared";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import {
   inventoryLevels,
@@ -640,6 +641,7 @@ export class InventoryController {
 
     return this.dbService.withTenant(tenant.workspaceId, async (tx) => {
       const store = await this.resolveStore(tx, tenant, body.storeId);
+      await assertPlanRoom(tx, tenant.workspaceId, "maxLocations", { table: inventoryLocations, label: "inventory locations" });
       if (body.isDefault) {
         await tx
           .update(inventoryLocations)

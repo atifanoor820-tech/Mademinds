@@ -19,7 +19,7 @@
   // ---------- helpers ----------
   const MM = M.perPack ? window.MM : null; // merchant storefront mode (see data.js)
   const money = n => (MM ? MM.money(n) : M.currency + " " + Math.round(n).toLocaleString("en-PK"));
-  const priceFor = (it, g) => Math.round(it.price * g / 1000);
+  const priceFor = (it, g) => Math.round(it.price * g / 10) / 100;
   const gLabel = g => (MM ? "1 pack" : g >= 1000 ? g / 1000 + " kg" : g + " g");
   const fmtDay = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
   const fmtLong = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;

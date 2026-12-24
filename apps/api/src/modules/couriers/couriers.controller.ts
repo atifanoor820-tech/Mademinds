@@ -12,7 +12,7 @@ import { Optional,
   Req,
   UnauthorizedException,
 } from "@nestjs/common";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { FastifyRequest } from "fastify";
 import { z } from "zod";
 import {
@@ -21,6 +21,7 @@ import {
   isCancelledOrderStatus,
   normalizeCourierStatusText,
 } from "@commerce-os/shared";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import {
   courierAccounts,
@@ -315,6 +316,7 @@ export class CouriersController {
           .where(eq(courierAccounts.id, existing.id))
           .returning();
       } else {
+        await assertPlanRoom(tx, tenant.workspaceId, "maxCouriers", { table: courierAccounts, label: "courier integrations", where: ne(courierAccounts.provider, "manual"), adding: input.provider === "manual" ? 0 : 1 });
         [saved] = await tx
           .insert(courierAccounts)
           .values({

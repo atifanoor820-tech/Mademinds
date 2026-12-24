@@ -20,12 +20,15 @@ import { CryptoService } from "../../common/crypto.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import { storePaymentGateways, stores } from "../../db/schema";
 import type { PaymentProvider } from "../../db/schema/payments";
 import { assertUuid, resolveActiveStoreId } from "../commerce/commerce-data";
 import { autoSubmitHtml, Creds, credentialHints, GATEWAYS, gatewayCatalog, PROVIDERS, supportsCurrency } from "./gateway-adapters";
 import { paymentPageUrl, PaymentsService, paymentWebhookUrl } from "./payments.service";
+import { readLanguages } from "../growth/growth-settings";
+import { publicPixels } from "../growth/tracking.service";
 import { storeTimeoutMinutes } from "./order-expiry.service";
 
 const ProviderEnum = z.enum(PROVIDERS as [PaymentProvider, ...PaymentProvider[]]);
@@ -65,7 +68,7 @@ const publicView = (g: typeof storePaymentGateways.$inferSelect) => ({
   createdAt: g.createdAt,
 });
 
-@Controller()
+@Controller("api/v1")
 export class PaymentsController {
   constructor(
     private readonly dbService: DatabaseService,
@@ -137,13 +140,15 @@ export class PaymentsController {
     };
     const [gateway] = await this.dbService.withTenant(
       tenant.workspaceId,
-      (tx) =>
-        existing
+      async (tx) => {
+        if (!existing) await assertPlanRoom(tx, tenant.workspaceId, "maxGateways", { table: storePaymentGateways, label: "online payment gateways" });
+        return existing
           ? tx.update(storePaymentGateways).set(values).where(eq(storePaymentGateways.id, existing.id)).returning()
           : tx
               .insert(storePaymentGateways)
               .values({ ...values, workspaceId: tenant.workspaceId, storeId, provider: input.provider })
-              .returning(),
+              .returning();
+      },
       storeId,
     );
     await this.audit.log({
@@ -267,11 +272,15 @@ export class PaymentsController {
         providerLabel: GATEWAYS[session.provider]?.label || session.provider,
         testMode: session.mode === "test",
         amountMinor: session.amountMinor,
+        purpose: session.purpose,
+        codDueMinor: session.purpose === "cod_advance" ? (session.status === "paid" ? order.codDueMinor : Math.max(0, order.codDueMinor - session.amountMinor)) : 0,
         currencyCode: session.currencyCode,
         failureReason: session.failureReason,
         action: session.status === "pending" && session.action && "kind" in session.action ? session.action : null,
       },
       order: {
+        id: order.id,
+        totalMinor: order.totalMinor,
         orderNumber: order.orderNumber,
         paymentStatus: order.paymentStatus,
         orderStatus: order.orderStatus,
@@ -282,6 +291,8 @@ export class PaymentsController {
         slug: store.slug,
         logoUrl: store.logoUrl || null,
         brandName: String(settings.branding?.brandName || store.name),
+        trackingPixels: publicPixels(settings),
+        language: readLanguages(settings).default,
       },
     };
   }
@@ -318,7 +329,7 @@ export class PaymentsController {
     if (limit && !limit.allowed) throw new BadRequestException("Too many attempts. Please wait a few minutes.");
     const row = await this.payments.loadSessionPublic(sessionId);
     if (!row) throw new NotFoundException("Payment not found.");
-    if (row.order.paymentStatus === "paid") return { success: true, alreadyPaid: true, payUrl: paymentPageUrl(sessionId) };
+    if (row.order.paymentStatus === "paid" || row.order.paymentStatus === "partially_paid") return { success: true, alreadyPaid: true, payUrl: paymentPageUrl(sessionId) };
     const handoff = await this.payments.startForOrder({
       workspaceId: row.session.workspaceId,
       storeId: row.session.storeId,

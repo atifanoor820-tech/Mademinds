@@ -28,6 +28,8 @@ import { apiFetch, extractApiError } from "../../lib/apiClient";
 import { useTenant } from "../../lib/tenantContext";
 import { DEFAULT_STORE_SETTINGS } from "../../data/storeSettings";
 import BackendHealthPanel from "./BackendHealthPanel";
+import CodAdvanceSettings from "./CodAdvanceSettings";
+import TrackingSettings from "./TrackingSettings";
 import BillingSettingsPanel from "./BillingSettingsPanel";
 import IntegrationsWorkspace from "../IntegrationsWorkspace";
 import StorefrontHubPanel from "./StorefrontHubPanel";
@@ -37,6 +39,16 @@ import PaymentGatewaysPanel from "./PaymentGatewaysPanel";
 
 const CURRENCIES = ["USD", "EUR", "GBP", "PKR", "AED", "SAR", "INR", "CAD", "AUD"];
 const TIMEZONES = ["UTC", "America/New_York", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Asia/Dubai", "Asia/Karachi", "Asia/Kolkata", "Asia/Singapore"];
+
+// Shown to the shopper at checkout and on the thank-you page.
+const BANK_FIELDS = [
+  ["bankName", "Bank", "Meezan Bank"],
+  ["bankTitle", "Account title", "Your business name"],
+  ["bankAccountNumber", "Account number", ""],
+  ["bankIban", "IBAN", ""],
+  ["whatsappNumber", "WhatsApp number for receipts", ""],
+  ["instructions", "Note for the shopper", "Transfer the amount and share the receipt."],
+];
 
 export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) {
   const tenant = useTenant();
@@ -504,13 +516,13 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
       label: "Commerce",
       items: [
         { id: "storefront", label: "Checkout Links & Coupons", icon: Store },
-        { id: "custom-sdk", label: "Connect Landing Page", icon: Code2 },
+        { id: "custom-sdk", label: "Connect Your Website", icon: Code2 },
         { id: "billing", label: "Billing & Plan", icon: CreditCard },
         { id: "payments", label: "Payments & COD", icon: CreditCard },
         { id: "payment-gateways", label: "Online Payments", icon: CreditCard },
         { id: "shipping", label: "Shipping Defaults", icon: Truck },
         { id: "shipping-zones", label: "Shipping Zones & Rates", icon: Truck },
-        { id: "tracking", label: "Meta Pixel & CAPI", icon: Target },
+        { id: "tracking", label: "Pixels & Tracking", icon: Target },
       ],
     },
     {
@@ -728,35 +740,30 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
             <label className="switchLabel">
               <input
                 type="checkbox"
-                checked={Boolean(paymentSettings.requireAdvanceForHighValue)}
+                checked={Boolean(paymentSettings.manualTransferEnabled)}
                 onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), requireAdvanceForHighValue: e.target.checked } }))
+                  setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), manualTransferEnabled: e.target.checked } }))
                 }
-              /> Require Advance Above Threshold
+              /> Accept bank transfer
             </label>
-            <label className="shopifyFieldLabel">
-              High-Value COD Threshold
-              <input
-                type="number"
-                className="shopifyInput"
-                value={paymentSettings.highValueThreshold || 0}
-                onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), highValueThreshold: Number(e.target.value) } }))
-                }
-              />
-            </label>
-            <label className="shopifyFieldLabel">
-              Bank Transfer Instructions
-              <input
-                className="shopifyInput"
-                placeholder="Account title / IBAN / reference instructions"
-                value={paymentSettings.bankInstructions || ""}
-                onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), bankInstructions: e.target.value } }))
-                }
-              />
-            </label>
+            {paymentSettings.manualTransferEnabled &&
+              BANK_FIELDS.map(([key, label, placeholder]) => (
+                <label key={key} className="shopifyFieldLabel">
+                  {label}
+                  <input
+                    className="shopifyInput"
+                    placeholder={placeholder}
+                    value={paymentSettings[key] ?? (key === "instructions" ? paymentSettings.bankInstructions || "" : "")}
+                    onChange={(e) => setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), [key]: e.target.value } }))}
+                  />
+                </label>
+              ))}
           </div>
+          <CodAdvanceSettings
+            value={paymentSettings.codAdvance}
+            currency={storeCurrency}
+            onChange={(codAdvance) => setStoreSettings((s) => ({ ...s, paymentSettings: { ...(s.paymentSettings || {}), codAdvance } }))}
+          />
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <button type="submit" className="shopifyBtnPrimary" disabled={savingStore}>
               {savingStore ? "Saving..." : "Save Payment Settings"}
@@ -775,9 +782,9 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
               <input
                 type="number"
                 className="shopifyInput"
-                value={deliverySettings.standardFee ?? 0}
+                value={deliverySettings.standardDeliveryFee ?? deliverySettings.standardFee ?? 0}
                 onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, deliverySettings: { ...(s.deliverySettings || {}), standardFee: Number(e.target.value) } }))
+                  setStoreSettings((s) => ({ ...s, deliverySettings: { ...(s.deliverySettings || {}), standardDeliveryFee: Number(e.target.value) } }))
                 }
               />
             </label>
@@ -812,55 +819,14 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
         </form>
       )}
 
-      {/* 5. META PIXEL & CAPI */}
+      {/* 5. PIXELS AND SERVER TRACKING */}
       {activeTab === "tracking" && (
-        <form onSubmit={handleSaveStore} className="adminCard" style={{ padding: "22px", display: "grid", gap: "16px" }}>
-          <h2 style={{ margin: 0, fontSize: "17px" }}>Meta Pixel &amp; Conversions API (Encrypted)</h2>
-          <p style={{ margin: 0, fontSize: "12.5px", color: "#6b7488" }}>
-            Access tokens are AES-256-GCM envelope-encrypted at rest and never returned in plaintext.
-          </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" }}>
-            <label className="shopifyFieldLabel">
-              Meta Pixel ID
-              <input
-                className="shopifyInput"
-                placeholder="e.g. 123456789012345"
-                value={domainSettings.metaPixelId || ""}
-                onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, domainSettings: { ...(s.domainSettings || {}), metaPixelId: e.target.value } }))
-                }
-              />
-            </label>
-            <label className="shopifyFieldLabel">
-              Meta CAPI Access Token (leave blank to keep existing)
-              <input
-                type="password"
-                className="shopifyInput"
-                placeholder="EAAG..."
-                value={domainSettings.metaCapiAccessToken || ""}
-                onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, domainSettings: { ...(s.domainSettings || {}), metaCapiAccessToken: e.target.value } }))
-                }
-              />
-            </label>
-            <label className="shopifyFieldLabel">
-              Meta Test Event Code (Optional)
-              <input
-                className="shopifyInput"
-                placeholder="TEST12345"
-                value={domainSettings.metaTestEventCode || ""}
-                onChange={(e) =>
-                  setStoreSettings((s) => ({ ...s, domainSettings: { ...(s.domainSettings || {}), metaTestEventCode: e.target.value } }))
-                }
-              />
-            </label>
-          </div>
-          <div style={{ display: "flex", justifyContent: "flex-end" }}>
-            <button type="submit" className="shopifyBtnPrimary" disabled={savingStore}>
-              {savingStore ? "Saving..." : "Save Tracking Credentials"}
-            </button>
-          </div>
-        </form>
+        <TrackingSettings
+          value={domainSettings}
+          saving={savingStore}
+          onChange={(patch) => setStoreSettings((s) => ({ ...s, domainSettings: { ...(s.domainSettings || {}), ...patch } }))}
+          onSubmit={handleSaveStore}
+        />
       )}
 
       {/* 6. TEAM, STORE ACCESS & EMAIL INVITATIONS */}

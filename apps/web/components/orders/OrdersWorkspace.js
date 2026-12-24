@@ -257,6 +257,9 @@ function sameRange(date, start, end) {
   return date >= start && date < end;
 }
 
+/** Orders from other markets are in the shopper's currency; sums use the store's own. */
+const storeCurrencyAmount = (order, amount) => Number(amount || 0) / (Number(order.exchangeRate) || 1);
+
 function buildOrderPeriodSummary(rows) {
   const now = new Date();
   const todayStart = startOfDay(now);
@@ -274,7 +277,7 @@ function buildOrderPeriodSummary(rows) {
       return date && sameRange(date, start, end);
     });
     const revenueOrders = periodOrders.filter(isDeliveredOrder);
-    const sales = revenueOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+    const sales = revenueOrders.reduce((sum, order) => sum + Number(order.baseTotal ?? order.total ?? 0), 0);
     return {
       orders: periodOrders.length,
       sales,
@@ -569,7 +572,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   const periodSummary = buildOrderPeriodSummary(allRows);
   const unfulfilledCount = useMemo(() => allRows.filter((order) => orderMatchesCategory(order, "Unbooked")).length, [allRows]);
   const inTransitCount = useMemo(() => allRows.filter((order) => orderMatchesCategory(order, "In Courier")).length, [allRows]);
-  const deliveredRevenue = useMemo(() => allRows.filter(isDeliveredOrder).reduce((sum, order) => sum + orderMoney(order).total, 0), [allRows]);
+  const deliveredRevenue = useMemo(() => allRows.filter(isDeliveredOrder).reduce((sum, order) => sum + storeCurrencyAmount(order, orderMoney(order).total), 0), [allRows]);
   const verifiedAdvanceTotal = useMemo(() => {
     return allRows
       .filter((order) => {
@@ -577,7 +580,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
         const isVerified = (rawPay.includes("verif") && !rawPay.includes("unverif") && !rawPay.includes("await") && !rawPay.includes("due") && !rawPay.includes("pending")) || rawPay === "paid";
         return isVerified && Number(order.amountPayableInAdvance || order.amount_payable_in_advance_pkr || 0) > 0;
       })
-      .reduce((sum, order) => sum + Number(order.amountPayableInAdvance || order.amount_payable_in_advance_pkr || 0), 0);
+      .reduce((sum, order) => sum + storeCurrencyAmount(order, order.amountPayableInAdvance || order.amount_payable_in_advance_pkr), 0);
   }, [allRows]);
   const pendingVerificationCount = useMemo(() => {
     return allRows.filter((order) => orderMatchesCategory(order, "Needs Verification")).length;
@@ -692,7 +695,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   // cancelled and returned parcels here inflated every city's revenue.
   const cityVisual = Object.entries(allRows.filter(isDeliveredOrder).reduce((map, order) => {
     const city = order.city || "Unknown";
-    map[city] = (map[city] || 0) + orderMoney(order).total;
+    map[city] = (map[city] || 0) + storeCurrencyAmount(order, orderMoney(order).total);
     return map;
   }, {})).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, value], index) => ({
     label,
@@ -1416,7 +1419,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#6b7488" }}>Total Amount:</span>
-                  <b style={{ color: "#059669" }}>{getCurrencySymbol()}{orderMoney(orderToDelete).total?.toLocaleString()}</b>
+                  <b style={{ color: "#059669" }}>{getCurrencySymbol(orderToDelete.currencyCode)}{orderMoney(orderToDelete).total?.toLocaleString()}</b>
                 </div>
               </div>
               <p style={{ margin: 0, fontSize: "12px", color: "#b91c1c", fontWeight: 500 }}>
@@ -2184,7 +2187,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
           name: foundProduct.name,
           title: foundProduct.name,
           sku: foundProduct.article_number || foundProduct.stock_id || copy[index].sku || "",
-          price: Number(foundProduct.price || copy[index].price || 0),
+          price: foundProduct.price ? Math.round(Number(foundProduct.price) * (order.exchangeRate || 1) * 100) / 100 : Number(copy[index].price || 0),
           imageUrl: foundProduct.img || foundProduct.images?.[0] || copy[index].imageUrl || "",
           size: parsedSizes[0] || copy[index].size || "M",
           color: parsedColors[0] || copy[index].color || "",
@@ -2294,6 +2297,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
     }
   }
 
+  const orderSymbol = getCurrencySymbol(order.currencyCode);
   const savedMoney = orderMoney(order);
   const preview = orderMoney(order, { items: orderItems, advance: Number(advancePaidAmount || 0) });
   const calculatedItemsTotal = preview.subtotal;
@@ -2532,7 +2536,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       return `<tr>
         <td><b>${escapePrintText(item.name || item.title)}</b><small>${escapePrintText([item.sku, item.size, item.color].filter(Boolean).join(" / "))}</small></td>
         <td>${quantity}</td>
-        ${compact ? "" : `<td>${getCurrencySymbol()}${unitPrice.toLocaleString()}</td><td>${getCurrencySymbol()}${lineTotal.toLocaleString()}</td>`}
+        ${compact ? "" : `<td>${orderSymbol}${unitPrice.toLocaleString()}</td><td>${orderSymbol}${lineTotal.toLocaleString()}</td>`}
       </tr>`;
     }).join("");
     const slip = window.open("", "_blank", "width=760,height=900");
@@ -2560,7 +2564,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
         <div class="box"><b>Delivery</b><p>${escapePrintText(order.address || order.city || "No address saved")}</p><p>${escapePrintText(deliveryMethod)}${tracking ? ` — ${escapePrintText(tracking)}` : ""}</p></div>
       </section>
       <table><thead><tr><th>Item</th><th>Qty</th>${compact ? "" : "<th>Unit price</th><th>Total</th>"}</tr></thead><tbody>${rows}</tbody></table>
-      ${compact ? `<div class="box"><b>Packing note</b><p>${escapePrintText(notes || "Check product, size, colour and packaging before dispatch.")}</p></div>` : `<section class="total"><div><span>Items</span><span>${items.reduce((sum, item) => sum + Number(item.quantity || 0), 0)}</span></div><div><span>Payment</span><span>${escapePrintText(paymentStatus)}</span></div><div><b>Total</b><b>${getCurrencySymbol()}${total.toLocaleString()}</b></div></section>`}
+      ${compact ? `<div class="box"><b>Packing note</b><p>${escapePrintText(notes || "Check product, size, colour and packaging before dispatch.")}</p></div>` : `<section class="total"><div><span>Items</span><span>${items.reduce((sum, item) => sum + Number(item.quantity || 0), 0)}</span></div><div><span>Payment</span><span>${escapePrintText(paymentStatus)}</span></div><div><b>Total</b><b>${orderSymbol}${total.toLocaleString()}</b></div></section>`}
     </main><script>window.onload=()=>{window.print();}</script></body></html>`);
     slip.document.close();
   }
@@ -2610,7 +2614,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
   const waOrderRef = order.order_number || order.id || "";
   const waItemsText = (orderItems || []).map((it) => `${it.name || it.title || "Item"}${it.size ? ` (${it.size})` : ""}`).join(", ");
   const waPrefilledText = encodeURIComponent(
-    `Hello ${order.customer || ""},\nThis is an order confirmation for #${waOrderRef}.\n\nItems: ${waItemsText}\nTotal: ${getCurrencySymbol()}${calculatedOrderTotal.toLocaleString()}\nCity: ${order.city || "—"}\nAddress: ${order.address || ""}\n\nPlease reply to confirm your delivery details so we can dispatch your order.`
+    `Hello ${order.customer || ""},\nThis is an order confirmation for #${waOrderRef}.\n\nItems: ${waItemsText}\nTotal: ${orderSymbol}${calculatedOrderTotal.toLocaleString()}\nCity: ${order.city || "—"}\nAddress: ${order.address || ""}\n\nPlease reply to confirm your delivery details so we can dispatch your order.`
   );
   const waLink = `https://wa.me/${waPhone}?text=${waPrefilledText}`;
 
@@ -2645,7 +2649,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
   if (isDelivered) {
     nextStepInfo = {
       step: "Completed",
-      actionEng: `Order delivered and payment (${getCurrencySymbol()}${currentCod.toLocaleString()} COD) settled`,
+      actionEng: `Order delivered and payment (${orderSymbol}${currentCod.toLocaleString()} COD) settled`,
       badge: "Delivered",
       bg: "#ecf6f3",
       border: "#bfe5d9",
@@ -2679,7 +2683,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
   } else if (isOutForDelivery) {
     nextStepInfo = {
       step: "Step 4: Out For Delivery",
-      actionEng: `Courier out for delivery. COD due: ${getCurrencySymbol()}${currentCod.toLocaleString()}`,
+      actionEng: `Courier out for delivery. COD due: ${orderSymbol}${currentCod.toLocaleString()}`,
       badge: "Out for Delivery",
       bg: "#e0f2fe",
       border: "#bae6fd",
@@ -2763,7 +2767,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   {paymentStatus === "Paid" || (isPaymentPaidOrVerified && advNum >= calculatedOrderTotal && calculatedOrderTotal > 0) ? (
                     <span className="wsStatusPill isPaid"><span className="wsStatusDot" /> Paid</span>
                   ) : isPaymentPaidOrVerified && advNum > 0 ? (
-                    <span className="wsStatusPill isInfo"><span className="wsStatusDot" /> Partial · {getCurrencySymbol()}{advNum.toLocaleString()}</span>
+                    <span className="wsStatusPill isInfo"><span className="wsStatusDot" /> Partial · {orderSymbol}{advNum.toLocaleString()}</span>
                   ) : isPaymentRejected ? (
                     <span className="wsStatusPill isDanger"><span className="wsStatusDot" /> Payment rejected</span>
                   ) : isPaymentProofSubmitted || (advNum > 0 && !isPaymentPaidOrVerified) ? (
@@ -2894,7 +2898,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
           )}
           {savedMoney.codMismatch && (
             <div style={{ background: "#fffbeb", border: "1px solid #fde68a", color: "#92400e", padding: "10px 14px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
-              <AlertCircle size={15} /> Carrier COD amount ({getCurrencySymbol()}{savedMoney.bookedCod?.toLocaleString()}) differs from current balance due ({getCurrencySymbol()}{savedMoney.cod?.toLocaleString()}).
+              <AlertCircle size={15} /> Carrier COD amount ({orderSymbol}{savedMoney.bookedCod?.toLocaleString()}) differs from current balance due ({orderSymbol}{savedMoney.cod?.toLocaleString()}).
             </div>
           )}
         </div>
@@ -2953,7 +2957,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                     </b>
                     <span style={{ fontSize: "12.5px", color: isDelivered ? "#15803d" : isBooked ? "#166534" : "#854d0e" }}>
                       {isDelivered
-                        ? `· Delivery complete. Total ${getCurrencySymbol()}${currentCod.toLocaleString()} collected`
+                        ? `· Delivery complete. Total ${orderSymbol}${currentCod.toLocaleString()} collected`
                         : isBooked
                           ? `· Booked with Carrier (Tracking: ${tracking}). Dispatched from ${order.pickupCity || selectedPickupObj?.cityName || "Primary Warehouse"}${order.returnCity && order.returnCity !== (order.pickupCity || selectedPickupObj?.cityName) ? `, Returns to ${order.returnCity}` : ""}.`
                           : `· Create a shipment booking to generate a carrier tracking number.`}
@@ -3082,9 +3086,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                           </div>
 
                           <div className="shopifyItemRowRight">
-                            <span className="priceTotal">{getCurrencySymbol()}{lineTotal.toLocaleString()}</span>
+                            <span className="priceTotal">{orderSymbol}{lineTotal.toLocaleString()}</span>
                             <span className="priceCalculation">
-                              {qty} × {getCurrencySymbol()}{price.toLocaleString()}
+                              {qty} × {orderSymbol}{price.toLocaleString()}
                             </span>
                           </div>
                         </div>
@@ -3188,7 +3192,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                 />
                               </td>
                               <td style={{ fontSize: "12px", fontWeight: 750 }}>
-                                {getCurrencySymbol()}{(Number(item.price || 0) * Number(item.quantity || 1)).toLocaleString()}
+                                {orderSymbol}{(Number(item.price || 0) * Number(item.quantity || 1)).toLocaleString()}
                               </td>
                               <td>
                                 {orderItems.length > 1 && (
@@ -3224,7 +3228,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 {paymentStatus === "Paid" || (isPaymentPaidOrVerified && advNum >= calculatedOrderTotal && calculatedOrderTotal > 0) ? (
                   <span className="wsStatusPill isPaid"><span className="wsStatusDot" /> Paid</span>
                 ) : isPaymentPaidOrVerified && advNum > 0 ? (
-                  <span className="wsStatusPill isInfo"><span className="wsStatusDot" /> Partial · {getCurrencySymbol()}{advNum.toLocaleString()}</span>
+                  <span className="wsStatusPill isInfo"><span className="wsStatusDot" /> Partial · {orderSymbol}{advNum.toLocaleString()}</span>
                 ) : isPaymentRejected ? (
                   <span className="wsStatusPill isDanger"><span className="wsStatusDot" /> Rejected</span>
                 ) : isPaymentProofSubmitted || (advNum > 0 && !isPaymentPaidOrVerified) ? (
@@ -3241,28 +3245,28 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 <div className="wsOrderLedger">
                   <div className="wsOrderLedgerRow">
                     <span>Subtotal · {orderItems.length} {orderItems.length === 1 ? "item" : "items"}</span>
-                    <span>{getCurrencySymbol()}{calculatedItemsTotal.toLocaleString()}</span>
+                    <span>{orderSymbol}{calculatedItemsTotal.toLocaleString()}</span>
                   </div>
                   <div className="wsOrderLedgerRow">
                     <span>Shipping</span>
-                    <span>{getCurrencySymbol()}{deliveryChargeVal.toLocaleString()}</span>
+                    <span>{orderSymbol}{deliveryChargeVal.toLocaleString()}</span>
                   </div>
                   {Number(advancePaidAmount || 0) > 0 && (
                     <div className="wsOrderLedgerRow">
                       <span>Advance received</span>
                       <span style={{ color: "#047857", fontWeight: 600 }}>
-                        − {getCurrencySymbol()}{Number(advancePaidAmount || 0).toLocaleString()}
+                        − {orderSymbol}{Number(advancePaidAmount || 0).toLocaleString()}
                       </span>
                     </div>
                   )}
                   <div className="wsOrderLedgerRow isTotal">
                     <span>Total</span>
-                    <span>{getCurrencySymbol()}{calculatedOrderTotal.toLocaleString()}</span>
+                    <span>{orderSymbol}{calculatedOrderTotal.toLocaleString()}</span>
                   </div>
                   <div className="wsOrderLedgerRow isDue">
                     <span>{currentCod === 0 ? "Paid in full" : "Balance due (COD)"}</span>
                     <span>
-                      {currentCod === 0 ? `${getCurrencySymbol()}0` : `${getCurrencySymbol()}${currentCod.toLocaleString()}`}
+                      {currentCod === 0 ? `${orderSymbol}0` : `${orderSymbol}${currentCod.toLocaleString()}`}
                     </span>
                   </div>
                 </div>
@@ -3291,7 +3295,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         onClick={() => { setAdvancePaidAmount(deliveryChargeVal || 250); setPaymentStatus("Payment Verified"); }}
                       >
                         <ReceiptText size={13} />
-                        <span>Delivery Advance ({getCurrencySymbol()}{(deliveryChargeVal || 250).toLocaleString()})</span>
+                        <span>Delivery Advance ({orderSymbol}{(deliveryChargeVal || 250).toLocaleString()})</span>
                       </button>
                       <button
                         type="button"
@@ -3365,12 +3369,12 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                     {isCodOrder ? (
                       <span style={{ color: "#465066", display: "inline-flex", alignItems: "center", gap: "6px" }}>
                         <Clock size={14} color="#6b7488" />
-                        <span><b>Cash on Delivery:</b> No advance payment required. Full {getCurrencySymbol()}{currentCod.toLocaleString()} to be collected by rider.</span>
+                        <span><b>Cash on Delivery:</b> No advance payment required. Full {orderSymbol}{currentCod.toLocaleString()} to be collected by rider.</span>
                       </span>
                     ) : isPaymentPaidOrVerified ? (
                       <span style={{ color: "#166534", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
                         <CheckCircle2 size={15} color="#16a34a" />
-                        <span>Payment Verified: {getCurrencySymbol()}{Number(advancePaidAmount || calculatedOrderTotal).toLocaleString()} received {paymentReference ? `(TID: ${paymentReference})` : ""}</span>
+                        <span>Payment Verified: {orderSymbol}{Number(advancePaidAmount || calculatedOrderTotal).toLocaleString()} received {paymentReference ? `(TID: ${paymentReference})` : ""}</span>
                       </span>
                     ) : isPaymentRejected ? (
                       <span style={{ color: "#991b1b", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
@@ -3380,7 +3384,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                     ) : (
                       <span style={{ color: "#b45309", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
                         <AlertCircle size={15} color="#d97706" />
-                        <span>Advance payment of {getCurrencySymbol()}{advNum.toLocaleString()} received — verify transaction to approve.</span>
+                        <span>Advance payment of {orderSymbol}{advNum.toLocaleString()} received — verify transaction to approve.</span>
                       </span>
                     )}
                   </div>
@@ -3415,7 +3419,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                           style={{ fontSize: "12px", padding: "7px 16px", display: "inline-flex", alignItems: "center", gap: "6px" }}
                         >
                           <Check size={14} />
-                          <span>Verify {getCurrencySymbol()}{advNum.toLocaleString()} &amp; Move to Packing</span>
+                          <span>Verify {orderSymbol}{advNum.toLocaleString()} &amp; Move to Packing</span>
                         </button>
                         <button
                           type="button"
@@ -3593,7 +3597,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         <input value={returnResolution} onChange={(event) => setReturnResolution(event.target.value)} placeholder="Replacement dispatched..." style={{ padding: "6px", fontSize: "12px" }} />
                       </label>
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Refund Amount ({getCurrencySymbol()})</span>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Refund Amount ({orderSymbol})</span>
                         <input type="number" min="0" max={calculatedOrderTotal} value={refundAmount} onChange={(event) => setRefundAmount(event.target.value)} disabled={!canRecordRefund} style={{ padding: "6px", fontSize: "12px" }} />
                       </label>
                     </div>
@@ -4471,9 +4475,9 @@ function OrderTable({
 
                   {/* 6. Right-aligned Tabular Total */}
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                    <div className="wsOrderAmount">{getCurrencySymbol()}{orderTotal.toLocaleString()}</div>
+                    <div className="wsOrderAmount">{getCurrencySymbol(order.currencyCode)}{orderTotal.toLocaleString()}</div>
                     <div className="wsOrderMetaSub">
-                      {isFullPrepaid ? "Prepaid" : orderAdv > 0 ? `COD ${getCurrencySymbol()}${orderCod.toLocaleString()}` : "COD"}
+                      {isFullPrepaid ? "Prepaid" : orderAdv > 0 ? `COD ${getCurrencySymbol(order.currencyCode)}${orderCod.toLocaleString()}` : "COD"}
                     </div>
                   </td>
 
@@ -4544,7 +4548,7 @@ function OrderTable({
                                   <b>{item.name || item.title}</b>
                                   <span style={{ fontWeight: 700 }}>× {item.quantity || 1}</span>
                                 </div>
-                                <span>Size: {item.size || "Standard"}{item.color ? ` · Color: ${item.color}` : ""}{item.price ? ` · ${getCurrencySymbol()}${Number(item.price).toLocaleString()}` : ""}</span>
+                                <span>Size: {item.size || "Standard"}{item.color ? ` · Color: ${item.color}` : ""}{item.price ? ` · ${getCurrencySymbol(order.currencyCode)}${Number(item.price).toLocaleString()}` : ""}</span>
                               </li>
                             ))}
                           </ul>
@@ -4571,13 +4575,13 @@ function OrderTable({
                         <section className="orderExpandedCard">
                           <h4><ReceiptText size={12} /> Financial Breakdown</h4>
                           <dl className="orderExpandedMoney">
-                            <div><dt>Subtotal</dt><dd>{getCurrencySymbol()}{money.subtotal.toLocaleString()}</dd></div>
-                            <div><dt>Delivery</dt><dd>{getCurrencySymbol()}{money.delivery.toLocaleString()}</dd></div>
-                            <div><dt>Total</dt><dd><b>{getCurrencySymbol()}{money.total.toLocaleString()}</b></dd></div>
-                            <div><dt>Advance received</dt><dd className="isPaid">{getCurrencySymbol()}{money.advance.toLocaleString()}</dd></div>
+                            <div><dt>Subtotal</dt><dd>{getCurrencySymbol(order.currencyCode)}{money.subtotal.toLocaleString()}</dd></div>
+                            <div><dt>Delivery</dt><dd>{getCurrencySymbol(order.currencyCode)}{money.delivery.toLocaleString()}</dd></div>
+                            <div><dt>Total</dt><dd><b>{getCurrencySymbol(order.currencyCode)}{money.total.toLocaleString()}</b></dd></div>
+                            <div><dt>Advance received</dt><dd className="isPaid">{getCurrencySymbol(order.currencyCode)}{money.advance.toLocaleString()}</dd></div>
                             <div className="isTotalRow">
                               <dt>PostEx COD to collect</dt>
-                              <dd className={money.isPrepaid ? "isPrepaid" : "isDue"}>{getCurrencySymbol()}{money.cod.toLocaleString()}</dd>
+                              <dd className={money.isPrepaid ? "isPrepaid" : "isDue"}>{getCurrencySymbol(order.currencyCode)}{money.cod.toLocaleString()}</dd>
                             </div>
                           </dl>
                           {order.tracking && (

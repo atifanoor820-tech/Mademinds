@@ -543,3 +543,53 @@ test("startWorkerHealthServer serves /health, /ready (200/503), and /unknown (40
     await server.close();
   }
 });
+
+test("campaign emails carry the store's name and one-click unsubscribe, and report back once", async () => {
+  const { logger } = createMockLogger();
+  let open = true;
+  const { sql, queries } = createMockSql((text) => (text.startsWith("SELECT id FROM email_campaign_recipients") && open ? [{ id: "r1" }] : []));
+  const sent: Array<Record<string, any>> = [];
+  let fail = false;
+  const deps: WorkerDeps = {
+    sql,
+    redis: { publish: async () => 1 } as unknown as Redis,
+    logger,
+    mailTransporter: {
+      sendMail: async (opts) => {
+        if (fail) throw new Error("mailbox full");
+        sent.push(opts as unknown as Record<string, any>);
+        return {};
+      },
+    },
+  };
+  const before = process.env.SMTP_FROM;
+  process.env.SMTP_FROM = '"MadeMinds" <mail@mademinds.test>';
+  const job = (attemptsMade = 0) =>
+    ({
+      id: "c1",
+      name: "campaign-email",
+      attemptsMade,
+      opts: { attempts: 3 },
+      data: { template: "campaign", campaignRecipientId: "r1", to: "ali@example.com", subject: "Hi", html: "<p>Hi</p>", text: "Hi", fromName: 'Zari "House"\r\nBcc: x@y.z', replyTo: "shop@zari.test", unsubscribeUrl: "https://app.test/api/v1/public/mail/u/tok" },
+    }) as unknown as Job;
+  const updates = () => queries.filter((q) => q.text.startsWith("UPDATE email_campaign_recipients")).map((q) => q.params.slice(0, 2));
+
+  await processNotificationEmail(job(), deps);
+  assert.equal(sent[0].from, '"Zari House Bcc: x@y.z" <mail@mademinds.test>');
+  assert.equal(sent[0].replyTo, "shop@zari.test");
+  assert.deepEqual(sent[0].headers, { "List-Unsubscribe": "<https://app.test/api/v1/public/mail/u/tok>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
+  assert.deepEqual(updates(), [["sent", ""]]);
+
+  fail = true;
+  await assert.rejects(processNotificationEmail(job(0), deps));
+  assert.equal(updates().length, 1, "tries again first");
+  await assert.rejects(processNotificationEmail(job(2), deps));
+  assert.deepEqual(updates()[1], ["failed", "mailbox full"]);
+
+  open = false;
+  fail = false;
+  await processNotificationEmail(job(), deps);
+  assert.equal(sent.length, 1, "stopped or already sent: nothing goes out");
+  if (before === undefined) delete process.env.SMTP_FROM;
+  else process.env.SMTP_FROM = before;
+});

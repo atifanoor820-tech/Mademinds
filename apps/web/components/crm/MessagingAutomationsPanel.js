@@ -26,6 +26,24 @@ const TRIGGER_LABELS = {
   abandoned_checkout: "Abandoned Checkout Recovery",
 };
 
+const ORDER_VARS = ["customer_name", "store_name", "order_number", "total", "items", "cod_due", "tracking_number", "courier_name", "tracking_url", "store_url"];
+const TRIGGER_VARS = {
+  order_placed_cod: ["customer_name", "store_name", "order_number", "total"],
+  order_delivered: [...ORDER_VARS, "review_url"],
+  abandoned_checkout: ["customer_name", "store_name", "items", "total", "checkout_url", "unsubscribe_url"],
+};
+const DELAYS = [
+  [0, "Right away"],
+  [30, "After 30 minutes"],
+  [60, "After 1 hour"],
+  [180, "After 3 hours"],
+  [720, "After 12 hours"],
+  [1440, "After 1 day"],
+  [4320, "After 3 days"],
+  [10080, "After 7 days"],
+];
+const delayText = (m) => DELAYS.find(([v]) => v === m)?.[1] || (m % 1440 === 0 ? `After ${m / 1440} days` : m % 60 === 0 ? `After ${m / 60} hours` : `After ${m} minutes`);
+
 export default function MessagingAutomationsPanel() {
   const [view, setView] = useState("automations"); // "automations" | "campaigns" | "channels" | "log"
   const [accounts, setAccounts] = useState([]);
@@ -62,6 +80,7 @@ export default function MessagingAutomationsPanel() {
     name: "",
     triggerEvent: "order_placed_cod",
     channel: "whatsapp",
+    delayMinutes: 0,
     templateBody:
       "Hi {{customer_name}}, order #{{order_number}} ({{total}}) received at {{store_name}}. Reply 1 to CONFIRM or 2 to CANCEL.",
   });
@@ -208,11 +227,13 @@ export default function MessagingAutomationsPanel() {
       body: JSON.stringify({ isActive: !rule.isActive }),
     });
     if (res.ok) await loadAll();
+    else setError(extractApiError(await res.json().catch(() => ({})), "The automation was not changed. Please try again."));
   }
 
   async function handleDeleteAutomation(id) {
     const res = await apiFetch(`/api/v1/messaging/automations/${id}`, { method: "DELETE" });
     if (res.ok) await loadAll();
+    else setError(extractApiError(await res.json().catch(() => ({})), "The automation was not deleted. Please try again."));
   }
 
   async function handleCreateCampaign(e) {
@@ -288,7 +309,7 @@ export default function MessagingAutomationsPanel() {
 
   if (loading && !accounts.length && !automations.length) {
     return (
-      <div style={{ padding: "28px", textAlign: "center", color: "#5b6478", background: "#ffffff", borderRadius: "12px", border: "1px solid #e3e3e3" }}>
+      <div style={{ padding: "28px", textAlign: "center", color: "var(--dash-muted)", background: "var(--dash-surface)", borderRadius: "12px", border: "1px solid var(--dash-border)" }}>
         <Loader2 size={18} style={{ verticalAlign: "middle", marginRight: "8px" }} /> Loading WhatsApp, SMS &amp; CRM Automations...
       </div>
     );
@@ -298,7 +319,7 @@ export default function MessagingAutomationsPanel() {
     <div style={{ display: "grid", gap: "18px" }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "10px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
+        <div style={{ background: "var(--dash-accent-soft)", border: "1px solid var(--dash-border-strong)", color: "var(--dash-ink)", padding: "10px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -335,35 +356,35 @@ export default function MessagingAutomationsPanel() {
       {/* VIEW 1: LIFECYCLE AUTOMATIONS & COD BOT */}
       {view === "automations" && (
         <div style={{ display: "grid", gap: "16px" }}>
-          <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "14px" }}>
+          <section style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c" }}>Event-Driven WhatsApp / SMS Automations</h3>
-                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "#5b6478" }}>
-                  Automatically verify COD orders (Reply 1 Confirm / 2 Cancel), notify tracking updates, and recover failed deliveries.
+                <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "var(--dash-ink)" }}>Event-Driven WhatsApp / SMS Automations</h3>
+                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "var(--dash-muted)" }}>
+                  Confirm COD orders (reply 1 to confirm, 2 to cancel), tell customers when the parcel moves, and bring back abandoned carts. Cart reminders stop when the customer orders or replies STOP.
                 </p>
               </div>
               <button type="button" className="shopifyBtnPrimary" disabled={busy} onClick={handleSeedDefaults}>
-                <Sparkles size={14} /> Install 5 Default Flows
+                <Sparkles size={14} /> Add ready-made flows
               </button>
             </div>
 
             {automations.length === 0 ? (
-              <div style={{ padding: "24px", textAlign: "center", background: "#fafbfd", borderRadius: "10px", color: "#5b6478", fontSize: "13px" }}>
-                No automation rules configured yet. Click <strong>Install 5 Default Flows</strong> above or add a custom flow below.
+              <div style={{ padding: "24px", textAlign: "center", background: "var(--dash-surface-2)", borderRadius: "10px", color: "var(--dash-muted)", fontSize: "13px" }}>
+                No automation rules configured yet. Click <strong>Add ready-made flows</strong> above or add a custom flow below.
               </div>
             ) : (
               <div style={{ display: "grid", gap: "10px" }}>
                 {automations.map((rule) => (
-                  <div key={rule.id} style={{ padding: "14px", borderRadius: "10px", border: "1px solid #e3e3e3", background: rule.isActive ? "#ffffff" : "#fafbfd", display: "grid", gap: "8px" }}>
+                  <div key={rule.id} style={{ padding: "14px", borderRadius: "10px", border: "1px solid var(--dash-border)", background: rule.isActive ? "var(--dash-surface)" : "var(--dash-surface-2)", display: "grid", gap: "8px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                       <div>
-                        <strong style={{ fontSize: "14px", color: "#11141c" }}>{rule.name}</strong>{" "}
-                        <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#c4511f" }}>
+                        <strong style={{ fontSize: "14px", color: "var(--dash-ink)" }}>{rule.name}</strong>{" "}
+                        <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "var(--dash-accent-soft)", color: "var(--dash-accent)" }}>
                           {TRIGGER_LABELS[rule.triggerEvent] || rule.triggerEvent}
                         </span>{" "}
-                        <span style={{ fontSize: "11px", fontWeight: 600, textTransform: "uppercase", color: "#5b6478" }}>
-                          · {rule.channel} · {rule.sentCount || 0} sent
+                        <span style={{ fontSize: "11px", fontWeight: 600, textTransform: "uppercase", color: "var(--dash-muted)" }}>
+                          · {rule.channel} · {delayText(rule.delayMinutes || 0)} · {rule.sentCount || 0} sent
                         </span>
                       </div>
                       <div style={{ display: "flex", gap: "6px" }}>
@@ -375,7 +396,7 @@ export default function MessagingAutomationsPanel() {
                         </button>
                       </div>
                     </div>
-                    <div style={{ fontSize: "12.5px", color: "#2d3444", background: "#f3f5fa", padding: "9px 12px", borderRadius: "8px" }}>
+                    <div style={{ fontSize: "12.5px", color: "var(--dash-ink-2)", background: "var(--dash-surface-2)", padding: "9px 12px", borderRadius: "8px" }}>
                       {rule.templateBody}
                     </div>
                   </div>
@@ -384,8 +405,8 @@ export default function MessagingAutomationsPanel() {
             )}
           </section>
 
-          <form onSubmit={handleCreateAutomation} style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
-            <h4 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Add Custom Automation Flow</h4>
+          <form onSubmit={handleCreateAutomation} style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
+            <h4 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink)" }}>Add Custom Automation Flow</h4>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px" }}>
               <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
                 Flow Name
@@ -393,7 +414,7 @@ export default function MessagingAutomationsPanel() {
               </label>
               <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
                 Trigger Event
-                <select className="shopifySelect" value={autoForm.triggerEvent} onChange={(e) => setAutoForm((f) => ({ ...f, triggerEvent: e.target.value }))}>
+                <select className="shopifySelect" value={autoForm.triggerEvent} onChange={(e) => setAutoForm((f) => ({ ...f, triggerEvent: e.target.value, delayMinutes: e.target.value === "abandoned_checkout" ? 60 : 0 }))}>
                   {Object.entries(TRIGGER_LABELS).map(([k, v]) => (
                     <option key={k} value={k}>{v}</option>
                   ))}
@@ -407,9 +428,22 @@ export default function MessagingAutomationsPanel() {
                   <option value="email">Email</option>
                 </select>
               </label>
+              <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
+                When
+                <select className="shopifySelect" value={autoForm.delayMinutes} onChange={(e) => setAutoForm((f) => ({ ...f, delayMinutes: Number(e.target.value) }))}>
+                  {DELAYS.filter(([v]) => v || autoForm.triggerEvent !== "abandoned_checkout").map(([v, label]) => (
+                    <option key={v} value={v}>{label}</option>
+                  ))}
+                </select>
+              </label>
             </div>
             <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
-              Message Template (variables: <code>{"{{customer_name}}"}</code>, <code>{"{{order_number}}"}</code>, <code>{"{{total}}"}</code>, <code>{"{{tracking_url}}"}</code>, <code>{"{{store_name}}"}</code>)
+              <span>
+                Message. These words are filled in for you:{" "}
+                {(TRIGGER_VARS[autoForm.triggerEvent] || ORDER_VARS).map((v) => (
+                  <span key={v}><code>{`{{${v}}}`}</code> </span>
+                ))}
+              </span>
               <textarea rows={3} className="shopifyInput" required value={autoForm.templateBody} onChange={(e) => setAutoForm((f) => ({ ...f, templateBody: e.target.value }))} />
             </label>
             <div>
@@ -422,8 +456,8 @@ export default function MessagingAutomationsPanel() {
       {/* VIEW 2: SEGMENTED BROADCAST CAMPAIGNS */}
       {view === "campaigns" && (
         <div style={{ display: "grid", gap: "16px" }}>
-          <form onSubmit={handleCreateCampaign} style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c" }}>Launch Segmented CRM Broadcast</h3>
+          <form onSubmit={handleCreateCampaign} style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "var(--dash-ink)" }}>Launch Segmented CRM Broadcast</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "10px" }}>
               <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
                 Campaign Name
@@ -445,8 +479,8 @@ export default function MessagingAutomationsPanel() {
                 <select className="shopifySelect" value={campForm.channel} onChange={(e) => setCampForm((f) => ({ ...f, channel: e.target.value }))}>
                   <option value="whatsapp">WhatsApp</option>
                   <option value="sms">SMS</option>
-                  <option value="email">Email</option>
                 </select>
+                <small style={{ fontWeight: 500 }}>For email use <a href="/email-campaigns">Email campaigns</a>.</small>
               </label>
               <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
                 Coupon Code (optional)
@@ -468,19 +502,19 @@ export default function MessagingAutomationsPanel() {
             </div>
           </form>
 
-          <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "10px" }}>
-            <h4 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Campaign History ({campaigns.length})</h4>
+          <section style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "10px" }}>
+            <h4 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink)" }}>Campaign History ({campaigns.length})</h4>
             {campaigns.length === 0 ? (
-              <div style={{ padding: "20px", textAlign: "center", color: "#848ea3", fontSize: "13px" }}>No campaigns created yet.</div>
+              <div style={{ padding: "20px", textAlign: "center", color: "var(--dash-muted)", fontSize: "13px" }}>No campaigns created yet.</div>
             ) : (
               campaigns.map((c) => (
-                <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid #e3e3e3" }}>
+                <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid var(--dash-border)" }}>
                   <div>
                     <strong style={{ fontSize: "13.5px" }}>{c.name}</strong>{" "}
-                    <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "#ecf6f3", color: "#c4511f", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "999px", background: "var(--dash-accent-soft)", color: "var(--dash-accent)", textTransform: "uppercase" }}>
                       {c.channel} · {c.segmentSlug}
                     </span>
-                    <div style={{ fontSize: "12px", color: "#5b6478", marginTop: "3px" }}>
+                    <div style={{ fontSize: "12px", color: "var(--dash-muted)", marginTop: "3px" }}>
                       Status: <strong>{c.status}</strong> · Sent {c.sentCount}/{c.recipientsCount}
                       {c.failedCount ? ` (${c.failedCount} failed)` : ""}
                     </div>
@@ -500,8 +534,8 @@ export default function MessagingAutomationsPanel() {
       {/* VIEW 3: WHATSAPP & SMS CHANNELS */}
       {view === "channels" && (
         <div style={{ display: "grid", gap: "16px" }}>
-          <form onSubmit={handleSaveChannel} style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c" }}>Connect WhatsApp Business Cloud API or SMS Gateway</h3>
+          <form onSubmit={handleSaveChannel} style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "12px" }}>
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "var(--dash-ink)" }}>Connect WhatsApp Business Cloud API or SMS Gateway</h3>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
               <label style={{ display: "grid", gap: "4px", fontSize: "12px", fontWeight: 600 }}>
                 Provider
@@ -554,14 +588,14 @@ export default function MessagingAutomationsPanel() {
             </div>
           </form>
 
-          <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px", display: "grid", gap: "10px" }}>
+          <section style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px", display: "grid", gap: "10px" }}>
             <h4 style={{ margin: 0, fontSize: "15px" }}>Connected Channels ({accounts.length})</h4>
             {accounts.map((acc) => (
-              <div key={acc.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid #e3e3e3" }}>
+              <div key={acc.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px", padding: "12px", borderRadius: "9px", border: "1px solid var(--dash-border)" }}>
                 <div>
-                  <strong>{acc.name}</strong> · <span style={{ fontSize: "12px", color: "#c4511f", fontWeight: 600 }}>{acc.provider}</span>
-                  {acc.sandboxMode && <span style={{ marginLeft: "6px", fontSize: "11px", color: "#b45309" }}>(Sandbox)</span>}
-                  <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "3px" }}>
+                  <strong>{acc.name}</strong> · <span style={{ fontSize: "12px", color: "var(--dash-accent)", fontWeight: 600 }}>{acc.provider}</span>
+                  {acc.sandboxMode && <span style={{ marginLeft: "6px", fontSize: "11px", color: "var(--dash-warn)" }}>(Sandbox)</span>}
+                  <div style={{ fontSize: "11.5px", color: "var(--dash-muted)", marginTop: "3px" }}>
                     Inbound COD Bot Webhook: <code>{acc.webhookPath}</code>
                   </div>
                 </div>
@@ -577,7 +611,7 @@ export default function MessagingAutomationsPanel() {
             ))}
           </section>
 
-          <form onSubmit={handleTestSend} style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "18px", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+          <form onSubmit={handleTestSend} style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "18px", display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
             <select className="shopifySelect" value={testForm.channel} onChange={(e) => setTestForm((f) => ({ ...f, channel: e.target.value }))}>
               <option value="whatsapp">WhatsApp</option>
               <option value="sms">SMS</option>
@@ -592,7 +626,7 @@ export default function MessagingAutomationsPanel() {
 
       {/* VIEW 4: DELIVERY & BOT DISPATCH LOG */}
       {view === "log" && (
-        <section style={{ background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px" }}>
+        <section style={{ background: "var(--dash-surface)", border: "1px solid var(--dash-border)", borderRadius: "12px", padding: "20px" }}>
           <div style={{ overflowX: "auto" }}>
             <table className="adminTable" style={{ width: "100%", borderCollapse: "collapse", fontSize: "12.5px" }}>
               <thead>
@@ -606,11 +640,11 @@ export default function MessagingAutomationsPanel() {
               </thead>
               <tbody>
                 {dispatches.map((d) => (
-                  <tr key={d.id} style={{ borderBottom: "1px solid #eef1f7" }}>
-                    <td style={{ padding: "9px 10px", whiteSpace: "nowrap", color: "#5b6478" }}>
+                  <tr key={d.id} style={{ borderBottom: "1px solid var(--dash-border)" }}>
+                    <td style={{ padding: "9px 10px", whiteSpace: "nowrap", color: "var(--dash-muted)" }}>
                       {new Date(d.createdAt).toLocaleString()}
                     </td>
-                    <td style={{ padding: "9px 10px", textTransform: "uppercase", fontWeight: 650, color: d.direction === "inbound" ? "#047857" : "#c4511f" }}>
+                    <td style={{ padding: "9px 10px", textTransform: "uppercase", fontWeight: 650, color: d.direction === "inbound" ? "var(--dash-ink)" : "var(--dash-accent)" }}>
                       {d.direction} · {d.channel}
                     </td>
                     <td style={{ padding: "9px 10px", fontFamily: "monospace" }}>{d.recipient}</td>
@@ -620,7 +654,7 @@ export default function MessagingAutomationsPanel() {
                 ))}
                 {dispatches.length === 0 && (
                   <tr>
-                    <td colSpan={5} style={{ padding: "24px", textAlign: "center", color: "#848ea3" }}>
+                    <td colSpan={5} style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted)" }}>
                       No WhatsApp, SMS, or Email messages logged yet.
                     </td>
                   </tr>

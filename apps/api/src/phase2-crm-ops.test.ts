@@ -112,6 +112,7 @@ test("Phase 2 phone/email normalization and Customer CRM scoring logic", () => {
     riskScore: 0,
     isBlocked: false,
     segmentOverride: null,
+    groupId: null,
     lastContactedAt: null,
     createdAt: new Date(),
     updatedAt: new Date(),

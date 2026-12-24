@@ -26,6 +26,7 @@ import { CurrentTenant, type TenantContext } from "../../common/decorators/curre
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { buildStoreScopeCondition } from "../../common/tenant-scope";
 import { isRefundCompletedStatus } from "../orders/orders.controller";
+import { itemsInStoreCurrency, orderInStoreCurrency } from "../../common/order-currency";
 
 interface PeriodWindow {
   label: string;
@@ -137,7 +138,7 @@ export class AnalyticsController {
       const pixelScope = buildStoreScopeCondition(pixelEvents.workspaceId, pixelEvents.storeId, tenant);
       const returnScope = buildStoreScopeCondition(orderReturns.workspaceId, orderReturns.storeId, tenant);
 
-      const [allOrders, prodRows, variantRows, levelRows, custRows, eventRows, storeRows, returnRows] =
+      const [savedOrders, prodRows, variantRows, levelRows, custRows, eventRows, storeRows, returnRows] =
         await Promise.all([
           tx
             .select()
@@ -163,6 +164,7 @@ export class AnalyticsController {
             .from(orderReturns)
             .where(returnScope),
         ]);
+      const allOrders = savedOrders.map(orderInStoreCurrency);
 
       const inWindow = (d: Date) =>
         (!window.from || d >= window.from) && d <= window.to;
@@ -255,7 +257,7 @@ export class AnalyticsController {
       // Top products from real order_items across periodOrders
       const periodOrderIds = periodOrders.filter((o) => !isCancelledOrderStatus(o.orderStatus)).map((o) => o.id);
       const periodItems = periodOrderIds.length
-        ? await tx.select().from(orderItems).where(inArray(orderItems.orderId, periodOrderIds))
+        ? itemsInStoreCurrency(await tx.select().from(orderItems).where(inArray(orderItems.orderId, periodOrderIds)), savedOrders)
         : [];
 
       const productSalesMap = new Map<

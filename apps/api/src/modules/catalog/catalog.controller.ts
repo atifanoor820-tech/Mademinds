@@ -11,10 +11,11 @@ import {
   Put,
   Query,
 } from "@nestjs/common";
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { fromMinorUnits, hasPermission, parseCsv, toMinorUnits } from "@commerce-os/shared";
-import { DatabaseService } from "../../db";
+import { assertPlanRoom, loadEntitlements, planLimitError } from "../../common/plan-limits";
+import { type AppDb, DatabaseService } from "../../db";
 import {
   categories,
   inventoryLevels,
@@ -278,6 +279,7 @@ export class CatalogController {
           colors: Array.isArray(attrs.colors) ? attrs.colors : [],
           colorHexMap: attrs.colorHexMap || {},
           colorImages: attrs.colorImages || {},
+          sizeChart: String(attrs.sizeChart || ""),
           tags: Array.isArray(attrs.tags) ? attrs.tags : [],
           images: p.mediaUrls || [],
           image: p.mediaUrls?.[0] || "/brand-mark.svg",
@@ -357,6 +359,12 @@ export class CatalogController {
     return this.handleCreateProduct(tenant, body);
   }
 
+  private async assertProductRoom(tx: AppDb, workspaceId: string, variants = 1) {
+    await assertPlanRoom(tx, workspaceId, "maxProducts", { table: products, label: "products", where: ne(products.status, "archived") });
+    const { planName, entitlements } = await loadEntitlements(tx, workspaceId);
+    if (variants > entitlements.maxVariantsPerProduct) throw planLimitError(planName, entitlements.maxVariantsPerProduct, "variants per product");
+  }
+
   private async handleCreateProduct(
     tenant: TenantContext,
     body: { product?: Record<string, unknown>; stock?: number; lowStockThreshold?: number; storeId?: string },
@@ -367,6 +375,7 @@ export class CatalogController {
 
     return this.dbService.withTenant(tenant.workspaceId, async (tx) => {
       const store = await this.resolveStore(tx, tenant, body.storeId || (p.storeId as string | undefined));
+      await this.assertProductRoom(tx, tenant.workspaceId, Array.isArray(p.variants) ? p.variants.length : 1);
       const loc = await this.resolveDefaultLocation(tx, tenant.workspaceId, store.id);
       const currency = String(p.currencyCode || store.currencyCode);
       const priceMinor = toMinorUnits(Number(p.price ?? 0), currency);
@@ -435,6 +444,7 @@ export class CatalogController {
             colors: Array.isArray(p.colors) ? p.colors : [],
             colorHexMap: p.colorHexMap || {},
             colorImages: p.colorImages || {},
+            sizeChart: String(p.sizeChart || "").trim().slice(0, 3000),
             tags: Array.isArray(p.tags) ? p.tags : [],
             delivery_fee_mode: p.delivery_fee_mode || "default",
             delivery_fee_pkr: Number(p.delivery_fee_pkr || 0),
@@ -818,6 +828,7 @@ export class CatalogController {
             ...(Array.isArray(p.colors) ? { colors: p.colors } : {}),
             ...(p.colorHexMap ? { colorHexMap: p.colorHexMap } : {}),
             ...(p.colorImages ? { colorImages: p.colorImages } : {}),
+            ...(p.sizeChart !== undefined ? { sizeChart: String(p.sizeChart || "").trim().slice(0, 3000) } : {}),
             ...(Array.isArray(p.tags) ? { tags: p.tags } : {}),
             ...(p.delivery_fee_mode !== undefined ? { delivery_fee_mode: p.delivery_fee_mode } : {}),
             ...(p.delivery_fee_pkr !== undefined ? { delivery_fee_pkr: Number(p.delivery_fee_pkr || 0) } : {}),
@@ -977,6 +988,7 @@ export class CatalogController {
         .limit(1);
       if (!source) throw new BadRequestException("Product not found.");
       assertStoreAllowed(tenant, source.storeId);
+      await this.assertProductRoom(tx, tenant.workspaceId);
 
       const loc = await this.resolveDefaultLocation(tx, tenant.workspaceId, source.storeId);
       const suffix = Date.now().toString(36).slice(-4).toUpperCase();
@@ -1304,6 +1316,7 @@ export class CatalogController {
 
           updatedCount++;
         } else {
+          await this.assertProductRoom(tx, tenant.workspaceId);
           const [prod] = await tx
             .insert(products)
             .values({

@@ -11,5 +11,6 @@ export async function generateMetadata({ params }) {
 export default async function StorefrontLayout({ children }) {
   const h = await headers();
   const base = h.get("x-store-base");
-  return <StoreBaseProvider base={base === null ? null : base}>{children}</StoreBaseProvider>;
+  const country = (h.get("cf-ipcountry") || h.get("x-vercel-ip-country") || "").toUpperCase();
+  return <StoreBaseProvider base={base === null ? null : base} country={country}>{children}</StoreBaseProvider>;
 }

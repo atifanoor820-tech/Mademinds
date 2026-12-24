@@ -82,6 +82,17 @@
     });
   }
 
+  /** Smaller copy of a photo uploaded to the store; other pictures as they are. Same rules as apps/web/lib/storeImage.js. */
+  var WIDTHS = [160, 320, 480, 640, 960, 1280, 1600];
+  function photo(src, width) {
+    var url = String(src || "");
+    var from = (store.mediaBases || []).filter(function (b) { return b && url.indexOf(b + "/workspaces/") === 0; })[0] || "";
+    var path = url.slice(from.length);
+    if (!/^\/workspaces\/[\w-]+\/stores\/[\w-]+\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp|avif)$/i.test(path)) return src;
+    return path + "?w=" + (WIDTHS.filter(function (w) { return w >= (width || 1280); })[0] || 1600);
+  }
+  window.MMPhoto = photo;
+
   var products = (data.products || [])
     .filter(function (p) {
       return p && p.id;
@@ -98,7 +109,8 @@
         category: p.category || "",
         price: Number(p.price) || Number(p.priceMinor) / 100 || 0,
         compare: Number(p.compareAtPrice) > Number(p.price) ? Number(p.compareAtPrice) : 0,
-        images: images.length ? images : ["/brand-mark.svg"],
+        images: images.length ? images.map(function (src) { return photo(src, 1280); }) : ["/brand-mark.svg"],
+        photo: images[0] || "",
         sizes: sizes.length ? sizes : ["One size"],
         colors: colors,
         colorHex: p.colorHexMap || {},
@@ -152,7 +164,7 @@
       slug: p.slug,
       title: p.name,
       variantTitle: v && (p.raw.variants || []).length > 1 ? v.title : "",
-      image: (v && v.imageUrl) || p.images[0] || "",
+      image: (v && v.imageUrl) || p.photo || "",
       priceMinor: Number(v && v.priceMinor != null ? v.priceMinor : p.raw.priceMinor) || Math.round(p.price * 100),
       maxQty: stock > 0 ? stock : 200,
       weightGrams: Number((v && v.weightGrams) || p.raw.weightGrams || 0) || 0,
@@ -167,6 +179,8 @@
       lines.push(line);
     }
     writeCart(lines);
+    // The page around this one tells the store's ad pixels.
+    if (window.parent !== window) window.parent.postMessage({ type: "mm-track", productId: line.productId, variantId: line.variantId, quantity: qty }, "*");
     return true;
   }
 
@@ -196,9 +210,7 @@
       return products.length ? products[((i % products.length) + products.length) % products.length] : null;
     },
     money: money,
-    img: function (src) {
-      return src;
-    },
+    img: photo,
     addToCart: addToCart,
     cartCount: function () {
       return readCart().reduce(function (s, l) { return s + Number(l.quantity || 0); }, 0);
@@ -426,6 +438,39 @@
       },
       true,
     );
+  }
+
+  // ---------------------------------------------------------------- shopper's language
+  /** The theme's own words ("Add to bag") in the shopper's language, also in parts its script adds later. */
+  if (data.phrases) {
+    var phrases = data.phrases;
+    var ATTRS = ["placeholder", "aria-label", "title"];
+    var said = function (text) {
+      var key = text.trim().replace(/\s+/g, " ").toLowerCase();
+      return key && Object.prototype.hasOwnProperty.call(phrases, key) ? text.replace(text.trim(), function () { return phrases[key]; }) : text;
+    };
+    var translate = function (node) {
+      if (node.nodeType === 3) {
+        var next = said(node.nodeValue);
+        if (next !== node.nodeValue) node.nodeValue = next;
+        return;
+      }
+      if (node.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(node.tagName)) return;
+      ATTRS.forEach(function (a) {
+        var v = node.getAttribute(a);
+        if (v && said(v) !== v) node.setAttribute(a, said(v));
+      });
+      Array.prototype.forEach.call(node.childNodes, translate);
+    };
+    document.addEventListener("DOMContentLoaded", function () {
+      translate(document.body);
+      new MutationObserver(function (changes) {
+        changes.forEach(function (c) {
+          if (c.type === "characterData") translate(c.target);
+          else c.addedNodes.forEach(translate);
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
   }
 
   // Theme pages open inside the storefront frame: make plain links leave the frame.

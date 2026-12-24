@@ -5,6 +5,8 @@ declare module "nodemailer" {
     subject: string;
     text?: string;
     html?: string;
+    replyTo?: string;
+    headers?: Record<string, string>;
   }
   export interface Transporter {
     sendMail(options: SendMailOptions): Promise<unknown>;

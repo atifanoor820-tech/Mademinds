@@ -4,7 +4,10 @@
  */
 import { BadRequestException } from "@nestjs/common";
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { automaticDiscounts, giftCards, giftCardTransactions } from "../../db/schema";
+import { automaticDiscounts, giftCards, giftCardTransactions, products, storeOffers } from "../../db/schema";
+import { loadExperiment, type ExperimentPick } from "../growth/experiments";
+import { computeOffers, mergeOffers, type Offer } from "../growth/offers";
+import { convertAmount, type PricingContext } from "../growth/pricing-context";
 import {
   allocateGiftCards,
   AutomaticDiscountResult,
@@ -44,17 +47,75 @@ export function toAutomaticRule(row: typeof automaticDiscounts.$inferSelect): Au
   };
 }
 
+/** A discount's fixed amounts are saved in the store's currency; orders can be in another one. */
+export function localizeRule(rule: AutomaticDiscountRule, pricing?: PricingContext): AutomaticDiscountRule {
+  if (!pricing || pricing.rate === 1) return rule;
+  return {
+    ...rule,
+    value: rule.discountKind === "fixed" ? convertAmount(pricing, rule.value) : rule.value,
+    minSubtotalMinor: convertAmount(pricing, rule.minSubtotalMinor),
+  };
+}
+
+export function localizeCoupon<T extends { discountType: string; discountValue: number; minOrderMinor: number; maxDiscountMinor?: number | null }>(coupon: T, pricing?: PricingContext): T {
+  if (!pricing || pricing.rate === 1) return coupon;
+  return {
+    ...coupon,
+    discountValue: coupon.discountType === "percentage" ? coupon.discountValue : convertAmount(pricing, coupon.discountValue),
+    minOrderMinor: convertAmount(pricing, coupon.minOrderMinor),
+    maxDiscountMinor: coupon.maxDiscountMinor ? convertAmount(pricing, coupon.maxDiscountMinor) : coupon.maxDiscountMinor,
+  };
+}
+
+/** Active bundle, builder and upsell offers, with the products of any collection they point at. */
+export async function loadOffers(tx: Tx, storeId: string, pricing?: PricingContext): Promise<Offer[]> {
+  const rows: Array<typeof storeOffers.$inferSelect> = await tx
+    .select()
+    .from(storeOffers)
+    .where(and(eq(storeOffers.storeId, storeId), eq(storeOffers.isActive, true)))
+    .orderBy(storeOffers.position, storeOffers.createdAt);
+  const collectionIds = [...new Set(rows.map((r) => r.config.collectionId).filter(Boolean))] as string[];
+  const members = new Map<string, string[]>();
+  if (collectionIds.length) {
+    const all: Array<{ id: string }> = await tx.select({ id: products.id }).from(products).where(and(eq(products.storeId, storeId), eq(products.status, "active")));
+    const membership = await computeCollectionMembership(tx, storeId, all.map((p) => p.id));
+    for (const [productId, ids] of membership) for (const id of ids) if (collectionIds.includes(id)) members.set(id, [...(members.get(id) || []), productId]);
+  }
+  return rows.map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    title: r.title,
+    subtitle: r.subtitle,
+    config: r.config,
+    collectionProductIds: r.config.collectionId ? members.get(r.config.collectionId) || [] : [],
+    discountKind: r.discountKind,
+    discountValue: pricing && r.discountKind.startsWith("fixed") ? convertAmount(pricing, r.discountValue) : r.discountValue,
+    isActive: r.isActive,
+    startsAt: r.startsAt,
+    endsAt: r.endsAt,
+  }));
+}
+
+/**
+ * Everything the store takes off a cart without a code: automatic discounts, bundles and upsell offers,
+ * minus the ones an offer test keeps for other visitors.
+ */
 export async function computeCartAutomaticDiscounts(
   tx: Tx,
   storeId: string,
   items: Array<{ productId: string | null; variantId?: string | null; quantity: number; unitPriceMinor: number }>,
-): Promise<AutomaticDiscountResult> {
-  const rows = await tx
-    .select()
-    .from(automaticDiscounts)
-    .where(and(eq(automaticDiscounts.storeId, storeId), eq(automaticDiscounts.isActive, true)));
-  if (rows.length === 0) return EMPTY_AUTOMATIC_RESULT;
-  const rules = rows.map(toAutomaticRule);
+  options: { pricing?: PricingContext; visitorId?: string | null } = {},
+): Promise<AutomaticDiscountResult & { experiment: ExperimentPick | null }> {
+  const [allRows, allOffers, experiment] = await Promise.all([
+    tx.select().from(automaticDiscounts).where(and(eq(automaticDiscounts.storeId, storeId), eq(automaticDiscounts.isActive, true))),
+    loadOffers(tx, storeId, options.pricing),
+    loadExperiment(tx, storeId, options.visitorId),
+  ]);
+  const visible = (o: { id: string }) => !experiment?.hiddenOfferIds.includes(o.id);
+  const rows = (allRows as Array<typeof automaticDiscounts.$inferSelect>).filter(visible);
+  const offerResult = computeOffers(allOffers.filter(visible), items);
+  if (rows.length === 0) return { ...mergeOffers(EMPTY_AUTOMATIC_RESULT, offerResult), experiment };
+  const rules = rows.map((r) => localizeRule(toAutomaticRule(r), options.pricing));
 
   const productIds = [...new Set(items.map((i) => i.productId).filter(Boolean))] as string[];
   const membership = rules.some((r: AutomaticDiscountRule) => r.appliesTo === "collections")
@@ -68,7 +129,14 @@ export async function computeCartAutomaticDiscounts(
     unitPriceMinor: i.unitPriceMinor,
     collectionIds: i.productId ? membership.get(i.productId) || [] : [],
   }));
-  return computeAutomaticDiscounts(rules, lines);
+  return { ...mergeOffers(computeAutomaticDiscounts(rules, lines), offerResult), experiment };
+}
+
+/** Counts a use on whichever automatic discounts and offers were applied to an order. */
+export async function countDiscountUse(tx: Tx, ids: string[]) {
+  if (!ids.length) return;
+  await tx.update(automaticDiscounts).set({ usedCount: sql`${automaticDiscounts.usedCount} + 1`, updatedAt: new Date() }).where(inArray(automaticDiscounts.id, ids));
+  await tx.update(storeOffers).set({ usedCount: sql`${storeOffers.usedCount} + 1` }).where(inArray(storeOffers.id, ids));
 }
 
 /**

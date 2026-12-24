@@ -805,7 +805,52 @@ function buildNotificationEmail(
   return { template: explicitTemplate || "generic", subject, text: text || subject, html };
 }
 
+/** Name in quotes for a mail header; line breaks and quotes would break out of it. */
+const headerName = (name: unknown) => String(name || "").replace(/[\s"\\<>]+/g, " ").trim().slice(0, 100);
+const headerAddress = (value: string) => /<([^<>\s]+@[^<>\s]+)>/.exec(value)?.[1] || (/^[^<>\s]+@[^<>\s]+$/.test(value.trim()) ? value.trim() : "");
+
+/** Sender, reply address and unsubscribe header of emails a store sends to its own customers. */
+export function storeMailFields(data: Record<string, unknown>, from: string): Pick<SendMailOptions, "from" | "replyTo" | "headers"> {
+  const address = headerAddress(from);
+  const name = headerName(data.fromName);
+  const replyTo = headerAddress(String(data.replyTo || ""));
+  const stop = String(data.unsubscribeUrl || "");
+  return {
+    from: name && address ? `"${name}" <${address}>` : from,
+    ...(replyTo ? { replyTo } : {}),
+    ...(/^https?:\/\/[^\s<>]+$/.test(stop) ? { headers: { "List-Unsubscribe": `<${stop}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),
+  };
+}
+
+/** Email campaigns count what really went out, so the result goes back to the reader's row. */
+async function markCampaignEmail(deps: WorkerDeps, id: string, status: "sent" | "failed", note = "") {
+  await withPlatformTx(deps.sql, (tx) =>
+    tx`UPDATE email_campaign_recipients SET status = ${status}, note = ${note.slice(0, 300)}, sent_at = ${status === "sent" ? new Date() : null} WHERE id = ${id} AND status = 'queued'`,
+  );
+}
+
 export async function processNotificationEmail(job: Job, deps: WorkerDeps) {
+  const campaignRecipientId = String((job.data as Record<string, unknown>)?.campaignRecipientId || "");
+  if (!campaignRecipientId) return sendNotificationEmail(job, deps);
+  // Stopped, unsubscribed or already sent in the meantime.
+  const [open] = await withPlatformTx(deps.sql, (tx) => tx`SELECT id FROM email_campaign_recipients WHERE id = ${campaignRecipientId} AND status = 'queued'`);
+  if (!open) return { skipped: true, template: "campaign" };
+  let result: Awaited<ReturnType<typeof sendNotificationEmail>>;
+  try {
+    result = await sendNotificationEmail(job, deps);
+  } catch (err) {
+    const last = err instanceof UnrecoverableError || job.attemptsMade + 1 >= Number(job.opts?.attempts || 1);
+    if (last) await markCampaignEmail(deps, campaignRecipientId, "failed", err instanceof Error ? err.message : "Could not be sent.");
+    throw err;
+  }
+  // A failure here must not send the email a second time.
+  await markCampaignEmail(deps, campaignRecipientId, "sent" in result ? "sent" : "failed", "sent" in result ? "" : "Email sending is not set up on the server (SMTP).").catch((err) =>
+    deps.logger.warn({ jobId: job.id, err: err instanceof Error ? err.message : String(err) }, "Campaign email result not saved"),
+  );
+  return result;
+}
+
+async function sendNotificationEmail(job: Job, deps: WorkerDeps) {
   const data = (job.data || {}) as Record<string, unknown>;
   const to = String(data.to || "").trim();
   if (!to || !to.includes("@")) {
@@ -830,7 +875,7 @@ export async function processNotificationEmail(job: Job, deps: WorkerDeps) {
 
   const workspaceName = String(data.workspaceName || "CommerceOS");
   await transporter.sendMail({
-    from: process.env.SMTP_FROM || `"${workspaceName}" <${process.env.SMTP_USER || "noreply@commerceos.local"}>`,
+    ...storeMailFields(data, process.env.SMTP_FROM || `"${workspaceName}" <${process.env.SMTP_USER || "noreply@commerceos.local"}>`),
     to,
     subject: email.subject,
     text: email.text,

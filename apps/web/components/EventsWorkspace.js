@@ -283,7 +283,7 @@ function Overview({ analytics = {}, counts = {}, health, onSettings, onOpenTests
         <SectionHeading
           eyebrow="Conversion Journey"
           title="Storefront Customer Funnel"
-          description="Deduplicated storefront events tracked through Meta Pixel and Conversions API (CAPI) for the selected period."
+          description="Counted by your store itself, once per visitor and day, with or without an ad pixel. Analytics → Store Funnel shows it per product and device."
         />
         <div className="eventsWorkspaceFunnel">
           {funnelSteps.map((step) => {

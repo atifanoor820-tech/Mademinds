@@ -15,7 +15,7 @@ import {
   Req,
 } from "@nestjs/common";
 import type { FastifyRequest } from "fastify";
-import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { fromMinorUnits } from "@commerce-os/shared";
 import { getEnv } from "../../config/env";
@@ -25,19 +25,31 @@ import { CurrentTenant, type TenantContext } from "../../common/decorators/curre
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
 import { assertStoreAllowed } from "../../common/tenant-scope";
+import { assertPlanRoom, loadEntitlements } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import { MessagingService } from "../messaging/messaging.service";
 import { CodRiskShieldService } from "../orders/cod-risk-shield.service";
 import {
   commitGiftCardRedemptions,
   computeCartAutomaticDiscounts,
+  countDiscountUse,
+  localizeCoupon,
   EMPTY_AUTOMATIC_RESULT,
   lockAndAllocateGiftCards,
 } from "../commerce/checkout-extensions";
 import { productMatchesSmartCollection, SmartRule } from "../commerce/commerce-engine";
 import { EmailTemplatesService } from "../commerce/email-templates.service";
-import { CUSTOMER_TOKEN_HEADER, findCustomerSession, quoteStoreShipping } from "./customer-session";
-import { pickShippingOption } from "./shipping-engine";
+import { closeAbandonedCarts } from "../growth/cart-recovery";
+import { codAdvanceMinor as computeCodAdvance, readCodAdvance } from "../growth/cod-advance";
+import { recordExperimentOrder, VISITOR_ID_RX } from "../growth/experiments";
+import { readLanguages } from "../growth/growth-settings";
+import { basePricing, convertAmount, convertPrice, customerTokenOf, listPrice, loadPricing, priceLines, PricingContext, PricingQuery, type PricingQueryInput, readMarkets, toBaseAmount } from "../growth/pricing-context";
+import { loadTranslator } from "../growth/translations";
+import { publicPixels, readTrackingContext, TrackingContextSchema, TrackingService, type TrackingContext } from "../growth/tracking.service";
+import { recordVisit } from "../growth/store-funnel";
+import { alertPhoneAccount } from "../marketing/marketing-shared";
+import { loadZones, quoteStoreShipping } from "./customer-session";
+import { deliveryHints, pickShippingOption } from "./shipping-engine";
 import { ONLINE_METHODS, PaymentHandoff, PaymentsService } from "../payments/payments.service";
 import { GATEWAYS, PROVIDERS, supportsCurrency } from "../payments/gateway-adapters";
 import { publicStoreCard, publicStoreDesign, publicStoreMenu, publicStorePages, publicThemeContent } from "../store-design/store-content";
@@ -210,6 +222,11 @@ const PublicCheckoutSchema = z.object({
       fbclid: z.string().trim().max(260).optional(),
     })
     .optional(),
+  marketId: PricingQuery.shape.marketId,
+  /** Anonymous ids made by the shopper's browser: for offer tests and for closing the abandoned cart. */
+  visitorId: z.string().trim().max(64).optional(),
+  cartToken: z.string().trim().max(64).optional(),
+  tracking: TrackingContextSchema.optional(),
 });
 
 const CompleteCheckoutLinkSchema = z.object({
@@ -401,6 +418,14 @@ export async function resolvePublicStoreByKey(dbService: DatabaseService, rawKey
   });
 }
 
+/** Who is looking: their language, market and, when signed in, their account. */
+type Visitor = { pricing?: PricingQueryInput; lang?: string; customerToken?: string };
+function readVisitor(req?: FastifyRequest): Visitor {
+  const query = (req?.query || {}) as Record<string, string>;
+  const pricing = PricingQuery.safeParse({ marketId: query.market, countryCode: query.country });
+  return { pricing: pricing.success ? pricing.data : {}, lang: query.lang, customerToken: customerTokenOf(req?.headers) || undefined };
+}
+
 const HEX_COLOR_RX = /^#[0-9a-fA-F]{6}$/;
 
 /** Theme picked in Online store → Themes; only well-formed hex colours reach the storefront. */
@@ -454,6 +479,7 @@ export class StorefrontController {
     @Optional() private readonly emailTemplates?: EmailTemplatesService,
     @Optional() private readonly crypto?: CryptoService,
     @Optional() private readonly payments?: PaymentsService,
+    @Optional() private readonly tracking?: TrackingService,
   ) {}
 
   /** "card" on a checkout link means "pay online": only offered once the store has a gateway for its currency. */
@@ -546,9 +572,20 @@ export class StorefrontController {
     idempotencyKey?: string;
     sourceTag: string;
     utm?: Record<string, string | undefined>;
+    /** Prices above are already in pricing.currency. Defaults to the store's own currency. */
+    pricing?: PricingContext;
+    countryCode?: string;
+    visitorId?: string | null;
+    cartToken?: string | null;
+    /** Storefront orders follow the store's COD advance rules; merchant-made links and invoices do not. */
+    applyCodAdvance?: boolean;
+    tracking?: TrackingContext | null;
     onOrderCreatedInTx?: (tx: any, orderId: string) => Promise<void>;
   }) {
     const { workspace, store } = params;
+    const pricing = params.pricing || basePricing(store.currencyCode || workspace.defaultCurrency);
+    const currencyCode = pricing.currency;
+    const countryCode = params.countryCode || store.countryCode || "US";
     // Card / online orders must go through a real gateway the store has connected.
     const wantsOnline = ONLINE_METHODS.has(params.paymentMethod) && !params.trustedPayment;
     if (wantsOnline) {
@@ -556,9 +593,18 @@ export class StorefrontController {
       await this.payments.assertCanChargeOnline(
         workspace.id,
         store.id,
-        store.currencyCode || workspace.defaultCurrency,
+        currencyCode,
         params.paymentProvider || null,
       );
+    }
+
+    // A COD advance needs a way to pay it: a connected gateway, or else the store's bank details.
+    const paymentSettings = ((store.settings || {}) as Record<string, any>).paymentSettings || {};
+    const advanceRules = params.applyCodAdvance && params.paymentMethod === "cod" ? readCodAdvance(store.settings) : null;
+    let advanceBy: "online" | "bank_transfer" | null = null;
+    if (advanceRules?.enabled) {
+      const gateways = this.payments ? await this.payments.activeGateways(workspace.id, store.id, currencyCode) : [];
+      advanceBy = gateways.length ? "online" : paymentSettings.manualTransferEnabled ? "bank_transfer" : null;
     }
 
     const result = await this.dbService.withTenant(
@@ -645,8 +691,8 @@ export class StorefrontController {
 
         // Automatic (code-less) discounts: best monetary rule + optional free shipping
         const autoResult = params.skipAutomaticDiscounts
-          ? EMPTY_AUTOMATIC_RESULT
-          : await computeCartAutomaticDiscounts(tx, store.id, params.resolvedItems);
+          ? { ...EMPTY_AUTOMATIC_RESULT, experiment: null }
+          : await computeCartAutomaticDiscounts(tx, store.id, params.resolvedItems, { pricing, visitorId: params.visitorId });
         let automaticDiscountMinor = autoResult.discountMinor;
 
         // Coupon validation & atomic usage increment
@@ -664,7 +710,7 @@ export class StorefrontController {
           if (!coupon) {
             throw new BadRequestException(`Coupon code "${normalizedCode}" is invalid.`);
           }
-          const evalRes = calculateCouponDiscount(coupon, subtotalMinor);
+          const evalRes = calculateCouponDiscount(localizeCoupon(coupon, pricing), subtotalMinor);
           if (!evalRes.valid) {
             throw new BadRequestException(evalRes.reason);
           }
@@ -689,12 +735,7 @@ export class StorefrontController {
         const appliedAutomatic = autoResult.applied.filter(
           (a) => a.kind === "free_shipping" || automaticDiscountMinor > 0,
         );
-        if (appliedAutomatic.length > 0) {
-          await tx
-            .update(automaticDiscounts)
-            .set({ usedCount: sql`${automaticDiscounts.usedCount} + 1`, updatedAt: new Date() })
-            .where(inArray(automaticDiscounts.id, appliedAutomatic.map((a) => a.id)));
-        }
+        await countDiscountUse(tx, appliedAutomatic.map((a) => a.id));
 
         const shippingMinor = autoResult.freeShipping ? 0 : Math.max(0, Math.floor(params.shippingMinor));
         const totalMinor = Math.max(0, subtotalMinor - discountMinor + shippingMinor);
@@ -705,7 +746,7 @@ export class StorefrontController {
           store.id,
           params.giftCardCodes || [],
           totalMinor,
-          store.currencyCode || workspace.defaultCurrency,
+          currencyCode,
         );
         const giftCardAppliedMinor = giftRedemption.appliedMinor;
         const remainingDueMinor = Math.max(0, totalMinor - giftCardAppliedMinor);
@@ -717,6 +758,11 @@ export class StorefrontController {
         const awaitingOnline = wantsOnline && !isCardPaid;
         const advancePaidMinor = isCardPaid ? totalMinor : giftCardAppliedMinor;
         const codDueMinor = isCardPaid ? 0 : remainingDueMinor;
+        const codAdvanceMinor =
+          isCod && advanceRules && advanceBy
+            ? computeCodAdvance(advanceRules, { city: params.city, dueMinor: remainingDueMinor }, (n) => convertAmount(pricing, n))
+            : 0;
+        const advanceOnline = codAdvanceMinor > 0 && advanceBy === "online";
 
         // Upsert customer strictly within this store
         const cleanPhone = params.customerPhone.trim();
@@ -764,7 +810,7 @@ export class StorefrontController {
               phone: cleanPhone,
               email: cleanEmail,
               city: params.city,
-              countryCode: store.countryCode || "US",
+              countryCode,
               currencyCode: store.currencyCode || workspace.defaultCurrency,
               ordersCount: 1,
             })
@@ -781,7 +827,10 @@ export class StorefrontController {
             customerId: customer.id,
             orderNumber,
             sourcePlatform: "native",
-            currencyCode: store.currencyCode || workspace.defaultCurrency,
+            currencyCode,
+            baseCurrencyCode: pricing.baseCurrency,
+            exchangeRate: String(pricing.rate),
+            marketId: pricing.market?.id || "",
             subtotalMinor,
             shippingMinor,
             shippingRateName: params.shippingRateName || "",
@@ -792,13 +841,14 @@ export class StorefrontController {
             totalMinor,
             advancePaidMinor,
             codDueMinor,
+            codAdvanceMinor,
             idempotencyKey: params.idempotencyKey || null,
-            orderStatus: isCod ? "awaiting_confirmation" : awaitingOnline ? "pending" : "confirmed",
+            orderStatus: advanceOnline ? "pending" : isCod ? "awaiting_confirmation" : awaitingOnline ? "pending" : "confirmed",
             codConfirmationStatus: isCod ? "pending" : "not_required",
             paymentMethod: params.paymentMethod,
             paymentStatus: isCardPaid
               ? "paid"
-              : params.paymentMethod === "bank_transfer"
+              : params.paymentMethod === "bank_transfer" || (codAdvanceMinor > 0 && !advanceOnline)
                 ? "awaiting_verification"
                 : "awaiting_payment",
             paymentProofStatus: isCardPaid ? "verified" : "awaiting_payment",
@@ -812,7 +862,7 @@ export class StorefrontController {
               line2: params.addressLine2 || "",
               city: params.city,
               postalCode: params.postalCode || "",
-              countryCode: store.countryCode || "US",
+              countryCode,
             },
             paymentSnapshot: {
               method: params.paymentMethod,
@@ -830,12 +880,17 @@ export class StorefrontController {
                 : {}),
               source: params.sourceTag,
               ...(params.utm && Object.keys(params.utm).length > 0 ? { utm: params.utm } : {}),
+              ...(pricing.priceList ? { priceList: { id: pricing.priceList.id, name: pricing.priceList.name } } : {}),
+              // Removed again once the purchase was reported (see TrackingService).
+              ...(params.tracking ? { tracking: params.tracking } : {}),
             },
             tags: [
               params.sourceTag,
               ...(appliedCouponCode ? [`coupon:${appliedCouponCode}`] : []),
               ...(automaticDiscountMinor > 0 ? ["auto-discount"] : []),
               ...(giftCardAppliedMinor > 0 ? ["gift-card"] : []),
+              ...(codAdvanceMinor > 0 ? ["cod-advance"] : []),
+              ...(pricing.priceList ? ["wholesale"] : []),
               ...(params.utm?.fbclid || /meta|fb|facebook|ig|instagram/i.test(String(params.utm?.source || ""))
                 ? ["meta-ads"]
                 : []),
@@ -891,7 +946,8 @@ export class StorefrontController {
           await commitGiftCardRedemptions(tx, workspace.id, order.id, orderNumber, giftRedemption.allocations);
         }
 
-        if (isCod) {
+        // Paying the advance online confirms the order, so there is nothing to call about.
+        if (isCod && !advanceOnline) {
           await tx.insert(codVerifications).values({
             workspaceId: workspace.id,
             storeId: store.id,
@@ -922,6 +978,14 @@ export class StorefrontController {
           actionUrl: "/orders",
         });
 
+        await closeAbandonedCarts(tx, { storeId: store.id, orderId: order.id, cartToken: params.cartToken, phone: cleanPhone, email: cleanEmail });
+        if (autoResult.experiment && params.visitorId) {
+          await recordExperimentOrder(tx, workspace.id, autoResult.experiment, params.visitorId, {
+            revenueMinor: toBaseAmount(pricing, totalMinor),
+            discountMinor: toBaseAmount(pricing, discountMinor),
+          });
+        }
+
         if (params.onOrderCreatedInTx) {
           await params.onOrderCreatedInTx(tx, order.id);
         }
@@ -932,7 +996,9 @@ export class StorefrontController {
     );
 
     let payment: PaymentHandoff | null = null;
-    if (wantsOnline && this.payments && result.order.paymentStatus !== "paid") {
+    const advanceMinor = Number(result.order.codAdvanceMinor || 0);
+    const payNow = wantsOnline || (advanceMinor > 0 && result.order.paymentStatus === "awaiting_payment");
+    if (payNow && this.payments && result.order.paymentStatus !== "paid") {
       try {
         payment = await this.payments.startForOrder({
           workspaceId: workspace.id,
@@ -964,13 +1030,18 @@ export class StorefrontController {
         })
         .catch(() => {});
 
-      if (params.customerEmail && this.emailTemplates && !(wantsOnline && result.order.paymentStatus !== "paid")) {
+      if (params.customerEmail && this.emailTemplates && !(payNow && result.order.paymentStatus !== "paid")) {
         void this.emailTemplates
           .sendOrderEmail(workspace.id, store.id, "order_confirmation", result.order.id)
           .catch(() => {});
       }
 
-      if (params.paymentMethod === "cod") {
+      // Orders that still have to be paid online are reported when the money arrives.
+      if (this.tracking && !(payNow && result.order.paymentStatus !== "paid")) {
+        void this.tracking.reportPurchase(workspace.id, store.id, result.order.id).catch(() => {});
+      }
+
+      if (params.paymentMethod === "cod" && !(payNow && advanceMinor > 0)) {
         await this.messagingService
           .triggerLifecycleAutomations({
             workspaceId: workspace.id,
@@ -985,7 +1056,7 @@ export class StorefrontController {
               store_name: store.name,
               order_number: result.order.orderNumber,
               total: `${result.order.currencyCode} ${(Number(result.order.totalMinor || 0) / 100).toFixed(2)}`,
-              tracking_url: `/track/${encodeURIComponent(result.order.orderNumber)}`,
+              tracking_url: `${getEnv().APP_BASE_URL.replace(/\/+$/, "")}/track/${encodeURIComponent(result.order.orderNumber)}`,
             },
           })
           .catch(() => {});
@@ -1005,6 +1076,8 @@ export class StorefrontController {
         discountMinor: result.order.discountMinor,
         shippingMinor: result.order.shippingMinor,
         totalMinor: result.order.totalMinor,
+        codAdvanceMinor: advanceMinor,
+        codDueMinor: Math.max(0, Number(result.order.codDueMinor || 0) - advanceMinor),
         currencyCode: result.order.currencyCode,
         trackingUrl: `/track/${encodeURIComponent(result.order.orderNumber)}`,
       },
@@ -1059,6 +1132,8 @@ export class StorefrontController {
       publicSlug,
       domain: store.domain,
       logoUrl: resolveMediaUrl(logoRaw) || "/brand-mark.svg",
+      /** Where uploaded photos are. The store page asks for smaller copies of these (web/lib/storeImage.js). */
+      mediaBases: [getEnv().APP_BASE_URL, getEnv().R2_PUBLIC_BASE_URL].map((u) => u.replace(/\/+$/, "")).filter(Boolean),
       currencyCode,
       countryCode: store.countryCode || "US",
       standardShippingMinor,
@@ -1153,10 +1228,7 @@ export class StorefrontController {
         titleSuffix: String(seoCfg.titleSuffix || ""),
         allowIndexing: seoCfg.allowIndexing !== false,
       },
-      trackingPixels: {
-        metaPixelId: String(domainCfg.metaPixelId || ""),
-        analyticsMeasurementId: String(domainCfg.analyticsMeasurementId || ""),
-      },
+      trackingPixels: publicPixels(settings),
     };
   }
 
@@ -1164,10 +1236,16 @@ export class StorefrontController {
     store: typeof stores.$inferSelect,
     workspace: typeof workspaces.$inferSelect,
     publicSlug: string,
+    visitor: Visitor = {},
   ) {
     return this.dbService.withTenant(
       workspace.id,
       async (tx) => {
+        const pricing = await loadPricing(tx, { store, workspace, query: visitor.pricing, customerToken: visitor.customerToken, crypto: this.crypto });
+        const translator = await loadTranslator(tx, store, visitor.lang);
+        // One item at a time: quantity prices and minimum orders only show in the cart.
+        const priceOf = (productId: string, variantId: string | null, minor: number) =>
+          convertPrice(pricing, pricing.priceList && !pricing.priceList.minOrderMinor ? listPrice(pricing.priceList, { productId, variantId, unitPriceMinor: minor }, 1, 1) : minor);
         const [catRows, prodRows, varRows, levelRows, ratingRows, colRows] = await Promise.all([
           tx
             .select()
@@ -1225,14 +1303,14 @@ export class StorefrontController {
           ratingAgg.set(r.productId, cur);
         }
 
-        const storeCurrency = store.currencyCode || workspace.defaultCurrency;
+        const storeCurrency = pricing.currency;
 
         const varsByProduct = new Map<string, any[]>();
         for (const v of varRows) {
           const list = varsByProduct.get(v.productId) || [];
           const opts = (v.options || {}) as Record<string, string>;
-          const vPriceMinor = Number(v.priceMinor || 0);
-          const vCompareMinor = v.compareAtMinor ? Number(v.compareAtMinor) : null;
+          const vPriceMinor = priceOf(v.productId, v.id, Number(v.priceMinor || 0));
+          const vCompareMinor = v.compareAtMinor ? convertPrice(pricing, Number(v.compareAtMinor)) : null;
           const vStock = availByVariant.get(v.id) ?? 0;
           list.push({
             id: v.id,
@@ -1265,10 +1343,11 @@ export class StorefrontController {
         const formattedProducts = prodRows.map((p) => {
           const pVars = varsByProduct.get(p.id) || [];
           const totalAvailable = pVars.reduce((sum, v) => sum + v.availableStock, 0);
-          const cur = p.currencyCode || storeCurrency;
+          const cur = storeCurrency;
+          const text = translator.apply("product", p.id, { title: p.title, description: p.description || "", seoTitle: p.seoTitle || "", seoDescription: p.seoDescription || "" });
           const attrs = (p.attributes || {}) as Record<string, unknown>;
           const catObj = p.primaryCategoryId ? catById.get(p.primaryCategoryId) : undefined;
-          const categoryName = catObj?.name || String(attrs.category || "");
+          const categoryName = catObj ? translator.apply("category", catObj.id, { name: catObj.name }).name : String(attrs.category || "");
 
           const mergedTags = [
             ...new Map(
@@ -1280,9 +1359,9 @@ export class StorefrontController {
           ];
 
           const variantPrices = pVars.map((v) => v.priceMinor).filter((n) => n > 0);
-          const basePriceMinor = Number(p.basePriceMinor || 0);
+          const basePriceMinor = priceOf(p.id, null, Number(p.basePriceMinor || 0));
           const effectivePriceMinor = variantPrices.length ? Math.min(...variantPrices) : basePriceMinor;
-          const compareAtMinor = p.compareAtMinor ? Number(p.compareAtMinor) : null;
+          const compareAtMinor = p.compareAtMinor ? convertPrice(pricing, Number(p.compareAtMinor)) : null;
           const onSale = Boolean(compareAtMinor && compareAtMinor > effectivePriceMinor && effectivePriceMinor > 0);
           const discountPercent =
             onSale && compareAtMinor
@@ -1353,8 +1432,8 @@ export class StorefrontController {
 
           return {
             id: p.id,
-            title: p.title,
-            name: p.title,
+            title: text.title,
+            name: text.title,
             slug: p.slug,
             productType: p.productType || "variable",
             skuPrefix: p.skuPrefix || "",
@@ -1373,9 +1452,9 @@ export class StorefrontController {
             collectionIds: memberColIds,
             collectionHandles: memberColHandles,
             brand: p.brand || "",
-            description: p.description || "",
-            seoTitle: p.seoTitle || p.title,
-            seoDescription: p.seoDescription || p.description || "",
+            description: text.description,
+            seoTitle: text.seoTitle || text.title,
+            seoDescription: text.seoDescription || text.description,
             isNew: Boolean(p.isNew),
             isBestseller: Boolean(p.isBestseller),
             currencyCode: cur,
@@ -1391,6 +1470,7 @@ export class StorefrontController {
             mediaUrls: resolvedMedia,
             images: resolvedMedia,
             colorImages: resolvedColorImages,
+            sizeChart: String(attrs.sizeChart || "").slice(0, 3000),
             optionsSchema: p.optionsSchema || [],
             sizes,
             colors,
@@ -1416,7 +1496,7 @@ export class StorefrontController {
           };
         });
 
-        const formattedCategories = catRows.map((c) => ({
+        const formattedCategories = catRows.map((row) => translator.apply("category", row.id, row)).map((c) => ({
           id: c.id,
           parentId: c.parentId,
           name: c.name,
@@ -1426,7 +1506,7 @@ export class StorefrontController {
           sortOrder: c.sortOrder,
         }));
 
-        const formattedCollections = colRows.map((c) => {
+        const formattedCollections = colRows.map((row) => translator.apply("collection", row.id, row)).map((c) => {
           const matchedIds = formattedProducts
             .filter((p) => p.collectionIds.includes(c.id))
             .map((p) => p.id);
@@ -1445,7 +1525,7 @@ export class StorefrontController {
         });
 
         const profile = this.buildPublicStoreProfile(store, workspace, publicSlug);
-        const gatewayCurrency = store.currencyCode || workspace.defaultCurrency;
+        const gatewayCurrency = pricing.currency;
         const gatewayRows = await tx
           .select({ provider: storePaymentGateways.provider, mode: storePaymentGateways.mode, displayName: storePaymentGateways.displayName })
           .from(storePaymentGateways)
@@ -1461,8 +1541,45 @@ export class StorefrontController {
           ...(online.length ? ["online"] : []),
         ];
         payment.online = online;
+        const storeSettings = (store.settings || {}) as Record<string, any>;
+        const markets = readMarkets(storeSettings);
+        const languages = readLanguages(storeSettings);
+        const advance = readCodAdvance(storeSettings);
+        const { entitlements } = await loadEntitlements(tx, workspace.id);
+        // Amounts in the profile are shown next to prices, so they follow the visitor's currency too.
+        const shippingInfo = profile.shipping as Record<string, any>;
+        const marketCountries = pricing.market?.countries || [];
+        const visitorCountry = String(visitor.pricing?.countryCode || "");
+        const deliverTo = marketCountries.length ? (marketCountries.includes(visitorCountry) ? visitorCountry : marketCountries[0]) : store.countryCode;
+        const hints = deliveryHints(await loadZones(tx, store.id), { feeMinor: profile.standardShippingMinor, freeFromMinor: profile.freeShippingThresholdMinor }, deliverTo);
+        shippingInfo.freeFromMinor = convertAmount(pricing, hints.freeFromMinor);
+        shippingInfo.areas = hints.areas;
+        for (const key of ["standardShippingMinor", "freeShippingThresholdMinor"] as const) {
+          profile[key] = convertAmount(pricing, profile[key]);
+          shippingInfo[key] = profile[key];
+          shippingInfo[key.replace("Minor", "")] = fromMinorUnits(profile[key], pricing.currency);
+        }
         return {
-          store: profile,
+          translator,
+          pricing,
+          store: {
+            ...profile,
+            currencyCode: pricing.currency,
+            baseCurrencyCode: pricing.baseCurrency,
+            /** 1 of the store's own currency in the currency shown. */
+            exchangeRate: pricing.rate,
+            market: {
+              current: pricing.market?.id || "base",
+              autoDetect: markets.autoDetect,
+              options: markets.items.length
+                ? [{ id: "base", name: "", currency: pricing.baseCurrency }, ...markets.items.map((m) => ({ id: m.id, name: m.name, currency: m.currency, countries: m.countries }))]
+                : [],
+            },
+            language: { current: translator.lang, dir: translator.dir, default: languages.default, options: languages.enabled, autoDetect: languages.autoDetect, phrases: translator.phrases },
+            wholesale: pricing.priceList ? { name: pricing.priceList.name, minOrderMinor: convertAmount(pricing, pricing.priceList.minOrderMinor) } : null,
+            codAdvance: advance.enabled && advance.rules.length > 0,
+            features: { reviewPhotos: entitlements.reviewPhotos, productQuestions: entitlements.productQuestions, stockAlertPhone: Boolean(await alertPhoneAccount(tx, workspace.id)) },
+          },
           categories: formattedCategories,
           collections: formattedCollections,
           products: formattedProducts,
@@ -1474,9 +1591,9 @@ export class StorefrontController {
 
   @Get("public/store/:storeKey/catalog")
   @PublicRoute()
-  async getPublicStoreCatalog(@Param("storeKey") storeKey: string) {
+  async getPublicStoreCatalog(@Param("storeKey") storeKey: string, @Req() req?: FastifyRequest) {
     const { store, workspace, publicSlug } = await this.resolvePublicStore(storeKey);
-    const data = await this.loadCatalogData(store, workspace, publicSlug);
+    const data = await this.loadCatalogData(store, workspace, publicSlug, readVisitor(req));
     return {
       success: true,
       store: data.store,
@@ -1488,10 +1605,10 @@ export class StorefrontController {
 
   @Get("public/store/:storeKey/bootstrap")
   @PublicRoute()
-  async getStorefrontBootstrap(@Param("storeKey") storeKey: string) {
+  async getStorefrontBootstrap(@Param("storeKey") storeKey: string, @Req() req?: FastifyRequest) {
     const { store, workspace, publicSlug } = await this.resolvePublicStore(storeKey);
     const [catalog, extra] = await Promise.all([
-      this.loadCatalogData(store, workspace, publicSlug),
+      this.loadCatalogData(store, workspace, publicSlug, readVisitor(req)),
       this.dbService.withTenant(
         workspace.id,
         async (tx) => {
@@ -1541,8 +1658,12 @@ export class StorefrontController {
       categories: catalog.categories,
       collections: catalog.collections,
       products: catalog.products,
-      pages: extra.pages,
-      activePromotions: extra.activePromotions,
+      pages: extra.pages.map((p) => catalog.translator.apply("page", p.id, p)),
+      activePromotions: extra.activePromotions.map((d) => ({
+        ...d,
+        value: d.discountKind === "fixed" ? convertAmount(catalog.pricing, d.value) : d.value,
+        minSubtotalMinor: convertAmount(catalog.pricing, d.minSubtotalMinor),
+      })),
       endpoints: {
         bootstrap: `${baseApi}/bootstrap`,
         catalog: `${baseApi}/catalog`,
@@ -1570,9 +1691,10 @@ export class StorefrontController {
   async getPublicStoreProduct(
     @Param("storeKey") storeKey: string,
     @Param("skuOrSlug") skuOrSlug: string,
+    @Req() req?: FastifyRequest,
   ) {
     const { store, workspace, publicSlug } = await this.resolvePublicStore(storeKey);
-    const catalog = await this.loadCatalogData(store, workspace, publicSlug);
+    const catalog = await this.loadCatalogData(store, workspace, publicSlug, readVisitor(req));
     const needle = String(skuOrSlug || "").trim().toLowerCase();
     const matched = catalog.products.find(
       (p) =>
@@ -1718,14 +1840,14 @@ export class StorefrontController {
   @PublicRoute()
   async connectBootstrap(@Req() req: FastifyRequest, @Query("key") key = "") {
     const storeKey = extractStorefrontKeyFromRequest(req, key);
-    return this.getStorefrontBootstrap(storeKey);
+    return this.getStorefrontBootstrap(storeKey, req);
   }
 
   @Get("public/connect/products")
   @PublicRoute()
   async connectProducts(@Req() req: FastifyRequest, @Query("key") key = "") {
     const storeKey = extractStorefrontKeyFromRequest(req, key);
-    return this.getPublicStoreCatalog(storeKey);
+    return this.getPublicStoreCatalog(storeKey, req);
   }
 
   @Get("public/connect/products/:skuOrSlug")
@@ -1736,7 +1858,7 @@ export class StorefrontController {
     @Query("key") key = "",
   ) {
     const storeKey = extractStorefrontKeyFromRequest(req, key);
-    return this.getPublicStoreProduct(storeKey, skuOrSlug);
+    return this.getPublicStoreProduct(storeKey, skuOrSlug, req);
   }
 
   @Post("public/connect/validate-coupon")
@@ -1991,23 +2113,35 @@ export class StorefrontController {
       store.id,
     );
 
-    const subtotalMinor = resolvedItems.reduce((s, i) => s + i.unitPriceMinor * i.quantity, 0);
+    // Shipping rates and thresholds are in the store's currency, and so is this subtotal.
+    const pricing = await this.dbService.withTenant(
+      workspace.id,
+      (tx) =>
+        loadPricing(tx, {
+          store,
+          workspace,
+          query: { marketId: input.marketId, countryCode: (input.countryCode || store.countryCode || "").toUpperCase() || undefined },
+          shipping: true,
+          customerToken: customerTokenOf(req?.headers),
+          crypto: this.crypto,
+        }),
+      store.id,
+    );
+    const pricedItems = priceLines(pricing, resolvedItems).map((i) => ({ ...i, unitCostMinor: convertAmount(pricing, i.unitCostMinor) }));
+    const subtotalMinor = toBaseAmount(pricing, pricedItems.reduce((s, i) => s + i.unitPriceMinor * i.quantity, 0));
     const weightGrams = resolvedItems.reduce((s, i) => s + i.weightGrams * i.quantity, 0);
 
     // Shipping zones (if the store has any), else the store's flat delivery fee.
     // Signed-in storefront customers get the order linked to their account.
-    const customerToken = String(req?.headers?.[CUSTOMER_TOKEN_HEADER] || "").trim();
-    const { quote, account } = await this.dbService.withTenant(
+    const quote = await this.dbService.withTenant(
       workspace.id,
-      async (tx) => ({
-        quote: await quoteStoreShipping(tx, store.id, {
+      (tx) =>
+        quoteStoreShipping(tx, store.id, {
           countryCode: input.countryCode || store.countryCode || "",
           city: input.city,
           subtotalMinor,
           weightGrams,
         }),
-        account: customerToken && this.crypto ? await findCustomerSession(tx, this.crypto, store.id, customerToken) : null,
-      }),
       store.id,
     );
     let shippingMinor: number;
@@ -2038,14 +2172,20 @@ export class StorefrontController {
       .join(" ")
       .slice(0, 500);
 
-    return this.createPublicOrderAtomic({
+    const placed = await this.createPublicOrderAtomic({
       workspace,
       store,
       publicSlug,
-      resolvedItems,
-      shippingMinor,
+      resolvedItems: pricedItems,
+      pricing,
+      countryCode: input.countryCode?.toUpperCase(),
+      shippingMinor: convertAmount(pricing, shippingMinor),
       shippingRateName,
-      accountCustomerId: account?.customerId || null,
+      accountCustomerId: pricing.accountCustomerId,
+      visitorId: input.visitorId || null,
+      cartToken: input.cartToken || null,
+      applyCodAdvance: true,
+      tracking: input.tracking ? readTrackingContext(input.tracking, req) : null,
       couponCode: input.couponCode,
       giftCardCodes: input.giftCardCodes,
       customerName: input.customerName,
@@ -2063,6 +2203,17 @@ export class StorefrontController {
       sourceTag: cleanSource,
       utm: input.utm,
     });
+    // Last step of the store's own funnel. The order stands whether or not it could be counted.
+    const { ip, userAgent } = readTrackingContext({}, req);
+    const visitorId = VISITOR_ID_RX.test(input.visitorId || "") ? input.visitorId : "";
+    await this.dbService
+      .withTenant(
+        workspace.id,
+        (tx) => recordVisit(tx, { workspaceId: workspace.id, storeId: store.id }, { visitorId, ip, userAgent }, "order", pricedItems.map((i) => i.productId || "")),
+        store.id,
+      )
+      .catch(() => {});
+    return placed;
   }
 
   @Get("public/pay/:token")
@@ -2522,6 +2673,9 @@ export class StorefrontController {
           throw new ConflictException(`Coupon code "${input.code}" already exists in this store.`);
         }
 
+        if (input.isActive !== false) {
+          await assertPlanRoom(tx, tenant.workspaceId, "maxActiveCoupons", { table: discountCoupons, label: "active discount codes", where: eq(discountCoupons.isActive, true) });
+        }
         const [created] = await tx
           .insert(discountCoupons)
           .values({
@@ -2573,6 +2727,9 @@ export class StorefrontController {
     return this.dbService.withTenant(
       tenant.workspaceId,
       async (tx) => {
+        if (input.isActive) {
+          await assertPlanRoom(tx, tenant.workspaceId, "maxActiveCoupons", { table: discountCoupons, label: "active discount codes", where: and(eq(discountCoupons.isActive, true), ne(discountCoupons.id, id)) });
+        }
         const [updated] = await tx
           .update(discountCoupons)
           .set({

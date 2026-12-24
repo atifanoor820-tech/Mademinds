@@ -63,6 +63,15 @@ export function cartFrom(wanted, current, products) {
 }
 export const replaceCart = (slug, wanted, products) => writeCart(slug, cartFrom(wanted, readCart(slug), products));
 
+/** Lines with today's price and stock of the open catalog; the saved ones may be old or in another currency. */
+export function freshLines(lines, products = []) {
+  return lines.map((l) => {
+    const product = products.find((p) => p.id === l.productId);
+    const variant = product?.variants?.find((v) => v.id === l.variantId) || null;
+    return product && (variant || !l.variantId) ? { ...l, ...cartLine(product, variant), quantity: l.quantity } : l;
+  });
+}
+
 export function useStoreCart(slug) {
   const [lines, setLines] = useState([]);
   const [ready, setReady] = useState(false);

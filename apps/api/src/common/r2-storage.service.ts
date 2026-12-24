@@ -92,6 +92,12 @@ export class R2StorageService {
     return { key, url };
   }
 
+  /** True for the address of a file that uploadImage saved in this folder. */
+  isOwnImageUrl(url: string, workspaceId: string, storeId: string, folder: string): boolean {
+    const prefix = `${this.publicBaseUrl}/workspaces/${workspaceId}/stores/${storeId}/${folder}/`;
+    return url.startsWith(prefix) && /^[\w-]+\.(jpe?g|png|webp|avif)$/.test(url.slice(prefix.length));
+  }
+
   private requireClient(): S3Client {
     if (!this.client) {
       throw new ServiceUnavailableException(

@@ -11,7 +11,8 @@ import {
 } from "@nestjs/common";
 import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { z } from "zod";
-import { computeNextPeriodEnd, getPlanPriceMinor, getSaasPlan } from "@commerce-os/shared";
+import { computeNextPeriodEnd, getSaasPlan, planMonthlyUsdMinor } from "@commerce-os/shared";
+import { activatePlan } from "../../common/plan-limits";
 import { AuditService } from "../../common/audit.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { DatabaseService } from "../../db";
@@ -29,7 +30,11 @@ import {
 
 const UpdatePlatformWorkspaceSchema = z.object({
   status: z.enum(["active", "suspended"]).optional(),
-  planCode: z.enum(["starter", "growth", "scale", "enterprise"]).optional(),
+  planCode: z.enum(["starter", "launch", "growth", "scale", "enterprise"]).optional(),
+  /** Plan whose setup fee counts as paid, e.g. after a deal made outside the dashboard. */
+  setupPaidPlan: z.enum(["", "launch", "growth", "scale"]).optional(),
+  /** Add-ons and exceptions, e.g. { maxProducts: 200, rtl: true }. Replaces the saved ones. */
+  planLimits: z.record(z.string().max(40), z.union([z.boolean(), z.number().min(0)])).optional(),
   subscriptionStatus: z.enum(["trialing", "active", "past_due", "cancelled"]).optional(),
   billingCycle: z.enum(["monthly", "yearly"]).optional(),
   maxStores: z.coerce.number().int().min(1).max(10000).optional(),
@@ -37,6 +42,8 @@ const UpdatePlatformWorkspaceSchema = z.object({
   maxMonthlyOrders: z.coerce.number().int().min(50).max(100000000).optional(),
   extendDays: z.coerce.number().int().min(1).max(3650).optional(),
 });
+
+const withoutGrandfathering = ({ grandfathered: _ended, ...rest }: Record<string, unknown>) => rest;
 
 const ReviewInvoiceSchema = z.object({
   action: z.enum(["approve", "reject"]),
@@ -109,7 +116,7 @@ export class PlatformAdminController {
           trialingSubs += 1;
         } else if (sub.status === "active" && ws.status === "active") {
           activePaidSubs += 1;
-          const monthlyUsd = getPlanPriceMinor(sub.planCode, "monthly", "USD").amountMinor;
+          const monthlyUsd = planMonthlyUsdMinor(sub.planCode);
           estimatedMrrUsdMinor += monthlyUsd;
         }
       }
@@ -277,6 +284,8 @@ export class PlatformAdminController {
                 }),
             ...(input.subscriptionStatus ? { status: input.subscriptionStatus } : {}),
             ...(input.billingCycle ? { billingCycle: input.billingCycle } : {}),
+            ...(input.setupPaidPlan !== undefined ? { setupPaidPlan: input.setupPaidPlan } : {}),
+            ...(input.planLimits ? { planLimits: input.planLimits } : nextPlan ? { planLimits: withoutGrandfathering(existingSub.planLimits) } : {}),
             ...(extendedPeriodEnd ? { currentPeriodEnd: extendedPeriodEnd } : {}),
             updatedAt: now,
           })
@@ -421,83 +430,23 @@ export class PlatformAdminController {
 
       // Approve bank transfer & activate plan atomically
       const plan = getSaasPlan(invoice.planCode);
-      const cycle = invoice.billingCycle === "yearly" ? "yearly" : "monthly";
-      const periodEnd = computeNextPeriodEnd(now, cycle);
-
-      const [existingSub] = await tx
-        .select()
-        .from(subscriptions)
-        .where(eq(subscriptions.workspaceId, invoice.workspaceId))
-        .limit(1);
-
-      let subRow;
-      if (existingSub) {
-        [subRow] = await tx
-          .update(subscriptions)
-          .set({
-            planCode: plan.code,
-            billingCycle: cycle,
-            paymentMethod: invoice.paymentMethod,
-            provider: invoice.provider,
-            status: "active",
-            maxStores: plan.limits.maxStores,
-            maxMembers: plan.limits.maxMembers,
-            maxMonthlyOrders: plan.limits.maxMonthlyOrders,
-            cancelAtPeriodEnd: false,
-            lastPaymentAt: now,
-            currentPeriodEnd: periodEnd,
-            gracePeriodEndsAt: null,
-            updatedAt: now,
-          })
-          .where(eq(subscriptions.id, existingSub.id))
-          .returning();
-      } else {
-        [subRow] = await tx
-          .insert(subscriptions)
-          .values({
-            workspaceId: invoice.workspaceId,
-            planCode: plan.code,
-            billingCycle: cycle,
-            paymentMethod: invoice.paymentMethod,
-            provider: invoice.provider,
-            status: "active",
-            maxStores: plan.limits.maxStores,
-            maxMembers: plan.limits.maxMembers,
-            maxMonthlyOrders: plan.limits.maxMonthlyOrders,
-            cancelAtPeriodEnd: false,
-            lastPaymentAt: now,
-            currentPeriodEnd: periodEnd,
-          })
-          .returning();
-      }
-
-      const [ws] = await tx
-        .select()
-        .from(workspaces)
-        .where(eq(workspaces.id, invoice.workspaceId))
-        .limit(1);
-
-      if (ws) {
-        await tx
-          .update(workspaces)
-          .set({
-            planTier: plan.code,
-            status: "active",
-            featureFlags: {
-              ...(ws.featureFlags || {}),
-              ...(plan.featureFlags.manufacturingEnabled ? { manufacturingEnabled: true } : {}),
-            },
-            updatedAt: now,
-          })
-          .where(eq(workspaces.id, invoice.workspaceId));
-      }
+      const { subscription: subRow, periodStart, periodEnd } = await activatePlan(tx, {
+        workspaceId: invoice.workspaceId,
+        planCode: plan.code,
+        billingCycle: invoice.billingCycle === "yearly" ? "yearly" : "monthly",
+        paymentMethod: invoice.paymentMethod,
+        provider: invoice.provider,
+        region: invoice.region,
+        now,
+      });
+      await tx.update(workspaces).set({ status: "active" }).where(eq(workspaces.id, invoice.workspaceId));
 
       const [approved] = await tx
         .update(billingInvoices)
         .set({
           status: "paid",
           subscriptionId: subRow.id,
-          periodStart: now,
+          periodStart,
           periodEnd,
           paidAt: now,
           reviewedBy: tenant.userId,
@@ -528,7 +477,7 @@ export class PlatformAdminController {
           newValue: {
             invoiceNumber: invoice.invoiceNumber,
             planCode: plan.code,
-            billingCycle: cycle,
+            billingCycle: invoice.billingCycle,
             periodEnd: periodEnd.toISOString(),
           },
           requestId: tenant.requestId,

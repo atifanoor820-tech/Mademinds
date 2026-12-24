@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRightLeft,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   Newspaper,
   Palette,
   Plus,
+  ScrollText,
   Search,
   Sparkles,
   Trash2,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
+import PolicyWizard from "./PolicyWizard";
 import StoreThemesPage from "./StoreThemesPage";
 import {
   api,
@@ -217,6 +219,8 @@ function ContentEditor({ kind, initial, baseUrl, onClose, onSaved }) {
 function ContentList({ kind, baseUrl, publicSlug }) {
   const { data, loading, error, reload } = useApiResource(`content/${kind}`);
   const [editing, setEditing] = useState(null);
+  const [writing, setWriting] = useState(false);
+  const closeWizard = useCallback(() => setWriting(false), []);
   const [notice, setNotice] = useState("");
   const [err, setErr] = useState("");
   const items = data?.items || [];
@@ -245,6 +249,11 @@ function ContentList({ kind, baseUrl, publicSlug }) {
             <a className="shopifyRowBtn" href={isBlog ? `${storePathPrefix}/blog` : `${storePathPrefix}/pages/faqs`} target="_blank" rel="noreferrer">
               <ExternalLink size={13} /> {isBlog ? "View blog" : "View FAQs"}
             </a>
+          )}
+          {!isBlog && (
+            <button type="button" className="shopifyRowBtn" disabled={!data || !publicSlug} onClick={() => setWriting(true)}>
+              <ScrollText size={13} /> Policy pages
+            </button>
           )}
           <button type="button" className="shopifyBtnPrimary" onClick={() => setEditing(blank)}>
             <Plus size={14} /> {isBlog ? "Write post" : "Add page"}
@@ -305,6 +314,18 @@ function ContentList({ kind, baseUrl, publicSlug }) {
           onClose={() => setEditing(null)}
           onSaved={(m) => {
             setEditing(null);
+            setNotice(m);
+            reload();
+          }}
+        />
+      )}
+      {writing && (
+        <PolicyWizard
+          publicSlug={publicSlug}
+          existing={items}
+          onClose={closeWizard}
+          onDone={(m) => {
+            setWriting(false);
             setNotice(m);
             reload();
           }}

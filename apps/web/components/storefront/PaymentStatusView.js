@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Clock3, Loader2, Lock, MapPin, RefreshCw, XCircle } from "lucide-react";
+import { RTL, setStoreLanguage, t } from "../../lib/storeI18n";
+import { readPrefs } from "../../lib/storeVisitor";
+import { startTracking, track } from "../../lib/tracking";
 
 /* Shopper-facing payment page: hands off to the gateway, then shows the confirmed result.
    "Paid" is only shown after the server verified the gateway's signed response. */
@@ -51,6 +54,7 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
       const res = await fetch(`/api/v1/public/payments/${encodeURIComponent(sessionId)}`, { cache: "no-store" });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json?.message || json?.error || "Payment not found.");
+      setStoreLanguage({ current: readPrefs(json.store.slug).lang || json.store.language });
       setData(json);
       return json;
     } catch (err) {
@@ -71,12 +75,29 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
   // Coming back from the gateway: the result may need a few seconds (webhooks, wallet approvals).
   useEffect(() => {
     if (autoStart || !data || data.payment.status !== "pending" || polls >= 20) return undefined;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       setPolls((n) => n + 1);
       load();
     }, 3000);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [data, polls, load, autoStart]);
+
+  // The browser's copy of the purchase, with the same id as the one the server sends.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!data || reported.current || data.payment.status !== "paid") return;
+    reported.current = true;
+    const { order, store, payment } = data;
+    const key = `mm-purchase:${order.id}`;
+    try {
+      if (window.localStorage.getItem(key)) return;
+      window.localStorage.setItem(key, "1");
+    } catch {
+      // storage unavailable
+    }
+    startTracking(store.slug, store.trackingPixels, payment.currencyCode);
+    track("Purchase", { id: `order-${order.id}`, orderNumber: order.orderNumber, valueMinor: order.totalMinor, currency: payment.currencyCode });
+  }, [data]);
 
   async function retry() {
     setBusy(true);
@@ -104,7 +125,7 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
             </>
           ) : (
             <p style={{ margin: 0, color: "#5a6376", display: "flex", gap: 8, justifyContent: "center" }}>
-              <Loader2 size={18} className="mm-spin" /> Loading payment…
+              <Loader2 size={18} className="mm-spin" /> {t("Loading payment…")}
             </p>
           )}
         </div>
@@ -113,12 +134,13 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
   }
 
   const { payment, order, store } = data;
+  const lang = readPrefs(store.slug).lang || store.language || "en";
   const amount = money(payment.amountMinor, payment.currencyCode);
   const paid = payment.status === "paid" || order.paymentStatus === "paid";
   const launching = autoStart && payment.status === "pending" && payment.action;
 
   return (
-    <main style={shell}>
+    <main style={shell} lang={lang} dir={RTL.has(lang) ? "rtl" : "ltr"}>
       <style>{`.mm-spin{animation:mmspin 1s linear infinite}@keyframes mmspin{to{transform:rotate(360deg)}}`}</style>
       <div style={card}>
         <div style={{ fontSize: 13, fontWeight: 700, color: "#5a6376", letterSpacing: ".02em" }}>{store.brandName}</div>
@@ -126,12 +148,13 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
         {paid ? (
           <>
             <CheckCircle2 size={48} color="#c4511f" style={{ margin: "0 auto" }} />
-            <h1 style={{ margin: 0, fontSize: 22, color: "#11141c" }}>Payment received</h1>
+            <h1 style={{ margin: 0, fontSize: 22, color: "#11141c" }}>{t("Payment received")}</h1>
             <p style={{ margin: 0, fontSize: 14, color: "#5a6376" }}>
-              We received <b>{amount}</b> for order <b>{order.orderNumber}</b>. A confirmation is on its way.
+              {t("We received {amount} for order {number}.", { amount, number: order.orderNumber })}{" "}
+              {payment.purpose === "cod_advance" && t("Your order is confirmed. You pay {rest} in cash when it arrives.", { rest: money(payment.codDueMinor, payment.currencyCode) })}
             </p>
             <a href={order.trackingUrl} style={{ ...btn, background: "#c4511f", color: "#fff" }}>
-              <MapPin size={15} /> Track your order
+              <MapPin size={15} /> {t("Track your order")}
             </a>
           </>
         ) : launching ? (
@@ -140,7 +163,7 @@ export default function PaymentStatusView({ sessionId, autoStart }) {
             <h1 style={{ margin: 0, fontSize: 20, color: "#11141c" }}>Taking you to {payment.providerLabel}…</h1>
             <p style={{ margin: 0, fontSize: 13.5, color: "#5a6376" }}>Pay {amount} for order {order.orderNumber}.</p>
             <button type="button" onClick={() => launch(payment.action)} style={{ ...btn, background: "#11141c", color: "#fff" }}>
-              Continue to payment
+              {t("Continue to payment")}
             </button>
           </>
         ) : payment.status === "pending" ? (

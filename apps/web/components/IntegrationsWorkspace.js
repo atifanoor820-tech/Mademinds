@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  Activity,
   Check,
   CheckCircle2,
   Code2,
@@ -17,9 +16,9 @@ import {
 } from "lucide-react";
 import { apiFetch, extractApiError } from "../lib/apiClient";
 import { useTenant } from "../lib/tenantContext";
+import ConnectStudio from "./connect/ConnectStudio";
 
 const FRAMEWORK_TABS = [
-  { id: "ai_prompt", label: "AI Prompt (Antigravity / No-Code)" },
   { id: "html", label: "HTML / 2-Line Widget" },
   { id: "rest_api", label: "REST API Reference" },
   { id: "nextjs", label: "Next.js" },
@@ -39,7 +38,6 @@ function buildFrameworkSnippet({
   workspaceName,
   sku,
   productTitle,
-  productsList = [],
   revealedKey,
 }) {
   const safeBase = baseUrl || "http://localhost:3000";
@@ -48,73 +46,6 @@ function buildFrameworkSnippet({
   const safeSku = sku || "YOUR-PRODUCT-SKU";
   const safeTitle = productTitle || "Featured Product";
   const secretKeyPlaceholder = revealedKey || "cos_live_YOUR_SCOPED_API_KEY";
-
-  if (framework === "ai_prompt") {
-    const productLines = productsList.length
-      ? productsList
-          .slice(0, 5)
-          .map((p) => {
-            const pSku = p.variants?.[0]?.sku || p.skuPrefix || p.slug || p.id;
-            const cur = p.currencyCode || "USD";
-            const divisor = cur === "JPY" || cur === "KRW" ? 1 : 100;
-            const priceMajor = (Number(p.variants?.[0]?.priceMinor || p.basePriceMinor || 0) / divisor).toLocaleString();
-            return `  - ${p.title} | SKU: ${pSku} | Price: ${cur} ${priceMajor} | Stock: ${p.availableStock ?? 0}`;
-          })
-          .join("\n")
-      : `  - ${safeTitle} | SKU: ${safeSku}`;
-
-    return `Connect this Storefront / Website${workspaceName ? ` for "${workspaceName}"` : ""} to my CommerceOS Admin backend using 1-Key Storefront Connection (CORS enabled on /api/v1/public/*):
-
-.env Configuration (Storefront App):
-NEXT_PUBLIC_COMMERCE_API_URL=${safeBase}
-NEXT_PUBLIC_STOREFRONT_KEY=${safeSfk}
-
-Active Catalog Products:
-${productLines}
-
-1-Key Storefront Endpoints (Send header "X-Storefront-Key: ${safeSfk}" on every request):
-1. Full Storefront Bootstrap (1 call -> store branding, hero, shipping, payment config, categories, collections, pages, active promos & all products):
-   - GET ${safeBase}/api/v1/public/connect
-   - Header: X-Storefront-Key: ${safeSfk}
-
-2. Products & Full Product Detail Page:
-   - All products: GET ${safeBase}/api/v1/public/connect/products
-   - Single product (includes variants, stock, sizes, colors, colorHexMap, colorImages, SEO, metafields, approved reviews & relatedProducts):
-     GET ${safeBase}/api/v1/public/connect/products/${safeSku}
-   - Search & Faceted Filters: GET ${safeBase}/api/v1/public/store/${safeSfk}/search?q=&sizes=&colors=&minPrice=&maxPrice=&sort=
-   - Collections: GET ${safeBase}/api/v1/public/store/${safeSfk}/collections & /collections/{handle}
-   - Note: Each product includes both major units (price, compareAtPrice) and minor units (priceMinor, basePriceMinor).
-
-3. Live Cart Preview & Coupon Validation:
-   - Cart Preview (auto-discounts + coupon + shipping + gift cards):
-     POST ${safeBase}/api/v1/public/store/${safeSfk}/cart/preview
-     Body: { "items": [{ "variantId": "...", "productId": "...", "quantity": 1 }], "couponCode": "SAVE10", "giftCardCodes": [] }
-   - Validate Coupon: POST ${safeBase}/api/v1/public/connect/validate-coupon with { "code": "SAVE10", "subtotalMinor": 250000 }
-
-4. Submit Order Checkout (COD / Bank Transfer / Card):
-   - POST ${safeBase}/api/v1/public/connect/checkout
-   - Header: X-Storefront-Key: ${safeSfk}
-   - JSON body:
-     {
-       "items": [{ "sku": "${safeSku}", "size": "M", "color": "Black", "quantity": 1 }],
-       "customerName": "...",
-       "customerPhone": "...",
-       "customerEmail": "...",
-       "city": "...",
-       "addressLine1": "...",
-       "paymentMethod": "cod",
-       "couponCode": "...",
-       "sourceChannel": "storefront",
-       "landingPageUrl": window.location.href,
-       "idempotencyKey": "unique-uuid-per-attempt",
-       "utm": { "source": "<utm_source>", "medium": "<utm_medium>", "campaign": "<utm_campaign>", "content": "<utm_content>", "fbclid": "<fbclid>" }
-     }
-   - Show returned order.orderNumber and order.trackingUrl on confirmation.
-
-5. Order Tracking & Self-Service Returns:
-   - Track Order: GET ${safeBase}/api/v1/public/connect/track/{orderNumber} (Header: X-Storefront-Key: ${safeSfk})
-   - Returns Lookup: POST ${safeBase}/api/v1/public/returns/lookup with { "orderNumber": "...", "contact": "..." }`;
-  }
 
   if (framework === "rest_api") {
     return `# COMMERCEOS 1-KEY STOREFRONT API REFERENCE (${workspaceName || safeStore})
@@ -374,10 +305,9 @@ export default function IntegrationsWorkspace() {
   const [storeInfo, setStoreInfo] = useState(null);
   const [resolvedStoreSlug, setResolvedStoreSlug] = useState("");
   const [selectedProductKey, setSelectedProductKey] = useState("");
-  const [frameworkTab, setFrameworkTab] = useState("ai_prompt");
+  const [frameworkTab, setFrameworkTab] = useState("html");
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedField, setCopiedField] = useState("");
-  const [connTest, setConnTest] = useState({ running: false, status: "idle", message: "" });
 
   const [platforms, setPlatforms] = useState([]);
   const [platform, setPlatform] = useState("shopify");
@@ -420,7 +350,6 @@ export default function IntegrationsWorkspace() {
     try {
       setResolvedStoreSlug("");
       setStoreProducts([]);
-      setConnTest({ running: false, status: "idle", message: "" });
 
       const [platformsRes, intRes, keysRes, infoRes] = await Promise.all([
         apiFetch("/api/v1/integrations/platforms"),
@@ -521,7 +450,6 @@ export default function IntegrationsWorkspace() {
       sku: skuVal,
       productSlug: selectedProductObj?.slug || "",
       productTitle: selectedProductObj?.title || "Featured Product",
-      productsList: storeProducts,
       revealedKey,
     });
   }, [
@@ -545,52 +473,6 @@ export default function IntegrationsWorkspace() {
       setCopiedField(labelKey);
       setTimeout(() => setCopiedField(""), 1800);
     } catch {}
-  }
-
-  async function handleTestConnection() {
-    if (!activeStoreSlug) {
-      setConnTest({
-        running: false,
-        status: "error",
-        message: "No store key resolved yet. Select or create an active store first.",
-      });
-      return;
-    }
-    setConnTest({ running: true, status: "running", message: "" });
-    const started = performance.now();
-    try {
-      const catRes = await fetch(
-        `${baseUrl}/api/v1/public/store/${encodeURIComponent(activeStoreSlug)}/catalog`,
-        { cache: "no-store" },
-      );
-      const catData = await catRes.json().catch(() => ({}));
-      const elapsedMs = Math.max(1, Math.round(performance.now() - started));
-      if (!catRes.ok) {
-        throw new Error(extractApiError(catData, `HTTP ${catRes.status}`));
-      }
-      const prods = Array.isArray(catData.products) ? catData.products : [];
-      let skuNote = "Add 1 active product to enable checkout";
-      if (selectedProductKey) {
-        const prodRes = await fetch(
-          `${baseUrl}/api/v1/public/store/${encodeURIComponent(activeStoreSlug)}/product/${encodeURIComponent(selectedProductKey)}`,
-          { cache: "no-store" },
-        );
-        skuNote = prodRes.ok ? `SKU "${selectedProductKey}" verified` : `SKU lookup returned HTTP ${prodRes.status}`;
-      } else if (prods.length > 0) {
-        skuNote = `${prods.length} active product${prods.length === 1 ? "" : "s"} live`;
-      }
-      setConnTest({
-        running: false,
-        status: "ok",
-        message: `Connected (${elapsedMs}ms) · Store "${catData.store?.name || activeStoreSlug}" · ${prods.length} product${prods.length === 1 ? "" : "s"} · ${skuNote}`,
-      });
-    } catch (err) {
-      setConnTest({
-        running: false,
-        status: "error",
-        message: err?.message || "Connection test failed.",
-      });
-    }
   }
 
   async function handleCopySnippet() {
@@ -786,8 +668,8 @@ export default function IntegrationsWorkspace() {
   }
 
   const cardStyle = {
-    background: "#ffffff",
-    border: "1px solid #e3e3e3",
+    background: "var(--ws-surface)",
+    border: "1px solid var(--ws-line)",
     borderRadius: "12px",
     padding: "20px",
     marginBottom: "16px",
@@ -801,9 +683,9 @@ export default function IntegrationsWorkspace() {
           style={{
             padding: "10px 14px",
             borderRadius: "10px",
-            background: statusTone === "error" ? "#fef2f2" : "#ecf6f3",
-            border: statusTone === "error" ? "1px solid #fecaca" : "1px solid #bfe5d9",
-            color: statusTone === "error" ? "#b91c1c" : "#9a3d15",
+            background: statusTone === "error" ? "#fef2f2" : "var(--ws-brand-soft)",
+            border: statusTone === "error" ? "1px solid #fecaca" : "1px solid var(--ws-brand)",
+            color: statusTone === "error" ? "#b91c1c" : "var(--ws-ink)",
             marginBottom: "16px",
             fontSize: "13px",
             fontWeight: 550,
@@ -813,15 +695,24 @@ export default function IntegrationsWorkspace() {
         </div>
       )}
 
-      {/* 1. CONNECT ANY CUSTOM LANDING PAGE STUDIO */}
+      {/* 1. AI PROMPT FOR THE MERCHANT'S OWN WEBSITE */}
+      <ConnectStudio
+        baseUrl={baseUrl}
+        storefrontKey={storeInfo?.storefrontAccessKey || ""}
+        storeName={storeInfo?.storeName || tenant?.activeStore?.name || ""}
+        currency={storeInfo?.currencyCode || ""}
+        products={storeProducts}
+      />
+
+      {/* 2. READY-MADE SNIPPETS */}
       <div style={cardStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap", marginBottom: "14px" }}>
           <div>
-            <h3 style={{ margin: 0, display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-              <Code2 size={17} color="#c4511f" /> Connect Custom Landing Page &amp; Website
+            <h3 style={{ margin: 0, display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "var(--ws-ink)" }}>
+              <Code2 size={17} color="var(--ws-brand)" /> Code snippets
             </h3>
-            <p style={{ fontSize: "12.5px", color: "#5b6478", margin: "4px 0 0", lineHeight: 1.5 }}>
-              Every business workspace has its own isolated <b>Unique Store Key</b>. Connect any custom website or landing page (Antigravity, HTML, Next.js, React, Angular, PHP, or no-code builders) via REST APIs or the 2-line widget.
+            <p style={{ fontSize: "12.5px", color: "var(--ws-muted)", margin: "4px 0 0", lineHeight: 1.5 }}>
+              Writing the code yourself? Paste the 2-line order button into any page, or start from an example in your language.
             </p>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -837,16 +728,6 @@ export default function IntegrationsWorkspace() {
             </a>
             <button
               type="button"
-              onClick={handleTestConnection}
-              disabled={connTest.running}
-              className="shopifyBtnSecondary"
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}
-            >
-              <Activity size={13} />
-              <span>{connTest.running ? "Testing..." : "Test Connection"}</span>
-            </button>
-            <button
-              type="button"
               onClick={handleLivePreviewWidget}
               className="shopifyBtnPrimary"
               style={{ display: "inline-flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}
@@ -858,69 +739,7 @@ export default function IntegrationsWorkspace() {
           </div>
         </div>
 
-        {/* 4-Step Instructions Strip */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-            gap: "10px",
-            marginBottom: "14px",
-          }}
-        >
-          {[
-            {
-              step: "1. Add product & SKU",
-              detail:
-                storeProducts.length > 0
-                  ? `${storeProducts.length} active product${storeProducts.length === 1 ? "" : "s"} ready`
-                  : "Add at least 1 active product with stock > 0 in Products.",
-            },
-            {
-              step: "2. Copy Store Key",
-              detail: "Use your business's unique Store Key & Base URL below.",
-            },
-            {
-              step: "3. Pick Integration Mode",
-              detail: "Paste AI Prompt, 2-Line Widget, or wire the REST APIs.",
-            },
-            {
-              step: "4. Verify Orders",
-              detail: "Test checkout — orders reserve stock & trigger Jev COD Shield.",
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              style={{
-                background: "#f7f7f7",
-                border: "1px solid #e3e3e3",
-                borderRadius: "8px",
-                padding: "10px 12px",
-              }}
-            >
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#11141c" }}>{item.step}</div>
-              <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "3px", lineHeight: 1.4 }}>{item.detail}</div>
-            </div>
-          ))}
-        </div>
-
-        {connTest.status !== "idle" && connTest.message && (
-          <div
-            style={{
-              marginBottom: "12px",
-              padding: "9px 12px",
-              borderRadius: "8px",
-              fontSize: "12.5px",
-              fontWeight: 600,
-              background: connTest.status === "ok" ? "#ecfdf5" : "#fef2f2",
-              border: connTest.status === "ok" ? "1px solid #d1fae5" : "1px solid #fecaca",
-              color: connTest.status === "ok" ? "#047857" : "#b91c1c",
-            }}
-          >
-            {connTest.message}
-          </div>
-        )}
-
-        {/* Base URL, Unique Store Key, Store UUID & Target Product */}
+        {/* Store slug, UUID & target product */}
         <div
           style={{
             display: "grid",
@@ -929,47 +748,19 @@ export default function IntegrationsWorkspace() {
             marginBottom: "14px",
           }}
         >
-          <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
-            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>API Base URL</div>
-            <div style={{ fontSize: "12.5px", fontWeight: 650, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <code style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{baseUrl}</code>
-              <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("base", baseUrl)}>
-                {copiedField === "base" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
-              </button>
-            </div>
-          </div>
-
-          <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
-            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>1-Key Storefront Token</div>
-            <div style={{ fontSize: "12px", fontWeight: 700, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#c4511f" }}>
-                {storeInfo?.storefrontAccessKey ? `${storeInfo.storefrontAccessKey.slice(0, 18)}...` : activeStoreSlug || "—"}
-              </code>
-              <button
-                type="button"
-                className="shopifyRowBtn"
-                style={{ height: "24px", padding: "0 7px" }}
-                onClick={() => handleCopyField("sfk", storeInfo?.storefrontAccessKey || activeStoreSlug)}
-                title="Copy Publishable Storefront Key (cos_sfk_...)"
-              >
-                {copiedField === "sfk" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
-              </button>
-            </div>
-          </div>
-
-          <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
-            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>Unique Store Slug</div>
-            <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "#c4511f" }}>{activeStoreSlug || "—"}</code>
+          <div style={{ background: "var(--ws-subtle)", border: "1px solid var(--ws-line)", borderRadius: "8px", padding: "8px 11px" }}>
+            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "var(--ws-muted)", textTransform: "uppercase" }}>Unique Store Slug</div>
+            <div style={{ fontSize: "12.5px", fontWeight: 700, color: "var(--ws-ink)", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+              <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "var(--ws-brand)" }}>{activeStoreSlug || "—"}</code>
               <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("slug", activeStoreSlug)}>
                 {copiedField === "slug" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
               </button>
             </div>
           </div>
 
-          <div style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px" }}>
-            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>Store UUID</div>
-            <div style={{ fontSize: "12px", fontWeight: 600, color: "#11141c", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+          <div style={{ background: "var(--ws-subtle)", border: "1px solid var(--ws-line)", borderRadius: "8px", padding: "8px 11px" }}>
+            <div style={{ fontSize: "10.5px", fontWeight: 650, color: "var(--ws-muted)", textTransform: "uppercase" }}>Store UUID</div>
+            <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--ws-ink)", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
               <code style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{activeStoreId ? `${activeStoreId.slice(0, 14)}...` : "—"}</code>
               {activeStoreId && (
                 <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("uuid", activeStoreId)}>
@@ -979,12 +770,12 @@ export default function IntegrationsWorkspace() {
             </div>
           </div>
 
-          <label style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "8px 11px", display: "grid", gap: "3px" }}>
-            <span style={{ fontSize: "10.5px", fontWeight: 650, color: "#6b7488", textTransform: "uppercase" }}>Target Product / SKU</span>
+          <label style={{ background: "var(--ws-subtle)", border: "1px solid var(--ws-line)", borderRadius: "8px", padding: "8px 11px", display: "grid", gap: "3px" }}>
+            <span style={{ fontSize: "10.5px", fontWeight: 650, color: "var(--ws-muted)", textTransform: "uppercase" }}>Target Product / SKU</span>
             <select
               value={selectedProductKey}
               onChange={(e) => setSelectedProductKey(e.target.value)}
-              style={{ border: "none", background: "transparent", fontSize: "12.5px", fontWeight: 650, color: "#11141c", padding: 0, outline: "none", cursor: "pointer" }}
+              style={{ border: "none", background: "transparent", fontSize: "12.5px", fontWeight: 650, color: "var(--ws-ink)", padding: 0, outline: "none", cursor: "pointer" }}
             >
               {storeProducts.length === 0 ? (
                 <option value="SKU-001">Sample SKU (SKU-001)</option>
@@ -1034,8 +825,8 @@ export default function IntegrationsWorkspace() {
             margin: 0,
             padding: "14px",
             borderRadius: "10px",
-            background: "#11141c",
-            color: "#e3e3e3",
+            background: "#20201e",
+            color: "#faf8f4",
             fontSize: "12px",
             lineHeight: 1.55,
             overflowX: "auto",
@@ -1046,24 +837,24 @@ export default function IntegrationsWorkspace() {
           <code>{snippetText}</code>
         </pre>
 
-        <div style={{ marginTop: "10px", fontSize: "11.5px", color: "#6b7488", display: "flex", gap: "14px", flexWrap: "wrap" }}>
+        <div style={{ marginTop: "10px", fontSize: "11.5px", color: "var(--ws-muted)", display: "flex", gap: "14px", flexWrap: "wrap" }}>
           <span>• Catalog API: <code>GET /api/v1/public/store/{activeStoreSlug}/catalog</code></span>
           <span>• Single Product: <code>GET /api/v1/public/store/{activeStoreSlug}/product/:skuOrSlug</code></span>
           <span>• Checkout API: <code>POST /api/v1/public/store/{activeStoreSlug}/checkout</code></span>
         </div>
       </div>
 
-      {/* 2. CONNECT A PLATFORM */}
+      {/* 3. CONNECT A PLATFORM */}
       <div style={cardStyle}>
-        <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-          <Plug size={16} color="#c4511f" /> Connect a sales channel
+        <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "var(--ws-ink)" }}>
+          <Plug size={16} color="var(--ws-brand)" /> Connect a sales channel
         </h3>
-        <p style={{ fontSize: "13px", color: "#5b6478", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: "13px", color: "var(--ws-muted)", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
           Pick your platform, follow the steps, and paste the credentials. Everything is verified before saving and encrypted at rest.
         </p>
 
         {platforms.length === 0 ? (
-          <p style={{ fontSize: "13px", color: "#848ea3", margin: 0 }}>Loading available platforms…</p>
+          <p style={{ fontSize: "13px", color: "var(--ws-faint)", margin: 0 }}>Loading available platforms…</p>
         ) : (
           <>
             <div role="radiogroup" aria-label="Platform" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px", marginBottom: "16px" }}>
@@ -1082,15 +873,15 @@ export default function IntegrationsWorkspace() {
                       padding: "12px",
                       borderRadius: "10px",
                       cursor: "pointer",
-                      background: selected ? "#ecf6f3" : "#ffffff",
-                      border: selected ? "1.5px solid #c4511f" : "1px solid #e3e3e3",
+                      background: selected ? "var(--ws-brand-soft)" : "var(--ws-surface)",
+                      border: selected ? "1.5px solid var(--ws-brand)" : "1px solid var(--ws-line)",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
-                      <strong style={{ fontSize: "13.5px", color: "#11141c" }}>{p.displayName}</strong>
+                      <strong style={{ fontSize: "13.5px", color: "var(--ws-ink)" }}>{p.displayName}</strong>
                       {connected && <CheckCircle2 size={14} color="#16a34a" aria-label="Connected" />}
                     </div>
-                    <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "4px", lineHeight: 1.4 }}>{p.setup?.tagline}</div>
+                    <div style={{ fontSize: "11.5px", color: "var(--ws-muted)", marginTop: "4px", lineHeight: 1.4 }}>{p.setup?.tagline}</div>
                   </button>
                 );
               })}
@@ -1099,17 +890,17 @@ export default function IntegrationsWorkspace() {
             {activePlatform && (
               <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "18px" }}>
                 <div>
-                  <div style={{ fontSize: "12px", fontWeight: 700, color: "#2d3444", marginBottom: "8px" }}>Setup steps</div>
-                  <ol style={{ margin: 0, paddingLeft: "18px", fontSize: "12.5px", color: "#3a4254", lineHeight: 1.6 }}>
+                  <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--ws-ink-2)", marginBottom: "8px" }}>Setup steps</div>
+                  <ol style={{ margin: 0, paddingLeft: "18px", fontSize: "12.5px", color: "var(--ws-ink-2)", lineHeight: 1.6 }}>
                     {(activePlatform.setup?.steps || []).map((step, i) => (
                       <li key={i} style={{ marginBottom: "4px" }}>{step}</li>
                     ))}
                   </ol>
                   {activePlatform.setup?.webhookTopics?.length > 0 && (
-                    <div style={{ marginTop: "10px", fontSize: "11.5px", color: "#5b6478", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 6px" }}>
+                    <div style={{ marginTop: "10px", fontSize: "11.5px", color: "var(--ws-muted)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 6px" }}>
                       <span>Webhook topics:</span>
                       {activePlatform.setup.webhookTopics.map((t) => (
-                        <code key={t} style={{ padding: "1px 6px", borderRadius: "4px", background: "#f3f5fa", border: "1px solid #e3e3e3" }}>{t}</code>
+                        <code key={t} style={{ padding: "1px 6px", borderRadius: "4px", background: "var(--ws-subtle)", border: "1px solid var(--ws-line)" }}>{t}</code>
                       ))}
                     </div>
                   )}
@@ -1118,7 +909,7 @@ export default function IntegrationsWorkspace() {
                       href={activePlatform.setup.docsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", marginTop: "10px", fontSize: "12px", color: "#c4511f" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "4px", marginTop: "10px", fontSize: "12px", color: "var(--ws-brand)" }}
                     >
                       {activePlatform.displayName} documentation <ExternalLink size={12} />
                     </a>
@@ -1127,7 +918,7 @@ export default function IntegrationsWorkspace() {
 
                 <form onSubmit={handleConnect} style={{ display: "grid", gap: "10px", alignContent: "start" }}>
                   {activePlatform.setup?.domain && (
-                    <label style={{ fontSize: "12px", fontWeight: 600, color: "#2d3444", display: "flex", flexDirection: "column", gap: "5px" }}>
+                    <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--ws-ink-2)", display: "flex", flexDirection: "column", gap: "5px" }}>
                       {activePlatform.setup.domain.label}
                       <input
                         value={externalDomain}
@@ -1138,7 +929,7 @@ export default function IntegrationsWorkspace() {
                         style={{ padding: "8px 10px" }}
                       />
                       {activePlatform.setup.domain.help && (
-                        <span style={{ fontWeight: 400, fontSize: "11.5px", color: "#848ea3" }}>{activePlatform.setup.domain.help}</span>
+                        <span style={{ fontWeight: 400, fontSize: "11.5px", color: "var(--ws-faint)" }}>{activePlatform.setup.domain.help}</span>
                       )}
                     </label>
                   )}
@@ -1148,10 +939,10 @@ export default function IntegrationsWorkspace() {
                       .find((i) => i.platform === platform)
                       ?.credentialKeys?.find((c) => c.key === field.key);
                     return (
-                      <label key={field.key} style={{ fontSize: "12px", fontWeight: 600, color: "#2d3444", display: "flex", flexDirection: "column", gap: "5px" }}>
+                      <label key={field.key} style={{ fontSize: "12px", fontWeight: 600, color: "var(--ws-ink-2)", display: "flex", flexDirection: "column", gap: "5px" }}>
                         <span>
                           {field.label}
-                          {!field.required && <span style={{ fontWeight: 400, color: "#848ea3" }}> (optional)</span>}
+                          {!field.required && <span style={{ fontWeight: 400, color: "var(--ws-faint)" }}> (optional)</span>}
                         </span>
                         <input
                           type={field.type === "secret" ? "password" : "text"}
@@ -1163,7 +954,7 @@ export default function IntegrationsWorkspace() {
                           className="shopifyInput"
                           style={{ padding: "8px 10px" }}
                         />
-                        {field.help && <span style={{ fontWeight: 400, fontSize: "11.5px", color: "#848ea3" }}>{field.help}</span>}
+                        {field.help && <span style={{ fontWeight: 400, fontSize: "11.5px", color: "var(--ws-faint)" }}>{field.help}</span>}
                       </label>
                     );
                   })}
@@ -1178,13 +969,13 @@ export default function IntegrationsWorkspace() {
         )}
       </div>
 
-      {/* 3. CONNECTED CHANNELS */}
+      {/* 4. CONNECTED CHANNELS */}
       <div style={cardStyle}>
-        <h3 style={{ marginTop: 0, marginBottom: "10px", fontSize: "15.5px", color: "#11141c" }}>
+        <h3 style={{ marginTop: 0, marginBottom: "10px", fontSize: "15.5px", color: "var(--ws-ink)" }}>
           Connected channels ({integrations.length})
         </h3>
         {integrations.length === 0 ? (
-          <p style={{ fontSize: "13px", color: "#5b6478", margin: 0 }}>
+          <p style={{ fontSize: "13px", color: "var(--ws-muted)", margin: 0 }}>
             No external channel connected yet. Connect any custom frontend using the Public REST APIs &amp; SDK above.
           </p>
         ) : (
@@ -1204,14 +995,14 @@ export default function IntegrationsWorkspace() {
                     gap: "10px",
                     padding: "12px",
                     borderRadius: "10px",
-                    background: "#f3f5fa",
-                    border: "1px solid #e3e3e3",
+                    background: "var(--ws-subtle)",
+                    border: "1px solid var(--ws-line)",
                   }}
                 >
                   <div style={{ minWidth: 0, flex: "1 1 260px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                      <strong style={{ color: "#11141c" }}>{platformLabel(intg.platform)}</strong>
-                      <span style={{ fontSize: "12px", color: "#5b6478" }}>{intg.externalDomain || "Direct"}</span>
+                      <strong style={{ color: "var(--ws-ink)" }}>{platformLabel(intg.platform)}</strong>
+                      <span style={{ fontSize: "12px", color: "var(--ws-muted)" }}>{intg.externalDomain || "Direct"}</span>
                       <span
                         style={{
                           fontSize: "11px",
@@ -1229,12 +1020,12 @@ export default function IntegrationsWorkspace() {
                       <div style={{ fontSize: "11.5px", color: "#991b1b", marginTop: "4px" }}>{intg.lastError}</div>
                     )}
                     {supportsWebhooks && (
-                      <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "4px", wordBreak: "break-all" }}>
+                      <div style={{ fontSize: "11.5px", color: "var(--ws-muted)", marginTop: "4px", wordBreak: "break-all" }}>
                         Webhook URL: <code>{baseUrl}{intg.webhookPath || `/api/v1/webhooks/commerce/${intg.platform}/${intg.storeId}`}</code>
                       </div>
                     )}
                     {intg.lastSyncedAt && (
-                      <div style={{ fontSize: "11px", color: "#848ea3", marginTop: "2px" }}>
+                      <div style={{ fontSize: "11px", color: "var(--ws-faint)", marginTop: "2px" }}>
                         Last synced {new Date(intg.lastSyncedAt).toLocaleString()}
                       </div>
                     )}
@@ -1280,19 +1071,19 @@ export default function IntegrationsWorkspace() {
         )}
       </div>
 
-      {/* 4. SCOPED SERVER-TO-SERVER API KEYS */}
+      {/* 5. SCOPED SERVER-TO-SERVER API KEYS */}
       <div style={cardStyle}>
-        <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "#11141c" }}>
-          <KeyRound size={16} color="#c4511f" /> Server-to-Server Scoped API Keys (PHP / Node / Python Backends)
+        <h3 style={{ marginTop: 0, marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px", fontSize: "15.5px", color: "var(--ws-ink)" }}>
+          <KeyRound size={16} color="var(--ws-brand)" /> Server-to-Server Scoped API Keys (PHP / Node / Python Backends)
         </h3>
-        <p style={{ fontSize: "13px", color: "#5b6478", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: "13px", color: "var(--ws-muted)", marginTop: 0, marginBottom: "14px", lineHeight: 1.5 }}>
           Generate store-scoped secret Bearer keys (<code>Authorization: Bearer cos_live_...</code>) for backend servers to read private inventory or push admin orders. Never expose <code>cos_live_</code> keys in browser JS.
         </p>
 
         {revealedKey && (
           <div style={{ padding: "12px", borderRadius: "8px", background: "#fffbeb", border: "1px solid #fde68a", marginBottom: "12px", fontSize: "12px", color: "#92400e" }}>
             <strong>Copy this key now — it will never be shown again:</strong>
-            <div style={{ marginTop: "6px", fontFamily: "monospace", wordBreak: "break-all", color: "#11141c", fontWeight: 600 }}>{revealedKey}</div>
+            <div style={{ marginTop: "6px", fontFamily: "monospace", wordBreak: "break-all", color: "#20201e", fontWeight: 600 }}>{revealedKey}</div>
           </div>
         )}
 
@@ -1310,7 +1101,7 @@ export default function IntegrationsWorkspace() {
         </form>
 
         {apiKeys.length === 0 ? (
-          <p style={{ fontSize: "12.5px", color: "#848ea3", margin: 0 }}>No active API keys issued yet.</p>
+          <p style={{ fontSize: "12.5px", color: "var(--ws-faint)", margin: 0 }}>No active API keys issued yet.</p>
         ) : (
           apiKeys.map((k) => (
             <div
@@ -1320,13 +1111,13 @@ export default function IntegrationsWorkspace() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 padding: "9px 12px",
-                borderBottom: "1px solid #e3e3e3",
+                borderBottom: "1px solid var(--ws-line)",
                 fontSize: "13px",
               }}
             >
               <div>
-                <strong style={{ color: "#11141c" }}>{k.name}</strong> · <code>{k.keyPrefix}...</code>
-                <span style={{ marginLeft: "8px", fontSize: "11px", color: "#5b6478" }}>
+                <strong style={{ color: "var(--ws-ink)" }}>{k.name}</strong> · <code>{k.keyPrefix}...</code>
+                <span style={{ marginLeft: "8px", fontSize: "11px", color: "var(--ws-muted)" }}>
                   <Shield size={11} style={{ verticalAlign: "middle" }} /> {(k.scopes || []).join(", ")}
                 </span>
               </div>

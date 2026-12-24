@@ -4,6 +4,7 @@ import {
   text,
   integer,
   bigint,
+  numeric,
   boolean,
   timestamp,
   jsonb,
@@ -41,6 +42,7 @@ export const customers = pgTable(
     isBlocked: boolean("is_blocked").notNull().default(false),
     segmentOverride: text("segment_override"),
     lastContactedAt: timestamp("last_contacted_at", { withTimezone: true }),
+    groupId: uuid("group_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -106,6 +108,12 @@ export const orders = pgTable(
     totalMinor: bigint("total_minor", { mode: "number" }).notNull().default(0),
     advancePaidMinor: bigint("advance_paid_minor", { mode: "number" }).notNull().default(0),
     codDueMinor: bigint("cod_due_minor", { mode: "number" }).notNull().default(0),
+    /** Part of a COD order to be paid before it ships (0 = none). */
+    codAdvanceMinor: bigint("cod_advance_minor", { mode: "number" }).notNull().default(0),
+    /** Set when the order is not in the store's currency: 1 baseCurrencyCode = exchangeRate currencyCode. */
+    baseCurrencyCode: text("base_currency_code").notNull().default(""),
+    exchangeRate: numeric("exchange_rate", { precision: 18, scale: 8 }).notNull().default("1"),
+    marketId: text("market_id").notNull().default(""),
 
     // Frozen COGS snapshot captured on delivery
     cogsSnapshotMinor: bigint("cogs_snapshot_minor", { mode: "number" }),

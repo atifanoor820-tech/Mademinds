@@ -85,3 +85,26 @@
   .stHead .stBtn { padding: 0 10px; }
   .stList li { flex-wrap: wrap; }
 }
+
+/* Theme marketplace */
+.stTheme__text { margin: 0; padding: 0 14px 14px; color: var(--dash-muted); font-size: 13px; line-height: 1.5; }
+.stCheck { display: flex; gap: 10px; align-items: flex-start; color: var(--dash-ink); font-size: 13.5px; }
+.stCheck input { margin-top: 3px; }
+.stBlock h4 { margin: 22px 0 8px; color: var(--dash-ink); font-size: 14.5px; }
+.tsSketch { display: flex; flex-direction: column; gap: 9px; padding: 12px; overflow: hidden; background: var(--ts-page); color: var(--ts-ink); aspect-ratio: 16 / 10; }
+.tsBar { display: flex; flex: none; align-items: center; gap: 8px; }
+.tsBar :is(i, span, b) { height: 5px; border-radius: 9px; background: currentColor; }
+.tsBar i { width: 34px; height: 8px; margin-inline-end: auto; }
+.tsBar span { width: 20px; opacity: .4; }
+.tsBar b { width: 24px; height: 11px; background: var(--ts-accent); }
+.tsHero { display: grid; flex: none; justify-items: start; gap: 8px; padding: 14px; border-radius: 8px; background: color-mix(in srgb, var(--ts-ink) 9%, var(--ts-page)) center / cover; }
+.tsHero strong { max-width: 100%; overflow: hidden; font-size: 19px; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.tsHero em { padding: 3px 11px; border-radius: var(--ts-radius); background: var(--ts-accent); color: var(--ts-on); font-size: 10px; font-style: normal; font-weight: 700; }
+.tsRow { display: flex; flex: none; gap: 7px; }
+.tsRow span { flex: 1; height: 38px; border-radius: 5px; background: color-mix(in srgb, var(--ts-ink) 15%, var(--ts-page)); }
+.tsRow--half { align-items: center; }
+.tsRow--half u { flex: 1; height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--ts-ink) 34%, var(--ts-page)); }
+.tsBand { flex: none; height: 15px; border-radius: 4px; background: var(--ts-accent); }
+.tsText { display: grid; flex: none; justify-items: center; gap: 5px; padding: 5px 0; }
+.tsText u { width: 58%; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--ts-ink) 30%, var(--ts-page)); }
+.tsText u:first-child { width: 34%; height: 7px; }

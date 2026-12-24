@@ -434,7 +434,7 @@ export default function DashboardWorkspace({
 
     if (period === "all") {
       const delivered = orders.filter(isDelivered);
-      const sales = delivered.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const sales = delivered.reduce((sum, o) => sum + Number(o.baseTotal ?? o.total ?? 0), 0);
       return {
         scopedOrders: orders,
         priorScopedOrders: [],
@@ -471,8 +471,8 @@ export default function DashboardWorkspace({
     const delivered = scoped.filter(isDelivered);
     const priorDelivered = prior.filter(isDelivered);
 
-    const sales = delivered.reduce((sum, o) => sum + Number(o.total || 0), 0);
-    const priorSales = priorDelivered.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const sales = delivered.reduce((sum, o) => sum + Number(o.baseTotal ?? o.total ?? 0), 0);
+    const priorSales = priorDelivered.reduce((sum, o) => sum + Number(o.baseTotal ?? o.total ?? 0), 0);
 
     const change = priorSales > 0 ? Math.round(((sales - priorSales) / priorSales) * 100) : null;
     const aov = delivered.length ? Math.round(sales / delivered.length) : 0;
@@ -519,7 +519,7 @@ export default function DashboardWorkspace({
     }
 
     const allDelivered = orders.filter(isDelivered);
-    const totalDeliveredRevenue = allDelivered.reduce((s, o) => s + Number(o.total || 0), 0);
+    const totalDeliveredRevenue = allDelivered.reduce((s, o) => s + Number(o.baseTotal ?? o.total ?? 0), 0);
     const activeTx = (financeSnapshot.transactions || []).filter((t) => t.voided !== true);
 
     const bankReceipts = activeTx
@@ -592,7 +592,7 @@ export default function DashboardWorkspace({
           const od = parseOrderDate(o);
           return od && od.toDateString() === d.toDateString();
         })
-        .reduce((sum, o) => sum + Number(o.total || 0), 0);
+        .reduce((sum, o) => sum + Number(o.baseTotal ?? o.total ?? 0), 0);
 
       days.push({ label, date: d, sales: daySales });
     }
@@ -695,7 +695,7 @@ export default function DashboardWorkspace({
       if (!city || city === "—") return;
       const current = cityMap.get(city) || { city, count: 0, revenue: 0 };
       current.count += 1;
-      if (isDelivered(o)) current.revenue += Number(o.total || 0);
+      if (isDelivered(o)) current.revenue += Number(o.baseTotal ?? o.total ?? 0);
       cityMap.set(city, current);
     });
     return Array.from(cityMap.values()).sort((a, b) => b.count - a.count).slice(0, 4);
@@ -1514,7 +1514,7 @@ export default function DashboardWorkspace({
                       </td>
                       <td>
                         <strong className="dashboardWorkspaceTotalValue">
-                          {formatPKR(o.total)}
+                          {formatTenantMoney(o.total, o.currencyCode || undefined)}
                         </strong>
                       </td>
                       <td>

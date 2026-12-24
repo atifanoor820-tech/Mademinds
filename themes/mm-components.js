@@ -10,6 +10,7 @@
  *   ctx.money(n)   formats a price        ctx.link(a, href)   points a link at what the merchant typed
  *   ctx.slug       store key for API calls ctx.countryCode     ctx.preview   inside the store editor
  *   ctx.card       the merchant's own product card, or null for the standard one
+ *   window.MMPhoto(src, width)   optional: address of a smaller copy of an uploaded photo
  *
  * Merchant text is only ever written as text nodes; the HTML of a product card is rebuilt from an allow-list. Styles: mm-sections.css (--mm-* variables).
  * To add a component: RENDER entry here, styles in mm-sections.css, fields in
@@ -35,11 +36,14 @@
     var url = String(src || "").trim();
     return /^(https?:\/\/|\/|data:image\/)/i.test(url) && url !== "/brand-mark.svg" ? url : "";
   }
-  function picture(src, alt) {
+  /** `width`: how wide it is shown at most, on a sharp screen. */
+  function picture(src, alt, width) {
     var img = el("img");
     img.alt = alt || "";
     img.loading = "lazy";
-    img.src = src;
+    img.decoding = "async";
+    img.mmSrc = src;
+    img.src = window.MMPhoto ? window.MMPhoto(src, width || 1280) : src;
     return img;
   }
   function items(sec, keep) {
@@ -157,7 +161,7 @@
       n.style.borderRadius = unit(num(l.round, 0, 450, 0));
       if (src) {
         var old = (kept[src] || []).pop(); // already loaded: no flicker while the designer redraws
-        var img = add(n, old || picture(src, "")).firstChild;
+        var img = add(n, old || picture(src, "", 640)).firstChild;
         img.style.objectFit = l.fit === "contain" ? "contain" : "cover";
       } else n.style.background = "rgb(128 128 128 / .18)";
     } else if (CARD_TEXT[type]) {
@@ -291,7 +295,7 @@
     var v = cardValues(p, money);
     var kept = Object.create(null);
     Array.prototype.forEach.call(root.querySelectorAll(".mm-draw img"), function (img) {
-      var src = img.getAttribute("src");
+      var src = img.mmSrc || img.getAttribute("src");
       (kept[src] = kept[src] || []).push(img);
     });
     root.textContent = "";
@@ -312,7 +316,7 @@
     }
     var price = el("span", "", ctx.money(p.price));
     if (p.compare) price.appendChild(el("s", "", ctx.money(p.compare)));
-    return add(card, p.images[0] ? picture(p.images[0], p.name) : el("div", "mm-card__none"), el("b", "", p.name), price);
+    return add(card, p.images[0] ? picture(p.images[0], p.name, 640) : el("div", "mm-card__none"), el("b", "", p.name), price);
   }
   /** YouTube, Vimeo or a video file. Anything else is not embedded. */
   function videoSource(raw) {

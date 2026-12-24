@@ -93,7 +93,10 @@
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest && e.target.closest("a[href]");
     if (!a || e.defaultPrevented || !/^https?:$/.test(a.protocol)) return;
-    if (a.host === location.host && a.pathname.indexOf(root) === 0) return;
+    if (a.host === location.host && a.pathname.indexOf(root) === 0) {
+      if (!a.search) a.search = location.search; // keeps the shopper's language and currency
+      return;
+    }
     e.preventDefault();
     go(a.host === location.host ? a.pathname + a.search + a.hash : a.href);
   });

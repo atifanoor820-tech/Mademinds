@@ -7,30 +7,42 @@ import { PATH_METADATA } from "@nestjs/common/constants";
 import {
   computeNextPeriodEnd,
   evaluateQuotaMetric,
-  getPlanPriceMinor,
   getSaasPlan,
+  isUnlimited,
+  planRegionForCountry,
+  quotePlanInvoice,
+  resolveEntitlements,
   SAAS_PLAN_LIST,
 } from "@commerce-os/shared";
 import { BillingController, verifyStripeWebhookSignature } from "./modules/billing/billing.controller";
 import { PlatformAdminController } from "./modules/platform/platform-admin.controller";
 import { IS_PUBLIC_ROUTE_KEY, PERMISSIONS_METADATA_KEY } from "./common/decorators/permissions.decorator";
 
-test("Phase 8 / Shared Billing Plans: plan pricing (USD/PKR), period end & quota evaluation", () => {
-  assert.equal(SAAS_PLAN_LIST.length, 4);
+test("Phase 8 / Shared Billing Plans: plan pricing by region, period end & quota evaluation", () => {
+  assert.deepEqual(SAAS_PLAN_LIST.map((p) => p.code), ["launch", "growth", "scale"]);
   const growth = getSaasPlan("growth");
-  assert.equal(growth.code, "growth");
   assert.equal(growth.limits.maxStores, 5);
-  assert.equal(growth.limits.maxMembers, 20);
-  assert.equal(growth.limits.maxMonthlyOrders, 10000);
+  assert.equal(growth.limits.maxMembers, 5);
+  assert.equal(growth.limits.maxMonthlyOrders, 1500);
+  assert.ok(isUnlimited(getSaasPlan("scale").limits.maxMonthlyOrders));
+  assert.equal(getSaasPlan("starter").code, "launch", "the old plan name still works");
 
-  assert.deepEqual(getPlanPriceMinor("growth", "monthly", "USD"), {
-    currencyCode: "USD",
-    amountMinor: 7900,
-  });
-  assert.deepEqual(getPlanPriceMinor("growth", "yearly", "PKR"), {
-    currencyCode: "PKR",
-    amountMinor: 22000000,
-  });
+  // The setup fee is charged once; an upgrade pays the difference.
+  const region = planRegionForCountry("PK");
+  const first = quotePlanInvoice({ planCode: "launch", cycle: "monthly", region, setupPaidPlan: "" });
+  assert.equal(first.currencyCode, "PKR");
+  assert.equal(first.amountMinor, first.setupMinor + first.recurringMinor);
+  assert.ok(first.setupMinor > 0);
+  assert.equal(quotePlanInvoice({ planCode: "launch", cycle: "monthly", region, setupPaidPlan: "launch" }).setupMinor, 0);
+  const upgrade = quotePlanInvoice({ planCode: "growth", cycle: "monthly", region, setupPaidPlan: "launch" });
+  const fresh = quotePlanInvoice({ planCode: "growth", cycle: "monthly", region, setupPaidPlan: "" });
+  assert.equal(upgrade.setupMinor, fresh.setupMinor - first.setupMinor);
+
+  assert.equal(resolveEntitlements("launch", {}).maxCartReminders, 1);
+  assert.equal(resolveEntitlements("growth", {}).maxCartReminders, 3);
+  assert.equal(resolveEntitlements("launch", {}).offerTesting, false);
+  assert.equal(resolveEntitlements("scale", {}).offerTesting, true);
+  assert.equal(resolveEntitlements("launch", { grandfathered: true }).offerTesting, true, "workspaces from before the limits keep everything");
 
   const start = new Date("2026-01-01T00:00:00Z");
   const nextMonth = computeNextPeriodEnd(start, "monthly");

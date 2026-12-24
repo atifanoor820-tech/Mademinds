@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BadgeCheck, Check, MessageSquareReply, Plus, Settings2, Star, Trash2, X } from "lucide-react";
+import QuestionsPanel from "./QuestionsPanel";
 import {
   api,
   Badge,
@@ -174,12 +175,13 @@ function SettingsPanel() {
 }
 
 export default function ReviewsWorkspace() {
-  const [tab, setTab] = useState("pending");
+  // Notifications about new questions link to ?tab=questions.
+  const [tab, setTab] = useState(() => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab") === "questions" ? "questions" : "pending"));
   const [rating, setRating] = useState("");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
   const statusParam = ["pending", "approved", "rejected", "spam"].includes(tab) ? tab : "";
-  const path = tab === "settings" ? null : `reviews?status=${statusParam}&rating=${rating}&q=${encodeURIComponent(query)}`;
+  const path = tab === "settings" || tab === "questions" ? null : `reviews?status=${statusParam}&rating=${rating}&q=${encodeURIComponent(query)}`;
   const { data, loading, error, reload } = useApiResource(path, { skip: !path });
   const [selected, setSelected] = useState([]);
   const [replying, setReplying] = useState(null);
@@ -252,12 +254,15 @@ export default function ReviewsWorkspace() {
           { id: "rejected", label: `Hidden (${counts.rejected || 0})` },
           { id: "spam", label: `Spam (${counts.spam || 0})` },
           { id: "all", label: "All" },
+          { id: "questions", label: "Questions" },
           { id: "settings", label: "Settings", icon: Settings2 },
         ]}
       />
 
       {tab === "settings" ? (
         <SettingsPanel />
+      ) : tab === "questions" ? (
+        <QuestionsPanel />
       ) : (
         <Card>
           <form

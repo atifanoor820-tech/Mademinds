@@ -3,6 +3,8 @@
  * Zero fluff — scannable cards, visual steps, compact tables, and live workspace credentials.
  */
 
+import { AI_TOOLS, buildConnectPrompt, buildEnvFile, buildSdkSource } from "../../lib/storeConnect.js";
+
 export function buildDocsChapters({
   baseUrl = "http://localhost:3000",
   storefrontKey = "cos_sfk_YOUR_STOREFRONT_KEY",
@@ -154,7 +156,7 @@ npm run ops:smoke -- --base-url=https://admin.yourbrand.com --require-https`,
           steps: [
             {
               title: "Copy your key from Admin",
-              desc: "Go to Settings → Storefront Hub and copy your cos_sfk_... Storefront Key.",
+              desc: "Go to Settings → Connect Your Website and copy your cos_sfk_... Storefront Key.",
             },
             {
               title: "Add 2 env variables to your Storefront",
@@ -168,8 +170,7 @@ npm run ops:smoke -- --base-url=https://admin.yourbrand.com --require-https`,
           codeTabs: [
             {
               label: ".env.local",
-              code: `NEXT_PUBLIC_COMMERCE_API_URL=${safeBase}
-NEXT_PUBLIC_STOREFRONT_KEY=${safeKey}`,
+              code: buildEnvFile({ baseUrl: safeBase, storefrontKey: safeKey }),
             },
             {
               label: "Fetch Storefront",
@@ -184,6 +185,47 @@ const { store, categories, collections, products, activePromotions } = await res
               code: `curl "${safeBase}/api/v1/public/connect" \\
   -H "X-Storefront-Key: ${safeKey}"`,
             },
+          ],
+        },
+      ],
+    },
+
+    // 3a. BUILD WITH AI
+    {
+      id: "build-with-ai",
+      group: "Getting Started",
+      title: "Build with AI",
+      eyebrow: "Claude Code · Codex · Gemini · Cursor",
+      lead: "Copy one prompt into your AI coding tool. It carries your store's address and key, a ready-made API client and the rules for a safe checkout.",
+      sections: [
+        {
+          id: "ai-steps",
+          title: "How to use it",
+          steps: [
+            { title: "Open your website's folder", desc: "An empty folder for a new store, or the project you already have." },
+            { title: "Start your AI tool there", desc: AI_TOOLS.filter((t) => t.rulesFile).map((t) => `${t.label}: ${t.steps[1].replace(" and press Enter", "").replace(/^[A-Z]/, (c) => c.toLowerCase())}`).join(". ") + "." },
+            { title: "Paste the prompt", desc: "The tool reads your project, shows a plan, then builds and checks the pages." },
+          ],
+          callout: {
+            tone: "tip",
+            text: "In the dashboard, Settings → Connect Your Website makes this prompt for a new store, an existing website or a one-product page, with your own notes added.",
+          },
+        },
+        {
+          id: "ai-prompts",
+          title: "Prompt for a new online store",
+          codeTabs: AI_TOOLS.map((t) => ({
+            label: t.label,
+            code: buildConnectPrompt({ toolId: t.id, goalId: "new", baseUrl: safeBase, storefrontKey: safeKey, storeName, currency }),
+          })),
+        },
+        {
+          id: "ai-safety",
+          title: "Good to know",
+          bullets: [
+            { label: "Safe to paste", text: "The prompt only has your publishable storefront key. Never give an AI tool a secret cos_live_ key for a website." },
+            { label: "Real orders", text: "A test checkout creates a real order. Cancel it in Orders afterwards." },
+            { label: "Remembers the API", text: "The tool saves the API reference to CLAUDE.md, AGENTS.md, GEMINI.md or a Cursor rule, so later changes don't need the prompt again." },
           ],
         },
       ],
@@ -220,7 +262,7 @@ const { store, categories, collections, products, activePromotions } = await res
           id: "full-store-steps",
           title: "Go-live checklist",
           steps: [
-            { title: "Copy the Storefront Key", desc: "Settings → Storefront Hub. It's publishable — safe in browser code." },
+            { title: "Copy the Storefront Key", desc: "Settings → Connect Your Website. It's publishable — safe in browser code." },
             { title: "Set 2 env variables", desc: "NEXT_PUBLIC_COMMERCE_API_URL and NEXT_PUBLIC_STOREFRONT_KEY, then paste the SDK file from the Storefront SDK chapter." },
             { title: "Configure the store in the dashboard", desc: "Products & stock, Shipping Zones & Rates, Online Payments (gateway keys), email templates, couriers." },
             { title: "Build the pages in the table above", desc: "Every price, stock level and discount comes from the API, so the dashboard stays the single source of truth." },
@@ -267,7 +309,7 @@ const res = await commerce.checkout(
   localStorage.getItem("customer-token") || undefined,
 );
 if (res.payment?.payUrl) location.href = res.payment.payUrl + "?start=1";
-else location.href = res.order.trackingUrl;`,
+else location.href = \`/track/\${res.order.orderNumber}\`; // your own tracking page`,
             },
           ],
         },
@@ -288,52 +330,7 @@ else location.href = res.order.trackingUrl;`,
           codeTabs: [
             {
               label: "src/lib/commerce.ts",
-              code: `const BASE = (process.env.NEXT_PUBLIC_COMMERCE_API_URL || "${safeBase}").replace(/\\/+$/, "");
-const KEY = process.env.NEXT_PUBLIC_STOREFRONT_KEY || "${safeKey}";
-
-async function sfFetch(path: string, init: RequestInit = {}) {
-  const res = await fetch(\`\${BASE}\${path}\`, {
-    ...init,
-    headers: { "Content-Type": "application/json", "X-Storefront-Key": KEY, ...(init.headers || {}) },
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data?.error?.message || data?.message || \`API Error (\${res.status})\`);
-  return data;
-}
-
-const k = () => encodeURIComponent(KEY);
-
-export const commerce = {
-  getBootstrap: () => sfFetch("/api/v1/public/connect"),
-  getProducts: () => sfFetch("/api/v1/public/connect/products"),
-  getProduct: (slugOrSku: string) => sfFetch(\`/api/v1/public/connect/products/\${encodeURIComponent(slugOrSku)}\`),
-  search: (q: Record<string, string | number>) =>
-    sfFetch(\`/api/v1/public/store/\${k()}/search?\${new URLSearchParams(q as any)}\`),
-  getCollections: () => sfFetch(\`/api/v1/public/store/\${k()}/collections\`),
-  previewCart: (body: { items: any[]; couponCode?: string; giftCardCodes?: string[] }) =>
-    sfFetch(\`/api/v1/public/store/\${k()}/cart/preview\`, { method: "POST", body: JSON.stringify(body) }),
-  shippingRates: (body: { city: string; countryCode?: string; subtotalMinor: number; weightGrams?: number }) =>
-    sfFetch(\`/api/v1/public/store/\${k()}/shipping-rates\`, { method: "POST", body: JSON.stringify(body) }),
-  // Pass the signed-in customer's token so the order lands in their account.
-  checkout: (body: Record<string, unknown>, customerToken?: string) =>
-    sfFetch("/api/v1/public/connect/checkout", {
-      method: "POST",
-      body: JSON.stringify(body),
-      headers: customerToken ? { "X-Customer-Token": customerToken } : {},
-    }),
-  trackOrder: (ref: string) => sfFetch(\`/api/v1/public/connect/track/\${encodeURIComponent(ref)}\`),
-  account: {
-    register: (b: { email: string; password: string; fullName: string; phone?: string }) =>
-      sfFetch(\`/api/v1/public/store/\${k()}/account/register\`, { method: "POST", body: JSON.stringify(b) }),
-    login: (b: { email: string; password: string }) =>
-      sfFetch(\`/api/v1/public/store/\${k()}/account/login\`, { method: "POST", body: JSON.stringify(b) }),
-    me: (token: string) => sfFetch(\`/api/v1/public/store/\${k()}/account/me\`, { headers: { "X-Customer-Token": token } }),
-    orders: (token: string) =>
-      sfFetch(\`/api/v1/public/store/\${k()}/account/orders\`, { headers: { "X-Customer-Token": token } }),
-    logout: (token: string) =>
-      sfFetch(\`/api/v1/public/store/\${k()}/account/logout\`, { method: "POST", headers: { "X-Customer-Token": token } }),
-  },
-};`,
+              code: buildSdkSource(),
             },
             {
               label: "2-Line HTML Widget",
@@ -569,7 +566,7 @@ await commerce.checkout(payload, token);`,
 if (res.payment?.payUrl) {
   window.location.href = res.payment.payUrl + "?start=1";
 } else {
-  router.push(res.order.trackingUrl); // COD / bank transfer
+  router.push(\`/track/\${res.order.orderNumber}\`); // COD / bank transfer: your own tracking page
 }`,
             },
             {

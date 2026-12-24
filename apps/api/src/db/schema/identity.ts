@@ -88,7 +88,7 @@ export const workspaces = pgTable(
     logoUrl: text("logo_url"),
     defaultCurrency: text("default_currency").notNull().default("USD"),
     timezone: text("timezone").notNull().default("UTC"),
-    planTier: text("plan_tier").notNull().default("starter"), // starter | growth | scale | enterprise
+    planTier: text("plan_tier").notNull().default("starter"), // launch | growth | scale | enterprise (starter = old name of launch)
     featureFlags: jsonb("feature_flags")
       .$type<{
         manufacturingEnabled?: boolean;
@@ -218,6 +218,10 @@ export const subscriptions = pgTable(
     maxStores: integer("max_stores").notNull().default(2),
     maxMembers: integer("max_members").notNull().default(5),
     maxMonthlyOrders: integer("max_monthly_orders").notNull().default(1500),
+    /** Add-ons and exceptions on top of the plan (see resolveEntitlements in @commerce-os/shared). */
+    planLimits: jsonb("plan_limits").$type<Record<string, unknown>>().notNull().default({}),
+    setupPaidPlan: text("setup_paid_plan").notNull().default(""),
+    billingRegion: text("billing_region").notNull().default(""),
     trialEndsAt: timestamp("trial_ends_at", { withTimezone: true }),
     gracePeriodEndsAt: timestamp("grace_period_ends_at", { withTimezone: true }),
     cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
@@ -245,6 +249,9 @@ export const billingInvoices = pgTable(
     status: text("status").notNull().default("pending"), // pending | under_review | paid | failed | rejected | refunded | void
     currencyCode: text("currency_code").notNull().default("USD"),
     amountMinor: bigint("amount_minor", { mode: "number" }).notNull().default(0),
+    /** Part of amountMinor that is the one-time setup fee. */
+    setupMinor: bigint("setup_minor", { mode: "number" }).notNull().default(0),
+    region: text("region").notNull().default(""),
     periodStart: timestamp("period_start", { withTimezone: true }),
     periodEnd: timestamp("period_end", { withTimezone: true }),
     externalPaymentId: text("external_payment_id"),

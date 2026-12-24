@@ -8,6 +8,7 @@ import {
   crmAutomationRules,
   customerCommunications,
   messageDispatches,
+  messageJobs,
   messagingAccounts,
 } from "../../db/schema";
 
@@ -29,6 +30,11 @@ export function renderMessageTemplate(
     const val = variables[key];
     return val === null || val === undefined ? "" : String(val);
   });
+}
+
+/** Replies that end marketing messages. "cancel" and "no" are left out: they answer a COD confirmation. */
+export function isStopReply(rawText: string): boolean {
+  return ["stop", "stopall", "unsubscribe", "stop all", "opt out", "optout"].includes(String(rawText || "").trim().toLowerCase().replace(/[!.,]+/g, ""));
 }
 
 export function parseCodReplyIntent(rawText: string): CodReplyIntent {
@@ -166,8 +172,9 @@ export class MessagingService {
         subject: params.subject || "Update from your store",
         text: params.body,
       });
-      status = job ? "queued" : "sent";
-      externalMessageId = job?.id ? String(job.id) : `sim_email_${Date.now()}`;
+      status = job ? "queued" : "failed";
+      if (!job) errorMessage = "The email service is not available right now.";
+      externalMessageId = job?.id ? String(job.id) : null;
     } else if (accountRow) {
       providerUsed = accountRow.provider;
       let creds: Record<string, string> = {};
@@ -396,6 +403,24 @@ export class MessagingService {
 
       let dispatched = 0;
       for (const rule of rules) {
+        if (rule.delayMinutes > 0 && params.orderId && params.storeId) {
+          // Sent later by AutomationJobsService.
+          await this.dbService.withPlatformScope((tx) =>
+            tx
+              .insert(messageJobs)
+              .values({
+                workspaceId: params.workspaceId,
+                storeId: params.storeId!,
+                ruleId: rule.id,
+                triggerEvent: params.triggerEvent,
+                orderId: params.orderId!,
+                dedupeKey: `${params.orderId}:${params.triggerEvent}`,
+                runAt: new Date(Date.now() + rule.delayMinutes * 60_000),
+              })
+              .onConflictDoNothing(),
+          );
+          continue;
+        }
         const channel = (rule.channel === "sms" || rule.channel === "email" ? rule.channel : "whatsapp") as
           | "whatsapp"
           | "sms"

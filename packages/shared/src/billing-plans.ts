@@ -1,6 +1,13 @@
-export type SaasPlanCode = "starter" | "growth" | "scale" | "enterprise";
+import { PLAN_REGIONS, PlanId } from "./plan-prices";
+
+/** "enterprise" is not sold on the site: the platform team gives it to workspaces with a custom deal. */
+export type SaasPlanCode = PlanId | "enterprise";
 export type BillingCycle = "monthly" | "yearly";
 export type BillingPaymentMethod = "card" | "bank_transfer";
+
+/** Stored and shown as "no limit". Fits a Postgres integer. */
+export const UNLIMITED = 1_000_000_000;
+export const isUnlimited = (n: number) => Number(n) >= UNLIMITED;
 
 export interface SaasPlanLimits {
   maxStores: number;
@@ -8,16 +15,47 @@ export interface SaasPlanLimits {
   maxMonthlyOrders: number;
 }
 
+/** Everything a plan allows besides stores, team and orders. Numbers are "how many you can have" in the whole workspace. */
+export interface PlanEntitlements {
+  maxProducts: number;
+  maxVariantsPerProduct: number;
+  maxCollections: number;
+  maxLocations: number;
+  maxContacts: number;
+  maxPages: number;
+  maxActiveCoupons: number;
+  maxAutomaticDiscounts: number;
+  maxGateways: number;
+  maxShippingZones: number;
+  maxCouriers: number;
+  maxCurrencies: number;
+  maxLanguages: number;
+  maxPriceLists: number;
+  maxCustomerGroups: number;
+  /** Workflows on top of one message per order event, which every plan has. */
+  maxExtraAutomations: number;
+  maxCartReminders: number;
+  giftCards: boolean;
+  bulkGiftCards: boolean;
+  codAdvance: boolean;
+  bundles: boolean;
+  bundleBuilder: boolean;
+  reviewPhotos: boolean;
+  productQuestions: boolean;
+  geoPricing: boolean;
+  rtl: boolean;
+  offerTesting: boolean;
+  scheduledExports: boolean;
+  serverTracking: boolean;
+}
+
 export interface SaasPlanDefinition {
   code: SaasPlanCode;
   name: string;
   tagline: string;
   recommended?: boolean;
-  monthlyPriceUsdMinor: number; // cents
-  yearlyPriceUsdMinor: number; // cents (billed annually)
-  monthlyPricePkrMinor: number; // paisa
-  yearlyPricePkrMinor: number; // paisa
   limits: SaasPlanLimits;
+  entitlements: PlanEntitlements;
   features: string[];
   featureFlags: {
     manufacturingEnabled: boolean;
@@ -27,153 +65,176 @@ export interface SaasPlanDefinition {
   };
 }
 
+const FLAGS = { manufacturingEnabled: false, codSettlementsEnabled: true, pixelEventsEnabled: true, pluginsEnabled: true };
+
+/** Same limits as the comparison table on /pricing (apps/web/components/pricing/pricingCopy.js). */
+const LAUNCH: PlanEntitlements = {
+  maxProducts: 100,
+  maxVariantsPerProduct: 50,
+  maxCollections: 20,
+  maxLocations: 1,
+  maxContacts: 2000,
+  maxPages: 10,
+  maxActiveCoupons: 20,
+  maxAutomaticDiscounts: 2,
+  maxGateways: 1,
+  maxShippingZones: 5,
+  maxCouriers: 1,
+  maxCurrencies: 1,
+  maxLanguages: 1,
+  maxPriceLists: 0,
+  maxCustomerGroups: 0,
+  maxExtraAutomations: 0,
+  maxCartReminders: 1,
+  giftCards: false,
+  bulkGiftCards: false,
+  codAdvance: false,
+  bundles: false,
+  bundleBuilder: false,
+  reviewPhotos: false,
+  productQuestions: false,
+  geoPricing: false,
+  rtl: false,
+  offerTesting: false,
+  scheduledExports: false,
+  serverTracking: false,
+};
+
+const GROWTH: PlanEntitlements = {
+  ...LAUNCH,
+  maxProducts: 500,
+  maxVariantsPerProduct: 100,
+  maxCollections: 100,
+  maxLocations: 3,
+  maxContacts: 10000,
+  maxPages: 30,
+  maxActiveCoupons: UNLIMITED,
+  maxAutomaticDiscounts: 10,
+  maxGateways: 3,
+  maxShippingZones: UNLIMITED,
+  maxCouriers: 3,
+  maxCurrencies: 3,
+  maxLanguages: 2,
+  maxPriceLists: 1,
+  maxCustomerGroups: 1,
+  maxExtraAutomations: 5,
+  maxCartReminders: 3,
+  giftCards: true,
+  codAdvance: true,
+  bundles: true,
+  reviewPhotos: true,
+};
+
+/** Nothing is switched off and nothing runs out. Also used for workspaces that joined before these plans. */
+export const FULL_ENTITLEMENTS: PlanEntitlements = {
+  maxProducts: UNLIMITED,
+  maxVariantsPerProduct: UNLIMITED,
+  maxCollections: UNLIMITED,
+  maxLocations: UNLIMITED,
+  maxContacts: UNLIMITED,
+  maxPages: UNLIMITED,
+  maxActiveCoupons: UNLIMITED,
+  maxAutomaticDiscounts: UNLIMITED,
+  maxGateways: UNLIMITED,
+  maxShippingZones: UNLIMITED,
+  maxCouriers: UNLIMITED,
+  maxCurrencies: UNLIMITED,
+  maxLanguages: UNLIMITED,
+  maxPriceLists: UNLIMITED,
+  maxCustomerGroups: UNLIMITED,
+  maxExtraAutomations: UNLIMITED,
+  maxCartReminders: UNLIMITED,
+  giftCards: true,
+  bulkGiftCards: true,
+  codAdvance: true,
+  bundles: true,
+  bundleBuilder: true,
+  reviewPhotos: true,
+  productQuestions: true,
+  geoPricing: true,
+  rtl: true,
+  offerTesting: true,
+  scheduledExports: true,
+  serverTracking: true,
+};
+
 export const SAAS_PLANS: Record<SaasPlanCode, SaasPlanDefinition> = {
-  starter: {
-    code: "starter",
-    name: "Starter",
-    tagline: "For emerging D2C brands launching their first store and CRM.",
-    monthlyPriceUsdMinor: 2900, // $29
-    yearlyPriceUsdMinor: 29000, // $290 (~17% off)
-    monthlyPricePkrMinor: 800000, // PKR 8,000
-    yearlyPricePkrMinor: 8000000, // PKR 80,000
-    limits: {
-      maxStores: 2,
-      maxMembers: 5,
-      maxMonthlyOrders: 1500,
-    },
-    features: [
-      "Up to 2 stores & 5 team seats",
-      "1,500 monthly orders with COD verification queue",
-      "Customer 360 CRM & order timeline",
-      "Multi-currency cashbook & courier reconciliation",
-      "Email & standard webhook notifications",
-    ],
-    featureFlags: {
-      manufacturingEnabled: false,
-      codSettlementsEnabled: true,
-      pixelEventsEnabled: true,
-      pluginsEnabled: true,
-    },
+  launch: {
+    code: "launch",
+    name: "Launch",
+    tagline: "For new brands with up to about 100 designs.",
+    limits: { maxStores: 2, maxMembers: 2, maxMonthlyOrders: 300 },
+    entitlements: LAUNCH,
+    features: ["100 products", "300 orders a month (soft limit)", "2 staff users", "1 payment gateway + COD", "1 abandoned cart reminder"],
+    featureFlags: FLAGS,
   },
   growth: {
     code: "growth",
     name: "Growth",
-    tagline: "For scaling multi-store brands automating fulfillment and BI.",
+    tagline: "For growing brands with a small team.",
     recommended: true,
-    monthlyPriceUsdMinor: 7900, // $79
-    yearlyPriceUsdMinor: 79000, // $790 (~17% off)
-    monthlyPricePkrMinor: 2200000, // PKR 22,000
-    yearlyPricePkrMinor: 22000000, // PKR 220,000
-    limits: {
-      maxStores: 5,
-      maxMembers: 20,
-      maxMonthlyOrders: 10000,
-    },
-    features: [
-      "Up to 5 stores & 20 team seats",
-      "10,000 monthly orders across multiple warehouses",
-      "11-report multi-currency Analytics & frozen-COGS P&L",
-      "Store-scoped RBAC & custom role permissions",
-      "Full Returns/RMA workflows & Shipping Hub",
-    ],
-    featureFlags: {
-      manufacturingEnabled: false,
-      codSettlementsEnabled: true,
-      pixelEventsEnabled: true,
-      pluginsEnabled: true,
-    },
+    limits: { maxStores: 5, maxMembers: 5, maxMonthlyOrders: 1500 },
+    entitlements: GROWTH,
+    features: ["500 products", "1,500 orders a month (soft limit)", "5 staff users", "3 currencies and 2 languages", "Bundles, gift cards, photo reviews, COD advance", "3-step abandoned cart flow"],
+    featureFlags: FLAGS,
   },
   scale: {
     code: "scale",
     name: "Scale",
-    tagline: "For high-volume retail groups, manufacturing & custom integrations.",
-    monthlyPriceUsdMinor: 19900, // $199
-    yearlyPriceUsdMinor: 199000, // $1,990 (~17% off)
-    monthlyPricePkrMinor: 5500000, // PKR 55,000
-    yearlyPricePkrMinor: 55000000, // PKR 550,000
-    limits: {
-      maxStores: 25,
-      maxMembers: 100,
-      maxMonthlyOrders: 100000,
-    },
-    features: [
-      "Up to 25 stores & 100 team seats",
-      "100,000 monthly orders with priority queues",
-      "Manufacturing, raw materials & margin calculator",
-      "Scoped headless storefront API keys & custom webhooks",
-      "Dedicated onboarding & priority SLA support",
-    ],
-    featureFlags: {
-      manufacturingEnabled: true,
-      codSettlementsEnabled: true,
-      pixelEventsEnabled: true,
-      pluginsEnabled: true,
-    },
+    tagline: "For established brands with high volume.",
+    limits: { maxStores: 25, maxMembers: 15, maxMonthlyOrders: UNLIMITED },
+    entitlements: { ...FULL_ENTITLEMENTS, maxVariantsPerProduct: 200, maxLocations: 10 },
+    features: ["Unlimited products (fair use 2,000+)", "Unlimited orders", "15 staff users", "Unlimited currencies with geo-pricing, unlimited languages, Arabic RTL", "Bundle builder, product Q&A, wholesale price lists", "Offer testing, server-side tracking, scheduled exports"],
+    featureFlags: { ...FLAGS, manufacturingEnabled: true },
   },
   enterprise: {
     code: "enterprise",
     name: "Enterprise",
-    tagline: "Custom limits, dedicated SLAs, and multi-entity governance.",
-    monthlyPriceUsdMinor: 49900, // $499
-    yearlyPriceUsdMinor: 499000, // $4,990
-    monthlyPricePkrMinor: 14000000, // PKR 140,000
-    yearlyPricePkrMinor: 140000000, // PKR 1,400,000
-    limits: {
-      maxStores: 999,
-      maxMembers: 999,
-      maxMonthlyOrders: 1000000,
-    },
-    features: [
-      "Unlimited stores, warehouses & team seats",
-      "Up to 1,000,000 monthly orders",
-      "All modules unlocked including manufacturing & BI",
-      "Custom invoicing & dedicated account engineering",
-    ],
-    featureFlags: {
-      manufacturingEnabled: true,
-      codSettlementsEnabled: true,
-      pixelEventsEnabled: true,
-      pluginsEnabled: true,
-    },
+    tagline: "Custom limits agreed with the MadeMinds team.",
+    limits: { maxStores: 999, maxMembers: 999, maxMonthlyOrders: UNLIMITED },
+    entitlements: FULL_ENTITLEMENTS,
+    features: ["Custom limits", "Every feature", "Custom invoicing"],
+    featureFlags: { ...FLAGS, manufacturingEnabled: true },
   },
 };
 
-export const SAAS_PLAN_LIST: SaasPlanDefinition[] = [
-  SAAS_PLANS.starter,
-  SAAS_PLANS.growth,
-  SAAS_PLANS.scale,
-  SAAS_PLANS.enterprise,
-];
+/** The plans a merchant can buy, in order. */
+export const SAAS_PLAN_LIST: SaasPlanDefinition[] = [SAAS_PLANS.launch, SAAS_PLANS.growth, SAAS_PLANS.scale];
 
-export function isValidSaasPlanCode(code: string): code is SaasPlanCode {
-  return Object.prototype.hasOwnProperty.call(SAAS_PLANS, String(code || "").toLowerCase());
+/** "starter" is the old code of the entry plan, still stored on workspaces that joined before these plans. */
+const normalizePlanCode = (code?: string | null) => {
+  const raw = String(code || "").trim().toLowerCase();
+  return raw === "" || raw === "starter" ? "launch" : raw;
+};
+const hasPlan = (code: string): code is SaasPlanCode => Object.prototype.hasOwnProperty.call(SAAS_PLANS, code);
+
+export function isValidSaasPlanCode(code: string): boolean {
+  return Boolean(String(code || "").trim()) && hasPlan(normalizePlanCode(code));
 }
 
 export function getSaasPlan(code?: string | null): SaasPlanDefinition {
-  const normalized = String(code || "starter").trim().toLowerCase();
-  if (isValidSaasPlanCode(normalized)) {
-    return SAAS_PLANS[normalized];
-  }
-  return SAAS_PLANS.starter;
+  const normalized = normalizePlanCode(code);
+  return hasPlan(normalized) ? SAAS_PLANS[normalized] : SAAS_PLANS.launch;
 }
 
-export function getPlanPriceMinor(
-  planCode: string,
-  cycle: BillingCycle = "monthly",
-  currencyCode = "USD",
-): { currencyCode: "USD" | "PKR"; amountMinor: number } {
-  const plan = getSaasPlan(planCode);
-  const curr = String(currencyCode || "USD").trim().toUpperCase();
-  if (curr === "PKR") {
-    return {
-      currencyCode: "PKR",
-      amountMinor: cycle === "yearly" ? plan.yearlyPricePkrMinor : plan.monthlyPricePkrMinor,
-    };
+/**
+ * What a workspace may use: its plan, plus the add-ons and exceptions saved on the subscription.
+ * `grandfathered` is set for workspaces that existed before these limits, until they take a new plan.
+ */
+export function resolveEntitlements(planCode?: string | null, overrides?: Record<string, unknown> | null): PlanEntitlements {
+  if (overrides?.grandfathered === true) return FULL_ENTITLEMENTS;
+  const out = { ...getSaasPlan(planCode).entitlements } as unknown as Record<string, number | boolean>;
+  for (const [key, value] of Object.entries(overrides || {})) {
+    if (typeof out[key] === "boolean" && typeof value === "boolean") out[key] = value;
+    if (typeof out[key] === "number" && typeof value === "number" && value >= 0) out[key] = Math.floor(value);
   }
-  return {
-    currencyCode: "USD",
-    amountMinor: cycle === "yearly" ? plan.yearlyPriceUsdMinor : plan.monthlyPriceUsdMinor,
-  };
+  return out as unknown as PlanEntitlements;
+}
+
+/** Monthly fee in US dollars (minor units), for platform revenue totals. */
+export function planMonthlyUsdMinor(planCode?: string | null): number {
+  const code = getSaasPlan(planCode).code;
+  return code === "enterprise" ? 0 : PLAN_REGIONS.US.plans[code].monthly * 100;
 }
 
 export function computeNextPeriodEnd(fromDate: Date, cycle: BillingCycle = "monthly"): Date {

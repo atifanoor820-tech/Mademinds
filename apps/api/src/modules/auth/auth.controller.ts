@@ -19,6 +19,7 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { SYSTEM_ROLE_DEFAULTS, normalizePermissions } from "@commerce-os/shared";
 import { getEnv } from "../../config/env";
+import { trialSubscription } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import {
   authChallenges,
@@ -185,7 +186,7 @@ export class AuthController {
           name: input.workspaceName,
           slug: uniqueSlug,
           defaultCurrency: currency,
-          planTier: "starter",
+          planTier: "growth",
         })
         .returning();
 
@@ -212,17 +213,7 @@ export class AuthController {
         status: "active",
       });
 
-      await tx.insert(subscriptions).values({
-        workspaceId: workspace.id,
-        planCode: "starter",
-        billingCycle: "monthly",
-        paymentMethod: "card",
-        status: "trialing",
-        maxStores: 2,
-        maxMembers: 5,
-        maxMonthlyOrders: 1500,
-        trialEndsAt: new Date(Date.now() + 14 * 86400 * 1000),
-      });
+      await tx.insert(subscriptions).values(trialSubscription(workspace.id));
 
       const [store] = await tx
         .insert(stores)

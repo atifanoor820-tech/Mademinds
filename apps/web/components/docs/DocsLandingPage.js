@@ -2,16 +2,16 @@
 
 import "../../app/themes-landing.css";
 import "../../app/docs-landing.css";
-import { ArrowRight, Boxes, CreditCard, Rocket, UserRound } from "lucide-react";
+import { ArrowRight, Boxes, CreditCard, Rocket, Sparkles } from "lucide-react";
 import LandingShell from "../landing/LandingShell";
 import { Reveal } from "../landing/LandingSections";
 import DocumentationWorkspace from "./DocumentationWorkspace";
 
 const QUICK = [
+  { chapter: "build-with-ai", icon: Sparkles, title: "Build with AI", text: "One prompt for Claude Code, Codex, Gemini or Cursor." },
   { chapter: "full-store", icon: Rocket, title: "Connect a full store", text: "Page-by-page checklist for your own frontend." },
   { chapter: "quickstart", icon: Boxes, title: "1-Key quickstart", text: "One key, one request — products live in 2 minutes." },
   { chapter: "online-payments", icon: CreditCard, title: "Online payments", text: "JazzCash, Easypaisa, Stripe & more, verified for you." },
-  { chapter: "customer-accounts", icon: UserRound, title: "Customer accounts", text: "Login, order history and saved addresses." },
 ];
 
 /* Public /docs — same chrome, colours and hero as the landing page. */

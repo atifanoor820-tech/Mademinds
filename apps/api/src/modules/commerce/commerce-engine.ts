@@ -779,7 +779,7 @@ export function buildGoogleFeedXml(store: { name: string; url: string }, items: 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n  <channel>\n    <title>${xmlEscape(store.name)}</title>\n    <link>${xmlEscape(store.url)}</link>\n    <description>${xmlEscape(store.name)} product feed</description>\n${body}\n  </channel>\n</rss>\n`;
 }
 
-function csvCell(v: unknown): string {
+export function csvCell(v: unknown): string {
   let s = String(v ?? "");
   // CSV-injection guard: neutralise leading formula characters.
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
@@ -960,6 +960,39 @@ export const EMAIL_EVENTS: EmailEventDefinition[] = [
     ),
   },
   {
+    key: "question_answered",
+    label: "Product question answered",
+    group: "Customers",
+    description: "Sent to a shopper when you answer the question they asked about a product.",
+    variables: ["customer_name", "product_title", "product_url", "question", "answer", "store_url", "store_name", "support_email"],
+    defaultSubject: "Your question about {{product_title}}",
+    defaultBody: wrap(
+      `<p>Hi {{customer_name}},</p>\n<p>You asked about <a href="{{product_url}}">{{product_title}}</a>:</p>\n<p style="padding:12px;background:#f3f4f6">{{question}}</p>\n<p><strong>Our answer:</strong> {{answer}}</p>`,
+    ),
+  },
+  {
+    key: "back_in_stock",
+    label: "Back in stock",
+    group: "Customers",
+    description: "Sent once to shoppers who asked to hear when a sold-out product is back.",
+    variables: ["product_title", "product_url", "product_image", "store_url", "store_name", "support_email"],
+    defaultSubject: "{{product_title}} is back in stock",
+    defaultBody: wrap(
+      `<p>Good news: <strong>{{product_title}}</strong> is back in stock.</p>\n<p><a href="{{product_url}}" style="display:inline-block;padding:10px 18px;background:#111827;color:#fff;border-radius:6px;text-decoration:none">See the product</a></p>\n<p style="font-size:12px;color:#6b7280">You asked us to tell you. This is the only message you get about it.</p>`,
+    ),
+  },
+  {
+    key: "report_ready",
+    label: "Scheduled report",
+    group: "Marketing",
+    description: "Sent to your team when a scheduled report is ready.",
+    variables: ["report_name", "file_name", "rows", "download_url", "link_days", "store_name", "support_email"],
+    defaultSubject: "{{report_name}} is ready",
+    defaultBody: wrap(
+      `<p>Your scheduled report <strong>{{report_name}}</strong> for {{store_name}} is ready ({{rows}} rows).</p>\n<p><a href="{{download_url}}">Download {{file_name}}</a></p>\n<p style="font-size:12px;color:#6b7280">The link works for {{link_days}} days. Anyone who has it can open the file, so do not forward this email.</p>`,
+    ),
+  },
+  {
     key: "customer_password_reset",
     label: "Password reset",
     group: "Customers",
@@ -1032,6 +1065,9 @@ export function sampleEmailVariables(storeName: string, currency: string): Recor
     tracking_number: "PX123456789",
     tracking_url: "https://example.com/track/ORD-7K2QA-418",
     review_url: "https://example.com/review",
+    product_title: "Lawn Suit — Emerald",
+    product_url: "https://example.com/products/lawn-suit",
+    product_image: "https://example.com/lawn-suit.jpg",
     invoice_url: "https://example.com/pay/abc123",
     checkout_url: "https://example.com/cart",
     store_url: "https://example.com",

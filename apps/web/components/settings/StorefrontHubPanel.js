@@ -10,6 +10,7 @@ import {
   Loader2,
   Plus,
   RefreshCw,
+  Sparkles,
   Store,
   Tag,
   Trash2,
@@ -277,6 +278,9 @@ export default function StorefrontHubPanel() {
             </p>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <a href="/settings?tab=custom-sdk" className="shopifyBtnPrimary" style={{ textDecoration: "none" }}>
+              <Sparkles size={13} /> Connect with AI
+            </a>
             <a href="/docs?chapter=quickstart" target="_blank" rel="noreferrer" className="shopifyBtnSecondary" style={{ textDecoration: "none" }}>
               <ExternalLink size={13} /> Developer Docs
             </a>

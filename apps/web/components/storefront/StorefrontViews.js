@@ -24,8 +24,15 @@ import StoreOwnCard from "./StoreOwnCard";
 import { THEMES } from "../landing/themesData";
 import { withPreview } from "../../lib/storeDraft";
 import { hasOwnCard } from "../../lib/storeCard";
+import { localizeStore, setStoreLanguage, storeDate, t } from "../../lib/storeI18n";
+import { detectedLanguage, savePrefs, storeGet } from "../../lib/storeVisitor";
+import { photo, setMediaBases } from "../../lib/storeImage";
+import { trackAdd } from "../../lib/tracking";
+import { LOW_STOCK, stockText } from "./StoreCro";
+import { cartLine } from "./storeCart";
+import { StoreSwitcher, StoreTracking, useStoreOffers } from "./StoreExtras";
+import { WishlistButton, wishlistOn } from "./storeWishlist";
 
-const FULL_SCREEN = { position: "fixed", inset: 0, width: "100%", height: "100%" };
 const THEME_IDS = new Set(THEMES.map((t) => t.id));
 
 export function useStorefrontBootstrap(slug) {
@@ -38,16 +45,27 @@ export function useStorefrontBootstrap(slug) {
     let alive = true;
     setLoading(true);
     setError("");
-    Promise.all([
-      fetch(`/api/v1/public/store/${encodeURIComponent(slug)}/bootstrap`, { cache: "no-store" }),
-      fetch(`/api/v1/public/store/${encodeURIComponent(slug)}/blog`, { cache: "no-store" }).catch(() => null),
-    ])
+    const load = () => Promise.all([storeGet(slug, "bootstrap"), storeGet(slug, "blog").catch(() => null)]);
+    const readBoot = async (res) => {
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json?.error?.message || json?.error || "Storefront not found.");
+      return json;
+    };
+    load()
       .then(async ([bootRes, blogRes]) => {
-        const bootJson = await bootRes.json().catch(() => ({}));
-        if (!bootRes.ok) throw new Error(bootJson?.error?.message || bootJson?.error || "Storefront not found.");
+        let bootJson = await readBoot(bootRes);
+        // First visit: go on in the browser's language when the store has it.
+        const lang = detectedLanguage(slug, bootJson.store?.language);
+        if (lang) {
+          savePrefs(slug, { lang });
+          [bootRes, blogRes] = await load();
+          bootJson = await readBoot(bootRes);
+        }
         const blogJson = blogRes && blogRes.ok ? await blogRes.json().catch(() => ({})) : { posts: [] };
         if (!alive) return;
-        setData(bootJson);
+        setStoreLanguage(bootJson.store?.language);
+        setMediaBases(bootJson.store?.mediaBases);
+        setData({ ...bootJson, store: localizeStore(bootJson.store) });
         setBlogPosts(Array.isArray(blogJson.posts) ? blogJson.posts : []);
       })
       .catch((err) => {
@@ -130,11 +148,45 @@ export function useStorefrontPage(slug, preview = false) {
 
 const CARD_SHAPES = { portrait: "3 / 4", square: "1 / 1", landscape: "4 / 3" };
 
+/** Products put in the cart inside a theme or uploaded code, which report it by message. Counted with the store's own prices. */
+function useFrameTracking(products) {
+  useEffect(() => {
+    const onMessage = (e) => {
+      if (e.data?.type !== "mm-track" || ![...document.querySelectorAll("iframe")].some((f) => f.contentWindow === e.source)) return;
+      const product = products.find((p) => p.id === e.data.productId);
+      const quantity = Math.min(200, Math.max(1, Math.floor(Number(e.data.quantity)) || 1));
+      if (product) trackAdd(cartLine(product, product.variants?.find((v) => v.id === e.data.variantId) || null), quantity);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [products]);
+}
+
+/** A theme or uploaded code as the whole page, with what the store adds around it. */
+function HomeFrame({ slug, store, children }) {
+  const { message } = useStoreOffers(slug, store);
+  return (
+    <div className="sfFrame" lang={store.language?.current} dir={store.language?.dir} style={store.branding?.accentColor ? { "--sf-accent": store.branding.accentColor } : undefined}>
+      {message && <div className="sfBar">{t(message)}</div>}
+      {children}
+      <StoreSwitcher slug={slug} store={store} floating />
+      <StoreTracking slug={slug} store={store} />
+    </div>
+  );
+}
+
 /** `card`: the merchant's own design (store.card), shown instead of the standard card. */
-export function ProductCard({ card, ...props }) {
+export function ProductCard({ store, preview = false, ...props }) {
   const base = useStoreBase(props.slug);
   const standard = <StandardCard {...props} base={base} />;
-  return hasOwnCard(card) ? <StoreOwnCard card={card} product={props.product} base={base} currency={props.product.currencyCode || props.currency} fallback={standard} /> : standard;
+  const card = hasOwnCard(store.card) ? <StoreOwnCard card={store.card} product={props.product} base={base} currency={props.product.currencyCode || props.currency} fallback={standard} /> : standard;
+  if (!wishlistOn(store)) return card;
+  return (
+    <div className="sfCard">
+      {card}
+      <WishlistButton slug={props.slug} product={props.product} preview={preview} />
+    </div>
+  );
 }
 
 function StandardCard({ product, base, currency, accent, shape = "landscape", showStock = true }) {
@@ -164,7 +216,7 @@ function StandardCard({ product, base, currency, accent, shape = "landscape", sh
     >
       <div style={{ aspectRatio: CARD_SHAPES[shape], background: "var(--sf-soft, #f4f6fb)", position: "relative", overflow: "hidden" }}>
         {img ? (
-          <img src={img} alt={product.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <img {...photo(img, { sizes: "(min-width: 1000px) 25vw, (min-width: 700px) 33vw, 50vw", max: 960 })} alt={product.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
           <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: "var(--sf-muted, #8a93a6)" }}>
             <Package size={28} />
@@ -175,7 +227,7 @@ function StandardCard({ product, base, currency, accent, shape = "landscape", sh
             style={{
               position: "absolute",
               top: 10,
-              left: 10,
+              insetInlineStart: 10,
               background: accent,
               color: "var(--sf-on-accent, #ffffff)",
               fontSize: "11px",
@@ -184,7 +236,7 @@ function StandardCard({ product, base, currency, accent, shape = "landscape", sh
               borderRadius: "999px",
             }}
           >
-            Save {product.discountPercent}%
+            {t("Save {n}%", { n: product.discountPercent })}
           </span>
         )}
       </div>
@@ -192,7 +244,7 @@ function StandardCard({ product, base, currency, accent, shape = "landscape", sh
       <div style={{ padding: "14px 16px", display: "grid", gap: "8px", flex: 1 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
           <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: accent }}>
-            {product.category || "Featured"}
+            {product.category || t("Featured")}
           </span>
           {(showStock || !hasStock) && (
             <span
@@ -201,11 +253,11 @@ function StandardCard({ product, base, currency, accent, shape = "landscape", sh
                 fontWeight: 650,
                 padding: "2px 8px",
                 borderRadius: "999px",
-                background: hasStock ? "#ecf6f3" : "#fef2f2",
-                color: hasStock ? "#006e52" : "#b91c1c",
+                background: !hasStock ? "#fef2f2" : product.availableStock <= LOW_STOCK ? "#fef3c7" : "#ecf6f3",
+                color: !hasStock ? "#b91c1c" : product.availableStock <= LOW_STOCK ? "#8a3d06" : "#006e52",
               }}
             >
-              {hasStock ? `${product.availableStock} in stock` : "Out of stock"}
+              {hasStock ? stockText(product.availableStock) : t("Out of stock")}
             </span>
           )}
         </div>
@@ -254,7 +306,7 @@ function FaqAccordion({ items = [], accent }) {
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: "12px",
-                textAlign: "left",
+                textAlign: "start",
                 cursor: "pointer",
                 fontSize: "15px",
                 fontWeight: 700,
@@ -290,6 +342,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
     return raw.filter((p) => !isSampleProduct(p));
   }, [data?.products]);
 
+  useFrameTracking(products);
   const categories = useMemo(() => {
     const set = new Set();
     for (const p of products) {
@@ -314,31 +367,29 @@ export function StorefrontHomeView({ slug, preview = false }) {
   // Own code put live in Online store → Themes: it is the home page; the other store pages stay.
   if (!preview && data.store.code?.id) {
     return (
-      <StoreCodeFrame
-        key={data.store.code.id}
-        storeId={data.store.id}
-        uploadId={data.store.code.id}
-        title={data.store.branding?.brandName || data.store.name || "Store"}
-        base={base}
-        cart={slug}
-        products={products}
-        style={FULL_SCREEN}
-      />
+      <HomeFrame slug={slug} store={data.store}>
+        <StoreCodeFrame
+          key={data.store.code.id}
+          storeId={data.store.id}
+          uploadId={data.store.code.id}
+          title={data.store.branding?.brandName || data.store.name || "Store"}
+          base={base}
+          cart={slug}
+          products={products}
+          query={new URLSearchParams({ lang: data.store.language?.current || "", market: data.store.market?.current || "" }).toString()}
+        />
+      </HomeFrame>
     );
   }
 
   // Theme picked in Online store → Themes: the home page is that theme, filled with this store's products.
   const themeId = data.store.theme?.id;
   if (!preview && THEME_IDS.has(themeId)) {
-    const src = `/theme-runtime/${themeId}/${encodeURIComponent(data.store.publicSlug || slug)}?base=${encodeURIComponent(base)}&cart=${encodeURIComponent(slug)}`;
+    const src = `/theme-runtime/${themeId}/${encodeURIComponent(data.store.publicSlug || slug)}?base=${encodeURIComponent(base)}&cart=${encodeURIComponent(slug)}&lang=${encodeURIComponent(data.store.language?.current || "")}&market=${encodeURIComponent(data.store.market?.current || "")}`;
     return (
-      <iframe
-        key={src}
-        src={src}
-        title={data.store.branding?.brandName || data.store.name || "Store"}
-        style={{ position: "fixed", inset: 0, width: "100%", height: "100%", border: 0, display: "block", background: "var(--sf-card, #ffffff)" }}
-        allow="fullscreen"
-      />
+      <HomeFrame slug={slug} store={data.store}>
+        <iframe key={src} src={src} title={data.store.branding?.brandName || data.store.name || "Store"} allow="fullscreen" />
+      </HomeFrame>
     );
   }
 
@@ -348,12 +399,12 @@ export function StorefrontHomeView({ slug, preview = false }) {
   const heroImg = resolveRealAssetUrl(hero.desktopImage);
   const sections = (Array.isArray(store.homepageSections) ? store.homepageSections : []).filter((s) => s && s.visible !== false);
   const filteredProducts =
-    selectedCategory === "ALL" ? products : products.filter((p) => (p.category || "Featured") === selectedCategory);
+    selectedCategory === "ALL" ? products : products.filter((p) => (p.category || t("Featured")) === selectedCategory);
   const isEmpty = hero.enabled === false && store.homeAuto === false && !sections.length;
   const hasExplicitFeaturedSection = sections.some((s) => s.type === "featured_products");
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages}>
+    <StorefrontShell slug={slug} store={store} pages={pages} products={preview ? null : products} preview={preview}>
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "28px 24px 0", display: "grid", gap: "48px" }}>
         {/* Hero Banner */}
         {hero.enabled !== false && (
@@ -372,7 +423,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
           >
             {heroImg && (
               <img
-                src={heroImg}
+                {...photo(heroImg, { sizes: "100vw", max: 1600, first: true })}
                 alt={hero.heading || store.name}
                 style={{
                   position: "absolute",
@@ -391,7 +442,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 padding: "48px 40px",
                 maxWidth: hero.textAlignment === "center" ? "760px" : "640px",
                 margin: hero.textAlignment === "center" ? "0 auto" : undefined,
-                textAlign: hero.textAlignment === "center" ? "center" : "left",
+                textAlign: hero.textAlignment === "center" ? "center" : "start",
                 color: "#ffffff",
                 display: "grid",
                 gap: "14px",
@@ -403,7 +454,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 </span>
               )}
               <h1 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.025em" }}>
-                {hero.heading || `Welcome to ${store?.branding?.brandName || store.name}`}
+                {hero.heading || t("Welcome to {name}", { name: store?.branding?.brandName || store.name })}
               </h1>
               <p style={{ margin: 0, fontSize: "15.5px", lineHeight: 1.6, color: "rgba(255,255,255,0.88)" }}>
                 {hero.supportingText || "Thoughtfully crafted essentials with direct studio pricing and fast tracked delivery."}
@@ -424,7 +475,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                     gap: "8px",
                   }}
                 >
-                  {hero.primaryButtonText || "Shop Catalog"} <ArrowRight size={15} />
+                  {hero.primaryButtonText || t("Shop Catalog")} <ArrowRight size={15} />
                 </a>
                 {hero.secondaryButtonText && (
                   <Link
@@ -457,7 +508,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "16px", flexWrap: "wrap" }}>
                   <div>
                     {sec.eyebrow && <div style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: accent }}>{sec.eyebrow}</div>}
-                    <h2 style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>{sec.heading || "Featured Products"}</h2>
+                    <h2 style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: 800, letterSpacing: "-0.02em" }}>{sec.heading || t("Featured Products")}</h2>
                     {sec.subtitle && <p style={{ margin: "4px 0 0", fontSize: "14px", color: "var(--sf-muted, #5a6376)" }}>{sec.subtitle}</p>}
                   </div>
                   {categories.length > 2 && (
@@ -478,7 +529,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                             cursor: "pointer",
                           }}
                         >
-                          {cat === "ALL" ? "All" : cat}
+                          {cat === "ALL" ? t("All") : cat}
                         </button>
                       ))}
                     </div>
@@ -488,13 +539,13 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 {filteredProducts.length === 0 ? (
                   <div className="sfEmpty">
                     <div className="sfEmpty__icon"><Package /></div>
-                    <h3>No live products in this view</h3>
+                    <h3>{t("No live products in this view")}</h3>
                     <p>Check back soon or reset the category filter to browse available items.</p>
                   </div>
                 ) : (
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "18px" }}>
                     {filteredProducts.slice(0, limit).map((p) => (
-                      <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
+                      <ProductCard key={p.id} store={store} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
                     ))}
                   </div>
                 )}
@@ -521,7 +572,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
               >
                 {!imgRight && imgUrl && (
                   <div style={{ height: "100%", minHeight: "280px", background: "var(--sf-soft, #f4f6fb)" }}>
-                    <img src={imgUrl} alt={sec.heading || ""} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img {...photo(imgUrl, { sizes: "(min-width: 800px) 50vw, 100vw", max: 1280 })} alt={sec.heading || ""} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 )}
                 <div style={{ padding: "36px", display: "grid", gap: "12px" }}>
@@ -552,7 +603,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 </div>
                 {imgRight && imgUrl && (
                   <div style={{ height: "100%", minHeight: "280px", background: "var(--sf-soft, #f4f6fb)" }}>
-                    <img src={imgUrl} alt={sec.heading || ""} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img {...photo(imgUrl, { sizes: "(min-width: 800px) 50vw, 100vw", max: 1280 })} alt={sec.heading || ""} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 )}
               </section>
@@ -615,7 +666,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
             return (
               <section key={sec.id || idx} data-mm-section={sec.id} id="faqs" style={{ display: "grid", gap: "16px" }}>
                 <div>
-                  <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 800 }}>{sec.heading || "Frequently Asked Questions"}</h2>
+                  <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 800 }}>{sec.heading || t("Frequently Asked Questions")}</h2>
                   {sec.subtitle && <p style={{ margin: "4px 0 0", fontSize: "14px", color: "var(--sf-muted, #5a6376)" }}>{sec.subtitle}</p>}
                 </div>
                 <FaqAccordion items={sec.items || []} accent={accent} />
@@ -644,7 +695,7 @@ export function StorefrontHomeView({ slug, preview = false }) {
                 }}
               >
                 {bg && (
-                  <img src={bg} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.3 }} />
+                  <img {...photo(bg, { sizes: "100vw", max: 1600 })} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.3 }} />
                 )}
                 <div style={{ position: "relative", zIndex: 1, maxWidth: 620, display: "grid", gap: "6px" }}>
                   {sec.eyebrow && <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#a7f3d0" }}>{sec.eyebrow}</span>}
@@ -676,12 +727,12 @@ export function StorefrontHomeView({ slug, preview = false }) {
         {store.homeAuto !== false && !hasExplicitFeaturedSection && (
           <section id="catalog" style={{ display: "grid", gap: "18px" }}>
             <div>
-              <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: accent }}>Catalog</span>
-              <h2 style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: 800 }}>Live Products</h2>
+              <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: accent }}>{t("Catalog")}</span>
+              <h2 style={{ margin: "4px 0 0", fontSize: "24px", fontWeight: 800 }}>{t("Live Products")}</h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "18px" }}>
               {filteredProducts.map((p) => (
-                <ProductCard key={p.id} card={store.card} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
+                <ProductCard key={p.id} store={store} product={p} slug={slug} currency={store.currencyCode} accent={accent} />
               ))}
             </div>
           </section>
@@ -693,10 +744,10 @@ export function StorefrontHomeView({ slug, preview = false }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
               <div>
                 <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: accent }}>Editorial</span>
-                <h2 style={{ margin: "4px 0 0", fontSize: "22px", fontWeight: 800 }}>From Our Blog</h2>
+                <h2 style={{ margin: "4px 0 0", fontSize: "22px", fontWeight: 800 }}>{t("From Our Blog")}</h2>
               </div>
               <Link href={`${base}/blog`} style={{ fontSize: "13.5px", fontWeight: 700, color: accent, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                All Articles <ArrowRight size={14} />
+                {t("All Articles")} <ArrowRight size={14} />
               </Link>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "18px" }}>
@@ -719,13 +770,13 @@ export function StorefrontHomeView({ slug, preview = false }) {
                   >
                     {cover && (
                       <div style={{ aspectRatio: "16 / 9", background: "var(--sf-soft, #f4f6fb)", overflow: "hidden" }}>
-                        <img src={cover} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <img {...photo(cover, { sizes: "(min-width: 800px) 33vw, 100vw", max: 960 })} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       </div>
                     )}
                     <div style={{ padding: "16px", display: "grid", gap: "8px" }}>
                       <div style={{ fontSize: "11.5px", color: "var(--sf-muted, #6b7488)", display: "flex", gap: "8px", alignItems: "center" }}>
                         <Calendar size={12} />
-                        <span>{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : "Published"}</span>
+                        <span>{post.publishedAt ? storeDate(post.publishedAt) : ""}</span>
                         {post.authorName && <span>· {post.authorName}</span>}
                       </div>
                       <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700 }}>{post.title}</h3>
@@ -751,11 +802,11 @@ export function StorefrontBlogIndexView({ slug }) {
   const accent = /^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060";
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title="Blog">
+    <StorefrontShell slug={slug} store={store} pages={pages} title={t("Blog")}>
       <div style={{ maxWidth: 1040, margin: "0 auto", padding: "36px 24px 0", display: "grid", gap: "28px" }}>
         <div>
           <Link href={base || "/"} style={{ fontSize: "13px", color: accent, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-            <ArrowLeft size={14} /> Back to Storefront
+            <ArrowLeft size={14} /> {t("Back to Storefront")}
           </Link>
           <h1 style={{ margin: "10px 0 6px", fontSize: "32px", fontWeight: 800, letterSpacing: "-0.025em" }}>
             {store?.branding?.brandName || store.name} Journal
@@ -768,10 +819,10 @@ export function StorefrontBlogIndexView({ slug }) {
         {blogPosts.length === 0 ? (
           <div className="sfEmpty">
             <div className="sfEmpty__icon"><BookOpen /></div>
-            <h3>No published stories yet</h3>
+            <h3>{t("No published stories yet")}</h3>
             <p>Our editorial journal is being prepared. Explore our live catalog in the meantime.</p>
             <Link href={`${base}/products`} className="sfEmpty__action" style={{ textDecoration: "none" }}>
-              Browse Products
+              {t("Browse Products")}
             </Link>
           </div>
         ) : (
@@ -795,19 +846,19 @@ export function StorefrontBlogIndexView({ slug }) {
                 >
                   {cover && (
                     <div style={{ aspectRatio: "16 / 9", background: "var(--sf-soft, #f4f6fb)", overflow: "hidden" }}>
-                      <img src={cover} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <img {...photo(cover, { sizes: "(min-width: 800px) 33vw, 100vw", max: 960 })} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                   )}
                   <div style={{ padding: "20px", display: "grid", gap: "10px", flex: 1 }}>
                     <div style={{ fontSize: "12px", color: "var(--sf-muted, #6b7488)", display: "flex", gap: "8px", alignItems: "center" }}>
                       <Calendar size={13} />
-                      <span>{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : "Published"}</span>
+                      <span>{post.publishedAt ? storeDate(post.publishedAt) : ""}</span>
                       {post.authorName && <span>· {post.authorName}</span>}
                     </div>
                     <h2 style={{ margin: 0, fontSize: "19px", fontWeight: 750, lineHeight: 1.3 }}>{post.title}</h2>
                     {post.excerpt && <p style={{ margin: 0, fontSize: "13.5px", color: "var(--sf-muted, #5a6376)", lineHeight: 1.55 }}>{post.excerpt}</p>}
                     <div style={{ marginTop: "auto", paddingTop: "6px", fontSize: "13px", fontWeight: 700, color: accent, display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                      Read article <ArrowRight size={13} />
+                      {t("Read article")} <ArrowRight size={13} />
                     </div>
                   </div>
                 </Link>
@@ -830,7 +881,7 @@ export function StorefrontBlogPostView({ slug, handle }) {
   useEffect(() => {
     let alive = true;
     setPostLoading(true);
-    fetch(`/api/v1/public/store/${encodeURIComponent(slug)}/blog/${encodeURIComponent(handle)}`, { cache: "no-store" })
+    storeGet(slug, `blog/${encodeURIComponent(handle)}`)
       .then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(json?.error?.message || "Article not found.");
@@ -855,34 +906,34 @@ export function StorefrontBlogPostView({ slug, handle }) {
   const cover = resolveRealAssetUrl(post?.coverImageUrl);
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title={post ? post.seoTitle || post.title : "Article not found"}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={post ? post.seoTitle || post.title : t("Article not found")}>
       <article style={{ maxWidth: 820, margin: "0 auto", padding: "36px 24px 0", display: "grid", gap: "20px" }}>
         <Link href={`${base}/blog`} style={{ fontSize: "13px", color: accent, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-          <ArrowLeft size={14} /> All Blog Posts
+          <ArrowLeft size={14} /> {t("All Blog Posts")}
         </Link>
 
         {postErr || !post ? (
           <div className="sfEmpty">
             <div className="sfEmpty__icon"><BookOpen /></div>
-            <h3>Article not found</h3>
+            <h3>{t("Article not found")}</h3>
             <p>{postErr || "This blog post may have been moved or unpublished."}</p>
             <Link href={`${base}/blog`} className="sfEmpty__action" style={{ textDecoration: "none" }}>
-              Back to Blog
+              {t("Back to Blog")}
             </Link>
           </div>
         ) : (
           <div style={{ background: "var(--sf-card, #ffffff)", border: "1px solid var(--sf-line, #e5e8f0)", borderRadius: "18px", overflow: "hidden" }}>
             {cover && (
               <div style={{ maxHeight: 400, overflow: "hidden", background: "var(--sf-soft, #f4f6fb)" }}>
-                <img src={cover} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img {...photo(cover, { sizes: "(min-width: 800px) 760px, 100vw", max: 1600, first: true })} alt={post.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             )}
             <div style={{ padding: "32px", display: "grid", gap: "16px" }}>
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", fontSize: "12.5px", color: "var(--sf-muted, #5a6376)" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                  <Calendar size={13} /> {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : "Published"}
+                  <Calendar size={13} /> {post.publishedAt ? storeDate(post.publishedAt) : ""}
                 </span>
-                {post.authorName && <span>· By {post.authorName}</span>}
+                {post.authorName && <span>· {t("By {name}", { name: post.authorName })}</span>}
                 {Array.isArray(post.tags) && post.tags.map((t) => (
                   <span key={t} style={{ padding: "2px 8px", borderRadius: "999px", background: "var(--sf-soft, #f4f6fb)", fontSize: "11.5px", fontWeight: 600 }}>{t}</span>
                 ))}
@@ -912,7 +963,7 @@ export function StorefrontPageView({ slug, handle }) {
   useEffect(() => {
     let alive = true;
     setPageLoading(true);
-    fetch(`/api/v1/public/store/${encodeURIComponent(slug)}/pages/${encodeURIComponent(handle)}`, { cache: "no-store" })
+    storeGet(slug, `pages/${encodeURIComponent(handle)}`)
       .then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(json?.error?.message || "Page not found.");
@@ -936,16 +987,16 @@ export function StorefrontPageView({ slug, handle }) {
   const accent = /^#[0-9a-fA-F]{6}$/.test(store?.branding?.accentColor || "") ? store.branding.accentColor : "#008060";
 
   return (
-    <StorefrontShell slug={slug} store={store} pages={pages} title={page ? page.seoTitle || page.title : "Page not found"}>
+    <StorefrontShell slug={slug} store={store} pages={pages} title={page ? page.seoTitle || page.title : t("Page not found")}>
       <div style={{ maxWidth: 860, margin: "0 auto", padding: "36px 24px 0", display: "grid", gap: "20px" }}>
         <Link href={base || "/"} style={{ fontSize: "13px", color: accent, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px" }}>
-          <ArrowLeft size={14} /> Back to Storefront
+          <ArrowLeft size={14} /> {t("Back to Storefront")}
         </Link>
 
         {pageErr || !page ? (
           <div className="sfEmpty">
             <div className="sfEmpty__icon"><FileText /></div>
-            <h3>Page not found</h3>
+            <h3>{t("Page not found")}</h3>
             <p>{pageErr || "This store page is not published yet."}</p>
             <Link href={base || "/"} className="sfEmpty__action" style={{ textDecoration: "none" }}>
               Return to Storefront

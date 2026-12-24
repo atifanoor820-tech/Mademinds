@@ -27,6 +27,7 @@ import { RequirePermissions } from "../../common/decorators/permissions.decorato
 import { buildStoreScopeCondition } from "../../common/tenant-scope";
 import { CourierAdapterRegistry } from "../couriers/courier-adapter.registry";
 import { FinanceReportService } from "./finance-report.service";
+import { itemsInStoreCurrency, orderInStoreCurrency, toStoreCurrency } from "../../common/order-currency";
 
 const ENTRY_DIRECTIONS: Record<string, "in" | "out"> = {
   business_expense: "out",
@@ -89,7 +90,7 @@ export class FinanceController {
         bills,
         campaigns,
         [settings],
-        orderRows,
+        savedOrders,
         settlementRows,
         prodRows,
         variantRows,
@@ -127,9 +128,10 @@ export class FinanceController {
         tx.select().from(inventoryLevels).where(levelScope),
       ]);
 
-      const orderIds = orderRows.map((o) => o.id);
+      const orderIds = savedOrders.map((o) => o.id);
+      const orderRows = savedOrders.map(orderInStoreCurrency);
       const itemsRows = orderIds.length
-        ? await tx.select().from(orderItems).where(inArray(orderItems.orderId, orderIds))
+        ? itemsInStoreCurrency(await tx.select().from(orderItems).where(inArray(orderItems.orderId, orderIds)), savedOrders)
         : [];
 
       const { report, trend } = this.reportService.buildReport({
@@ -837,7 +839,7 @@ export class FinanceController {
           })
           .where(eq(orders.id, order.id));
 
-        const amountToPost = order.advancePaidMinor > 0 ? order.advancePaidMinor : order.totalMinor;
+        const amountToPost = toStoreCurrency(order, order.advancePaidMinor > 0 ? order.advancePaidMinor : order.totalMinor);
         if (amountToPost > 0) {
           const [existingTx] = await tx
             .select()
@@ -871,7 +873,7 @@ export class FinanceController {
               cashDirection: "in",
               title: `Advance verified — ${order.orderNumber}`,
               category: "Customer advance",
-              currencyCode: order.currencyCode,
+              currencyCode: order.baseCurrencyCode || order.currencyCode,
               amountMinor: amountToPost,
               occurredOn: new Date().toISOString().slice(0, 10),
               reference: order.paymentReference || "",
@@ -945,8 +947,8 @@ export class FinanceController {
             cashDirection: "in",
             title: `Advance synced — ${o.orderNumber}`,
             category: "Customer advance",
-            currencyCode: o.currencyCode,
-            amountMinor: o.advancePaidMinor,
+            currencyCode: o.baseCurrencyCode || o.currencyCode,
+            amountMinor: toStoreCurrency(o, o.advancePaidMinor),
             occurredOn: (o.advanceVerifiedAt || o.createdAt).toISOString().slice(0, 10),
             reference: o.paymentReference || "",
             counterparty: o.shippingSnapshot?.fullName || "",

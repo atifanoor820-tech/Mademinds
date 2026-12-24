@@ -18,16 +18,18 @@ import { z } from "zod";
 import { AuditService } from "../../common/audit.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
+import { R2StorageService } from "../../common/r2-storage.service";
 import { RedisService } from "../../common/redis.service";
 import { DatabaseService } from "../../db";
-import { customers, newsletterSubscribers, orderItems, orders, productReviews, products, stores } from "../../db/schema";
+import { customers, messageOptouts, newsletterSubscribers, orderItems, orders, productReviews, products, stores } from "../../db/schema";
 import type { FastifyRequest } from "fastify";
 import { resolvePublicStoreByKey } from "../storefront/storefront.controller";
 import { assertUuid, resolveActiveStoreId } from "./commerce-data";
 
+export const REVIEW_PHOTO_FOLDER = "review-photos";
 const REVIEW_STATUSES = ["pending", "approved", "rejected", "spam"] as const;
 
-export const SubscribeSchema = z.object({ email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160) });
+export const SubscribeSchema = z.object({ email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(160), source: z.enum(["storefront", "checkout"]).catch("storefront") });
 
 const SubmitReviewSchema = z.object({
   productId: z.string().uuid(),
@@ -39,10 +41,11 @@ const SubmitReviewSchema = z.object({
     .preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), z.string().trim().email().max(160).optional()),
   orderNumber: z.string().trim().max(60).optional(),
   phone: z.string().trim().max(40).optional(),
-  mediaUrls: z.array(z.string().trim().url().max(1000)).max(5).optional().default([]),
+  mediaUrls: z.array(z.string().trim().max(1000)).max(5).optional().default([]),
 });
 
 const AdminCreateSchema = SubmitReviewSchema.omit({ orderNumber: true, phone: true }).extend({
+  mediaUrls: z.array(z.string().trim().url().max(1000)).max(5).optional().default([]),
   status: z.enum(REVIEW_STATUSES).default("approved"),
   isVerifiedPurchase: z.boolean().optional().default(false),
 });
@@ -76,6 +79,7 @@ export class ReviewsController {
     private readonly dbService: DatabaseService,
     private readonly audit: AuditService,
     private readonly redis: RedisService,
+    private readonly r2: R2StorageService,
   ) {}
 
   private async storeSettings(storeId: string, workspaceId: string) {
@@ -371,13 +375,21 @@ export class ReviewsController {
   @Post("public/store/:storeKey/subscribe")
   @PublicRoute()
   async publicSubscribe(@Param("storeKey") storeKey: string, @Body() rawBody: unknown, @Req() req: FastifyRequest) {
-    const { email } = SubscribeSchema.parse(rawBody);
+    const { email, source } = SubscribeSchema.parse(rawBody);
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
     const limit = await this.redis.checkRateLimit("public:subscribe", `${store.id}:${req.ip}`, 10, 3600);
     if (!limit.allowed) throw new HttpException("Too many sign-ups from this device. Please try again later.", HttpStatus.TOO_MANY_REQUESTS);
     await this.dbService.withTenant(
       workspace.id,
-      (tx) => tx.insert(newsletterSubscribers).values({ workspaceId: workspace.id, storeId: store.id, email, source: "storefront" }).onConflictDoNothing(),
+      async (tx) => {
+        await tx.insert(newsletterSubscribers).values({ workspaceId: workspace.id, storeId: store.id, email, source }).onConflictDoNothing();
+        // Signing up again takes back an earlier unsubscribe.
+        await tx
+          .update(newsletterSubscribers)
+          .set({ status: "active" })
+          .where(and(eq(newsletterSubscribers.storeId, store.id), eq(newsletterSubscribers.email, email), eq(newsletterSubscribers.status, "unsubscribed")));
+        await tx.delete(messageOptouts).where(and(eq(messageOptouts.storeId, store.id), eq(messageOptouts.contact, email)));
+      },
       store.id,
     );
     return { success: true };
@@ -390,6 +402,10 @@ export class ReviewsController {
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
     const limit = await this.redis.checkRateLimit("public:review", `${store.id}:${req.ip}`, 5, 3600);
     if (!limit.allowed) throw new HttpException("Too many reviews from this device. Please try again later.", HttpStatus.TOO_MANY_REQUESTS);
+    // Only photos uploaded through this store's own form, never a link to somewhere else.
+    if (input.mediaUrls.some((u) => !this.r2.isOwnImageUrl(u, workspace.id, store.id, REVIEW_PHOTO_FOLDER))) {
+      throw new BadRequestException("Please add your photos again.");
+    }
     const settings = await this.storeSettings(store.id, workspace.id);
 
     return this.dbService.withTenant(

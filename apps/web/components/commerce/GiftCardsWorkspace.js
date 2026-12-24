@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Gift, Mail, Plus, RefreshCw } from "lucide-react";
+import GiftCardBatchesPanel from "./GiftCardBatchesPanel";
 import {
   api,
   Badge,
@@ -16,6 +17,7 @@ import {
   money,
   PageHeader,
   Stat,
+  SubTabs,
   TableSkeleton,
   useApiResource,
   useStoreInfo,
@@ -193,6 +195,7 @@ function CardDetail({ id, onClose, onChanged }) {
 
 export default function GiftCardsWorkspace() {
   const info = useStoreInfo();
+  const [tab, setTab] = useState("cards");
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
@@ -212,6 +215,7 @@ export default function GiftCardsWorkspace() {
         <button type="button" className="shopifyBtnPrimary" onClick={() => setIssuing(true)}><Plus size={14} /> Issue gift card</button>
       </PageHeader>
       <Banners error={error} />
+      <SubTabs active={tab} onChange={setTab} tabs={[{ id: "cards", label: "Gift cards" }, { id: "bulk", label: "Bulk" }]} />
 
       {issued && (
         <Card title="Gift card codes — copy them now" subtitle="For security, full codes are only shown once. Afterwards you'll see only the last 4 characters.">
@@ -246,7 +250,8 @@ export default function GiftCardsWorkspace() {
         </div>
       )}
 
-      <Card>
+      {tab === "bulk" && <GiftCardBatchesPanel currency={currency} onCreated={reload} />}
+      {tab === "cards" && <Card>
         <form className="pcToolbar" onSubmit={(e) => { e.preventDefault(); setQuery(q); }}>
           <input className="shopifyInput" placeholder="Last 4 characters, name or email" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 280 }} />
           <select className="shopifySelect" value={status} onChange={(e) => setStatus(e.target.value)} style={{ maxWidth: 170 }}>
@@ -294,7 +299,7 @@ export default function GiftCardsWorkspace() {
             </table>
           </div>
         )}
-      </Card>
+      </Card>}
 
       {issuing && (
         <IssueModal

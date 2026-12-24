@@ -33,6 +33,8 @@ import { CryptoService } from "../../common/crypto.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { PublicRoute, RequirePermissions } from "../../common/decorators/permissions.decorator";
 import { RedisService } from "../../common/redis.service";
+import { assertPlanRoom } from "../../common/plan-limits";
+import { convertAmount, loadPricing, PricingQuery, toBaseAmount } from "../growth/pricing-context";
 import { DatabaseService } from "../../db";
 import { getEnv } from "../../config/env";
 import {
@@ -130,6 +132,7 @@ const ZoneSchema = z.object({
 const QuoteSchema = z.object({
   city: z.string().trim().max(80).optional().default(""),
   countryCode: z.string().trim().max(2).optional().default(""),
+  marketId: z.string().trim().max(40).optional().default(""),
   subtotalMinor: z.coerce.number().int().min(0).default(0),
   weightGrams: z.coerce.number().int().min(0).optional().default(0),
 });
@@ -639,24 +642,28 @@ export class CustomerAccountsController {
   async publicShippingRates(@Param("storeKey") storeKey: string, @Body() body: unknown) {
     const input = QuoteSchema.parse(body);
     const { store, workspace } = await resolvePublicStoreByKey(this.dbService, storeKey);
-    const quote = await this.dbService.withTenant(
+    // Amounts come and go in the currency the shopper sees; zones are kept in the store's own.
+    const { quote, pricing } = await this.dbService.withTenant(
       workspace.id,
-      (tx) =>
-        quoteStoreShipping(tx, store.id, {
+      async (tx) => {
+        const pricing = await loadPricing(tx, { store, workspace, query: PricingQuery.parse(input), shipping: true });
+        const quote = await quoteStoreShipping(tx, store.id, {
           countryCode: input.countryCode || store.countryCode || "",
           city: input.city,
-          subtotalMinor: input.subtotalMinor,
+          subtotalMinor: toBaseAmount(pricing, input.subtotalMinor),
           weightGrams: input.weightGrams,
-        }),
+        });
+        return { quote, pricing };
+      },
       store.id,
     );
     return {
       success: true,
-      currencyCode: store.currencyCode || workspace.defaultCurrency,
+      currencyCode: pricing.currency,
       source: quote.configured ? "zones" : "flat",
       deliverable: !quote.configured || quote.options.length > 0,
       zone: quote.configured ? quote.zone : null,
-      options: quote.configured ? quote.options : [],
+      options: quote.configured ? quote.options.map((o) => ({ ...o, priceMinor: convertAmount(pricing, o.priceMinor) })) : [],
     };
   }
 
@@ -693,11 +700,13 @@ export class CustomerAccountsController {
     const rates: ShippingRate[] = input.rates.map((r) => ({ ...r, id: r.id || randomUUID() }));
     const [zone] = await this.dbService.withTenant(
       tenant.workspaceId,
-      (tx) =>
-        tx
+      async (tx) => {
+        await assertPlanRoom(tx, tenant.workspaceId, "maxShippingZones", { table: shippingZones, label: "shipping zones" });
+        return tx
           .insert(shippingZones)
           .values({ ...input, rates, workspaceId: tenant.workspaceId, storeId })
-          .returning(),
+          .returning();
+      },
       storeId,
     );
     await this.audit.log({

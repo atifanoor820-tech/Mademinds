@@ -32,6 +32,7 @@ import {
   parseCsv,
   toMinorUnits,
 } from "@commerce-os/shared";
+import { assertPlanRoom } from "../../common/plan-limits";
 import { DatabaseService } from "../../db";
 import {
   auditLogs,
@@ -60,6 +61,7 @@ import { RequirePermissions } from "../../common/decorators/permissions.decorato
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 import { computeCustomerMetrics, orderBelongsToCustomer } from "./crm-ops.controller";
 import { CodRiskShieldService } from "./cod-risk-shield.service";
+import { toStoreCurrency } from "../../common/order-currency";
 
 export const RETURN_TRANSITIONS: Record<string, string[]> = {
   "No return": ["No return", "Return requested", "Requested", "Exchange requested", "Refund requested"],
@@ -298,6 +300,10 @@ export class OrdersController {
       discount_pkr: fromMinorUnits(o.discountMinor, cur),
       total_pkr: fromMinorUnits(o.totalMinor, cur),
       total_order_value_pkr: fromMinorUnits(o.totalMinor, cur),
+      /** Total in the store's own currency, for sums over many orders. */
+      base_total: fromMinorUnits(toStoreCurrency(o, o.totalMinor), o.baseCurrencyCode || cur),
+      exchange_rate: Number(o.exchangeRate) || 1,
+      cod_advance: fromMinorUnits(o.codAdvanceMinor, cur),
       amount_payable_in_advance_pkr: fromMinorUnits(o.advancePaidMinor, cur),
       amount_payable_on_delivery_pkr: fromMinorUnits(o.codDueMinor, cur),
       shipping_full_name: snap.fullName || "",
@@ -558,7 +564,7 @@ export class OrdersController {
       const deliveredOrders = orderRows.filter((o) =>
         isDeliveredOrderStatus(o.orderStatus, o.courierNormalizedStatus),
       );
-      const totalSalesMinor = deliveredOrders.reduce((s, o) => s + o.totalMinor, 0);
+      const totalSalesMinor = deliveredOrders.reduce((s, o) => s + toStoreCurrency(o, o.totalMinor), 0);
       const lowStock = levelRows.filter((lv) => Math.max(0, lv.onHand - lv.reserved) <= lv.lowStockThreshold).length;
 
       return {
@@ -2483,6 +2489,7 @@ export class OrdersController {
     const input = CustomerCreateSchema.parse(rawBody);
     return this.dbService.withTenant(tenant.workspaceId, async (tx) => {
       const store = await this.resolveStore(tx, tenant, input.storeId);
+      await assertPlanRoom(tx, tenant.workspaceId, "maxContacts", { table: customers, label: "contacts" });
       const [created] = await tx
         .insert(customers)
         .values({

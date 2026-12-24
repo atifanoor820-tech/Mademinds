@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable,
   uuid,
@@ -172,9 +173,13 @@ export const pixelEvents = pgTable(
     emailHashed: boolean("email_hashed").notNull().default(false),
     phoneHashed: boolean("phone_hashed").notNull().default(false),
     errorMessage: text("error_message"),
+    deliveries: jsonb("deliveries").$type<Record<string, { ok: boolean; status?: number; error?: string }>>().notNull().default({}),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("pixel_events_ws_created_idx").on(t.workspaceId, t.createdAt)],
+  (t) => [
+    index("pixel_events_ws_created_idx").on(t.workspaceId, t.createdAt),
+    index("pixel_events_store_created_idx").on(t.storeId, t.createdAt),
+  ],
 );
 
 export const newsletterSubscribers = pgTable(
@@ -192,7 +197,8 @@ export const newsletterSubscribers = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [uniqueIndex("newsletter_ws_email_uniq").on(t.workspaceId, t.email)],
+  // One row per store (0019); rows without a store share one slot per workspace.
+  (t) => [uniqueIndex("newsletter_store_email_uniq").on(t.workspaceId, sql`coalesce(${t.storeId}, '00000000-0000-0000-0000-000000000000'::uuid)`, t.email)],
 );
 
 /**

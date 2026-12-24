@@ -47,11 +47,14 @@ export async function quoteStoreShipping(
   storeId: string,
   ctx: { countryCode?: string; city?: string; subtotalMinor: number; weightGrams?: number },
 ): Promise<ShippingQuote> {
-  const zones = await tx
+  return quoteShipping(await loadZones(tx, storeId), ctx);
+}
+
+export async function loadZones(tx: any, storeId: string): Promise<ZoneLike[]> {
+  return tx
     .select()
     .from(shippingZones)
     .where(and(eq(shippingZones.storeId, storeId), eq(shippingZones.isActive, true)))
     .orderBy(asc(shippingZones.position));
-  return quoteShipping(zones as ZoneLike[], ctx);
 }
 

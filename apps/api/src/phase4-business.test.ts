@@ -41,6 +41,7 @@ test("computeCustomerMetrics recognizes courier-normalized delivery/return statu
     city: "Lahore",
     countryCode: "PK",
     marketingOptIn: false,
+    groupId: null,
     tags: [],
     notes: "",
     ordersCount: 0,

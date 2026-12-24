@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { SAAS_PLANS } from "@commerce-os/shared";
+import { PLAN_REGIONS, SAAS_PLANS, isUnlimited } from "@commerce-os/shared";
 import {
   ArrowLeft,
   Building2,
@@ -10,6 +10,7 @@ import {
   Landmark,
   Layers,
   Loader2,
+  Palette,
   Power,
   Receipt,
   RefreshCw,
@@ -25,6 +26,13 @@ import { formatTenantMoney } from "../../lib/formatCurrency";
 import { useTenant } from "../../lib/tenantContext";
 import SpotlightCard from "../reactbits/SpotlightCard";
 import CountUp from "../reactbits/CountUp";
+import MarketplaceReview from "./MarketplaceReview";
+
+/** "starter" is what Launch was called before. */
+const planCodeOf = (ws) => {
+  const code = ws.subscription?.planCode || ws.planTier || "launch";
+  return code === "starter" ? "launch" : code;
+};
 
 function formatMinor(minor, curr = "USD") {
   return formatTenantMoney(Number(minor || 0) / 100, curr);
@@ -92,7 +100,7 @@ function UsageBar({ used = 0, max = 1, label }) {
 
 export default function PlatformAdminConsole() {
   const tenant = useTenant();
-  const [tab, setTab] = useState("workspaces"); // "workspaces" | "invoices" | "plans" | "settings"
+  const [tab, setTab] = useState("workspaces"); // "workspaces" | "invoices" | "plans" | "themes" | "settings"
   const [overview, setOverview] = useState(null);
   const [workspaces, setWorkspaces] = useState([]);
   const [invoices, setInvoices] = useState([]);
@@ -119,7 +127,7 @@ export default function PlatformAdminConsole() {
   const [editingWs, setEditingWs] = useState(null);
   const [editForm, setEditForm] = useState({
     status: "active",
-    planCode: "starter",
+    planCode: "launch",
     subscriptionStatus: "active",
     billingCycle: "monthly",
     maxStores: 2,
@@ -188,9 +196,9 @@ export default function PlatformAdminConsole() {
   }, [tenant?.loading, loadAll]);
 
   const planSubscriberCounts = useMemo(() => {
-    const counts = { starter: 0, growth: 0, scale: 0, enterprise: 0 };
+    const counts = {};
     for (const ws of workspaces) {
-      const code = ws.subscription?.planCode || ws.planTier || "starter";
+      const code = planCodeOf(ws);
       counts[code] = (counts[code] || 0) + 1;
     }
     return counts;
@@ -200,7 +208,7 @@ export default function PlatformAdminConsole() {
     setEditingWs(ws);
     setEditForm({
       status: ws.status || "active",
-      planCode: ws.subscription?.planCode || ws.planTier || "starter",
+      planCode: planCodeOf(ws),
       subscriptionStatus: ws.subscription?.status || "active",
       billingCycle: ws.subscription?.billingCycle || "monthly",
       maxStores: ws.subscription?.maxStores ?? 2,
@@ -538,6 +546,7 @@ export default function PlatformAdminConsole() {
               icon: Receipt,
             },
             { id: "plans", label: "SaaS Plans & Quotas", icon: Layers },
+            { id: "themes", label: "Theme marketplace", icon: Palette },
             { id: "settings", label: "Payment Gateway & Bank", icon: Settings },
           ].map((item) => {
             const Icon = item.icon;
@@ -554,6 +563,8 @@ export default function PlatformAdminConsole() {
             );
           })}
         </div>
+
+        {tab === "themes" && <MarketplaceReview />}
 
         {/* TAB 1: BRAND WORKSPACES */}
         {tab === "workspaces" && (
@@ -789,11 +800,13 @@ export default function PlatformAdminConsole() {
                 <p style={{ margin: "6px 0 12px", fontSize: 12.5, color: "#74635a", lineHeight: 1.45 }}>{plan.tagline}</p>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 12 }}>
                   <strong style={{ fontSize: 26, fontFamily: "var(--font-display)", color: "#20201e" }}>
-                    {formatMinor(plan.monthlyPriceUsdMinor, "USD")}
+                    {PLAN_REGIONS.US.plans[plan.code] ? formatMinor(PLAN_REGIONS.US.plans[plan.code].monthly * 100, "USD") : "Custom"}
                   </strong>
-                  <span style={{ fontSize: 12, color: "#74635a" }}>
-                    / mo · {formatMinor(plan.monthlyPricePkrMinor, "PKR")}
-                  </span>
+                  {PLAN_REGIONS.PK.plans[plan.code] && (
+                    <span style={{ fontSize: 12, color: "#74635a" }}>
+                      / mo · {formatMinor(PLAN_REGIONS.PK.plans[plan.code].monthly * 100, "PKR")} in Pakistan
+                    </span>
+                  )}
                 </div>
                 <div style={{ display: "grid", gap: 6, padding: "10px 12px", borderRadius: 10, background: "#faf8f4", border: "1px solid #eadfd3", fontSize: 12 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -806,7 +819,7 @@ export default function PlatformAdminConsole() {
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
                     <span style={{ color: "#74635a" }}>Monthly Orders</span>
-                    <b>{plan.limits.maxMonthlyOrders.toLocaleString()}</b>
+                    <b>{isUnlimited(plan.limits.maxMonthlyOrders) ? "Unlimited" : plan.limits.maxMonthlyOrders.toLocaleString()}</b>
                   </div>
                 </div>
               </SpotlightCard>
@@ -956,10 +969,9 @@ export default function PlatformAdminConsole() {
                   value={editForm.planCode}
                   onChange={(e) => applyPlanPreset(e.target.value)}
                 >
-                  <option value="starter">Starter</option>
-                  <option value="growth">Growth</option>
-                  <option value="scale">Scale</option>
-                  <option value="enterprise">Enterprise</option>
+                  {Object.values(SAAS_PLANS).map((plan) => (
+                    <option key={plan.code} value={plan.code}>{plan.name}</option>
+                  ))}
                 </select>
               </label>
             </div>

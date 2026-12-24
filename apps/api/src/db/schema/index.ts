@@ -7,3 +7,5 @@ export * from "./integrations";
 export * from "./commerce";
 export * from "./storefront-accounts";
 export * from "./payments";
+export * from "./growth";
+export * from "./marketing";

@@ -376,3 +376,62 @@ export function copyText(text) {
     return false;
   }
 }
+
+let planCache = null;
+/** What the workspace's plan allows. `null` while loading, so screens never flash a wrong "upgrade" note. */
+export function usePlan() {
+  const [plan, setPlan] = useState(planCache);
+  useEffect(() => {
+    let alive = true;
+    api("billing/summary")
+      .then((d) => {
+        planCache = { name: d.activePlan?.name || "", entitlements: d.entitlements || {} };
+        if (alive) setPlan(planCache);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return plan;
+}
+
+/** Shown when the plan does not include a feature. What was set up earlier keeps working. */
+export function PlanNote({ plan, feature, children }) {
+  const value = plan?.entitlements?.[feature];
+  if (!plan || (value !== false && value !== 0)) return null;
+  return (
+    <div className="pcPlanNote" role="note">
+      <span>{children} Your plan is {plan.name}.</span>
+      <a className="shopifyRowBtn" href="/settings?tab=billing">See plans</a>
+    </div>
+  );
+}
+
+/** Saves a file that only signed-in staff can fetch. */
+export async function downloadFile(path, fileName) {
+  const res = await apiFetch(`/api/v1/${path}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(extractApiError(await res.json().catch(() => ({})), "The file could not be downloaded."));
+  const url = URL.createObjectURL(await res.blob());
+  const name = fileName || /filename="([^"]+)"/.exec(res.headers.get("content-disposition") || "")?.[1] || "download.csv";
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** Runs an action with a busy flag, and shows its message or error. */
+export function useAction(onDone) {
+  const [state, setState] = useState({ busy: false, error: "", notice: "" });
+  async function run(fn, notice = "") {
+    setState({ busy: true, error: "", notice: "" });
+    try {
+      const result = await fn();
+      setState({ busy: false, error: "", notice: typeof notice === "function" ? notice(result) : notice });
+      onDone?.(result);
+      return result;
+    } catch (e) {
+      setState({ busy: false, error: e.message, notice: "" });
+      return null;
+    }
+  }
+  return { ...state, run, clear: () => setState({ busy: false, error: "", notice: "" }) };
+}

@@ -4,4 +4,5 @@ import "./admin.css";
 import "./finance-overview.css";
 import "./workspace-theme.css";
 import "./commerce.css";
+import "./connect-studio.css";
 import "./dashboard-stage-theme.css";

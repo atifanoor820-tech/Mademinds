@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { setVisitorCountry } from "../../lib/storeVisitor";
 
 /**
  * Link prefix for storefront pages. On the platform host it is /store/<slug>;
@@ -9,7 +10,9 @@ import { createContext, useContext } from "react";
  */
 const StoreBaseContext = createContext(null);
 
-export function StoreBaseProvider({ base, children }) {
+/** `country`: where the visitor is, as the hosting edge reports it. Set while rendering, before any page asks for prices. */
+export function StoreBaseProvider({ base, country = "", children }) {
+  if (typeof window !== "undefined") setVisitorCountry(country);
   return <StoreBaseContext.Provider value={base}>{children}</StoreBaseContext.Provider>;
 }
 

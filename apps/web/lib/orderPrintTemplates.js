@@ -308,9 +308,11 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
       </div>
     `;
   } else if (type === "manifest") {
-    const totalCod = orders.reduce((sum, o) => sum + orderMoney(o).cod, 0);
-    const totalAdvance = orders.reduce((sum, o) => sum + orderMoney(o).advance, 0);
-    const totalValue = orders.reduce((sum, o) => sum + orderMoney(o).total, 0);
+    // Totals are in the store's currency; each row keeps the currency the customer pays in.
+    const inStoreCurrency = (o, amount) => Math.round(amount / (Number(o.exchangeRate) || 1));
+    const totalCod = orders.reduce((sum, o) => sum + inStoreCurrency(o, orderMoney(o).cod), 0);
+    const totalAdvance = orders.reduce((sum, o) => sum + inStoreCurrency(o, orderMoney(o).advance), 0);
+    const totalValue = orders.reduce((sum, o) => sum + inStoreCurrency(o, orderMoney(o).total), 0);
 
     const rowsHtml = orders
       .map((o, idx) => {
@@ -330,8 +332,8 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
         <td><b>${escapeHtml(o.city || "—")}</b><br/><small style="color:#475569;font-size:11px;">${escapeHtml(o.address || "")}</small></td>
         <td style="font-size:12px;">${itemsText}</td>
         <td><b>${escapeHtml(o.deliveryMethod || "PostEx")}</b>${o.tracking ? `<br/><code style="background:#f1f5f9;padding:2px 4px;border-radius:3px;font-size:11px;">${escapeHtml(o.tracking)}</code>` : ""}</td>
-        <td style="text-align:right;">${getCurrencySymbol()}${adv.toLocaleString()}</td>
-        <td style="text-align:right;font-weight:bold;color:#166534;">${getCurrencySymbol()}${cod.toLocaleString()}</td>
+        <td style="text-align:right;">${getCurrencySymbol(o.currencyCode)}${adv.toLocaleString()}</td>
+        <td style="text-align:right;font-weight:bold;color:#166534;">${getCurrencySymbol(o.currencyCode)}${cod.toLocaleString()}</td>
       </tr>`;
       })
       .join("");
@@ -418,7 +420,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
             ${variantDetails ? `<small style="display:block;color:#64748b;font-size:12px;margin-top:3px;">${escapeHtml(variantDetails)}</small>` : ""}
           </td>
           <td style="text-align:center;font-weight:bold;font-size:14px;">${qty}</td>
-          ${!isCompact ? `<td style="text-align:right;">${getCurrencySymbol()}${price.toLocaleString()}</td><td style="text-align:right;font-weight:bold;font-size:14px;">${getCurrencySymbol()}${lineTotal.toLocaleString()}</td>` : ""}
+          ${!isCompact ? `<td style="text-align:right;">${getCurrencySymbol(order.currencyCode)}${price.toLocaleString()}</td><td style="text-align:right;font-weight:bold;font-size:14px;">${getCurrencySymbol(order.currencyCode)}${lineTotal.toLocaleString()}</td>` : ""}
         </tr>`;
           })
           .join("");
@@ -475,23 +477,23 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
               ? `
             <div class="financialSummary">
               <div class="totalsTable">
-                <div><span>Products Subtotal:</span><span>${getCurrencySymbol()}${subtotal.toLocaleString()}</span></div>
-                <div><span>Delivery Charges:</span><span>${delivery > 0 ? `${getCurrencySymbol()}${delivery.toLocaleString()}` : "Free Delivery"}</span></div>
+                <div><span>Products Subtotal:</span><span>${getCurrencySymbol(order.currencyCode)}${subtotal.toLocaleString()}</span></div>
+                <div><span>Delivery Charges:</span><span>${delivery > 0 ? `${getCurrencySymbol(order.currencyCode)}${delivery.toLocaleString()}` : "Free Delivery"}</span></div>
                 <div style="border-top:2px solid #cbd5e1;padding-top:6px;font-size:15px;font-weight:bold;color:#0f172a;">
-                  <span>Total Order Value:</span><span>${getCurrencySymbol()}${total.toLocaleString()}</span>
+                  <span>Total Order Value:</span><span>${getCurrencySymbol(order.currencyCode)}${total.toLocaleString()}</span>
                 </div>
                 ${
                   advance > 0
                     ? `
                   <div style="color:#166534;font-weight:600;">
-                    <span>Advance Payment Received:</span><span>- ${getCurrencySymbol()}${advance.toLocaleString()}</span>
+                    <span>Advance Payment Received:</span><span>- ${getCurrencySymbol(order.currencyCode)}${advance.toLocaleString()}</span>
                   </div>
                 `
                     : ""
                 }
                 <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:15px;font-weight:bold;color:#166534;">
                   <span>COD Amount to Pay:</span>
-                  <span>${cod === 0 ? `PAID IN ADVANCE (${getCurrencySymbol()}0)` : `${getCurrencySymbol()}${cod.toLocaleString()}`}</span>
+                  <span>${cod === 0 ? `PAID IN ADVANCE (${getCurrencySymbol(order.currencyCode)}0)` : `${getCurrencySymbol(order.currencyCode)}${cod.toLocaleString()}`}</span>
                 </div>
               </div>
             </div>

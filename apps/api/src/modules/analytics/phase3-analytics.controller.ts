@@ -28,6 +28,7 @@ import { AuditService } from "../../common/audit.service";
 import { CryptoService } from "../../common/crypto.service";
 import { CurrentTenant, type TenantContext } from "../../common/decorators/current-tenant.decorator";
 import { RequirePermissions } from "../../common/decorators/permissions.decorator";
+import { loadStoreFunnel } from "../growth/store-funnel";
 import { RedisService } from "../../common/redis.service";
 import { assertStoreAllowed, buildStoreScopeCondition } from "../../common/tenant-scope";
 import {
@@ -78,6 +79,7 @@ import {
   round1,
   round2,
 } from "./meta-ads-metrics";
+import { itemsInStoreCurrency, orderInStoreCurrency } from "../../common/order-currency";
 
 export { generateBase32Secret, decodeBase32, computeTotpCode, verifyTotpCode };
 
@@ -313,7 +315,7 @@ export class Phase3AnalyticsAndFinanceController {
       const pixelScope = buildStoreScopeCondition(pixelEvents.workspaceId, pixelEvents.storeId, tenant);
 
       const [
-        allOrders,
+        savedOrders,
         prodRows,
         variantRows,
         levelRows,
@@ -364,7 +366,15 @@ export class Phase3AnalyticsAndFinanceController {
         tx.select().from(financeSettings).where(eq(financeSettings.workspaceId, tenant.workspaceId)).limit(1),
       ]);
 
+      const allOrders = savedOrders.map(orderInStoreCurrency);
       const fxMap = buildFxRateMap(fxRows);
+      // Refunds are in the order's currency; without a saved rate, the rate of the order is used.
+      for (const o of savedOrders) {
+        const rate = Number(o.exchangeRate);
+        if (o.baseCurrencyCode && rate > 0 && !fxMap.has(`${o.currencyCode}->${o.baseCurrencyCode}`)) {
+          fxMap.set(`${o.currencyCode}->${o.baseCurrencyCode}`, 1 / rate);
+        }
+      }
       const toBase = (minorAmount: number, rowCur?: string | null) => {
         const c = (rowCur || baseCur).toUpperCase();
         const major = fromMinorUnits(minorAmount, c);
@@ -380,7 +390,9 @@ export class Phase3AnalyticsAndFinanceController {
 
       const orderIds = periodOrders.map((o) => o.id);
       const orderItemRows =
-        orderIds.length > 0 ? await tx.select().from(orderItems).where(inArray(orderItems.orderId, orderIds)) : [];
+        orderIds.length > 0
+          ? itemsInStoreCurrency(await tx.select().from(orderItems).where(inArray(orderItems.orderId, orderIds)), savedOrders)
+          : [];
       const itemsByOrder = new Map<string, typeof orderItemRows>();
       for (const it of orderItemRows) {
         if (!itemsByOrder.has(it.orderId)) itemsByOrder.set(it.orderId, []);
@@ -1157,10 +1169,13 @@ export class Phase3AnalyticsAndFinanceController {
       const periodPixels = pixelRows.filter((p) => inWin(p.createdAt));
       const countEvent = (name: string) =>
         periodPixels.filter((p) => String(p.eventName || "").toLowerCase() === name.toLowerCase()).length;
-      const pvCount = countEvent("PageView");
-      const vcCount = countEvent("ViewContent");
-      const atcCount = countEvent("AddToCart");
-      const icCount = countEvent("InitiateCheckout");
+      // Counted by the store itself; older periods only have what the pixel saw.
+      const storeFunnel = await loadStoreFunnel(tx, tenant, window);
+      const reached = Object.fromEntries(storeFunnel.steps.map((s) => [s.step, s.count]));
+      const pvCount = reached.visit || countEvent("PageView");
+      const vcCount = reached.product || countEvent("ViewContent");
+      const atcCount = reached.cart || countEvent("AddToCart");
+      const icCount = reached.checkout || countEvent("InitiateCheckout");
       const purPixelCount = Math.max(countEvent("Purchase"), storePlacedCount);
 
       const topTrafficBase = Math.max(pvCount, vcCount, totalLpViews, totalLinkClicks, purPixelCount);
@@ -1245,6 +1260,7 @@ export class Phase3AnalyticsAndFinanceController {
         },
         reports: {
           salesOverTime,
+          storeFunnel,
           orderFunnel,
           codAndRtoByCity,
           productPerformance,

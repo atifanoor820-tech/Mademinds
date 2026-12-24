@@ -1,5 +1,6 @@
 import { internalApiUrl } from "../../../../lib/internalApi.js";
 import { THEMES } from "../../../../components/landing/themesData.js";
+import { localizeStore, makeTranslator, pagePhrases } from "../../../../lib/storeI18n.js";
 import { safeJson } from "../../../../lib/storeCode.js";
 import { themeDesign } from "../../../../lib/storeDesign.js";
 
@@ -39,9 +40,12 @@ export async function GET(request, context) {
   // Name of the shopper's cart: the store's own domain when it is open there, so the cart page finds the same cart.
   const cart = /^[a-z0-9.-]{1,200}$/i.test(url.searchParams.get("cart") || "") ? url.searchParams.get("cart") : slug;
 
+  // The shopper's language and currency, already settled by the page around this one.
+  const seen = new URLSearchParams(["lang", "market"].flatMap((k) => (/^[a-z0-9-]{1,40}$/i.test(url.searchParams.get(k) || "") ? [[k, url.searchParams.get(k)]] : [])));
+
   let bootstrap;
   try {
-    const res = await fetch(`${internalApiUrl()}/api/v1/public/store/${encodeURIComponent(slug)}/bootstrap`, {
+    const res = await fetch(`${internalApiUrl()}/api/v1/public/store/${encodeURIComponent(slug)}/bootstrap?${seen}`, {
       cache: "no-store",
       signal: request.signal,
     });
@@ -50,6 +54,18 @@ export async function GET(request, context) {
     bootstrap = await res.json();
   } catch {
     return errorPage(502, "The store is unavailable right now. Please try again shortly.");
+  }
+
+  // Texts of the theme that the merchant kept as they are, but translated.
+  const language = bootstrap.store?.language;
+  const phrases = language?.phrases || {};
+  if (Object.keys(phrases).length) {
+    const slots = await fetch(new URL("/theme-runtime/theme-slots.json", url.origin), { signal: request.signal })
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({}));
+    const own = bootstrap.store.themeContent?.texts || {};
+    const texts = Object.fromEntries((slots[theme.id]?.texts || []).filter((s) => phrases[s.default] && !own[s.key]).map((s) => [s.key, phrases[s.default]]));
+    bootstrap.store.themeContent = { ...bootstrap.store.themeContent, texts: { ...own, ...texts } };
   }
 
   let html;
@@ -61,9 +77,10 @@ export async function GET(request, context) {
     return errorPage(500, "This theme has not been built yet. Run npm run build:themes.");
   }
 
-  const store = bootstrap.store || {};
+  const store = localizeStore(bootstrap.store || {}, makeTranslator(language));
+  if (language) html = html.replace(/<html\b[^>]*>/i, `<html lang="${language.current}" dir="${language.dir === "rtl" ? "rtl" : "ltr"}">`);
   const preview = url.searchParams.get("preview") === "1";
-  const data = { slug, cart, base, store, preview, products: bootstrap.products || [], categories: bootstrap.categories || [] };
+  const data = { slug, cart, base, store, preview, products: bootstrap.products || [], categories: bootstrap.categories || [], phrases: preview ? null : pagePhrases(language) };
   const design = themeDesign(theme, store.theme?.id === theme.id ? store.theme.colors : null, store.design);
   const head = [
     `<link rel="stylesheet" href="/theme-runtime/mm-sections.css">`,

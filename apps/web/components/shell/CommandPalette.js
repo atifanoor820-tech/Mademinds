@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Boxes, Command, FileText, Package, Search, Settings, ShoppingBag, Users, X } from "lucide-react";
+import { ArrowRight, BadgePercent, Boxes, CalendarClock, Command, FileText, Handshake, Heart, Languages, Mail, Package, Search, Settings, ShoppingBag, ShoppingCart, Users, X } from "lucide-react";
 import { apiFetch } from "../../lib/apiClient";
 import { formatTenantMoney } from "../../lib/formatCurrency";
 
@@ -15,6 +15,13 @@ const QUICK_ROUTES = [
   { section: "Categories", label: "Categories & Collections", keywords: "categories collections", icon: Boxes },
   { section: "Inventory", label: "Inventory & Warehouses", keywords: "inventory stock warehouses transfers purchase orders", icon: Boxes },
   { section: "Customers", label: "Customers CRM", keywords: "customers buyers crm 360 segments risk merge", icon: Users },
+  { section: "Abandoned Carts", label: "Abandoned Carts", keywords: "abandoned cart recovery reminder checkout", icon: ShoppingCart },
+  { section: "Email Campaigns", label: "Email Campaigns", keywords: "email campaign newsletter subscribers marketing broadcast", icon: Mail },
+  { section: "Wishlists & Stock Alerts", label: "Wishlists & Stock Alerts", keywords: "wishlist favourites back in stock alert notify restock", icon: Heart },
+  { section: "Discounts", label: "Discounts, Bundles & A/B Tests", keywords: "discounts coupons bundles upsell cart offer ab test experiment", icon: BadgePercent },
+  { section: "Wholesale", label: "Wholesale & Customer Groups", keywords: "wholesale b2b price list customer groups reseller", icon: Handshake },
+  { section: "Markets & Languages", label: "Markets, Currencies & Languages", keywords: "currency geo pricing market country language translation arabic urdu rtl", icon: Languages },
+  { section: "Scheduled Reports", label: "Scheduled Reports", keywords: "export csv schedule report email weekly", icon: CalendarClock },
   { section: "Finances", label: "Finances & Cashbook", keywords: "finances ledger pnl cash accounts", icon: FileText },
   { section: "Shipping Hub", label: "Unified Shipping Hub", keywords: "shipping hub awb ndr routing labels tracking", icon: Package },
   { section: "Couriers", label: "Shipping & Couriers", keywords: "couriers shipping tracking", icon: FileText },

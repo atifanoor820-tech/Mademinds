@@ -50,6 +50,7 @@ import {
   storeCreditTransactions,
   stores,
 } from "../../db/schema";
+import { toStoreCurrency } from "../../common/order-currency";
 
 const AddressInputSchema = z.object({
   label: z.string().trim().min(1).max(60).optional().default("Shipping"),
@@ -234,7 +235,7 @@ export function computeCustomerMetrics(
   const codDecided = codDelivered + codFailed;
   const codReliabilityPct = codDecided === 0 ? 100 : Math.round((codDelivered / codDecided) * 100);
 
-  const ltvMinor = validOrders.reduce((acc, o) => acc + Number(o.totalMinor || 0), 0);
+  const ltvMinor = validOrders.reduce((acc, o) => acc + toStoreCurrency(o, o.totalMinor), 0);
   const ltvMajor = fromMinorUnits(ltvMinor, currencyCode);
   const ordersCount = validOrders.length > 0 ? validOrders.length : Number(cust.ordersCount || 0);
   const avgOrderValue = ordersCount > 0 ? Math.round((ltvMajor / ordersCount) * 100) / 100 : 0;

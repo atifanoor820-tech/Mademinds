@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Ban,
@@ -74,7 +74,9 @@ function downloadCsvFile(filename, headers, rows) {
 }
 
 export default function CustomersCrmWorkspace() {
-  const [subTab, setSubTab] = useState("directory");
+  const [subTab, setSubTab] = useState(() =>
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab") === "automations" ? "automations" : "directory",
+  );
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -191,10 +193,12 @@ export default function CustomersCrmWorkspace() {
     }
   }, []);
 
+  // The totals above the tabs come with the directory, so it is also loaded when another tab is opened first.
+  const firstTab = useRef(true);
   useEffect(() => {
-    if (subTab === "directory" || subTab === "segments") {
-      loadDirectory();
-    } else if (subTab === "duplicates") {
+    if (firstTab.current || subTab === "directory" || subTab === "segments") loadDirectory();
+    firstTab.current = false;
+    if (subTab === "duplicates") {
       loadDuplicates();
     } else if (subTab === "subscribers") {
       loadSubscribers();

@@ -54,6 +54,26 @@ import { SalesChannelsController } from "./modules/commerce/sales-channels.contr
 import { EmailTemplatesController } from "./modules/commerce/email-templates.controller";
 import { StorefrontSearchController } from "./modules/commerce/storefront-search.controller";
 import { EmailTemplatesService } from "./modules/commerce/email-templates.service";
+// Phase 17 — automations, tracking, markets, wholesale, offers, exports
+import { AbandonedCartsController } from "./modules/growth/abandoned-carts.controller";
+import { AutomationJobsService } from "./modules/growth/automation-jobs.service";
+import { ExportsController } from "./modules/growth/exports.controller";
+import { ExportsService } from "./modules/growth/exports.service";
+import { GiftCardBatchesController } from "./modules/growth/gift-card-batches.controller";
+import { GrowthMaintenanceService } from "./modules/growth/maintenance.service";
+import { OffersController } from "./modules/growth/offers.controller";
+import { QuestionsController } from "./modules/growth/questions.controller";
+import { TrackingController } from "./modules/growth/tracking.controller";
+import { VisitsController } from "./modules/growth/visits.controller";
+import { CampaignsController } from "./modules/marketing/campaigns.controller";
+import { CampaignsService } from "./modules/marketing/campaigns.service";
+import { MarketplaceController } from "./modules/marketing/marketplace.controller";
+import { StockAlertsController } from "./modules/marketing/stock-alerts.controller";
+import { StockAlertsService } from "./modules/marketing/stock-alerts.service";
+import { WishlistController } from "./modules/marketing/wishlist.controller";
+import { TrackingService } from "./modules/growth/tracking.service";
+import { TranslationsController } from "./modules/growth/translations.controller";
+import { WholesaleController } from "./modules/growth/wholesale.controller";
 import { StoreAiController } from "./modules/store-design/store-ai.controller";
 import { StoreCodeController } from "./modules/store-design/store-code.controller";
 import { StoreAiService } from "./modules/store-design/store-ai.service";
@@ -96,6 +116,19 @@ import { StoreAiService } from "./modules/store-design/store-ai.service";
     StorefrontSearchController,
     StoreAiController,
     StoreCodeController,
+    AbandonedCartsController,
+    ExportsController,
+    GiftCardBatchesController,
+    OffersController,
+    QuestionsController,
+    TrackingController,
+    VisitsController,
+    WishlistController,
+    StockAlertsController,
+    CampaignsController,
+    MarketplaceController,
+    TranslationsController,
+    WholesaleController,
     HealthController,
   ],
   providers: [
@@ -107,6 +140,12 @@ import { StoreAiService } from "./modules/store-design/store-ai.service";
     StoreAiService,
     PaymentsService,
     OrderExpiryService,
+    TrackingService,
+    AutomationJobsService,
+    StockAlertsService,
+    CampaignsService,
+    ExportsService,
+    GrowthMaintenanceService,
     // Draft orders reuse the storefront order pipeline, so it is also injectable.
     StorefrontController,
     // Courier Provider Adapters (DI Registry)
