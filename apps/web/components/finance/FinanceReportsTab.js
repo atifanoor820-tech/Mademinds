@@ -61,7 +61,7 @@ export default function FinanceReportsTab({ report, trend = [], busy, onOpenModa
               </div>
             </>
           ) : (
-            <div style={{ padding: "36px 12px", textAlign: "center", color: "#5b6478", fontSize: "13px" }}>
+            <div style={{ padding: "36px 12px", textAlign: "center", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
               Loading 12-month trend...
             </div>
           )}
@@ -75,7 +75,7 @@ export default function FinanceReportsTab({ report, trend = [], busy, onOpenModa
             </div>
           </div>
           {(cash.expenseByCategory || []).length === 0 ? (
-            <div style={{ padding: "36px 12px", textAlign: "center", color: "#5b6478", fontSize: "13px" }}>
+            <div style={{ padding: "36px 12px", textAlign: "center", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
               No expenses recorded in this period.
             </div>
           ) : (
@@ -230,7 +230,7 @@ export default function FinanceReportsTab({ report, trend = [], busy, onOpenModa
           </div>
 
           <form
-            style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid #e3e3e3", display: "flex", gap: "8px", alignItems: "flex-end", flexWrap: "wrap" }}
+            style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid var(--dash-border, #e3e3e3)", display: "flex", gap: "8px", alignItems: "flex-end", flexWrap: "wrap" }}
             onSubmit={(e) => {
               e.preventDefault();
               const m = Math.min(100, Math.max(0, Number(marketingPct || 0)));
@@ -248,7 +248,7 @@ export default function FinanceReportsTab({ report, trend = [], busy, onOpenModa
             </div>
             <div className="fin-field" style={{ flex: "1 1 85px" }}>
               <label>Stock %</label>
-              <input type="text" readOnly value={`${stockPct}%`} style={{ background: "#f7f7f7" }} />
+              <input type="text" readOnly value={`${stockPct}%`} style={{ background: "var(--dash-surface-2, #f7f7f7)" }} />
             </div>
             <button type="submit" className="fin-btn fin-btn-primary" disabled={busy}>
               Save Split

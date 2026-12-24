@@ -17,12 +17,12 @@
   --fin-brand-soft: #fdf3ee;
   --fin-primary: #c4511f;
   --fin-primary-hover: #9a3d15;
-  --fin-good: #047857;
-  --fin-good-bg: #ecfdf5;
-  --fin-good-line: #a7f3d0;
-  --fin-warn: #b45309;
-  --fin-warn-bg: #fffbeb;
-  --fin-warn-line: #fde68a;
+  --fin-good: #5c6e54;
+  --fin-good-bg: #edf1ea;
+  --fin-good-line: #dee5db;
+  --fin-warn: #9a3d15;
+  --fin-warn-bg: #fbf1eb;
+  --fin-warn-line: #f7e3d7;
   --fin-bad: #be123c;
   --fin-bad-bg: #fff1f2;
   --fin-bad-line: #fecdd3;
@@ -105,7 +105,7 @@
 
 .fin-btn:hover:not(:disabled) {
   background: var(--fin-soft);
-  border-color: #c3cad9;
+  border-color: var(--adm-border-strong, #d1c9bc);
 }
 
 .fin-btn:disabled {
@@ -297,7 +297,7 @@
 .fin-input:focus {
   outline: none;
   border-color: var(--fin-brand);
-  box-shadow: 0 0 0 3px rgba(36, 71, 197, 0.12);
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.12);
 }
 
 .fin-input-sm,
@@ -337,7 +337,7 @@
 .fin-banner-warn {
   background: var(--fin-warn-bg);
   border-color: var(--fin-warn-line);
-  color: #92400e;
+  color: var(--adm-accent-ink, #9a3d15);
 }
 
 .fin-bannerLeft {
@@ -422,8 +422,8 @@
 }
 
 .fin-kpi:hover {
-  border-color: #c7d2fe;
-  box-shadow: 0 2px 10px rgba(17, 20, 28, 0.04);
+  border-color: var(--adm-border-strong, #f1ccb8);
+  box-shadow: 0 2px 10px rgba(20, 20, 19, 0.04);
 }
 
 .fin-kpiStatic {
@@ -524,7 +524,7 @@
 }
 
 .fin-dot-danger { background: var(--fin-bad); }
-.fin-dot-warning { background: #d97706; }
+.fin-dot-warning { background: #c4511f; }
 .fin-dot-info { background: var(--fin-brand); }
 
 .fin-actionText {
@@ -622,7 +622,7 @@
 
 .fin-accountCard.selected {
   border-color: var(--fin-brand);
-  box-shadow: 0 0 0 2px rgba(36, 71, 197, 0.12);
+  box-shadow: 0 0 0 2px rgba(196, 81, 31, 0.12);
 }
 
 .fin-accountCardTop {
@@ -674,8 +674,8 @@
     to top,
     transparent 0,
     transparent 35px,
-    #f0f0f0 35px,
-    #f0f0f0 36px
+    var(--adm-surface-2, #f0f0f0) 35px,
+    var(--adm-surface-2, #f0f0f0) 36px
   );
   background-position: 0 22px;
 }
@@ -709,7 +709,7 @@
   opacity: 0.85;
 }
 
-.fin-bar-rev { background: #d4d4d4; }
+.fin-bar-rev { background: var(--adm-border, #d4d4d4); }
 .fin-bar-profit { background: #c4511f; }
 .fin-bar-loss { background: #c4320a; }
 
@@ -765,7 +765,7 @@
 .fin-meterTrack {
   height: 6px;
   border-radius: 3px;
-  background: #ededed;
+  background: var(--adm-surface-2, #ededed);
   overflow: hidden;
 }
 
@@ -836,7 +836,7 @@
 
 .fin-pill:hover {
   color: var(--fin-ink);
-  border-color: #c3cad9;
+  border-color: var(--adm-border-strong, #d1c9bc);
 }
 
 .fin-pill.active {
@@ -852,7 +852,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
-  background: #eef1f7;
+  background: var(--adm-surface-2, #f3eee5);
 }
 
 .fin-segBtn {
@@ -877,7 +877,7 @@
 .fin-segBtn.active {
   background: var(--fin-surface);
   color: var(--fin-ink);
-  box-shadow: 0 1px 3px rgba(17, 20, 28, 0.08);
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
 }
 
 /* ---------- Tables ---------- */
@@ -917,7 +917,7 @@
 }
 
 .fin-table tbody tr:hover td {
-  background: #fafbfd;
+  background: var(--adm-surface-2, #faf8f4);
 }
 
 .fin-table tr.is-voided td {
@@ -926,7 +926,7 @@
 }
 
 .fin-table tr.is-loss td {
-  background: #fff8f8;
+  background: var(--adm-surface-2, #fff8f8);
 }
 
 .fin-emptyCell {
@@ -976,7 +976,7 @@
 .fin-badge-brand {
   background: var(--fin-brand-soft);
   color: var(--fin-brand);
-  border-color: #bfe5d9;
+  border-color: var(--adm-border, #f4d9ca);
 }
 
 /* ---------- Statement Rows (P&L) ---------- */
@@ -1020,7 +1020,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(17, 20, 28, 0.42);
+  background: rgba(20, 20, 19, 0.42);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
@@ -1036,7 +1036,7 @@
   background: var(--fin-surface);
   border-radius: 16px;
   border: 1px solid var(--fin-line);
-  box-shadow: 0 20px 50px rgba(17, 20, 28, 0.18);
+  box-shadow: 0 20px 50px rgba(20, 20, 19, 0.18);
 }
 
 .fin-modalHead {
@@ -1106,7 +1106,7 @@
 .fin-field select:focus {
   outline: none;
   border-color: var(--fin-brand);
-  box-shadow: 0 0 0 3px rgba(36, 71, 197, 0.12);
+  box-shadow: 0 0 0 3px rgba(196, 81, 31, 0.12);
 }
 
 .fin-chips {
@@ -1145,8 +1145,8 @@
 
 .fin-callout-brand {
   background: var(--fin-brand-soft);
-  border-color: #bfe5d9;
-  color: #1e3a8a;
+  border-color: var(--adm-border, #f4d9ca);
+  color: var(--adm-accent-ink, #693016);
 }
 
 .fin-callout-bad {

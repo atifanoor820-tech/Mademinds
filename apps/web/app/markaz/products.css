@@ -86,8 +86,8 @@
   color: #1b1714;
 }
 .xcard__rating .icon {
-  color: #e8a33d;
-  fill: #e8a33d;
+  color: #e9a47f;
+  fill: #e9a47f;
 }
 .xcard__rating span {
   font-weight: 400;
@@ -187,10 +187,10 @@
 .lmock__stars {
   display: inline-flex;
   gap: 1px;
-  color: #e8a33d;
+  color: #e9a47f;
 }
 .lmock__stars .icon {
-  fill: #e8a33d;
+  fill: #e9a47f;
 }
 .lmock__price {
   display: flex;
@@ -278,7 +278,7 @@
   color: var(--ink-72);
 }
 .lmock__delivery .icon {
-  color: #1d8a4e;
+  color: #6c7e64;
 }
 
 /* Hero phone */

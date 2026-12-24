@@ -203,9 +203,9 @@ export default function LoyaltyWalletPanel() {
       {notice && (
         <div
           style={{
-            background: "#ecf6f3",
-            border: "1px solid #bfe5d9",
-            color: "#9a3d15",
+            background: "var(--dash-accent-soft, #fbf1eb)",
+            border: "1px solid var(--dash-border, #f4d9ca)",
+            color: "var(--dash-accent-ink, #9a3d15)",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -248,11 +248,11 @@ export default function LoyaltyWalletPanel() {
           return (
             <div key={k.label} className="adminCard" style={{ padding: "14px 16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: "12px", color: "#5b6478", fontWeight: 600 }}>{k.label}</span>
+                <span style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)", fontWeight: 600 }}>{k.label}</span>
                 <Icon size={15} color="#c4511f" />
               </div>
-              <div style={{ fontSize: "21px", fontWeight: 700, color: "#11141c", marginTop: "4px" }}>{k.value}</div>
-              <div style={{ fontSize: "11.5px", color: "#5b6478", marginTop: "2px" }}>{k.sub}</div>
+              <div style={{ fontSize: "21px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "4px" }}>{k.value}</div>
+              <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #66645e)", marginTop: "2px" }}>{k.sub}</div>
             </div>
           );
         })}
@@ -268,7 +268,7 @@ export default function LoyaltyWalletPanel() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Plus size={16} color="#c4511f" />
-            <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Issue / Redeem Store Credit &amp; Points</h3>
+            <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Issue / Redeem Store Credit &amp; Points</h3>
           </div>
           <label className="shopifyFieldLabel">
             Customer *
@@ -329,8 +329,8 @@ export default function LoyaltyWalletPanel() {
           </button>
 
           {/* Points -> Store Credit Converter */}
-          <div style={{ borderTop: "1px solid #e3e3e3", paddingTop: "12px", marginTop: "4px", display: "grid", gap: "10px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13.5px", fontWeight: 700, color: "#11141c" }}>
+          <div style={{ borderTop: "1px solid var(--dash-border, #e3e3e3)", paddingTop: "12px", marginTop: "4px", display: "grid", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
               <ArrowRightLeft size={14} color="#c4511f" /> Convert Points to Store Credit
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr auto", gap: "8px", alignItems: "end" }}>
@@ -372,7 +372,7 @@ export default function LoyaltyWalletPanel() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Sliders size={16} color="#c4511f" />
-            <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Loyalty &amp; Self-Service Return Rules</h3>
+            <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Loyalty &amp; Self-Service Return Rules</h3>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
             <label className="shopifyFieldLabel">
@@ -455,7 +455,7 @@ export default function LoyaltyWalletPanel() {
       {/* Store Credit & Loyalty Ledger Table */}
       <section className="adminCard" style={{ padding: "16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-          <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>
+          <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>
             Store Credit &amp; Points Ledger ({transactions.length})
           </h3>
           <button type="button" className="shopifyRowBtn" onClick={loadData} disabled={loading}>
@@ -478,7 +478,7 @@ export default function LoyaltyWalletPanel() {
             <tbody>
               {transactions.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: "24px", color: "#5b6478" }}>
+                  <td colSpan={7} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #66645e)" }}>
                     {loading ? "Loading ledger..." : "No store credit or loyalty transactions recorded yet."}
                   </td>
                 </tr>
@@ -491,7 +491,7 @@ export default function LoyaltyWalletPanel() {
                     <td>
                       <b>{t.customerName}</b>
                       {t.customerPhone && (
-                        <div style={{ fontSize: "11.5px", color: "#5b6478" }}>{t.customerPhone}</div>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #66645e)" }}>{t.customerPhone}</div>
                       )}
                     </td>
                     <td>
@@ -499,8 +499,8 @@ export default function LoyaltyWalletPanel() {
                         style={{
                           padding: "2px 8px",
                           borderRadius: "6px",
-                          background: "#ecf6f3",
-                          color: "#9a3d15",
+                          background: "var(--dash-accent-soft, #fbf1eb)",
+                          color: "var(--dash-accent-ink, #9a3d15)",
                           fontSize: "11.5px",
                           fontWeight: 700,
                         }}
@@ -508,18 +508,18 @@ export default function LoyaltyWalletPanel() {
                         {t.kind.replace(/_/g, " ")}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 700, color: t.amountMinor >= 0 ? "#c4511f" : "#b91c1c" }}>
+                    <td style={{ fontWeight: 700, color: t.amountMinor >= 0 ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-danger, #b91c1c)" }}>
                       {t.amountMinor !== 0
                         ? `${t.amountMinor > 0 ? "+" : ""}${money(t.amountMinor, t.currencyCode)}`
                         : "—"}
                     </td>
-                    <td style={{ fontWeight: 700, color: t.pointsDelta >= 0 ? "#c4511f" : "#b91c1c" }}>
+                    <td style={{ fontWeight: 700, color: t.pointsDelta >= 0 ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-danger, #b91c1c)" }}>
                       {t.pointsDelta !== 0 ? `${t.pointsDelta > 0 ? "+" : ""}${t.pointsDelta} pts` : "—"}
                     </td>
                     <td style={{ fontSize: "12.5px" }}>
                       <b>{money(t.balanceAfterMinor, t.currencyCode)}</b> · {t.pointsAfter} pts
                     </td>
-                    <td style={{ fontSize: "12.5px", color: "#5b6478" }}>{t.reason}</td>
+                    <td style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>{t.reason}</td>
                   </tr>
                 ))
               )}

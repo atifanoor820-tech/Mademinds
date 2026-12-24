@@ -673,7 +673,7 @@ export default function IntegrationsWorkspace() {
     borderRadius: "12px",
     padding: "20px",
     marginBottom: "16px",
-    boxShadow: "0 1px 2px rgba(17, 20, 28, 0.03)",
+    boxShadow: "0 1px 2px rgba(20, 20, 19, 0.03)",
   };
 
   return (
@@ -683,9 +683,9 @@ export default function IntegrationsWorkspace() {
           style={{
             padding: "10px 14px",
             borderRadius: "10px",
-            background: statusTone === "error" ? "#fef2f2" : "var(--ws-brand-soft)",
+            background: statusTone === "error" ? "var(--dash-danger-bg, #fef2f2)" : "var(--ws-brand-soft)",
             border: statusTone === "error" ? "1px solid #fecaca" : "1px solid var(--ws-brand)",
-            color: statusTone === "error" ? "#b91c1c" : "var(--ws-ink)",
+            color: statusTone === "error" ? "var(--dash-danger, #b91c1c)" : "var(--ws-ink)",
             marginBottom: "16px",
             fontSize: "13px",
             fontWeight: 550,
@@ -753,7 +753,7 @@ export default function IntegrationsWorkspace() {
             <div style={{ fontSize: "12.5px", fontWeight: 700, color: "var(--ws-ink)", marginTop: "3px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
               <code style={{ overflow: "hidden", textOverflow: "ellipsis", color: "var(--ws-brand)" }}>{activeStoreSlug || "—"}</code>
               <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("slug", activeStoreSlug)}>
-                {copiedField === "slug" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
+                {copiedField === "slug" ? <Check size={11} color="#5c6e54" /> : <Copy size={11} />}
               </button>
             </div>
           </div>
@@ -764,7 +764,7 @@ export default function IntegrationsWorkspace() {
               <code style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{activeStoreId ? `${activeStoreId.slice(0, 14)}...` : "—"}</code>
               {activeStoreId && (
                 <button type="button" className="shopifyRowBtn" style={{ height: "24px", padding: "0 7px" }} onClick={() => handleCopyField("uuid", activeStoreId)}>
-                  {copiedField === "uuid" ? <Check size={11} color="#047857" /> : <Copy size={11} />}
+                  {copiedField === "uuid" ? <Check size={11} color="#5c6e54" /> : <Copy size={11} />}
                 </button>
               )}
             </div>
@@ -814,7 +814,7 @@ export default function IntegrationsWorkspace() {
             onClick={handleCopySnippet}
             style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
           >
-            {copiedCode ? <Check size={13} color="#16a34a" /> : <Copy size={13} />}
+            {copiedCode ? <Check size={13} color="#7f9277" /> : <Copy size={13} />}
             <span>{copiedCode ? "Copied!" : "Copy Code"}</span>
           </button>
         </div>
@@ -879,7 +879,7 @@ export default function IntegrationsWorkspace() {
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "6px" }}>
                       <strong style={{ fontSize: "13.5px", color: "var(--ws-ink)" }}>{p.displayName}</strong>
-                      {connected && <CheckCircle2 size={14} color="#16a34a" aria-label="Connected" />}
+                      {connected && <CheckCircle2 size={14} color="#7f9277" aria-label="Connected" />}
                     </div>
                     <div style={{ fontSize: "11.5px", color: "var(--ws-muted)", marginTop: "4px", lineHeight: 1.4 }}>{p.setup?.tagline}</div>
                   </button>
@@ -1009,15 +1009,15 @@ export default function IntegrationsWorkspace() {
                           fontWeight: 700,
                           padding: "2px 8px",
                           borderRadius: "999px",
-                          color: ok ? "#166534" : "#991b1b",
-                          background: ok ? "#dcfce7" : "#fee2e2",
+                          color: ok ? "var(--dash-muted, #4d5c45)" : "var(--dash-danger, #991b1b)",
+                          background: ok ? "var(--dash-ok-bg, #edf1ea)" : "var(--dash-danger-bg, #fee2e2)",
                         }}
                       >
                         {ok ? "Connected" : "Needs attention"}
                       </span>
                     </div>
                     {!ok && intg.lastError && (
-                      <div style={{ fontSize: "11.5px", color: "#991b1b", marginTop: "4px" }}>{intg.lastError}</div>
+                      <div style={{ fontSize: "11.5px", color: "var(--dash-danger, #991b1b)", marginTop: "4px" }}>{intg.lastError}</div>
                     )}
                     {supportsWebhooks && (
                       <div style={{ fontSize: "11.5px", color: "var(--ws-muted)", marginTop: "4px", wordBreak: "break-all" }}>
@@ -1059,7 +1059,7 @@ export default function IntegrationsWorkspace() {
                       disabled={busy}
                       className="shopifyRowBtn"
                       title={`Disconnect ${platformLabel(intg.platform)}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "#dc2626" }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "var(--dash-danger, #dc2626)" }}
                     >
                       <Trash2 size={13} /> Disconnect
                     </button>
@@ -1081,9 +1081,9 @@ export default function IntegrationsWorkspace() {
         </p>
 
         {revealedKey && (
-          <div style={{ padding: "12px", borderRadius: "8px", background: "#fffbeb", border: "1px solid #fde68a", marginBottom: "12px", fontSize: "12px", color: "#92400e" }}>
+          <div style={{ padding: "12px", borderRadius: "8px", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f7e3d7)", marginBottom: "12px", fontSize: "12px", color: "var(--dash-accent-ink, #9a3d15)" }}>
             <strong>Copy this key now — it will never be shown again:</strong>
-            <div style={{ marginTop: "6px", fontFamily: "monospace", wordBreak: "break-all", color: "#20201e", fontWeight: 600 }}>{revealedKey}</div>
+            <div style={{ marginTop: "6px", fontFamily: "monospace", wordBreak: "break-all", color: "var(--dash-ink, #20201e)", fontWeight: 600 }}>{revealedKey}</div>
           </div>
         )}
 
@@ -1124,7 +1124,7 @@ export default function IntegrationsWorkspace() {
               <button
                 type="button"
                 onClick={() => handleRevokeKey(k.id)}
-                style={{ background: "none", border: "none", color: "#dc2626", cursor: "pointer", padding: "4px" }}
+                style={{ background: "none", border: "none", color: "var(--dash-danger, #dc2626)", cursor: "pointer", padding: "4px" }}
                 title="Revoke API Key"
               >
                 <Trash2 size={15} />

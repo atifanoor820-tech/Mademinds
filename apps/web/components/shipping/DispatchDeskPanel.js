@@ -75,22 +75,22 @@ function openBulkThermalLabels(selectedShipments) {
   <style>
     @page { size: 4in 6in; margin: 0; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; background: #f3f5fa; color: #11141c; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; background: #faf8f4; color: #141413; }
     .toolbar { max-width: 4in; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; }
     .btn { background: #c4511f; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
-    .thermal-page { width: 4in; min-height: 5.75in; background: #fff; border: 2px solid #11141c; padding: 14px; margin: 0 auto 16px; page-break-after: always; display: flex; flex-direction: column; gap: 10px; }
-    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #11141c; padding-bottom: 8px; }
+    .thermal-page { width: 4in; min-height: 5.75in; background: #fff; border: 2px solid #141413; padding: 14px; margin: 0 auto 16px; page-break-after: always; display: flex; flex-direction: column; gap: 10px; }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #141413; padding-bottom: 8px; }
     .carrier { font-size: 16px; font-weight: 700; text-transform: uppercase; }
     .ord { font-size: 14px; font-weight: 700; }
-    .sub { font-size: 10px; color: #5b6478; font-weight: 600; }
-    .awb-box { border: 1.5px solid #11141c; padding: 10px; text-align: center; background: #fafbfd; }
+    .sub { font-size: 10px; color: #66645e; font-weight: 600; }
+    .awb-box { border: 1.5px solid #141413; padding: 10px; text-align: center; background: #faf8f4; }
     .awb-code { font-family: monospace; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; }
-    .bars { font-family: monospace; font-size: 14px; letter-spacing: 2px; margin-top: 4px; color: #11141c; }
-    .sec { border-bottom: 1px dashed #848ea3; padding-bottom: 8px; }
-    .lbl { font-size: 10px; font-weight: 700; color: #5b6478; letter-spacing: 0.5px; }
+    .bars { font-family: monospace; font-size: 14px; letter-spacing: 2px; margin-top: 4px; color: #141413; }
+    .sec { border-bottom: 1px dashed #928d85; padding-bottom: 8px; }
+    .lbl { font-size: 10px; font-weight: 700; color: #66645e; letter-spacing: 0.5px; }
     .val-lg { font-size: 15px; font-weight: 700; margin-top: 2px; }
     .val { font-size: 12px; margin-top: 2px; line-height: 1.35; }
-    .cod-row { display: flex; justify-content: space-between; align-items: center; background: #11141c; color: #fff; padding: 8px 10px; font-size: 13px; }
+    .cod-row { display: flex; justify-content: space-between; align-items: center; background: #141413; color: #fff; padding: 8px 10px; font-size: 13px; }
     .cod-row b { font-size: 16px; }
     ul { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; }
     @media print {
@@ -138,14 +138,14 @@ function openPrintableManifest(manifest, manifestOrders = []) {
 
   win.document.write(`<!doctype html><html><head><title>Courier Handover Load-Sheet — ${escapeHtml(manifest.manifestNumber)}</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; padding: 28px; color: #11141c; margin: 0; }
-    .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #11141c; padding-bottom: 14px; margin-bottom: 18px; }
-    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #f3f5fa; border: 1px solid #d4d9e6; border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 13px; }
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 28px; color: #141413; margin: 0; }
+    .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #141413; padding-bottom: 14px; margin-bottom: 18px; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: #faf8f4; border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px; margin-bottom: 18px; font-size: 13px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid #d4d9e6; padding: 8px 10px; text-align: left; }
-    th { background: #fafbfd; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #5b6478; }
+    th, td { border: 1px solid #e0d8cc; padding: 8px 10px; text-align: left; }
+    th { background: #faf8f4; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #66645e; }
     .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; font-size: 13px; }
-    .sig-line { border-top: 1px solid #11141c; padding-top: 6px; margin-top: 38px; }
+    .sig-line { border-top: 1px solid #141413; padding-top: 6px; margin-top: 38px; }
     .no-print { margin-top: 22px; text-align: right; }
     .btn { background: #c4511f; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
     @media print { .no-print { display: none; } }
@@ -161,10 +161,10 @@ function openPrintableManifest(manifest, manifestOrders = []) {
       </div>
     </div>
     <div class="meta">
-      <div><small style="color:#5b6478">TOTAL PARCELS</small><br/><b style="font-size:18px">${escapeHtml(manifest.parcelsCount)}</b></div>
-      <div><small style="color:#5b6478">TOTAL COD VALUE</small><br/><b style="font-size:18px">${escapeHtml(formatTenantMoney(manifest.totalCodMinor || 0, manifest.currencyCode || "USD"))}</b></div>
-      <div><small style="color:#5b6478">PICKUP RIDER</small><br/><b>${escapeHtml(manifest.riderName || "Assigned Rider")}</b></div>
-      <div><small style="color:#5b6478">RIDER PHONE</small><br/><b>${escapeHtml(manifest.riderPhone || "—")}</b></div>
+      <div><small style="color:#66645e">TOTAL PARCELS</small><br/><b style="font-size:18px">${escapeHtml(manifest.parcelsCount)}</b></div>
+      <div><small style="color:#66645e">TOTAL COD VALUE</small><br/><b style="font-size:18px">${escapeHtml(formatTenantMoney(manifest.totalCodMinor || 0, manifest.currencyCode || "USD"))}</b></div>
+      <div><small style="color:#66645e">PICKUP RIDER</small><br/><b>${escapeHtml(manifest.riderName || "Assigned Rider")}</b></div>
+      <div><small style="color:#66645e">RIDER PHONE</small><br/><b>${escapeHtml(manifest.riderPhone || "—")}</b></div>
     </div>
     <table>
       <thead>
@@ -453,9 +453,9 @@ export default function DispatchDeskPanel({
       {notice && (
         <div
           style={{
-            background: "#ecf6f3",
-            border: "1px solid #bfe5d9",
-            color: "#9a3d15",
+            background: "var(--dash-accent-soft, #fbf1eb)",
+            border: "1px solid var(--dash-border, #f4d9ca)",
+            color: "var(--dash-accent-ink, #9a3d15)",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -477,9 +477,9 @@ export default function DispatchDeskPanel({
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Route size={16} color="#c4511f" />
-                <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Add Smart Routing Rule</h3>
+                <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Add Smart Routing Rule</h3>
               </div>
-              <p style={{ margin: 0, fontSize: "12.5px", color: "#5b6478" }}>
+              <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>
                 Auto-select TCS, Leopards, Trax, or PostEx by destination city, payment type, and COD value. Lower priority runs first.
               </p>
 
@@ -591,9 +591,9 @@ export default function DispatchDeskPanel({
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Sparkles size={16} color="#c4511f" />
-                <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Live Routing Simulator</h3>
+                <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Live Routing Simulator</h3>
               </div>
-              <p style={{ margin: 0, fontSize: "12.5px", color: "#5b6478" }}>
+              <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>
                 Test which courier the rules engine selects for any destination city, payment type, and COD value.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
@@ -644,22 +644,22 @@ export default function DispatchDeskPanel({
               {simResult && (
                 <div
                   style={{
-                    background: "#f3f5fa",
-                    border: "1px solid #bfe5d9",
+                    background: "var(--dash-surface-2, #faf8f4)",
+                    border: "1px solid var(--dash-border, #f4d9ca)",
                     borderRadius: "10px",
                     padding: "12px 14px",
                     fontSize: "13px",
                   }}
                 >
-                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#c4511f", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-accent-ink, #c4511f)", textTransform: "uppercase" }}>
                     Recommended Carrier
                   </div>
-                  <div style={{ fontSize: "16px", fontWeight: 700, color: "#11141c", marginTop: "2px" }}>
+                  <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "2px" }}>
                     {simResult.recommendedCourier
                       ? `${simResult.recommendedCourier.name} (${simResult.recommendedCourier.provider.toUpperCase()})`
                       : "No active carrier available"}
                   </div>
-                  <div style={{ fontSize: "12.5px", color: "#5b6478", marginTop: "4px" }}>
+                  <div style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)", marginTop: "4px" }}>
                     {simResult.reason}
                   </div>
                 </div>
@@ -669,7 +669,7 @@ export default function DispatchDeskPanel({
 
           {/* Active Rules Table */}
           <section className="adminCard" style={{ padding: "16px" }}>
-            <h3 style={{ margin: "0 0 12px", fontSize: "15px", color: "#11141c" }}>
+            <h3 style={{ margin: "0 0 12px", fontSize: "15px", color: "var(--dash-ink, #141413)" }}>
               Configured Routing Rules ({rules.length})
             </h3>
             <div className="adminTableWrap">
@@ -687,7 +687,7 @@ export default function DispatchDeskPanel({
                 <tbody>
                   {rules.length === 0 ? (
                     <tr>
-                      <td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "#5b6478" }}>
+                      <td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #66645e)" }}>
                         No custom routing rules yet. Add a rule above to automate carrier selection.
                       </td>
                     </tr>
@@ -697,8 +697,8 @@ export default function DispatchDeskPanel({
                         <td>
                           <span
                             style={{
-                              background: "#ecf6f3",
-                              color: "#c4511f",
+                              background: "var(--dash-accent-soft, #fbf1eb)",
+                              color: "var(--dash-accent-ink, #c4511f)",
                               fontWeight: 700,
                               padding: "3px 8px",
                               borderRadius: "6px",
@@ -711,7 +711,7 @@ export default function DispatchDeskPanel({
                         <td>
                           <b>{r.name}</b>
                         </td>
-                        <td style={{ fontSize: "12px", color: "#5b6478" }}>
+                        <td style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>
                           <div>
                             <b>Cities:</b>{" "}
                             {r.conditions?.cities?.length ? r.conditions.cities.join(", ") : "All Cities"}
@@ -724,7 +724,7 @@ export default function DispatchDeskPanel({
                         </td>
                         <td>
                           <b>{r.targetCourier?.name || "Unknown"}</b>
-                          <div style={{ fontSize: "11.5px", color: "#5b6478" }}>
+                          <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #66645e)" }}>
                             {r.targetCourier?.provider?.toUpperCase() || ""}
                           </div>
                         </td>
@@ -769,14 +769,14 @@ export default function DispatchDeskPanel({
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Barcode size={18} color="#c4511f" />
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Warehouse Scan-to-Pack Station</h3>
-                  <div style={{ fontSize: "12px", color: "#5b6478" }}>
+                  <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Warehouse Scan-to-Pack Station</h3>
+                  <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>
                     Scan an Order # or Tracking AWB and verify item SKU barcodes before marking the parcel Ready to Ship
                   </div>
                 </div>
               </div>
               {awaitingBooking.length > 0 && (
-                <div style={{ fontSize: "12px", color: "#5b6478" }}>
+                <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>
                   Quick pick:{" "}
                   {awaitingBooking.slice(0, 3).map((o) => (
                     <button
@@ -832,8 +832,8 @@ export default function DispatchDeskPanel({
             {scanResult?.order && (
               <div
                 style={{
-                  background: "#fafbfd",
-                  border: `1px solid ${scanResult.scanMatched ? "#bfe5d9" : "#fecaca"}`,
+                  background: "var(--dash-surface-2, #faf8f4)",
+                  border: `1px solid ${scanResult.scanMatched ? "#f4d9ca" : "#fecaca"}`,
                   borderRadius: "10px",
                   padding: "14px",
                   display: "grid",
@@ -842,7 +842,7 @@ export default function DispatchDeskPanel({
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                   <div>
-                    <b style={{ fontSize: "14px", color: "#11141c" }}>Order #{scanResult.order.orderNumber}</b>{" "}
+                    <b style={{ fontSize: "14px", color: "var(--dash-ink, #141413)" }}>Order #{scanResult.order.orderNumber}</b>{" "}
                     <span
                       style={{
                         marginLeft: "6px",
@@ -850,8 +850,8 @@ export default function DispatchDeskPanel({
                         borderRadius: "999px",
                         fontSize: "11px",
                         fontWeight: 700,
-                        background: "#ecf6f3",
-                        color: "#c4511f",
+                        background: "var(--dash-accent-soft, #fbf1eb)",
+                        color: "var(--dash-accent-ink, #c4511f)",
                       }}
                     >
                       {scanResult.order.orderStatus}
@@ -861,7 +861,7 @@ export default function DispatchDeskPanel({
                     style={{
                       fontSize: "12.5px",
                       fontWeight: 700,
-                      color: scanResult.scanMatched ? "#c4511f" : "#b91c1c",
+                      color: scanResult.scanMatched ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-danger, #b91c1c)",
                     }}
                   >
                     {scanResult.scanMatched
@@ -879,14 +879,14 @@ export default function DispatchDeskPanel({
                         alignItems: "center",
                         padding: "8px 10px",
                         borderRadius: "8px",
-                        background: it.matched ? "#ecf6f3" : "#ffffff",
+                        background: it.matched ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface, #ffffff)",
                         border: `1px solid ${it.matched ? "#c4511f" : "#e3e3e3"}`,
                         fontSize: "13px",
                       }}
                     >
                       <div>
                         <b>{it.title}</b>{" "}
-                        {it.sku && <span style={{ fontFamily: "monospace", color: "#5b6478" }}>[{it.sku}]</span>}
+                        {it.sku && <span style={{ fontFamily: "monospace", color: "var(--dash-muted, #66645e)" }}>[{it.sku}]</span>}
                       </div>
                       <div style={{ fontWeight: 700 }}>
                         Qty: {it.quantity} {it.matched && "✓ Verified"}
@@ -904,10 +904,10 @@ export default function DispatchDeskPanel({
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Truck size={18} color="#c4511f" />
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>
+                  <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>
                     Bulk 4&times;6 Thermal Labels &amp; Handover Load-Sheets
                   </h3>
-                  <div style={{ fontSize: "12px", color: "#5b6478" }}>
+                  <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>
                     Select booked shipments to print thermal AWB labels in one batch or generate a signed courier rider handover sheet
                   </div>
                 </div>
@@ -947,7 +947,7 @@ export default function DispatchDeskPanel({
                 <tbody>
                   {dispatchableShipments.length === 0 ? (
                     <tr>
-                      <td colSpan={5} style={{ textAlign: "center", padding: "22px", color: "#5b6478" }}>
+                      <td colSpan={5} style={{ textAlign: "center", padding: "22px", color: "var(--dash-muted, #66645e)" }}>
                         No booked shipments with tracking numbers yet. Book an order in Ready to Book first.
                       </td>
                     </tr>
@@ -963,13 +963,13 @@ export default function DispatchDeskPanel({
                         </td>
                         <td>
                           <b>#{s.order_number}</b>
-                          <div style={{ fontFamily: "monospace", fontSize: "12px", color: "#c4511f" }}>
+                          <div style={{ fontFamily: "monospace", fontSize: "12px", color: "var(--dash-accent-ink, #c4511f)" }}>
                             {s.courier_tracking_number}
                           </div>
                         </td>
                         <td>
                           <b>{s.shipping_full_name}</b>
-                          <div style={{ fontSize: "12px", color: "#5b6478" }}>{s.shipping_city || "—"}</div>
+                          <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>{s.shipping_city || "—"}</div>
                         </td>
                         <td>{s.courierName || s.provider}</td>
                         <td style={{ fontWeight: 700 }}>
@@ -990,7 +990,7 @@ export default function DispatchDeskPanel({
                 gap: "10px",
                 alignItems: "end",
                 paddingTop: "10px",
-                borderTop: "1px solid #e3e3e3",
+                borderTop: "1px solid var(--dash-border, #e3e3e3)",
               }}
             >
               <label className="shopifyFieldLabel">
@@ -1032,7 +1032,7 @@ export default function DispatchDeskPanel({
 
           {/* Section 3: Recent Handover Manifests */}
           <section className="adminCard" style={{ padding: "16px" }}>
-            <h3 style={{ margin: "0 0 12px", fontSize: "15px", color: "#11141c" }}>
+            <h3 style={{ margin: "0 0 12px", fontSize: "15px", color: "var(--dash-ink, #141413)" }}>
               Recent Courier Handover Load-Sheets ({manifests.length})
             </h3>
             <div className="adminTableWrap">
@@ -1051,26 +1051,26 @@ export default function DispatchDeskPanel({
                 <tbody>
                   {manifests.length === 0 ? (
                     <tr>
-                      <td colSpan={7} style={{ textAlign: "center", padding: "20px", color: "#5b6478" }}>
+                      <td colSpan={7} style={{ textAlign: "center", padding: "20px", color: "var(--dash-muted, #66645e)" }}>
                         No handover load-sheets created yet.
                       </td>
                     </tr>
                   ) : (
                     manifests.map((m) => (
                       <tr key={m.id}>
-                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "#c4511f" }}>
+                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "var(--dash-accent-ink, #c4511f)" }}>
                           {m.manifestNumber}
                         </td>
                         <td>
                           <b>{m.courierName}</b>{" "}
-                          <span style={{ fontSize: "11.5px", color: "#5b6478" }}>({m.provider})</span>
+                          <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #66645e)" }}>({m.provider})</span>
                         </td>
                         <td>{m.parcelsCount}</td>
                         <td style={{ fontWeight: 700 }}>
                           {formatTenantMoney(m.totalCodMinor || 0, m.currencyCode || "USD")}
                         </td>
                         <td>{m.riderName || "—"}</td>
-                        <td style={{ fontSize: "12px", color: "#5b6478" }}>
+                        <td style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)" }}>
                           {new Date(m.createdAt).toLocaleString()}
                         </td>
                         <td>

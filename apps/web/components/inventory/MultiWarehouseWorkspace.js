@@ -265,7 +265,7 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
     <div style={{ display: "grid", gap: "18px" }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#166534", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", fontWeight: 600 }}>
+        <div style={{ background: "var(--dash-ok-bg, #edf1ea)", border: "1px solid var(--dash-border-strong, #e6ebe2)", color: "var(--dash-muted, #4d5c45)", padding: "10px 14px", borderRadius: "8px", fontSize: "13px", fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -279,7 +279,7 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                 <h2 style={{ margin: 0, fontSize: "17px", display: "flex", alignItems: "center", gap: "7px" }}>
                   <Building2 size={17} /> Warehouses &amp; Storage Locations
                 </h2>
-                <small style={{ color: "#6b7488" }}>{locations.length} configured locations</small>
+                <small style={{ color: "var(--dash-muted, #77746d)" }}>{locations.length} configured locations</small>
               </div>
               <button type="button" className="shopifyRowBtn" onClick={loadData} disabled={loading}>
                 <RefreshCw size={13} /> Refresh
@@ -364,7 +364,7 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                 <tbody>
                   {transfers.map((tr) => (
                     <tr key={tr.id}>
-                      <td><b>{tr.transferNumber}</b><small style={{ display: "block", color: "#6b7488" }}>{new Date(tr.createdAt).toLocaleDateString()}</small></td>
+                      <td><b>{tr.transferNumber}</b><small style={{ display: "block", color: "var(--dash-muted, #77746d)" }}>{new Date(tr.createdAt).toLocaleDateString()}</small></td>
                       <td>{tr.fromLocationName} → <b>{tr.toLocationName}</b></td>
                       <td>
                         {(tr.items || []).map((i) => (
@@ -387,7 +387,7 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                     </tr>
                   ))}
                   {!transfers.length && (
-                    <tr><td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>No stock transfers recorded yet. Add a second warehouse to start transferring inventory.</td></tr>
+                    <tr><td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>No stock transfers recorded yet. Add a second warehouse to start transferring inventory.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -452,8 +452,8 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                 <tbody>
                   {purchaseOrders.map((po) => (
                     <tr key={po.id}>
-                      <td><b>{po.poNumber}</b><small style={{ display: "block", color: "#6b7488" }}>{new Date(po.createdAt).toLocaleDateString()}</small></td>
-                      <td><b>{po.vendorName}</b><small style={{ display: "block", color: "#6b7488" }}>→ {po.locationName}</small></td>
+                      <td><b>{po.poNumber}</b><small style={{ display: "block", color: "var(--dash-muted, #77746d)" }}>{new Date(po.createdAt).toLocaleDateString()}</small></td>
+                      <td><b>{po.vendorName}</b><small style={{ display: "block", color: "var(--dash-muted, #77746d)" }}>→ {po.locationName}</small></td>
                       <td>
                         {(po.items || []).map((i) => (
                           <div key={i.id} style={{ fontSize: "12px" }}>{i.title}: {i.quantityReceived}/{i.quantityOrdered} recv</div>
@@ -476,7 +476,7 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                     </tr>
                   ))}
                   {!purchaseOrders.length && (
-                    <tr><td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>No purchase orders yet. Create a PO to track incoming supplier shipments.</td></tr>
+                    <tr><td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>No purchase orders yet. Create a PO to track incoming supplier shipments.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -568,15 +568,15 @@ export default function MultiWarehouseWorkspace({ view = "locations", products =
                 {movements.map((m) => (
                   <tr key={m.id}>
                     <td style={{ whiteSpace: "nowrap", fontSize: "12px" }}>{new Date(m.createdAt).toLocaleString()}</td>
-                    <td><b>{m.productTitle}</b>{m.sku && <small style={{ display: "block", color: "#6b7488" }}>{m.sku}</small>}</td>
+                    <td><b>{m.productTitle}</b>{m.sku && <small style={{ display: "block", color: "var(--dash-muted, #77746d)" }}>{m.sku}</small>}</td>
                     <td>{m.locationName}</td>
-                    <td><b style={{ color: m.quantityChange >= 0 ? "#166534" : "#b91c1c" }}>{m.quantityChange > 0 ? `+${m.quantityChange}` : m.quantityChange}</b></td>
+                    <td><b style={{ color: m.quantityChange >= 0 ? "var(--dash-muted, #4d5c45)" : "var(--dash-danger, #b91c1c)" }}>{m.quantityChange > 0 ? `+${m.quantityChange}` : m.quantityChange}</b></td>
                     <td>{m.stockBefore} → <b>{m.stockAfter}</b></td>
                     <td>{m.reason}</td>
                   </tr>
                 ))}
                 {!movements.length && (
-                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>No stock movements match the current filter.</td></tr>
+                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>No stock movements match the current filter.</td></tr>
                 )}
               </tbody>
             </table>

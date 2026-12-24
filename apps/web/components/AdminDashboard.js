@@ -1806,7 +1806,7 @@ export default function AdminDashboard({ initialSection = "" }) {
     }
   }
 
-  const dashAccentHex = dashTheme === "dark" ? "#e06a35" : "#c4511f";
+  const dashAccentHex = "#f4d9ca"; // peach: the sidebar is charcoal in both themes, orange text would be hard to read on it
 
   return (
     <main className="adminShell" data-theme={dashTheme} data-accent={dashAccent}>
@@ -1855,9 +1855,9 @@ export default function AdminDashboard({ initialSection = "" }) {
             )}
             defaultActive={active}
             onSelect={(value) => navigateAdminSection(value)}
-            color={dashTheme === "dark" ? "#cfd6d2" : "#0b0c0c"}
+            color="#faf8f4"
             accentColor={dashAccentHex}
-            lineColor={dashTheme === "dark" ? "rgba(255,255,255,0.14)" : "#d5d6d0"}
+            lineColor="rgba(250,248,244,0.14)"
             width="100%"
             rowHeight={34}
             indent={30}
@@ -2314,10 +2314,10 @@ export default function AdminDashboard({ initialSection = "" }) {
 
       {showIntegrationsDrawer && (
         <div
-          style={{ position: "fixed", inset: 0, background: "rgba(17, 20, 28, 0.48)", backdropFilter: "blur(3px)", zIndex: 10200, display: "flex", justifyContent: "flex-end" }}
+          style={{ position: "fixed", inset: 0, background: "rgba(20, 20, 19, 0.48)", backdropFilter: "blur(3px)", zIndex: 10200, display: "flex", justifyContent: "flex-end" }}
           onClick={(e) => { if (e.target === e.currentTarget) setShowIntegrationsDrawer(false); }}
         >
-          <div style={{ width: "min(760px, 100vw)", height: "100%", background: "var(--ws-canvas)", overflowY: "auto", padding: "24px", boxShadow: "-10px 0 36px rgba(17, 20, 28, 0.18)" }}>
+          <div style={{ width: "min(760px, 100vw)", height: "100%", background: "var(--ws-canvas)", overflowY: "auto", padding: "24px", boxShadow: "-10px 0 36px rgba(20, 20, 19, 0.18)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px", paddingBottom: "14px", borderBottom: "1px solid var(--ws-line)" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "19px", fontWeight: 700, color: "var(--ws-ink)", letterSpacing: "-0.02em" }}>Connect Your Website, Channels &amp; API Keys</h2>
@@ -2332,29 +2332,29 @@ export default function AdminDashboard({ initialSection = "" }) {
 
       {showTenantCreateModal && (
         <div
-          style={{ position: "fixed", inset: 0, background: "rgba(17, 20, 28, 0.48)", backdropFilter: "blur(3px)", zIndex: 10300, display: "grid", placeItems: "center", padding: "16px" }}
+          style={{ position: "fixed", inset: 0, background: "rgba(20, 20, 19, 0.48)", backdropFilter: "blur(3px)", zIndex: 10300, display: "grid", placeItems: "center", padding: "16px" }}
           onClick={(e) => { if (e.target === e.currentTarget) setShowTenantCreateModal(null); }}
         >
-          <form onSubmit={handleCreateTenantEntity} style={{ width: "min(440px, 100%)", background: "#ffffff", borderRadius: "14px", border: "1px solid #e3e3e3", padding: "24px", display: "grid", gap: "14px", boxShadow: "0 24px 56px rgba(17, 20, 28, 0.22)" }}>
+          <form onSubmit={handleCreateTenantEntity} style={{ width: "min(440px, 100%)", background: "var(--dash-surface, #ffffff)", borderRadius: "14px", border: "1px solid var(--dash-border, #e3e3e3)", padding: "24px", display: "grid", gap: "14px", boxShadow: "0 24px 56px rgba(20, 20, 19, 0.22)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700, color: "#11141c", letterSpacing: "-0.02em" }}>
+              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700, color: "var(--dash-ink, #141413)", letterSpacing: "-0.02em" }}>
                 {showTenantCreateModal === "workspace" ? "Create New Workspace" : "Add Store to Workspace"}
               </h3>
               <button type="button" className="shopifyRowBtn" onClick={() => setShowTenantCreateModal(null)} aria-label="Close modal"><X size={16} /></button>
             </div>
-            {tenantCreateError && <div style={{ background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", padding: "9px 12px", borderRadius: "8px", fontSize: "12.5px" }}>{tenantCreateError}</div>}
-            <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>
+            {tenantCreateError && <div style={{ background: "var(--dash-danger-bg, #fef2f2)", border: "1px solid #fecaca", color: "var(--dash-danger, #b91c1c)", padding: "9px 12px", borderRadius: "8px", fontSize: "12.5px" }}>{tenantCreateError}</div>}
+            <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)" }}>
               {showTenantCreateModal === "workspace" ? "Workspace / Brand Name" : "Store Name"}
               <input value={tenantCreateName} onChange={(e) => setTenantCreateName(e.target.value)} required placeholder={showTenantCreateModal === "workspace" ? "Khaadi Retail Group" : "Pakistan Flagship Store"} className="shopifyInput" />
             </label>
             {showTenantCreateModal === "workspace" && (
-              <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>
-                Initial Store Name <span style={{ fontWeight: 400, color: "#848ea3" }}>(optional)</span>
+              <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)" }}>
+                Initial Store Name <span style={{ fontWeight: 400, color: "var(--dash-faint, #928d85)" }}>(optional)</span>
                 <input value={tenantCreateStoreName} onChange={(e) => setTenantCreateStoreName(e.target.value)} placeholder="Defaults to Primary Store" className="shopifyInput" />
               </label>
             )}
             {showTenantCreateModal === "store" && (
-              <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>
+              <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)" }}>
                 Channel Type
                 <select value={tenantCreatePlatform} onChange={(e) => setTenantCreatePlatform(e.target.value)} className="shopifySelect">
                   <option value="native">Direct / Native Store</option>
@@ -2362,7 +2362,7 @@ export default function AdminDashboard({ initialSection = "" }) {
                 </select>
               </label>
             )}
-            <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>
+            <label style={{ display: "grid", gap: "5px", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)" }}>
               Default Currency
               <select value={tenantCreateCurrency} onChange={(e) => setTenantCreateCurrency(e.target.value)} className="shopifySelect">
                 {["USD", "EUR", "GBP", "PKR", "AED", "SAR", "INR", "CAD", "AUD"].map((c) => <option key={c} value={c}>{c}</option>)}
@@ -2463,7 +2463,7 @@ export default function AdminDashboard({ initialSection = "" }) {
           style={{
             position: "fixed",
             inset: 0,
-            backgroundColor: "rgba(15, 23, 42, 0.46)",
+            backgroundColor: "rgba(24, 24, 22, 0.46)",
             backdropFilter: "blur(3px)",
             zIndex: 100000,
             display: "flex",
@@ -2478,15 +2478,15 @@ export default function AdminDashboard({ initialSection = "" }) {
         >
           <div
             style={{
-              background: "#f1f1f1",
+              background: "var(--dash-surface-2, #f1f1f1)",
               borderRadius: "14px",
-              border: "1px solid #e3e3e3",
+              border: "1px solid var(--dash-border, #e3e3e3)",
               maxWidth: "1100px",
               width: "100%",
               maxHeight: "90vh",
               overflowY: "auto",
               padding: "20px 22px",
-              boxShadow: "0 24px 56px rgba(15, 23, 42, 0.2)",
+              boxShadow: "0 24px 56px rgba(24, 24, 22, 0.2)",
             }}
             onClick={(e) => e.stopPropagation()}
           >

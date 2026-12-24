@@ -2,7 +2,7 @@
 .mmLoader {
   --ld-bg: #20201e;
   --ld-glow: rgba(122, 52, 21, 0.55);
-  --ld-ring: #e06a35;
+  --ld-ring: #c4511f;
   --ld-track: rgba(255, 255, 255, 0.08);
   --ld-text: rgba(236, 244, 240, 0.55);
   position: fixed;

@@ -234,11 +234,11 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
       <div className="adminOverlay" onClick={onClose} />
       <div className="inventoryDialog" style={{ maxWidth: "760px", maxHeight: "90vh", overflowY: "auto" }}>
         <DialogHead title="Create Production Batch" onClose={onClose} />
-        <p className="trackingNumber" style={{ margin: "4px 0 16px", color: "#5b6478", fontSize: "13px" }}>
+        <p className="trackingNumber" style={{ margin: "4px 0 16px", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
           Record finished production runs. Stock is automatically added to inventory, unit cost COGS is updated in the catalog, and linked expenses are logged in Finance Cashbook.
         </p>
 
-        <div style={{ display: "flex", gap: "8px", marginBottom: "16px", background: "#f3f5fa", padding: "4px", borderRadius: "8px" }}>
+        <div style={{ display: "flex", gap: "8px", marginBottom: "16px", background: "var(--dash-surface-2, #faf8f4)", padding: "4px", borderRadius: "8px" }}>
           <button
             type="button"
             onClick={() => setMode("single")}
@@ -251,7 +251,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
               fontWeight: 700,
               cursor: "pointer",
               background: mode === "single" ? "#c4511f" : "transparent",
-              color: mode === "single" ? "#fff" : "#5b6478",
+              color: mode === "single" ? "#fff" : "var(--dash-muted, #66645e)",
             }}
           >
             Single Design Batch
@@ -268,7 +268,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
               fontWeight: 700,
               cursor: "pointer",
               background: mode === "multi" ? "#c4511f" : "transparent",
-              color: mode === "multi" ? "#fff" : "#5b6478",
+              color: mode === "multi" ? "#fff" : "var(--dash-muted, #66645e)",
             }}
           >
             Multi-Design Production Run
@@ -303,14 +303,14 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                   style={{
                     padding: "16px",
                     margin: "12px 0",
-                    background: "#f7f7f7",
-                    border: "1px solid #bfe5d9",
+                    background: "var(--dash-surface-2, #f7f7f7)",
+                    border: "1px solid var(--dash-border, #f4d9ca)",
                     borderRadius: "10px",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
                     <Sparkles size={15} color="#c4511f" />
-                    <b style={{ fontSize: "13px", color: "#11141c" }}>New Product &amp; Design Details</b>
+                    <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>New Product &amp; Design Details</b>
                   </div>
                   <div className="formRow">
                     <label>
@@ -320,7 +320,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                         onChange={(e) => setNewSku(e.target.value)}
                         placeholder="e.g. BST-301"
                       />
-                      <small style={{ color: "#5b6478", fontSize: "11px", display: "block", marginTop: "2px" }}>
+                      <small style={{ color: "var(--dash-muted, #66645e)", fontSize: "11px", display: "block", marginTop: "2px" }}>
                         Entering an existing SKU updates its stock &amp; cost without creating duplicate products.
                       </small>
                     </label>
@@ -388,8 +388,8 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
               </div>
 
               <div style={{ marginTop: "16px", marginBottom: "8px" }}>
-                <b style={{ fontSize: "13px", color: "#11141c" }}>Production Costs for this Batch ({getCurrencySymbol()})</b>
-                <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#6b7488" }}>
+                <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>Production Costs for this Batch ({getCurrencySymbol()})</b>
+                <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
                   All costs are summed into Total Batch Cost and divided by finished quantity to calculate unit cost COGS.
                 </p>
               </div>
@@ -467,18 +467,18 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                 style={{
                   padding: "14px 16px",
                   margin: "16px 0",
-                  background: "#f7f7f7",
-                  border: "1px solid #e3e3e3",
-                  color: "#11141c",
+                  background: "var(--dash-surface-2, #f7f7f7)",
+                  border: "1px solid var(--dash-border, #e3e3e3)",
+                  color: "var(--dash-ink, #141413)",
                   borderRadius: "10px",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "12.5px", color: "#5b6478" }}>Finished Quantity:</span>
+                  <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>Finished Quantity:</span>
                   <b style={{ fontSize: "13.5px" }}>{singleQty.toLocaleString()} units</b>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "12.5px", color: "#5b6478" }}>Total Batch Investment:</span>
+                  <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>Total Batch Investment:</span>
                   <b style={{ fontSize: "14px" }}>{getCurrencySymbol()}{totalSingleCost.toLocaleString()}</b>
                 </div>
                 <div
@@ -486,13 +486,13 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    borderTop: "1px solid #e3e3e3",
+                    borderTop: "1px solid var(--dash-border, #e3e3e3)",
                     paddingTop: "8px",
                     marginTop: "6px",
                   }}
                 >
                   <span style={{ fontSize: "13px", fontWeight: 650 }}>Unit Cost (COGS):</span>
-                  <b style={{ fontSize: "16px", color: "#c4511f" }}>{getCurrencySymbol()}{singleUnitCost.toLocaleString()} / unit</b>
+                  <b style={{ fontSize: "16px", color: "var(--dash-accent-ink, #c4511f)" }}>{getCurrencySymbol()}{singleUnitCost.toLocaleString()} / unit</b>
                 </div>
               </div>
 
@@ -508,7 +508,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
             </>
           ) : (
             <>
-              <p className="trackingNumber" style={{ marginBottom: "14px", color: "#5b6478" }}>
+              <p className="trackingNumber" style={{ marginBottom: "14px", color: "var(--dash-muted, #66645e)" }}>
                 Add every design in this production run. Shared costs (such as transport or lot fabric) are divided across suits by quantity; direct costs remain with their selected design.
               </p>
 
@@ -526,13 +526,13 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                     style={{
                       padding: "14px",
                       marginBottom: "14px",
-                      background: "#fafbfd",
-                      border: "1px solid #dde1eb",
+                      background: "var(--dash-surface-2, #faf8f4)",
+                      border: "1px solid var(--dash-border, #e9e2d8)",
                       borderRadius: "10px",
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-                      <b style={{ fontSize: "13.5px", color: "#11141c" }}>Design #{index + 1}</b>
+                      <b style={{ fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>Design #{index + 1}</b>
                       {multiItems.length > 1 && (
                         <button
                           type="button"
@@ -563,7 +563,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                     </label>
 
                     {item.productId === "__new__" && (
-                      <div style={{ background: "#fff", padding: "10px", borderRadius: "8px", border: "1px solid #dde1eb", margin: "8px 0" }}>
+                      <div style={{ background: "var(--dash-surface, #fff)", padding: "10px", borderRadius: "8px", border: "1px solid var(--dash-border, #e9e2d8)", margin: "8px 0" }}>
                         <div className="formRow">
                           <label>
                             Design Code / SKU
@@ -618,12 +618,12 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                         />
                       </label>
                       <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                        <span style={{ fontSize: "11.5px", color: "#6b7488" }}>Est. Unit Cost (with shared):</span>
-                        <b style={{ fontSize: "15px", color: "#0c5132" }}>{getCurrencySymbol()}{itemUnitCost.toLocaleString()} / unit</b>
+                        <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>Est. Unit Cost (with shared):</span>
+                        <b style={{ fontSize: "15px", color: "var(--dash-ink-2, #3f4d38)" }}>{getCurrencySymbol()}{itemUnitCost.toLocaleString()} / unit</b>
                       </div>
                     </div>
 
-                    <div style={{ fontSize: "12px", fontWeight: 600, color: "#1a1a1a", marginTop: "8px", marginBottom: "4px" }}>
+                    <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--dash-ink, #1a1a1a)", marginTop: "8px", marginBottom: "4px" }}>
                       Direct Costs for this Item ({getActiveCurrencyCode()})
                     </div>
                     <div className="formRow">
@@ -688,15 +688,15 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                 style={{
                   padding: "14px",
                   marginBottom: "16px",
-                  background: "#f7f7f7",
-                  border: "1px solid #ebd9b5",
+                  background: "var(--dash-surface-2, #f7f7f7)",
+                  border: "1px solid var(--dash-border, #f4d9ca)",
                   borderRadius: "10px",
                 }}
               >
-                <div style={{ fontSize: "13px", fontWeight: 700, color: "#5e4200", marginBottom: "4px" }}>
+                <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--dash-accent-ink, #7a3415)", marginBottom: "4px" }}>
                   Shared Costs Across Batch ({getActiveCurrencyCode()})
                 </div>
-                <p style={{ margin: "0 0 10px", fontSize: "11.5px", color: "#616161" }}>
+                <p style={{ margin: "0 0 10px", fontSize: "11.5px", color: "var(--dash-muted, #616161)" }}>
                   These expenses are divided proportionally across every unit by quantity.
                 </p>
                 <div className="formRow">
@@ -749,18 +749,18 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                 style={{
                   padding: "14px 16px",
                   marginBottom: "16px",
-                  background: "#f7f7f7",
-                  border: "1px solid #e3e3e3",
-                  color: "#11141c",
+                  background: "var(--dash-surface-2, #f7f7f7)",
+                  border: "1px solid var(--dash-border, #e3e3e3)",
+                  color: "var(--dash-ink, #141413)",
                   borderRadius: "10px",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "12.5px", color: "#5b6478" }}>Total Finished Units ({multiItems.length} designs):</span>
+                  <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>Total Finished Units ({multiItems.length} designs):</span>
                   <b style={{ fontSize: "13.5px" }}>{totalMultiQty.toLocaleString()} units</b>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "12.5px", color: "#5b6478" }}>Total Run Investment:</span>
+                  <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>Total Run Investment:</span>
                   <b style={{ fontSize: "14px" }}>{getCurrencySymbol()}{totalMultiCost.toLocaleString()}</b>
                 </div>
                 <div
@@ -768,13 +768,13 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    borderTop: "1px solid #e3e3e3",
+                    borderTop: "1px solid var(--dash-border, #e3e3e3)",
                     paddingTop: "8px",
                     marginTop: "6px",
                   }}
                 >
                   <span style={{ fontSize: "13px", fontWeight: 650 }}>Weighted Avg Unit Cost:</span>
-                  <b style={{ fontSize: "16px", color: "#c4511f" }}>{getCurrencySymbol()}{multiAvgUnitCost.toLocaleString()} / unit</b>
+                  <b style={{ fontSize: "16px", color: "var(--dash-accent-ink, #c4511f)" }}>{getCurrencySymbol()}{multiAvgUnitCost.toLocaleString()} / unit</b>
                 </div>
               </div>
 
@@ -1165,7 +1165,7 @@ export default function InventoryWorkspace({
 
   const inventoryStockVisual = [
     { label: "Healthy", value: inStockCount, color: "#c4511f" },
-    { label: "Low stock", value: low, color: "#c58a17" },
+    { label: "Low stock", value: low, color: "#e9a47f" },
     { label: "Out of stock", value: out, color: "#c4320a" },
   ].filter((item) => item.value > 0);
 
@@ -1482,10 +1482,10 @@ export default function InventoryWorkspace({
       )}
 
       {missingCostCount > 0 && (
-        <div className="inventoryAlert" style={{ background: "#fffbeb", borderColor: "#fde68a" }}>
-          <AlertCircle size={16} color="#d97706" />
+        <div className="inventoryAlert" style={{ background: "var(--dash-accent-soft, #fbf1eb)", borderColor: "var(--dash-border, #f7e3d7)" }}>
+          <AlertCircle size={16} color="#c4511f" />
           <div>
-            <b style={{ color: "#92400e" }}>{missingCostCount} product{missingCostCount === 1 ? "" : "s"} missing unit cost (COGS)</b>
+            <b style={{ color: "var(--dash-accent-ink, #9a3d15)" }}>{missingCostCount} product{missingCostCount === 1 ? "" : "s"} missing unit cost (COGS)</b>
             <span>
               Set unit costs so gross margin and net profit analytics stay accurate.
             </span>
@@ -1623,7 +1623,7 @@ export default function InventoryWorkspace({
           </div>
 
           {/* Search & Sort Bar */}
-          <div className="inventoryControlBar simpleInventoryControls" style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", padding: "12px 16px", borderBottom: "1px solid #eef1f7" }}>
+          <div className="inventoryControlBar simpleInventoryControls" style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", padding: "12px 16px", borderBottom: "1px solid var(--dash-border, #f3eee5)" }}>
             <div className="wsSearchBox" style={{ flex: "1 1 260px" }}>
               <Search size={14} />
               <input
@@ -1686,8 +1686,8 @@ export default function InventoryWorkspace({
                         <div className="tableProduct">
                           <span style={{ backgroundImage: `url(${product.image || "/mark.png"})` }} />
                           <div>
-                            <b style={{ color: "#11141c" }}>{product.name}</b>
-                            <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "#6b7488", marginTop: "2px" }}>
+                            <b style={{ color: "var(--dash-ink, #141413)" }}>{product.name}</b>
+                            <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "2px" }}>
                               <span>{product.category || "Apparel"}</span>
                             </div>
                           </div>
@@ -1696,7 +1696,7 @@ export default function InventoryWorkspace({
 
                       {/* SKU */}
                       <td>
-                        <small style={{ fontFamily: "monospace", color: "#5b6478", fontSize: "12px", fontWeight: 600 }}>
+                        <small style={{ fontFamily: "monospace", color: "var(--dash-muted, #66645e)", fontSize: "12px", fontWeight: 600 }}>
                           {product.sku || product.articleNumber || `BST-${String(product.id).padStart(4, "0")}`}
                         </small>
                       </td>
@@ -1712,9 +1712,9 @@ export default function InventoryWorkspace({
                               width: "22px",
                               height: "22px",
                               borderRadius: "5px",
-                              border: "1px solid #d4d9e6",
-                              background: "#fff",
-                              color: "#2d3444",
+                              border: "1px solid var(--dash-border-strong, #e0d8cc)",
+                              background: "var(--dash-surface, #fff)",
+                              color: "var(--dash-ink-2, #353431)",
                               fontSize: "13px",
                               fontWeight: 650,
                               cursor: st <= 0 ? "not-allowed" : "pointer",
@@ -1732,7 +1732,7 @@ export default function InventoryWorkspace({
                               fontSize: "13.5px",
                               minWidth: "28px",
                               textAlign: "center",
-                              color: st === 0 ? "#b91c1c" : st <= th ? "#b45309" : "#11141c",
+                              color: st === 0 ? "var(--dash-danger, #b91c1c)" : st <= th ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-ink, #141413)",
                             }}
                           >
                             {st}
@@ -1744,9 +1744,9 @@ export default function InventoryWorkspace({
                               width: "22px",
                               height: "22px",
                               borderRadius: "5px",
-                              border: "1px solid #d4d9e6",
-                              background: "#fff",
-                              color: "#2d3444",
+                              border: "1px solid var(--dash-border-strong, #e0d8cc)",
+                              background: "var(--dash-surface, #fff)",
+                              color: "var(--dash-ink-2, #353431)",
                               fontSize: "13px",
                               fontWeight: 650,
                               cursor: "pointer",
@@ -1764,12 +1764,12 @@ export default function InventoryWorkspace({
 
                       {/* Reorder Threshold */}
                       <td>
-                        <span style={{ fontSize: "12px", color: "#6b7488" }}>{th}</span>
+                        <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{th}</span>
                       </td>
 
                       {/* Units sold */}
                       <td>
-                        <span style={{ fontSize: "12px", fontWeight: sold > 0 ? 600 : 400, color: sold > 0 ? "#11141c" : "#9aa3b5" }}>
+                        <span style={{ fontSize: "12px", fontWeight: sold > 0 ? 600 : 400, color: sold > 0 ? "var(--dash-ink, #141413)" : "var(--dash-faint, #a8a298)" }}>
                           {sold}
                         </span>
                       </td>
@@ -1778,13 +1778,13 @@ export default function InventoryWorkspace({
                       <td>
                         {cost > 0 ? (
                           <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                            <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#11141c" }}>
+                            <span style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>
                               {getCurrencySymbol()}{cost.toLocaleString()}
                             </span>
                             <button
                               type="button"
                               onClick={() => onOpenCalculator?.(product)}
-                              style={{ background: "none", border: "none", cursor: "pointer", padding: "2px", color: "#6b7488" }}
+                              style={{ background: "none", border: "none", cursor: "pointer", padding: "2px", color: "var(--dash-muted, #77746d)" }}
                               title="Recalculate unit cost in Margin Calculator"
                             >
                               <Calculator size={13} />
@@ -1799,9 +1799,9 @@ export default function InventoryWorkspace({
                               padding: "2px 8px",
                               height: "24px",
                               fontSize: "11.5px",
-                              color: "#b45309",
-                              borderColor: "#fde68a",
-                              background: "#fffbeb",
+                              color: "var(--dash-accent-ink, #9a3d15)",
+                              borderColor: "var(--dash-border, #f7e3d7)",
+                              background: "var(--dash-accent-soft, #fbf1eb)",
                               fontWeight: 600,
                             }}
                             title="Open Margin Calculator to set unit cost"
@@ -1813,10 +1813,10 @@ export default function InventoryWorkspace({
 
                       {/* Price & Potential Stock Value */}
                       <td>
-                        <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#11141c" }}>
+                        <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>
                           {getCurrencySymbol()}{price.toLocaleString()}
                         </div>
-                        <small style={{ color: "#6b7488", fontSize: "11px" }}>
+                        <small style={{ color: "var(--dash-muted, #77746d)", fontSize: "11px" }}>
                           Total: {getCurrencySymbol()}{totalVal.toLocaleString()}
                         </small>
                       </td>
@@ -1833,7 +1833,7 @@ export default function InventoryWorkspace({
                             {marginPct}%
                           </span>
                         ) : (
-                          <span style={{ color: "#9aa3b5", fontSize: "12px" }}>—</span>
+                          <span style={{ color: "var(--dash-faint, #a8a298)", fontSize: "12px" }}>—</span>
                         )}
                       </td>
 
@@ -1889,9 +1889,9 @@ export default function InventoryWorkspace({
             </table>
             {!visibleInventoryRows.length && (
               <div className="inventoryEmpty" style={{ padding: "32px", textAlign: "center" }}>
-                <Boxes size={36} color="#9aa3b5" style={{ margin: "0 auto 8px" }} />
-                <b style={{ fontSize: "14px", color: "#11141c", display: "block" }}>No products match this filter.</b>
-                <span style={{ fontSize: "12.5px", color: "#6b7488" }}>
+                <Boxes size={36} color="#a8a298" style={{ margin: "0 auto 8px" }} />
+                <b style={{ fontSize: "14px", color: "var(--dash-ink, #141413)", display: "block" }}>No products match this filter.</b>
+                <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
                   Try resetting your search or switching to "All" products.
                 </span>
               </div>
@@ -1955,7 +1955,7 @@ export default function InventoryWorkspace({
                     <td>{Number(batch.quantity || 0).toLocaleString()} suits</td>
                     <td><b>{getCurrencySymbol()}{Number(batch.totalCost || 0).toLocaleString()}</b></td>
                     <td>
-                      <b style={{ color: "#166534" }}>{getCurrencySymbol()}{Number(batch.unitCost || 0).toLocaleString()} / suit</b>
+                      <b style={{ color: "var(--dash-muted, #4d5c45)" }}>{getCurrencySymbol()}{Number(batch.unitCost || 0).toLocaleString()} / suit</b>
                     </td>
                     <td>{batch.date || "—"}</td>
                     <td>
@@ -2734,7 +2734,7 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
       <div className="adminOverlay" onClick={onClose} />
       <div className="inventoryDialog" style={{ maxWidth: "540px" }}>
         <DialogHead title="Adjust Inventory Stock" onClose={onClose} />
-        <p className="trackingNumber" style={{ margin: "4px 0 16px", color: "#5b6478", fontSize: "13px" }}>
+        <p className="trackingNumber" style={{ margin: "4px 0 16px", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
           Update physical stock count, set audited inventory, or change reorder alert thresholds.
         </p>
 
@@ -2760,26 +2760,26 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 1fr)",
                 gap: "8px",
-                background: "#f7f7f7",
+                background: "var(--dash-surface-2, #f7f7f7)",
                 padding: "12px",
                 borderRadius: "8px",
-                border: "1px solid #dde1eb",
+                border: "1px solid var(--dash-border, #e9e2d8)",
                 margin: "12px 0",
               }}
             >
               <div>
-                <span style={{ fontSize: "11px", color: "#6b7488", display: "block" }}>Current Available:</span>
-                <b style={{ fontSize: "15px", color: currentStock === 0 ? "#d9534f" : currentStock <= currentThreshold ? "#e09f3e" : "#166534" }}>
+                <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", display: "block" }}>Current Available:</span>
+                <b style={{ fontSize: "15px", color: currentStock === 0 ? "var(--dash-danger, #d9534f)" : currentStock <= currentThreshold ? "#e79971" : "var(--dash-muted, #4d5c45)" }}>
                   {currentStock} units
                 </b>
               </div>
               <div>
-                <span style={{ fontSize: "11px", color: "#6b7488", display: "block" }}>Alert Point:</span>
-                <b style={{ fontSize: "15px", color: "#11141c" }}>{currentThreshold} units</b>
+                <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", display: "block" }}>Alert Point:</span>
+                <b style={{ fontSize: "15px", color: "var(--dash-ink, #141413)" }}>{currentThreshold} units</b>
               </div>
               <div>
-                <span style={{ fontSize: "11px", color: "#6b7488", display: "block" }}>Unit Cost (COGS):</span>
-                <b style={{ fontSize: "15px", color: "#11141c" }}>
+                <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", display: "block" }}>Unit Cost (COGS):</span>
+                <b style={{ fontSize: "15px", color: "var(--dash-ink, #141413)" }}>
                   {selectedProduct.costTotalPkr ? `${getCurrencySymbol()}${Number(selectedProduct.costTotalPkr).toLocaleString()}` : "Not set"}
                 </b>
               </div>
@@ -2787,7 +2787,7 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
           )}
 
           {/* Mode Switcher */}
-          <div style={{ display: "flex", gap: "8px", margin: "14px 0 10px", background: "#ecf6f3", padding: "3px", borderRadius: "8px" }}>
+          <div style={{ display: "flex", gap: "8px", margin: "14px 0 10px", background: "var(--dash-accent-soft, #fbf1eb)", padding: "3px", borderRadius: "8px" }}>
             <button
               type="button"
               onClick={() => setMode("adjust")}
@@ -2800,7 +2800,7 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
                 fontWeight: 700,
                 cursor: "pointer",
                 background: mode === "adjust" ? "#c4511f" : "transparent",
-                color: mode === "adjust" ? "#fff" : "#5b6478",
+                color: mode === "adjust" ? "#fff" : "var(--dash-muted, #66645e)",
               }}
             >
               Adjust Quantity (+ / −)
@@ -2817,7 +2817,7 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
                 fontWeight: 700,
                 cursor: "pointer",
                 background: mode === "set" ? "#c4511f" : "transparent",
-                color: mode === "set" ? "#fff" : "#5b6478",
+                color: mode === "set" ? "#fff" : "var(--dash-muted, #66645e)",
               }}
             >
               Set Exact Stock Count
@@ -2866,18 +2866,18 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
             style={{
               padding: "10px 14px",
               margin: "12px 0 16px",
-              background: "#ecf6f3",
-              border: "1px solid #cce5d4",
+              background: "var(--dash-accent-soft, #fbf1eb)",
+              border: "1px solid var(--dash-border-strong, #cce5d4)",
               borderRadius: "8px",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
             }}
           >
-            <span style={{ fontSize: "12.5px", color: "#c4511f" }}>
+            <span style={{ fontSize: "12.5px", color: "var(--dash-accent-ink, #c4511f)" }}>
               Stock level after update:
             </span>
-            <span style={{ fontSize: "14px", fontWeight: 700, color: "#c4511f" }}>
+            <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--dash-accent-ink, #c4511f)" }}>
               {currentStock} units → <span style={{ textDecoration: "underline" }}>{newStock} units</span> ({changeDelta > 0 ? `+${changeDelta}` : changeDelta})
             </span>
           </div>
@@ -2891,7 +2891,7 @@ function InventoryDialog({ products = [], productChoice, setProductChoice, onClo
                   onAddNewProduct();
                 }}
                 className="shopifyTextLinkBtn"
-                style={{ fontSize: "12px", color: "#166534" }}
+                style={{ fontSize: "12px", color: "var(--dash-muted, #4d5c45)" }}
               >
                 + Need to add a new design instead? Create new product in catalog
               </button>

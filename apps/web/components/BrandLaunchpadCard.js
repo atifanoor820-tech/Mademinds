@@ -253,7 +253,7 @@ export default function BrandLaunchpadCard({ setActive }) {
                   </div>
                   <ChevronRight
                     size={14}
-                    color={isSelected ? "#c4511f" : "#94a3b8"}
+                    color={isSelected ? "#c4511f" : "#a7a197"}
                     style={{
                       flexShrink: 0,
                       transform: isSelected ? "translateX(2px)" : "none",

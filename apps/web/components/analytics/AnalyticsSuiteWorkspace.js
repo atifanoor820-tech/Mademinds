@@ -69,8 +69,8 @@ function DeltaPill({ value }) {
         borderRadius: "999px",
         fontSize: "11px",
         fontWeight: 700,
-        background: pos ? "#dcfce7" : "#fee2e2",
-        color: pos ? "#166534" : "#991b1b",
+        background: pos ? "var(--dash-ok-bg, #edf1ea)" : "var(--dash-danger-bg, #fee2e2)",
+        color: pos ? "var(--dash-muted, #4d5c45)" : "var(--dash-danger, #991b1b)",
       }}
     >
       {pos ? `+${value}%` : `${value}%`} vs prior
@@ -514,7 +514,7 @@ export default function AnalyticsSuiteWorkspace() {
             </div>
 
             <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-              <label style={{ fontSize: "12px", fontWeight: 600, color: "#5b6478", display: "flex", alignItems: "center", gap: "6px" }}>
+              <label style={{ fontSize: "12px", fontWeight: 600, color: "var(--dash-muted, #66645e)", display: "flex", alignItems: "center", gap: "6px" }}>
                 Currency
                 <select className="shopifyInput" style={{ width: "86px", height: "32px" }} value={baseCurrency} onChange={(e) => setBaseCurrency(e.target.value)}>
                   {["USD", "PKR", "AED", "SAR", "GBP", "EUR", "CAD", "AUD", "INR"].map((c) => (
@@ -559,7 +559,7 @@ export default function AnalyticsSuiteWorkspace() {
 
             <div className="wsSettingsCanvas">
               {loading || !suiteData ? (
-                <div className="adminCard" style={{ padding: "40px", textAlign: "center", color: "#5b6478" }}>
+                <div className="adminCard" style={{ padding: "40px", textAlign: "center", color: "var(--dash-muted, #66645e)" }}>
                   Loading analytics report...
                 </div>
               ) : (
@@ -569,21 +569,21 @@ export default function AnalyticsSuiteWorkspace() {
                 <>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "12px" }}>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Gross Placed Sales</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Gross Placed Sales</div>
                       <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0" }}>{formatTenantMoney(r.salesOverTime.grossSales, cur)}</div>
                       <DeltaPill value={r.salesOverTime.grossSalesChangePct} />
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Delivered Revenue</div>
-                      <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0", color: "#15803d" }}>{formatTenantMoney(r.salesOverTime.deliveredRevenue, cur)}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Delivered Revenue</div>
+                      <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0", color: "var(--dash-ok, #62745a)" }}>{formatTenantMoney(r.salesOverTime.deliveredRevenue, cur)}</div>
                       <DeltaPill value={r.salesOverTime.deliveredChangePct} />
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Refunds Issued</div>
-                      <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0", color: "#b91c1c" }}>{formatTenantMoney(r.salesOverTime.refunds, cur)}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Refunds Issued</div>
+                      <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0", color: "var(--dash-danger, #b91c1c)" }}>{formatTenantMoney(r.salesOverTime.refunds, cur)}</div>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Net Recognized Revenue</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Net Recognized Revenue</div>
                       <div style={{ fontSize: "22px", fontWeight: 700, margin: "4px 0" }}>{formatTenantMoney(r.salesOverTime.netRevenue, cur)}</div>
                       <DeltaPill value={r.salesOverTime.ordersChangePct} />
                     </div>
@@ -617,12 +617,12 @@ export default function AnalyticsSuiteWorkspace() {
                 <div style={{ display: "grid", gap: "10px" }}>
                   <h3 style={{ margin: 0, fontSize: "16px" }}>Order Lifecycle &amp; Fulfillment Conversion Funnel</h3>
                   {(r.orderFunnel.stages || []).map((st) => (
-                    <div key={st.stage} style={{ padding: "12px 14px", border: "1px solid #e3e3e3", borderRadius: "8px", display: "grid", gap: "6px" }}>
+                    <div key={st.stage} style={{ padding: "12px 14px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", display: "grid", gap: "6px" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: "13.5px" }}>
                         <span>{st.stage}</span>
                         <span>{st.count} orders ({st.conversionPct}%)</span>
                       </div>
-                      <div style={{ height: "6px", background: "#ededed", borderRadius: "3px", overflow: "hidden" }}>
+                      <div style={{ height: "6px", background: "var(--dash-surface-2, #ededed)", borderRadius: "3px", overflow: "hidden" }}>
                         <div style={{ width: `${Math.min(100, st.conversionPct)}%`, height: "100%", background: "#c4511f", borderRadius: "3px" }} />
                       </div>
                     </div>
@@ -644,8 +644,8 @@ export default function AnalyticsSuiteWorkspace() {
                           <td>{c.totalOrders}</td>
                           <td>{c.codOrders}</td>
                           <td>{c.prepaidOrders}</td>
-                          <td style={{ color: "#15803d", fontWeight: 700 }}>{c.delivered}</td>
-                          <td style={{ color: c.rtoCount > 0 ? "#b91c1c" : "#6b7488", fontWeight: 700 }}>{c.rtoCount}</td>
+                          <td style={{ color: "var(--dash-ok, #62745a)", fontWeight: 700 }}>{c.delivered}</td>
+                          <td style={{ color: c.rtoCount > 0 ? "var(--dash-danger, #b91c1c)" : "var(--dash-muted, #77746d)", fontWeight: 700 }}>{c.rtoCount}</td>
                           <td><b>{c.rtoRatePct}%</b></td>
                           <td>{formatTenantMoney(c.revenue, cur)}</td>
                         </tr>
@@ -671,7 +671,7 @@ export default function AnalyticsSuiteWorkspace() {
                           <td><b>{p.unitsSold}</b></td>
                           <td>{formatTenantMoney(p.revenue, cur)}</td>
                           <td>{formatTenantMoney(p.cogs, cur)}</td>
-                          <td style={{ color: p.grossProfit >= 0 ? "#15803d" : "#b91c1c", fontWeight: 700 }}>{formatTenantMoney(p.grossProfit, cur)}</td>
+                          <td style={{ color: p.grossProfit >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)", fontWeight: 700 }}>{formatTenantMoney(p.grossProfit, cur)}</td>
                           <td><b>{p.marginPct}%</b></td>
                           <td>{p.returnRatePct}% ({p.returnedUnits})</td>
                         </tr>
@@ -709,20 +709,20 @@ export default function AnalyticsSuiteWorkspace() {
                 <>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "12px" }}>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>On-Hand / Available</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>On-Hand / Available</div>
                       <div style={{ fontSize: "20px", fontWeight: 700 }}>{r.inventoryValuation.onHandUnits} / {r.inventoryValuation.availableUnits}</div>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Cost Valuation (COGS)</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Cost Valuation (COGS)</div>
                       <div style={{ fontSize: "20px", fontWeight: 700 }}>{formatTenantMoney(r.inventoryValuation.costValuation, cur)}</div>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Retail Valuation</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Retail Valuation</div>
                       <div style={{ fontSize: "20px", fontWeight: 700 }}>{formatTenantMoney(r.inventoryValuation.retailValuation, cur)}</div>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Projected Gross Profit</div>
-                      <div style={{ fontSize: "20px", fontWeight: 700, color: "#15803d" }}>{formatTenantMoney(r.inventoryValuation.projectedProfit, cur)}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Projected Gross Profit</div>
+                      <div style={{ fontSize: "20px", fontWeight: 700, color: "var(--dash-ok, #62745a)" }}>{formatTenantMoney(r.inventoryValuation.projectedProfit, cur)}</div>
                     </div>
                   </div>
                   <div className="adminTableWrap">
@@ -755,10 +755,10 @@ export default function AnalyticsSuiteWorkspace() {
               {activeReport === "customerCohorts" && r.customerCohorts && (
                 <>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "12px" }}>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Total Buyers</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.customerCohorts.totalCustomers}</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Repeat Purchase Rate</div><div style={{ fontSize: "20px", fontWeight: 700, color: "#15803d" }}>{r.customerCohorts.repeatRatePct}%</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>VIP Buyers</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.customerCohorts.vipCount}</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>At-Risk COD Buyers</div><div style={{ fontSize: "20px", fontWeight: 700, color: "#b91c1c" }}>{r.customerCohorts.atRiskCount}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Total Buyers</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.customerCohorts.totalCustomers}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Repeat Purchase Rate</div><div style={{ fontSize: "20px", fontWeight: 700, color: "var(--dash-ok, #62745a)" }}>{r.customerCohorts.repeatRatePct}%</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>VIP Buyers</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.customerCohorts.vipCount}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>At-Risk COD Buyers</div><div style={{ fontSize: "20px", fontWeight: 700, color: "var(--dash-danger, #b91c1c)" }}>{r.customerCohorts.atRiskCount}</div></div>
                   </div>
                   <div className="adminTableWrap">
                     <table className="adminTable">
@@ -768,7 +768,7 @@ export default function AnalyticsSuiteWorkspace() {
                       <tbody>
                         {(r.customerCohorts.topCustomers || []).map((c) => (
                           <tr key={c.id}>
-                            <td><b>{c.fullName}</b><div style={{ fontSize: "11px", color: "#6b7488" }}>{c.phone}</div></td>
+                            <td><b>{c.fullName}</b><div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{c.phone}</div></td>
                             <td>{c.city || "—"}</td>
                             <td><b>{c.ordersCount}</b></td>
                             <td>{c.codReliabilityPct}%</td>
@@ -794,9 +794,9 @@ export default function AnalyticsSuiteWorkspace() {
                         <tr key={c.carrier}>
                           <td><b>{c.carrier}</b></td>
                           <td>{c.shipments}</td>
-                          <td style={{ color: "#15803d", fontWeight: 700 }}>{c.delivered}</td>
+                          <td style={{ color: "var(--dash-ok, #62745a)", fontWeight: 700 }}>{c.delivered}</td>
                           <td>{c.inTransit}</td>
-                          <td style={{ color: "#b91c1c", fontWeight: 700 }}>{c.rtoOrFailed}</td>
+                          <td style={{ color: "var(--dash-danger, #b91c1c)", fontWeight: 700 }}>{c.rtoOrFailed}</td>
                           <td>{c.delayedCount}</td>
                           <td><b>{c.deliverySuccessPct}%</b></td>
                           <td>{formatTenantMoney(c.codVolume, cur)}</td>
@@ -815,11 +815,11 @@ export default function AnalyticsSuiteWorkspace() {
                 const capi = m.capiHealth || {};
                 const vTone = m.accountVerdict?.tone || "slate";
                 const verdictBg =
-                  vTone === "green" ? "#f0fdf4" : vTone === "blue" ? "#eff6ff" : vTone === "amber" ? "#fffbeb" : vTone === "red" ? "#fef2f2" : "#f7f7f7";
+                  vTone === "green" ? "#edf1ea" : vTone === "blue" ? "#fbf1eb" : vTone === "amber" ? "#fbf1eb" : vTone === "red" ? "#fef2f2" : "#f7f7f7";
                 const verdictBorder =
-                  vTone === "green" ? "#bbf7d0" : vTone === "blue" ? "#bfdbfe" : vTone === "amber" ? "#fde68a" : vTone === "red" ? "#fecaca" : "#e3e3e3";
+                  vTone === "green" ? "#e6ebe2" : vTone === "blue" ? "#f3d2c0" : vTone === "amber" ? "#f7e3d7" : vTone === "red" ? "#fecaca" : "#e3e3e3";
                 const verdictColor =
-                  vTone === "green" ? "#166534" : vTone === "blue" ? "#1e40af" : vTone === "amber" ? "#92400e" : vTone === "red" ? "#991b1b" : "#2d3444";
+                  vTone === "green" ? "#4d5c45" : vTone === "blue" ? "#7a3415" : vTone === "amber" ? "#9a3d15" : vTone === "red" ? "#991b1b" : "#353431";
 
                 return (
                   <div style={{ display: "grid", gap: "16px", minWidth: 0 }}>
@@ -846,7 +846,7 @@ export default function AnalyticsSuiteWorkspace() {
                               gap: "5px",
                               padding: "2px 9px",
                               borderRadius: "999px",
-                              background: "#ffffff",
+                              background: "var(--dash-surface, #ffffff)",
                               border: `1px solid ${verdictBorder}`,
                               color: verdictColor,
                               fontSize: "11.5px",
@@ -856,11 +856,11 @@ export default function AnalyticsSuiteWorkspace() {
                             <Sparkles size={12} />
                             {m.accountVerdict?.label || "Meta Ads Overview"}
                           </span>
-                          <span style={{ fontSize: "12px", color: "#465066", fontWeight: 600 }}>
+                          <span style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)", fontWeight: 600 }}>
                             Break-Even ROAS: <b>{m.breakEvenRoas ?? 2}x</b> · Max Safe CPA: <b>{formatTenantMoney(m.maxAffordableCpa || 0, cur)}</b>
                           </span>
                         </div>
-                        <div style={{ fontSize: "12.5px", color: "#2d3444", lineHeight: 1.45 }}>
+                        <div style={{ fontSize: "12.5px", color: "var(--dash-ink-2, #353431)", lineHeight: 1.45 }}>
                           {m.accountVerdict?.advice || "Log your Meta Ads campaign spend & clicks to calculate True Delivered ROAS, Real CPA, and Net Profit."}
                         </div>
                       </div>
@@ -881,12 +881,12 @@ export default function AnalyticsSuiteWorkspace() {
                       <form
                         onSubmit={handleSaveMetaCampaign}
                         className="adminCard"
-                        style={{ padding: "16px", display: "grid", gap: "12px", border: "1px solid #e3e3e3", background: "#ffffff" }}
+                        style={{ padding: "16px", display: "grid", gap: "12px", border: "1px solid var(--dash-border, #e3e3e3)", background: "var(--dash-surface, #ffffff)" }}
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <div>
-                            <h3 style={{ margin: 0, fontSize: "14.5px", color: "#11141c" }}>Log Meta / Paid Campaign Metrics</h3>
-                            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#6b7488" }}>
+                            <h3 style={{ margin: 0, fontSize: "14.5px", color: "var(--dash-ink, #141413)" }}>Log Meta / Paid Campaign Metrics</h3>
+                            <p style={{ margin: "2px 0 0", fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
                               Enter campaign spend &amp; Ads Manager traffic numbers. Matching <code>utm_campaign</code> orders link automatically!
                             </p>
                           </div>
@@ -1022,97 +1022,97 @@ export default function AnalyticsSuiteWorkspace() {
                     {/* 3. Core 8 Founder & Media-Buyer KPI Cards */}
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(185px, 1fr))", gap: "10px" }}>
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Meta Ad Spend</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#11141c", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Meta Ad Spend</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "3px" }}>
                           {formatTenantMoney(m.totalSpend, cur)}
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           TACoS: <b>{m.adSpendRatioPct || 0}%</b> of delivered sales
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>True Delivered ROAS</div>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>True Delivered ROAS</div>
                         <div
                           style={{
                             fontSize: "19px",
                             fontWeight: 700,
-                            color: (m.deliveredRoas || 0) >= (m.breakEvenRoas || 2) ? "#15803d" : "#b91c1c",
+                            color: (m.deliveredRoas || 0) >= (m.breakEvenRoas || 2) ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)",
                             marginTop: "3px",
                           }}
                         >
                           {m.deliveredRoas ?? m.campaignRoas}x
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           Placed ROAS: <b>{m.placedRoas ?? m.campaignRoas}x</b>
                           {m.roasLeakagePct > 0 ? ` (−${m.roasLeakagePct}% RTO)` : ""}
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Blended MER (Store ROAS)</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#c4511f", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Blended MER (Store ROAS)</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-accent-ink, #c4511f)", marginTop: "3px" }}>
                           {m.mer ?? m.blendedRoas}x
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           Break-even target: <b>{m.breakEvenRoas || 2}x</b> ({m.contributionMarginPct || 45}% margin)
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Real Delivered CPA (CAC)</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#11141c", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Real Delivered CPA (CAC)</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "3px" }}>
                           {formatTenantMoney(m.deliveredCpa || 0, cur)}
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           Placed CPA: {formatTenantMoney(m.placedCpa || 0, cur)} · Max: {formatTenantMoney(m.maxAffordableCpa || 0, cur)}
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Net Profit After Ads</div>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Net Profit After Ads</div>
                         <div
                           style={{
                             fontSize: "19px",
                             fontWeight: 700,
-                            color: (m.netProfitAfterAds || 0) >= 0 ? "#15803d" : "#b91c1c",
+                            color: (m.netProfitAfterAds || 0) >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)",
                             marginTop: "3px",
                           }}
                         >
                           {formatTenantMoney(m.netProfitAfterAds || 0, cur)}
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           POAS: <b>{m.poas || 0}x</b> (after COGS &amp; courier)
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Link CTR &amp; Hook Rate</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#11141c", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Link CTR &amp; Hook Rate</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "3px" }}>
                           {cm.ctrPct || 0}%
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           {(cm.linkClicks || 0).toLocaleString()} clicks / {(cm.impressions || 0).toLocaleString()} impr.
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>CPM &amp; CPC (Auction Cost)</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#11141c", marginTop: "3px" }}>
-                          {formatTenantMoney(cm.cpm || 0, cur)} <span style={{ fontSize: "12px", fontWeight: 600, color: "#6b7488" }}>CPM</span>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>CPM &amp; CPC (Auction Cost)</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "3px" }}>
+                          {formatTenantMoney(cm.cpm || 0, cur)} <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--dash-muted, #77746d)" }}>CPM</span>
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           CPC: <b>{formatTenantMoney(cm.cpc || 0, cur)}</b>
                           {cm.lpLoadRatePct !== null && cm.lpLoadRatePct !== undefined ? ` · LP Load: ${cm.lpLoadRatePct}%` : ""}
                         </div>
                       </div>
 
                       <div className="adminCard" style={{ padding: "13px 14px" }}>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488", fontWeight: 600 }}>Meta CAPI &amp; Signal Quality</div>
-                        <div style={{ fontSize: "19px", fontWeight: 700, color: "#c4511f", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Meta CAPI &amp; Signal Quality</div>
+                        <div style={{ fontSize: "19px", fontWeight: 700, color: "var(--dash-accent-ink, #c4511f)", marginTop: "3px" }}>
                           {capi.totalEvents > 0 ? `${capi.estimatedEmqScore}/10 EMQ` : "Ready"}
                         </div>
-                        <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "3px" }}>
                           {capi.totalEvents || 0} server events · {capi.deliveryRatePct ?? 100}% delivered
                         </div>
                       </div>
@@ -1122,12 +1122,12 @@ export default function AnalyticsSuiteWorkspace() {
                     <div className="adminCard" style={{ padding: "15px 16px", display: "grid", gap: "10px" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                         <div>
-                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "#11141c" }}>Meta Pixel &amp; Storefront Conversion Funnel</h4>
-                          <span style={{ fontSize: "11.5px", color: "#6b7488" }}>
+                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>Meta Pixel &amp; Storefront Conversion Funnel</h4>
+                          <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>
                             Identify whether ad traffic drops off on Product Page (offer/price) or Checkout (shipping fee/trust)
                           </span>
                         </div>
-                        <span style={{ fontSize: "12px", fontWeight: 700, color: "#15803d", background: "#dcfce7", padding: "2px 9px", borderRadius: "999px" }}>
+                        <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--dash-ok, #62745a)", background: "var(--dash-ok-bg, #edf1ea)", padding: "2px 9px", borderRadius: "999px" }}>
                           Overall CVR: {fn.overallConversionPct || 0}%
                         </span>
                       </div>
@@ -1145,15 +1145,15 @@ export default function AnalyticsSuiteWorkspace() {
                             style={{
                               padding: "10px 11px",
                               borderRadius: "8px",
-                              background: "#f7f7f7",
-                              border: "1px solid #e3e3e3",
+                              background: "var(--dash-surface-2, #f7f7f7)",
+                              border: "1px solid var(--dash-border, #e3e3e3)",
                             }}
                           >
-                            <div style={{ fontSize: "11px", color: "#6b7488", fontWeight: 600 }}>{step.label}</div>
-                            <div style={{ fontSize: "17px", fontWeight: 700, color: "#11141c", marginTop: "2px" }}>
+                            <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>{step.label}</div>
+                            <div style={{ fontSize: "17px", fontWeight: 700, color: "var(--dash-ink, #141413)", marginTop: "2px" }}>
                               {Number(step.val).toLocaleString()}
                             </div>
-                            <div style={{ fontSize: "11px", color: "#465066", marginTop: "2px" }}>{step.sub}</div>
+                            <div style={{ fontSize: "11px", color: "var(--dash-muted, #52504b)", marginTop: "2px" }}>{step.sub}</div>
                           </div>
                         ))}
                       </div>
@@ -1163,8 +1163,8 @@ export default function AnalyticsSuiteWorkspace() {
                     <div className="adminCard" style={{ padding: "15px 16px", display: "grid", gap: "10px", minWidth: 0 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
                         <div>
-                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "#11141c" }}>Campaign Performance &amp; Scale / Pause Verdicts</h4>
-                          <span style={{ fontSize: "11.5px", color: "#6b7488" }}>
+                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>Campaign Performance &amp; Scale / Pause Verdicts</h4>
+                          <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>
                             Compares Placed ROAS vs True Delivered ROAS (after COD RTOs) against your {m.breakEvenRoas || 2}x break-even threshold
                           </span>
                         </div>
@@ -1190,7 +1190,7 @@ export default function AnalyticsSuiteWorkspace() {
                           <tbody>
                             {(m.campaigns || []).length === 0 ? (
                               <tr>
-                                <td colSpan={11} style={{ textAlign: "center", padding: "22px", color: "#6b7488" }}>
+                                <td colSpan={11} style={{ textAlign: "center", padding: "22px", color: "var(--dash-muted, #77746d)" }}>
                                   No campaign spend logged in this period yet. Click <b>Log Meta Campaign</b> above to analyze ROAS, CPM, CTR, CPA &amp; scaling verdicts.
                                 </td>
                               </tr>
@@ -1198,15 +1198,15 @@ export default function AnalyticsSuiteWorkspace() {
                               (m.campaigns || []).map((c) => {
                                 const vt = c.verdict?.tone || "slate";
                                 const pillBg =
-                                  vt === "green" ? "#dcfce7" : vt === "blue" ? "#dbeafe" : vt === "amber" ? "#fef3c7" : vt === "red" ? "#fee2e2" : "#f3f5fa";
+                                  vt === "green" ? "#edf1ea" : vt === "blue" ? "#f8e5db" : vt === "amber" ? "#fbf1eb" : vt === "red" ? "#fee2e2" : "#faf8f4";
                                 const pillCol =
-                                  vt === "green" ? "#166534" : vt === "blue" ? "#1e40af" : vt === "amber" ? "#92400e" : vt === "red" ? "#991b1b" : "#465066";
+                                  vt === "green" ? "#4d5c45" : vt === "blue" ? "#7a3415" : vt === "amber" ? "#9a3d15" : vt === "red" ? "#991b1b" : "#52504b";
 
                                 return (
                                   <tr key={c.id}>
                                     <td>
                                       <b>{c.name}</b>
-                                      <div style={{ fontSize: "11px", color: "#6b7488" }}>
+                                      <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                                         {c.platform} · {c.occurredOn}
                                         {c.utmCampaign ? ` · utm: ${c.utmCampaign}` : ""}
                                       </div>
@@ -1216,32 +1216,32 @@ export default function AnalyticsSuiteWorkspace() {
                                       {c.impressions > 0 ? (
                                         <>
                                           <b>{c.ctrPct}%</b> CTR · {formatTenantMoney(c.cpc, cur)} CPC
-                                          <div style={{ color: "#6b7488", fontSize: "11px" }}>
+                                          <div style={{ color: "var(--dash-muted, #77746d)", fontSize: "11px" }}>
                                             CPM {formatTenantMoney(c.cpm, cur)}
                                             {c.lpLoadRatePct ? ` · LP ${c.lpLoadRatePct}%` : ""}
                                           </div>
                                         </>
                                       ) : (
-                                        <span style={{ color: "#9aa3b5" }}>Spend only</span>
+                                        <span style={{ color: "var(--dash-faint, #a8a298)" }}>Spend only</span>
                                       )}
                                     </td>
                                     <td>
                                       <b>{c.deliveredOrders ?? c.newCustomers}</b> / {c.placedOrders ?? c.newCustomers}
                                     </td>
-                                    <td style={{ color: (c.rtoRatePct || 0) >= 30 ? "#b91c1c" : "#465066", fontWeight: 600 }}>
+                                    <td style={{ color: (c.rtoRatePct || 0) >= 30 ? "var(--dash-danger, #b91c1c)" : "var(--dash-muted, #52504b)", fontWeight: 600 }}>
                                       {c.rtoRatePct || 0}%
                                     </td>
                                     <td>{c.placedRoas ?? c.roas}x</td>
                                     <td
                                       style={{
                                         fontWeight: 700,
-                                        color: (c.deliveredRoas ?? c.roas) >= (m.breakEvenRoas || 2) ? "#15803d" : "#b91c1c",
+                                        color: (c.deliveredRoas ?? c.roas) >= (m.breakEvenRoas || 2) ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)",
                                       }}
                                     >
                                       {c.deliveredRoas ?? c.roas}x
                                     </td>
                                     <td>{formatTenantMoney(c.deliveredCpa ?? c.cpa, cur)}</td>
-                                    <td style={{ fontWeight: 700, color: (c.estNetProfit || 0) >= 0 ? "#15803d" : "#b91c1c" }}>
+                                    <td style={{ fontWeight: 700, color: (c.estNetProfit || 0) >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)" }}>
                                       {formatTenantMoney(c.estNetProfit || 0, cur)}
                                     </td>
                                     <td>
@@ -1266,7 +1266,7 @@ export default function AnalyticsSuiteWorkspace() {
                                         type="button"
                                         onClick={() => handleDeleteMetaCampaign(c.id)}
                                         disabled={busy}
-                                        style={{ background: "none", border: "none", color: "#dc2626", cursor: "pointer", padding: "4px" }}
+                                        style={{ background: "none", border: "none", color: "var(--dash-danger, #dc2626)", cursor: "pointer", padding: "4px" }}
                                         title="Delete campaign entry"
                                         aria-label="Delete campaign entry"
                                       >
@@ -1286,8 +1286,8 @@ export default function AnalyticsSuiteWorkspace() {
                     {(m.utmBreakdown || []).length > 0 && (
                       <div className="adminCard" style={{ padding: "15px 16px", display: "grid", gap: "10px", minWidth: 0 }}>
                         <div>
-                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "#11141c" }}>Live UTM &amp; Meta Click-ID Order Attribution</h4>
-                          <span style={{ fontSize: "11.5px", color: "#6b7488" }}>
+                          <h4 style={{ margin: 0, fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>Live UTM &amp; Meta Click-ID Order Attribution</h4>
+                          <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>
                             Automatically captured from <code>?utm_campaign=...&amp;utm_content=...&amp;fbclid=...</code> across your Storefront &amp; Universal SDK landing pages
                           </span>
                         </div>
@@ -1312,8 +1312,8 @@ export default function AnalyticsSuiteWorkspace() {
                                   <td><b>{u.campaign}</b></td>
                                   <td>{u.adContent}</td>
                                   <td>{u.placedOrders}</td>
-                                  <td style={{ color: "#15803d", fontWeight: 700 }}>{u.deliveredOrders}</td>
-                                  <td style={{ color: u.rtoRatePct >= 30 ? "#b91c1c" : "#465066" }}>{u.rtoRatePct}%</td>
+                                  <td style={{ color: "var(--dash-ok, #62745a)", fontWeight: 700 }}>{u.deliveredOrders}</td>
+                                  <td style={{ color: u.rtoRatePct >= 30 ? "var(--dash-danger, #b91c1c)" : "var(--dash-muted, #52504b)" }}>{u.rtoRatePct}%</td>
                                   <td>{formatTenantMoney(u.placedRevenue, cur)}</td>
                                   <td><b>{formatTenantMoney(u.deliveredRevenue, cur)}</b></td>
                                 </tr>
@@ -1331,10 +1331,10 @@ export default function AnalyticsSuiteWorkspace() {
               {activeReport === "returnsBreakdown" && r.returnsBreakdown && (
                 <>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "12px" }}>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Total RMAs</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.returnsBreakdown.totalReturns} ({r.returnsBreakdown.returnRatePct}%)</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Total Refunded</div><div style={{ fontSize: "20px", fontWeight: 700, color: "#b91c1c" }}>{formatTenantMoney(r.returnsBreakdown.totalRefunded, cur)}</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Restocked Units</div><div style={{ fontSize: "20px", fontWeight: 700, color: "#15803d" }}>{r.returnsBreakdown.restockedUnits}</div></div>
-                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "#6b7488" }}>Damaged QC Units</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.returnsBreakdown.damagedUnits}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Total RMAs</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.returnsBreakdown.totalReturns} ({r.returnsBreakdown.returnRatePct}%)</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Total Refunded</div><div style={{ fontSize: "20px", fontWeight: 700, color: "var(--dash-danger, #b91c1c)" }}>{formatTenantMoney(r.returnsBreakdown.totalRefunded, cur)}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Restocked Units</div><div style={{ fontSize: "20px", fontWeight: 700, color: "var(--dash-ok, #62745a)" }}>{r.returnsBreakdown.restockedUnits}</div></div>
+                    <div className="adminCard" style={{ padding: "14px" }}><div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Damaged QC Units</div><div style={{ fontSize: "20px", fontWeight: 700 }}>{r.returnsBreakdown.damagedUnits}</div></div>
                   </div>
                   <div className="adminTableWrap">
                     <table className="adminTable">
@@ -1354,26 +1354,26 @@ export default function AnalyticsSuiteWorkspace() {
                 <div style={{ display: "grid", gap: "16px" }}>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px" }}>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Net Recognized Revenue</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Net Recognized Revenue</div>
                       <div style={{ fontSize: "22px", fontWeight: 700 }}>{formatTenantMoney(r.pnlAndTaxSummary.netRevenue, cur)}</div>
-                      <small style={{ color: "#6b7488" }}>After refunds ({formatTenantMoney(r.pnlAndTaxSummary.refunds, cur)})</small>
+                      <small style={{ color: "var(--dash-muted, #77746d)" }}>After refunds ({formatTenantMoney(r.pnlAndTaxSummary.refunds, cur)})</small>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Gross Profit ({r.pnlAndTaxSummary.grossMarginPct}%)</div>
-                      <div style={{ fontSize: "22px", fontWeight: 700, color: "#15803d" }}>{formatTenantMoney(r.pnlAndTaxSummary.grossProfit, cur)}</div>
-                      <small style={{ color: "#6b7488" }}>COGS: {formatTenantMoney(r.pnlAndTaxSummary.cogs, cur)}</small>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Gross Profit ({r.pnlAndTaxSummary.grossMarginPct}%)</div>
+                      <div style={{ fontSize: "22px", fontWeight: 700, color: "var(--dash-ok, #62745a)" }}>{formatTenantMoney(r.pnlAndTaxSummary.grossProfit, cur)}</div>
+                      <small style={{ color: "var(--dash-muted, #77746d)" }}>COGS: {formatTenantMoney(r.pnlAndTaxSummary.cogs, cur)}</small>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Estimated Tax Liability</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Estimated Tax Liability</div>
                       <div style={{ fontSize: "22px", fontWeight: 700 }}>{formatTenantMoney(r.pnlAndTaxSummary.estimatedTax, cur)}</div>
-                      <small style={{ color: "#6b7488" }}>{r.pnlAndTaxSummary.activeTaxLabel}</small>
+                      <small style={{ color: "var(--dash-muted, #77746d)" }}>{r.pnlAndTaxSummary.activeTaxLabel}</small>
                     </div>
                     <div className="adminCard" style={{ padding: "14px" }}>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>Net Operating Profit ({r.pnlAndTaxSummary.netMarginPct}%)</div>
-                      <div style={{ fontSize: "22px", fontWeight: 700, color: r.pnlAndTaxSummary.netOperatingProfit >= 0 ? "#15803d" : "#b91c1c" }}>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Net Operating Profit ({r.pnlAndTaxSummary.netMarginPct}%)</div>
+                      <div style={{ fontSize: "22px", fontWeight: 700, color: r.pnlAndTaxSummary.netOperatingProfit >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)" }}>
                         {formatTenantMoney(r.pnlAndTaxSummary.netOperatingProfit, cur)}
                       </div>
-                      <small style={{ color: "#6b7488" }}>After Courier, Ads &amp; OpEx</small>
+                      <small style={{ color: "var(--dash-muted, #77746d)" }}>After Courier, Ads &amp; OpEx</small>
                     </div>
                   </div>
 
@@ -1394,7 +1394,7 @@ export default function AnalyticsSuiteWorkspace() {
                             <td>{formatTenantMoney(o.cogs, cur)}</td>
                             <td>{formatTenantMoney(o.courierFee, cur)}</td>
                             <td>{formatTenantMoney(o.estimatedTax, cur)}</td>
-                            <td style={{ fontWeight: 700, color: o.netProfit >= 0 ? "#15803d" : "#b91c1c" }}>
+                            <td style={{ fontWeight: 700, color: o.netProfit >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #b91c1c)" }}>
                               {formatTenantMoney(o.netProfit, cur)}
                             </td>
                             <td><b>{o.marginPct}%</b></td>
@@ -1496,7 +1496,7 @@ export default function AnalyticsSuiteWorkspace() {
               <Percent size={16} /> Tax Rules &amp; FX Exchange Rates
             </h3>
 
-            <form onSubmit={handleSaveTaxRate} style={{ display: "grid", gap: "8px", background: "#f7f7f7", padding: "12px", borderRadius: "8px", border: "1px solid #e3e3e3" }}>
+            <form onSubmit={handleSaveTaxRate} style={{ display: "grid", gap: "8px", background: "var(--dash-surface-2, #f7f7f7)", padding: "12px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
               <div style={{ fontWeight: 700, fontSize: "13px" }}>Add Tax Rule</div>
               <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: "8px" }}>
                 <input className="shopifyInput" required placeholder="Tax Name (e.g. GST)" value={taxForm.name} onChange={(e) => setTaxForm((p) => ({ ...p, name: e.target.value }))} />
@@ -1512,13 +1512,13 @@ export default function AnalyticsSuiteWorkspace() {
             </form>
 
             {(finConfig?.taxRates || []).map((t) => (
-              <div key={t.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px", border: "1px solid #e3e3e3", borderRadius: "6px", fontSize: "13px" }}>
+              <div key={t.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "6px", fontSize: "13px" }}>
                 <div><b>{t.name} ({t.code})</b> — {t.ratePct}% ({t.isInclusive ? "Inclusive" : "Exclusive"})</div>
                 <button type="button" className="shopifyRowBtn danger" onClick={() => handleDeleteTaxRate(t.id)}><Trash2 size={12} /></button>
               </div>
             ))}
 
-            <form onSubmit={handleSaveFxRate} style={{ display: "grid", gap: "8px", background: "#f7f7f7", padding: "12px", borderRadius: "8px", border: "1px solid #e3e3e3", marginTop: "6px" }}>
+            <form onSubmit={handleSaveFxRate} style={{ display: "grid", gap: "8px", background: "var(--dash-surface-2, #f7f7f7)", padding: "12px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)", marginTop: "6px" }}>
               <div style={{ fontWeight: 700, fontSize: "13px" }}>Multi-Currency FX Override</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.5fr auto", gap: "8px", alignItems: "center" }}>
                 <select className="shopifyInput" value={fxForm.baseCurrency} onChange={(e) => setFxForm((p) => ({ ...p, baseCurrency: e.target.value }))}>
@@ -1533,7 +1533,7 @@ export default function AnalyticsSuiteWorkspace() {
             </form>
 
             {(finConfig?.fxRates || []).map((f) => (
-              <div key={f.id} style={{ fontSize: "12.5px", color: "#2d3444", padding: "6px 10px", background: "#ecf6f3", borderRadius: "6px" }}>
+              <div key={f.id} style={{ fontSize: "12.5px", color: "var(--dash-ink-2, #353431)", padding: "6px 10px", background: "var(--dash-accent-soft, #fbf1eb)", borderRadius: "6px" }}>
                 Custom FX: <b>1 {f.baseCurrency} = {f.rate} {f.quoteCurrency}</b>
               </div>
             ))}
@@ -1544,11 +1544,11 @@ export default function AnalyticsSuiteWorkspace() {
             <h3 style={{ margin: 0, fontSize: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
               <CheckCircle2 size={16} /> Courier COD Settlement Bank Reconciliation
             </h3>
-            <p style={{ margin: 0, fontSize: "12.5px", color: "#5b6478" }}>
+            <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>
               Reconcile courier settlement batches directly into your operating bank account ledger (Unsettled COD orders: {finConfig?.unsettledCodCount || 0}).
             </p>
             {(finConfig?.settlementBatches || []).length === 0 ? (
-              <div style={{ padding: "18px", background: "#f7f7f7", borderRadius: "8px", fontSize: "13px", color: "#6b7488" }}>
+              <div style={{ padding: "18px", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "8px", fontSize: "13px", color: "var(--dash-muted, #77746d)" }}>
                 No courier settlement batches recorded yet.
               </div>
             ) : (
@@ -1558,7 +1558,7 @@ export default function AnalyticsSuiteWorkspace() {
                   <tbody>
                     {finConfig.settlementBatches.map((b) => (
                       <tr key={b.id}>
-                        <td><b>{b.batchNumber}</b><div style={{ fontSize: "11px", color: "#6b7488" }}>{b.courierProvider}</div></td>
+                        <td><b>{b.batchNumber}</b><div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{b.courierProvider}</div></td>
                         <td>{formatTenantMoney(b.expectedBank, b.currencyCode)}</td>
                         <td><b>{formatTenantMoney(b.bankReceived, b.currencyCode)}</b></td>
                         <td><span className={`statusBadge ${b.status === "reconciled" ? "activeStatus" : "pending"}`}>{b.status}</span></td>

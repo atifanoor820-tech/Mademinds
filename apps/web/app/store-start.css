@@ -15,7 +15,7 @@
 
 .stLive { border: 1px solid var(--dash-border); border-radius: 16px; background: var(--dash-surface); }
 .stLive__stage { position: relative; height: clamp(220px, 34vw, 440px); overflow: hidden; border-radius: 15px 15px 0 0; background: var(--dash-surface-2); }
-.stScreen { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(20 22 28 / .08), 0 12px 34px rgb(20 22 28 / .14); }
+.stScreen { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(22 22 21 / .08), 0 12px 34px rgb(22 22 21 / .14); }
 .stScreen > div { transform-origin: 0 0; }
 /* 17px wider, so the scroll bar of the page is cut off. */
 .stScreen iframe { display: block; width: calc(100% + 17px) !important; height: 100%; border: 0; background: #fff; }
@@ -26,7 +26,7 @@
 .stName h3 { display: flex; align-items: center; gap: 8px; color: var(--dash-ink); font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
 .stName b { display: block; overflow: hidden; color: var(--dash-ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .stName p { margin-top: 2px; color: var(--dash-muted); font-size: 13px; line-height: 1.45; }
-.stBadge { flex: none; padding: 2px 8px; border-radius: 99px; background: #d3f5e1; color: #0b5a33; font-size: 12px; font-weight: 600; }
+.stBadge { flex: none; padding: 2px 8px; border-radius: 99px; background: #edf1ea; color: #44523c; font-size: 12px; font-weight: 600; }
 
 .stBlock { display: flex; flex-direction: column; gap: 10px; }
 .stBlock h3 { color: var(--dash-ink); font-size: 16px; font-weight: 650; }
@@ -41,13 +41,13 @@
 .stTheme { overflow: hidden; border: 1px solid var(--dash-border); border-radius: 16px; background: var(--dash-surface); }
 .stTheme__shot { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: var(--dash-surface-2); cursor: pointer; aspect-ratio: 16 / 10; }
 .stTheme__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.stTheme__shot span { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; background: #fff; color: #1a1b1e; font-size: 12.5px; font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / .2); }
+.stTheme__shot span { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; background: #fff; color: #1b1b19; font-size: 12.5px; font-weight: 600; box-shadow: 0 2px 10px rgb(0 0 0 / .2); }
 .stPage .stTheme__shot:focus-visible { outline-offset: -3px; }
 .stTheme__foot { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--dash-border); }
 
 /* Menu under a button; also used in the store editor. */
 .stMenu { position: relative; display: inline-flex; }
-.stMenu__list { position: absolute; top: calc(100% + 6px); z-index: 30; min-width: 200px; padding: 6px; border: 1px solid var(--dash-border); border-radius: 12px; background: var(--dash-surface); box-shadow: 0 14px 40px rgb(10 12 18 / .2); }
+.stMenu__list { position: absolute; top: calc(100% + 6px); z-index: 30; min-width: 200px; padding: 6px; border: 1px solid var(--dash-border); border-radius: 12px; background: var(--dash-surface); box-shadow: 0 14px 40px rgb(12 12 11 / .2); }
 .stMenu__list--left { left: 0; }
 .stMenu__list--right { right: 0; }
 .stMenu__list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--dash-ink); font: inherit; font-size: 13.5px; text-align: left; white-space: nowrap; cursor: pointer; }

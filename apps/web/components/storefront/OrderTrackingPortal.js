@@ -64,14 +64,14 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
   const currentStep = order ? getStepIndex(order.orderStatus, order.courierNormalizedStatus) : 0;
 
   return (
-    <main style={{ minHeight: "100vh", background: "#fafafc", color: "#11141c", padding: "36px 20px 72px", fontFamily: '"Segoe UI Variable Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
+    <main style={{ minHeight: "100vh", background: "#fafafc", color: "#141413", padding: "36px 20px 72px", fontFamily: '"Segoe UI Variable Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
       <div style={{ maxWidth: "780px", margin: "0 auto", display: "grid", gap: "20px" }}>
         {/* Header */}
         <div style={{ textAlign: "center", display: "grid", gap: "8px" }}>
           {realLogo ? (
-            <img src={realLogo} alt={brand?.name || "Store"} style={{ width: 42, height: 42, borderRadius: 10, margin: "0 auto", objectFit: "contain", background: "#ffffff", border: "1px solid #e5e8f0", padding: "3px" }} />
+            <img src={realLogo} alt={brand?.name || "Store"} style={{ width: 42, height: 42, borderRadius: 10, margin: "0 auto", objectFit: "contain", background: "#ffffff", border: "1px solid #e9e2d8", padding: "3px" }} />
           ) : (
-            <div style={{ width: 42, height: 42, borderRadius: 10, margin: "0 auto", display: "grid", placeItems: "center", background: "#ffffff", border: "1px solid #e5e8f0", color: accentColor, fontWeight: 800, fontSize: "16px" }}>
+            <div style={{ width: 42, height: 42, borderRadius: 10, margin: "0 auto", display: "grid", placeItems: "center", background: "#ffffff", border: "1px solid #e9e2d8", color: accentColor, fontWeight: 800, fontSize: "16px" }}>
               {(brand?.name || "T").slice(0, 1).toUpperCase()}
             </div>
           )}
@@ -79,9 +79,9 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
             {brand ? `${brand.name} Order Tracking` : "Track Your Order"}
           </h1>
           {brand?.tagline && (
-            <p style={{ margin: 0, fontSize: "13px", color: "#5a6376", fontWeight: 600 }}>{brand.tagline}</p>
+            <p style={{ margin: 0, fontSize: "13px", color: "#65635d", fontWeight: 600 }}>{brand.tagline}</p>
           )}
-          <p style={{ margin: 0, fontSize: "14px", color: "#5a6376" }}>
+          <p style={{ margin: 0, fontSize: "14px", color: "#65635d" }}>
             Enter your Order Number (e.g. ORD-...) or Courier Tracking Number for live delivery milestones.
           </p>
         </div>
@@ -91,16 +91,16 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
           onSubmit={handleSearch}
           style={{
             background: "#ffffff",
-            border: "1px solid #e5e8f0",
+            border: "1px solid #e9e2d8",
             borderRadius: "12px",
             padding: "12px",
             display: "flex",
             gap: "10px",
-            boxShadow: "0 4px 14px rgba(17, 20, 28, 0.04)",
+            boxShadow: "0 4px 14px rgba(20, 20, 19, 0.04)",
           }}
         >
           <div style={{ flex: 1, display: "flex", alignItems: "center", gap: "8px", paddingLeft: "8px" }}>
-            <Search size={16} color="#5a6376" />
+            <Search size={16} color="#65635d" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -118,7 +118,7 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
         {order && (
           <div style={{ display: "grid", gap: "16px" }}>
             {/* Status & Stepper Card */}
-            <section style={{ background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: "14px", padding: "24px", display: "grid", gap: "18px" }}>
+            <section style={{ background: "#ffffff", border: "1px solid #e9e2d8", borderRadius: "14px", padding: "24px", display: "grid", gap: "18px" }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
                 <div>
                   <span style={{ fontSize: "11.5px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#c4511f" }}>
@@ -127,15 +127,15 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
                   <h2 style={{ margin: "4px 0 0", fontSize: "20px", fontWeight: 750, textTransform: "capitalize" }}>
                     {String(order.orderStatus || "pending").replaceAll("_", " ")}
                   </h2>
-                  <div style={{ fontSize: "12.5px", color: "#5a6376", marginTop: "3px" }}>
+                  <div style={{ fontSize: "12.5px", color: "#65635d", marginTop: "3px" }}>
                     Recipient: {order.customerFirstName} · Destination: {order.destinationCity || "—"}
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#11141c" }}>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#141413" }}>
                     {formatTenantMoney(Number(order.totalMinor || 0) / 100, order.currencyCode)}
                   </div>
-                  <div style={{ fontSize: "12px", color: "#5a6376", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "12px", color: "#65635d", textTransform: "uppercase" }}>
                     {order.paymentMethod} · {String(order.paymentStatus || "").replaceAll("_", " ")}
                   </div>
                 </div>
@@ -152,8 +152,8 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
                           width: "28px",
                           height: "28px",
                           borderRadius: "999px",
-                          background: done ? "#c4511f" : "#eef1f7",
-                          color: done ? "#ffffff" : "#8a93a6",
+                          background: done ? "#c4511f" : "#f3eee5",
+                          color: done ? "#ffffff" : "#979289",
                           display: "grid",
                           placeItems: "center",
                           fontSize: "12px",
@@ -162,7 +162,7 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
                       >
                         {done ? <Check size={14} /> : idx + 1}
                       </div>
-                      <span style={{ fontSize: "11.5px", fontWeight: done ? 700 : 500, color: done ? "#11141c" : "#8a93a6" }}>
+                      <span style={{ fontSize: "11.5px", fontWeight: done ? 700 : 500, color: done ? "#141413" : "#979289" }}>
                         {step.label}
                       </span>
                     </div>
@@ -171,7 +171,7 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
               </div>
 
               {order.courierTrackingNumber && (
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", borderRadius: "10px", background: "#f4f6fb", border: "1px solid #e5e8f0", fontSize: "13px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", borderRadius: "10px", background: "#faf8f4", border: "1px solid #e9e2d8", fontSize: "13px" }}>
                   <div>
                     <Truck size={14} color="#c4511f" style={{ verticalAlign: "middle", marginRight: "6px" }} />
                     <strong>{order.courierProvider || "Courier"}</strong> · Tracking:{" "}
@@ -194,7 +194,7 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
 
             {/* Shipment Timeline + Items */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "16px" }}>
-              <section style={{ background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: "14px", padding: "20px", display: "grid", gap: "12px" }}>
+              <section style={{ background: "#ffffff", border: "1px solid #e9e2d8", borderRadius: "14px", padding: "20px", display: "grid", gap: "12px" }}>
                 <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, display: "flex", alignItems: "center", gap: "7px" }}>
                   <Clock size={15} color="#c4511f" /> Live Shipment Timeline
                 </h3>
@@ -203,12 +203,12 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
                     <div key={ev.id || i} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
                       <CheckCircle2 size={15} color="#c4511f" style={{ marginTop: "2px", flexShrink: 0 }} />
                       <div>
-                        <div style={{ fontSize: "13px", fontWeight: 650, color: "#11141c" }}>
+                        <div style={{ fontSize: "13px", fontWeight: 650, color: "#141413" }}>
                           {ev.rawStatus || ev.status}
-                          {ev.location ? <span style={{ color: "#5a6376", fontWeight: 500 }}> · {ev.location}</span> : null}
+                          {ev.location ? <span style={{ color: "#65635d", fontWeight: 500 }}> · {ev.location}</span> : null}
                         </div>
-                        {ev.description && <div style={{ fontSize: "12px", color: "#5a6376" }}>{ev.description}</div>}
-                        <div style={{ fontSize: "11px", color: "#8a93a6", marginTop: "2px" }}>
+                        {ev.description && <div style={{ fontSize: "12px", color: "#65635d" }}>{ev.description}</div>}
+                        <div style={{ fontSize: "11px", color: "#979289", marginTop: "2px" }}>
                           {ev.occurredAt ? new Date(ev.occurredAt).toLocaleString() : ""}
                         </div>
                       </div>
@@ -217,16 +217,16 @@ export default function OrderTrackingPortal({ initialOrderRef = "" }) {
                 </div>
               </section>
 
-              <section style={{ background: "#ffffff", border: "1px solid #e5e8f0", borderRadius: "14px", padding: "20px", display: "grid", gap: "12px", alignContent: "start" }}>
+              <section style={{ background: "#ffffff", border: "1px solid #e9e2d8", borderRadius: "14px", padding: "20px", display: "grid", gap: "12px", alignContent: "start" }}>
                 <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, display: "flex", alignItems: "center", gap: "7px" }}>
                   <Package size={15} color="#c4511f" /> Items ({(order.items || []).length})
                 </h3>
                 <div style={{ display: "grid", gap: "8px" }}>
                   {(order.items || []).map((it, idx) => (
-                    <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", paddingBottom: "8px", borderBottom: "1px solid #eef1f7" }}>
+                    <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", paddingBottom: "8px", borderBottom: "1px solid #f3eee5" }}>
                       <div>
                         <div style={{ fontWeight: 600 }}>{it.title}</div>
-                        <div style={{ fontSize: "11.5px", color: "#5a6376" }}>{it.variantLabel || "Standard"} × {it.quantity}</div>
+                        <div style={{ fontSize: "11.5px", color: "#65635d" }}>{it.variantLabel || "Standard"} × {it.quantity}</div>
                       </div>
                       <strong>{formatTenantMoney(Number(it.lineTotalMinor || 0) / 100, order.currencyCode)}</strong>
                     </div>

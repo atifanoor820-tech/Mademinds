@@ -6,18 +6,18 @@
   --docs-bg: #ffffff;
   --docs-surface: #fafafa;
   --docs-surface-2: #f4f4f5;
-  --docs-border: #e4e4e7;
-  --docs-border-soft: #f0f0f3;
+  --docs-border: #e9e2d8;
+  --docs-border-soft: #f3eee5;
   --docs-text: #09090b;
-  --docs-text-secondary: #52525b;
-  --docs-text-muted: #71717a;
+  --docs-text-secondary: #54534e;
+  --docs-text-muted: #75716b;
   --docs-accent: #c4511f;
-  --docs-accent-soft: #ecfdf5;
-  --docs-accent-border: #bbf7d0;
-  --docs-code-bg: #0c0e14;
-  --docs-code-header: #131620;
-  --docs-code-border: #1e2230;
-  --docs-code-text: #e4e4e7;
+  --docs-accent-soft: #fbf1eb;
+  --docs-accent-border: #f4d9ca;
+  --docs-code-bg: #0e0e0d;
+  --docs-code-header: #161615;
+  --docs-code-border: #20201e;
+  --docs-code-text: #e9e2d8;
 
   min-height: 100vh;
   background: var(--docs-bg);
@@ -89,7 +89,7 @@
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--docs-accent-soft);
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
   border: 1px solid var(--docs-accent-border);
 }
 
@@ -174,7 +174,7 @@
 }
 
 .cosDocsHeaderBtn.isPrimary:hover {
-  background: #27272a;
+  background: #282725;
 }
 
 .cosDocsMobileToggle {
@@ -258,7 +258,7 @@
 
 .cosDocsNavItem.isActive {
   background: var(--docs-accent-soft);
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
   font-weight: 650;
 }
 
@@ -294,7 +294,7 @@
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
   margin-bottom: 6px;
 }
 
@@ -440,7 +440,7 @@
 }
 
 .cosDocsCard:hover {
-  border-color: #cbd5e1;
+  border-color: #d8cfc2;
 }
 
 .cosDocsCardTitle {
@@ -505,21 +505,21 @@
 }
 
 .cosDocsCallout.info {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  color: #334155;
+  background: #faf8f4;
+  border: 1px solid #e9e2d8;
+  color: #41403d;
 }
 
 .cosDocsCallout.tip {
-  background: #ecfdf5;
-  border: 1px solid #bbf7d0;
-  color: #065f46;
+  background: #edf1ea;
+  border: 1px solid #e6ebe2;
+  color: #485841;
 }
 
 .cosDocsCallout.warning {
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
+  background: #fbf1eb;
+  border: 1px solid #f7e3d7;
+  color: #9a3d15;
 }
 
 /* Endpoint Pill */
@@ -547,17 +547,17 @@
 }
 
 .cosDocsMethod.GET {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #f8e5db;
+  color: #9a3d15;
 }
 .cosDocsMethod.POST {
-  background: #dcfce7;
-  color: #15803d;
+  background: #edf1ea;
+  color: #62745a;
 }
 .cosDocsMethod.PATCH,
 .cosDocsMethod.PUT {
-  background: #fef3c7;
-  color: #b45309;
+  background: #fbf1eb;
+  color: #9a3d15;
 }
 .cosDocsMethod.DELETE {
   background: #fee2e2;
@@ -597,7 +597,7 @@
   border-radius: 5px;
   border: none;
   background: transparent;
-  color: #a1a1aa;
+  color: #a7a197;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
@@ -610,14 +610,14 @@
 }
 
 .cosDocsCodeTab.isActive {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.14);
+  color: #b1bfab;
+  background: rgba(151, 168, 143, 0.14);
 }
 
 .cosDocsCodeTitle {
   font-size: 11.5px;
   font-weight: 600;
-  color: #a1a1aa;
+  color: #a7a197;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -627,16 +627,16 @@
   gap: 5px;
   padding: 3px 9px;
   border-radius: 5px;
-  border: 1px solid #27272a;
-  background: #18181b;
-  color: #e4e4e7;
+  border: 1px solid #282725;
+  background: #181817;
+  color: #e9e2d8;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .cosDocsCopyBtn:hover {
-  background: #27272a;
+  background: #282725;
 }
 
 .cosDocsPre {
@@ -758,7 +758,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -807,7 +807,7 @@
 }
 
 .cosDocsKeyCopyMini:hover {
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
 }
 
 .cosDocsTocTitle {
@@ -832,7 +832,7 @@
 }
 
 .cosDocsTocLink:hover {
-  color: var(--docs-accent);
+  color: var(--dash-accent-ink, #9a3d15);
 }
 
 @media (max-width: 1160px) {

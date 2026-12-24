@@ -172,8 +172,8 @@ function SalesAreaChart({ data = [] }) {
       >
         <defs>
           <linearGradient id="mmSalesGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--dash-accent, #e06a35)" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="var(--dash-accent, #e06a35)" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="var(--dash-accent, #c4511f)" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="var(--dash-accent, #c4511f)" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -198,7 +198,7 @@ function SalesAreaChart({ data = [] }) {
           <path
             d={linePath}
             fill="none"
-            stroke="var(--dash-accent, #e06a35)"
+            stroke="var(--dash-accent, #c4511f)"
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -212,13 +212,13 @@ function SalesAreaChart({ data = [] }) {
               x2={activePt.x}
               y1={padTop}
               y2={padTop + innerH}
-              stroke="var(--dash-accent, #e06a35)"
+              stroke="var(--dash-accent, #c4511f)"
               strokeOpacity="0.4"
               strokeDasharray="3 3"
               strokeWidth="1.2"
             />
-            <circle cx={activePt.x} cy={activePt.y} r="6.5" fill="var(--dash-accent-soft, #0c2a20)" />
-            <circle cx={activePt.x} cy={activePt.y} r="4" fill="var(--dash-accent, #e06a35)" stroke="var(--dash-surface, #262624)" strokeWidth="2" />
+            <circle cx={activePt.x} cy={activePt.y} r="6.5" fill="var(--dash-accent-soft, #20271c)" />
+            <circle cx={activePt.x} cy={activePt.y} r="4" fill="var(--dash-accent, #c4511f)" stroke="var(--dash-surface, #262624)" strokeWidth="2" />
           </g>
         )}
 
@@ -818,7 +818,7 @@ export default function DashboardWorkspace({
         {/* Delivered Sales */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#10b981"
+          spotlightColor="#c4511f"
           intensity={0.18}
           borderGlow={0.75}
           spotlightSize={220}
@@ -865,7 +865,7 @@ export default function DashboardWorkspace({
           </div>
           <div className="dashboardWorkspaceKpiValue">
             <CountUp to={Number(effectiveTotalOrders || 0)} separator="," duration={0.85} trigger="mount" />{" "}
-            <small style={{ fontSize: "14px", fontWeight: 500, color: "#74635a" }}>orders</small>
+            <small style={{ fontSize: "14px", fontWeight: 500, color: "var(--dash-muted, #74635a)" }}>orders</small>
           </div>
           <div className="dashboardWorkspaceKpiFoot">
             <span className="dashboardWorkspaceTrendBadge neutral">
@@ -878,7 +878,7 @@ export default function DashboardWorkspace({
         {/* Average Order Value (AOV) — exact server value, zero fake fallback */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#8b5cf6"
+          spotlightColor="#c4511f"
           intensity={0.18}
           borderGlow={0.75}
           spotlightSize={220}
@@ -905,7 +905,7 @@ export default function DashboardWorkspace({
         {canViewFinance && (
           <SpotlightCard
             theme="light"
-            spotlightColor="#0891b2"
+            spotlightColor="#c4511f"
             intensity={0.18}
             borderGlow={0.75}
             spotlightSize={220}
@@ -937,7 +937,7 @@ export default function DashboardWorkspace({
         {canViewFinance && (
           <SpotlightCard
             theme="light"
-            spotlightColor="#d97706"
+            spotlightColor="#c4511f"
             intensity={0.18}
             borderGlow={0.75}
             spotlightSize={220}
@@ -1230,7 +1230,7 @@ export default function DashboardWorkspace({
         {/* Fulfilment Status Pipeline */}
         <SpotlightCard
           theme="light"
-          spotlightColor="#059669"
+          spotlightColor="#c4511f"
           intensity={0.14}
           borderGlow={0.65}
           spotlightSize={280}
@@ -1249,10 +1249,10 @@ export default function DashboardWorkspace({
           {(() => {
             const total = Math.max(effectiveTotalOrders, 1);
             const palette = {
-              Unbooked: "#d97706",
-              "Booked / In Courier": "#64748b",
-              "Out For Delivery": "#2563eb",
-              Delivered: "#059669",
+              Unbooked: "#e9a47f",
+              "Booked / In Courier": "#5c5a55",
+              "Out For Delivery": "#a9b8a2",
+              Delivered: "#c4511f",
               Returned: "#dc2626",
               Cancelled: "#a3a3a3",
             };
@@ -1300,7 +1300,7 @@ export default function DashboardWorkspace({
                             <div className="dashboardWorkspacePipelineRowRight">
                               <span className="dashboardWorkspacePipelineCount">{count}</span>
                               <span className="dashboardWorkspacePipelinePct">{pct}%</span>
-                              <ChevronRight size={13} color="#9aa3b5" />
+                              <ChevronRight size={13} color="#a8a298" />
                             </div>
                           </button>
                         );
@@ -1358,7 +1358,7 @@ export default function DashboardWorkspace({
                     {p.image ? (
                       <img src={p.image} alt={p.name} />
                     ) : (
-                      <Package size={16} color="#848ea3" />
+                      <Package size={16} color="#928d85" />
                     )}
                   </div>
                   <div className="dashboardWorkspaceRankContent">
@@ -1376,7 +1376,7 @@ export default function DashboardWorkspace({
             />
           ) : (
             <div className="dashboardWorkspaceEmptyList" style={{ display: "grid", justifyItems: "center", gap: "10px", padding: "28px 16px" }}>
-              <Package size={24} color="#9aa3b5" />
+              <Package size={24} color="#a8a298" />
               <p style={{ margin: 0 }}>No product sales recorded in this period yet.</p>
               <button type="button" className="shopifyRowBtn" onClick={onAddProduct}>
                 <Plus size={13} /> {(products || []).length ? "Manage Products" : "Add First Product"}
@@ -1430,7 +1430,7 @@ export default function DashboardWorkspace({
               })
             ) : (
               <div className="dashboardWorkspaceEmptyList" style={{ display: "grid", justifyItems: "center", gap: "10px", padding: "28px 16px" }}>
-                <MapPin size={24} color="#9aa3b5" />
+                <MapPin size={24} color="#a8a298" />
                 <p style={{ margin: 0 }}>No customer address data available yet.</p>
                 <button type="button" className="shopifyRowBtn" onClick={() => setActive?.("Draft Orders")}>
                   <Plus size={13} /> Create Draft Order
@@ -1534,9 +1534,9 @@ export default function DashboardWorkspace({
                 <tr>
                   <td colSpan={7} style={{ padding: "28px" }}>
                     <div style={{ display: "grid", justifyItems: "center", gap: "8px", textAlign: "center" }}>
-                      <ShoppingBag size={24} color="#9aa3b5" />
+                      <ShoppingBag size={24} color="#a8a298" />
                       <strong style={{ fontSize: "14px", color: "var(--dash-ink)" }}>No customer orders yet</strong>
-                      <span style={{ fontSize: "12.5px", color: "#6b7488" }}>Create a custom draft order or open your storefront to start taking orders.</span>
+                      <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>Create a custom draft order or open your storefront to start taking orders.</span>
                       <button type="button" className="shopifyRowBtn primary" onClick={() => setActive?.("Draft Orders")}>
                         <Plus size={13} /> Create Draft Order
                       </button>

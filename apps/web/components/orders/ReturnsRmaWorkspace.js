@@ -379,19 +379,19 @@ export default function ReturnsRmaWorkspace() {
                   <tr key={rma.id}>
                     <td>
                       <b>{rma.rmaNumber}</b>
-                      <div style={{ fontSize: "12px", color: "#465066" }}>Order #{rma.orderNumber || "—"}</div>
-                      <div style={{ fontSize: "11px", color: "#6b7488" }}>{new Date(rma.createdAt).toLocaleDateString()}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>Order #{rma.orderNumber || "—"}</div>
+                      <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{new Date(rma.createdAt).toLocaleDateString()}</div>
                     </td>
                     <td>
                       <b>{rma.customerName}</b>
-                      <div style={{ fontSize: "11.5px", color: "#6b7488" }}>{rma.customerPhone || rma.customerCity || ""}</div>
-                      <div style={{ fontSize: "12px", color: "#2d3444", marginTop: "3px" }}>{rma.returnReason || "—"}</div>
+                      <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>{rma.customerPhone || rma.customerCity || ""}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-ink-2, #353431)", marginTop: "3px" }}>{rma.returnReason || "—"}</div>
                     </td>
                     <td>
                       {(rma.items || []).map((it) => (
                         <div key={it.id} style={{ fontSize: "12px" }}>
                           {it.title} × <b>{it.quantity}</b>{" "}
-                          <span style={{ fontSize: "11px", color: it.qcOutcome === "restock" ? "#15803d" : it.qcOutcome === "damaged" ? "#b91c1c" : "#6b7488" }}>
+                          <span style={{ fontSize: "11px", color: it.qcOutcome === "restock" ? "var(--dash-ok, #62745a)" : it.qcOutcome === "damaged" ? "var(--dash-danger, #b91c1c)" : "var(--dash-muted, #77746d)" }}>
                             ({it.qcOutcome})
                           </span>
                         </div>
@@ -405,12 +405,12 @@ export default function ReturnsRmaWorkspace() {
                     <td>
                       <div style={{ fontWeight: 700 }}>{rma.returnStatus}</div>
                       {rma.refundAmount > 0 && (
-                        <div style={{ fontSize: "12px", color: "#15803d", fontWeight: 700 }}>
+                        <div style={{ fontSize: "12px", color: "var(--dash-ok, #62745a)", fontWeight: 700 }}>
                           Refunded {formatTenantMoney(rma.refundAmount, rma.currencyCode)}
                         </div>
                       )}
                       {rma.exchangeOrderId && (
-                        <div style={{ fontSize: "11.5px", color: "#3730a3", fontWeight: 600 }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-accent-ink, #6e3115)", fontWeight: 600 }}>
                           {rma.returnResolution || "Exchange Created"}
                         </div>
                       )}
@@ -442,7 +442,7 @@ export default function ReturnsRmaWorkspace() {
 
       {/* CREATE RMA MODAL */}
       {showCreateModal && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleCreateRma} className="adminCard" style={{ width: "100%", maxWidth: "560px", maxHeight: "90vh", overflowY: "auto", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0, display: "flex", alignItems: "center", gap: "6px" }}>
@@ -470,7 +470,7 @@ export default function ReturnsRmaWorkspace() {
             </label>
 
             {rmaItemSelections.length > 0 && (
-              <div style={{ display: "grid", gap: "6px", background: "#f7f7f7", padding: "10px", borderRadius: "8px", border: "1px solid #e3e3e3" }}>
+              <div style={{ display: "grid", gap: "6px", background: "var(--dash-surface-2, #f7f7f7)", padding: "10px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
                 <div style={{ fontSize: "12px", fontWeight: 700 }}>Items to Return</div>
                 {rmaItemSelections.map((it, idx) => (
                   <div key={it.orderItemId || idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", fontSize: "12.5px" }}>
@@ -514,20 +514,20 @@ export default function ReturnsRmaWorkspace() {
 
       {/* QC INSPECTION MODAL */}
       {inspectRma && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleSubmitInspection} className="adminCard" style={{ width: "100%", maxWidth: "520px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>QC Inspection — {inspectRma.rmaNumber}</h3>
               <button type="button" className="shopifyRowBtn" onClick={() => setInspectRma(null)}><X size={14} /></button>
             </div>
-            <p style={{ margin: 0, fontSize: "12.5px", color: "#6b7488" }}>
+            <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
               Choose disposition for each returned item. Selecting Restock automatically increments warehouse sellable stock.
             </p>
             {(inspectRma.items || []).map((it) => (
-              <div key={it.id} style={{ padding: "10px", border: "1px solid #e3e3e3", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
+              <div key={it.id} style={{ padding: "10px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
                 <div>
                   <b>{it.title}</b> × <b>{it.quantity}</b>
-                  <div style={{ fontSize: "11px", color: "#6b7488" }}>{it.processed ? "Already stock-processed" : "Pending stock update"}</div>
+                  <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{it.processed ? "Already stock-processed" : "Pending stock update"}</div>
                 </div>
                 <select
                   className="shopifyInput"
@@ -556,7 +556,7 @@ export default function ReturnsRmaWorkspace() {
 
       {/* ISSUE REFUND MODAL */}
       {refundRma && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleSubmitRefund} className="adminCard" style={{ width: "100%", maxWidth: "460px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>Issue Refund — {refundRma.rmaNumber}</h3>
@@ -595,13 +595,13 @@ export default function ReturnsRmaWorkspace() {
 
       {/* CREATE EXCHANGE MODAL */}
       {exchangeRma && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleCreateExchange} className="adminCard" style={{ width: "100%", maxWidth: "460px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>Create Exchange Order — {exchangeRma.rmaNumber}</h3>
               <button type="button" className="shopifyRowBtn" onClick={() => setExchangeRma(null)}><X size={14} /></button>
             </div>
-            <p style={{ margin: 0, fontSize: "12.5px", color: "#6b7488" }}>
+            <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
               Creates a confirmed replacement order for <b>{exchangeRma.customerName}</b> and reserves replacement stock.
             </p>
             <label className="shopifyFieldLabel">Additional Shipping / Difference Charge ({exchangeRma.currencyCode})

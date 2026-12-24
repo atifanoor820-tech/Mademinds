@@ -354,7 +354,7 @@ export default function CategoriesWorkspace({
       {/* Toolbar: Search, Filter Tabs, and View Mode Toggle */}
       <div className="shopifyCategoryToolbar">
         <div className="shopifyCategorySearchBox">
-          <Search size={15} color="#6b7488" />
+          <Search size={15} color="#77746d" />
           <input
             type="text"
             aria-label="Search categories"
@@ -369,7 +369,7 @@ export default function CategoriesWorkspace({
               onClick={() => setSearchQuery("")}
               style={{ background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
             >
-              <X size={14} color="#848ea3" />
+              <X size={14} color="#928d85" />
             </button>
           )}
         </div>
@@ -748,7 +748,7 @@ export default function CategoriesWorkspace({
                           style={{
                             padding: "16px 0",
                             textAlign: "center",
-                            color: "#848ea3",
+                            color: "var(--dash-faint, #928d85)",
                             fontSize: 12.5,
                           }}
                         >
@@ -823,15 +823,15 @@ export default function CategoriesWorkspace({
                             height: 36,
                             borderRadius: 6,
                             objectFit: "cover",
-                            border: "1px solid #e3e3e3",
+                            border: "1px solid var(--dash-border, #e3e3e3)",
                           }}
                           onError={(e) => {
                             e.currentTarget.src = "/mark.png";
                           }}
                         />
                         <div>
-                          <b style={{ display: "block", color: "#11141c", fontSize: 13.5 }}>{cat.name}</b>
-                          <small style={{ color: "#6b7488", fontSize: 11.5 }}>
+                          <b style={{ display: "block", color: "var(--dash-ink, #141413)", fontSize: 13.5 }}>{cat.name}</b>
+                          <small style={{ color: "var(--dash-muted, #77746d)", fontSize: 11.5 }}>
                             {cat.description ? `${cat.description.slice(0, 45)}...` : "No description"}
                           </small>
                         </div>
@@ -839,11 +839,11 @@ export default function CategoriesWorkspace({
                     </td>
                     <td>
                       {isSub ? (
-                        <span className="shopifyPlacementPill" style={{ color: "#1e40af", borderColor: "#bfdbfe" }}>
+                        <span className="shopifyPlacementPill" style={{ color: "var(--dash-accent-ink, #7a3415)", borderColor: "var(--dash-border-strong, #f3d2c0)" }}>
                           Sub of {cat.parentSlug}
                         </span>
                       ) : (
-                        <span className="shopifyPlacementPill" style={{ color: "#166534", borderColor: "#bbf7d0" }}>
+                        <span className="shopifyPlacementPill" style={{ color: "var(--dash-muted, #4d5c45)", borderColor: "var(--dash-border-strong, #e6ebe2)" }}>
                           Main Collection
                         </span>
                       )}
@@ -875,7 +875,7 @@ export default function CategoriesWorkspace({
                         {cat.showOnHomepage && <span className="shopifyPlacementPill">Home</span>}
                         {cat.showInSearch && <span className="shopifyPlacementPill">Search</span>}
                         {!cat.showInHeader && !cat.showOnHomepage && !cat.showInSearch && (
-                          <span style={{ fontSize: 11, color: "#9aa3b5" }}>None</span>
+                          <span style={{ fontSize: 11, color: "var(--dash-faint, #a8a298)" }}>None</span>
                         )}
                       </div>
                     </td>
@@ -1235,16 +1235,16 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
                     height: 60,
                     borderRadius: 8,
                     objectFit: "cover",
-                    border: "1px solid #e3e3e3",
-                    background: "#fafbfd",
+                    border: "1px solid var(--dash-border, #e3e3e3)",
+                    background: "var(--dash-surface-2, #faf8f4)",
                   }}
                   onError={() => setImageTestError("Image failed to load. Check URL format.")}
                 />
                 <div>
-                  <b style={{ display: "block", fontSize: 12, color: "#166534" }}>Cover Image Ready</b>
-                  <span style={{ fontSize: 11.5, color: "#6b7488" }}>
+                  <b style={{ display: "block", fontSize: 12, color: "var(--dash-muted, #4d5c45)" }}>Cover Image Ready</b>
+                  <span style={{ fontSize: 11.5, color: "var(--dash-muted, #77746d)" }}>
                     {imageTestError ? (
-                      <span style={{ color: "#b91c1c" }}>{imageTestError}</span>
+                      <span style={{ color: "var(--dash-danger, #b91c1c)" }}>{imageTestError}</span>
                     ) : (
                       "This image will display on category cards and collection pages."
                     )}

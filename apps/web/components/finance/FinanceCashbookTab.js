@@ -81,7 +81,7 @@ export default function FinanceCashbookTab({
           <div>
             <b style={{ fontSize: "14px" }}>Accounts</b>
             <span className="fin-muted" style={{ fontSize: "12.5px", marginLeft: "8px" }}>
-              Total: <b style={{ color: "#11141c" }}>{money(cash.availableCashPkr)}</b>
+              Total: <b style={{ color: "var(--dash-ink, #141413)" }}>{money(cash.availableCashPkr)}</b>
               {ledgerAccountFilter !== "all" ? " · Click card again to clear filter" : " · Click any account to filter"}
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function FinanceCashbookTab({
             <option value="cash_reset">Adjustments</option>
           </select>
 
-          <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12.5px", color: "#5b6478", cursor: "pointer" }}>
+          <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12.5px", color: "var(--dash-muted, #66645e)", cursor: "pointer" }}>
             <input type="checkbox" checked={showVoidedLedger} onChange={(e) => setShowVoidedLedger(e.target.checked)} />
             Voided
           </label>
@@ -275,7 +275,7 @@ export default function FinanceCashbookTab({
                   const sub = [entry.category, entry.counterparty, entry.reference ? `Ref: ${entry.reference}` : ""].filter(Boolean).join(" · ");
                   return (
                     <tr key={entry.id} className={entry.voided ? "is-voided" : ""}>
-                      <td style={{ whiteSpace: "nowrap", color: "#5b6478" }}>{formatDate(entry.occurred_on)}</td>
+                      <td style={{ whiteSpace: "nowrap", color: "var(--dash-muted, #66645e)" }}>{formatDate(entry.occurred_on)}</td>
                       <td style={{ maxWidth: "360px" }}>
                         <b>{entry.title}</b>
                         {sub ? <div className="fin-muted" style={{ fontSize: "11.5px", marginTop: "2px" }}>{sub}</div> : null}

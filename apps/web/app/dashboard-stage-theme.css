@@ -6,39 +6,42 @@
      - Light:          Warm Ivory floor, white cards, Soft Peach highlights
    ============================================================================ */
 
-/* Theme Tokens on :root / html[data-dash-theme] + .adminShell */
+/* Theme Tokens on :root / html[data-dash-theme] + .adminShell. The sidebar stays charcoal in the light theme too. */
 .adminShell,
+.adminShell .adminSidebar,
 .cosAuthRoot,
 .adminOverlay,
 .pcModalOverlay,
 .shopifyOrderModalOverlay,
 .cmdPaletteOverlay,
 html[data-dash-theme] {
-  --dash-floor: #1a1a18;
-  --dash-bg: #1a1a18;
+  --dash-floor: #20201e;
+  --dash-bg: #20201e;
   --dash-rail: #20201e;
-  --dash-surface: #262624;
-  --dash-surface-2: #2e2d2a;
+  --dash-surface: #2a2a27;
+  --dash-surface-2: #33322f;
   --dash-hover: rgba(255, 255, 255, 0.055);
   --dash-border: rgba(255, 255, 255, 0.09);
   --dash-border-strong: rgba(255, 255, 255, 0.16);
   --dash-ink: #faf8f4;
-  --dash-ink-2: #e4ded4;
-  --dash-muted: #a8a197;
-  --dash-faint: #7a756d;
-  --dash-accent: #e06a35;
-  --dash-accent-hover: #ea8456;
-  --dash-accent-soft: #3a2417;
+  --dash-ink-2: #e9e2d8;
+  --dash-muted: #b5aea3;
+  --dash-faint: #989288;
+  --dash-accent: #c4511f;
+  --dash-accent-hover: #d65f2b;
+  --dash-accent-soft: rgba(244, 217, 202, 0.14);
   --dash-accent-ink: #f4d9ca;
   --dash-accent-fg: #ffffff;
   --dash-glow: #7a3415;
   --dash-mid: #3a2417;
+  --dash-ok: #a9b8a2; /* sage: success and small accents */
+  --dash-ok-bg: rgba(169, 184, 162, 0.16);
   --dash-danger: #f87171;
   --dash-danger-bg: rgba(239, 68, 68, 0.14);
-  --dash-warn: #fbbf24;
-  --dash-warn-bg: rgba(245, 158, 11, 0.14);
+  --dash-warn: #eebea4;
+  --dash-warn-bg: rgba(233, 164, 127, 0.14);
   --dash-shadow: 0 28px 72px -34px rgba(0, 0, 0, 0.72);
-  --dash-topbar-bg: rgba(26, 26, 24, 0.82);
+  --dash-topbar-bg: rgba(32, 32, 30, 0.84);
 
   /* Bridge legacy --ws-* / --admin-* / --fin-* variables cleanly */
   --ws-bg: var(--dash-bg);
@@ -58,7 +61,7 @@ html[data-dash-theme] {
   --ws-brand-soft: var(--dash-accent-soft);
   --ws-brand-line: color-mix(in srgb, var(--dash-accent) 42%, transparent);
   --ws-primary: var(--dash-accent);
-  --ws-success: var(--dash-accent);
+  --ws-success: var(--dash-ok);
   --ws-danger-strong: var(--dash-danger);
   --ws-radius-sm: 10px;
   --ws-radius-md: 14px;
@@ -81,6 +84,37 @@ html[data-dash-theme] {
   --admin-warning: var(--dash-warn);
 }
 
+/* The older dashboard styles (admin.css, workspace-theme.css) read these. They are set only inside the dashboard:
+   storefronts load the same files and must keep their own light colours, whatever theme the visitor's <html> has. */
+.adminShell,
+.adminShell .adminSidebar,
+.cosAuthRoot,
+.adminOverlay,
+.pcModalOverlay,
+.shopifyOrderModalOverlay,
+.cmdPaletteOverlay {
+  --muted: var(--dash-muted);
+  --ws-danger: var(--dash-danger);
+  --ws-danger-soft: var(--dash-danger-bg);
+  --ws-warning: var(--dash-warn);
+  --ws-warning-soft: var(--dash-warn-bg);
+  --ws-success-soft: var(--dash-ok-bg);
+  --adm-ink: var(--dash-ink);
+  --adm-ink-2: var(--dash-ink-2);
+  --adm-muted: var(--dash-muted);
+  --adm-faint: var(--dash-faint);
+  --adm-surface: var(--dash-surface);
+  --adm-surface-2: var(--dash-surface-2);
+  --adm-border: var(--dash-border);
+  --adm-border-strong: var(--dash-border-strong);
+  --adm-accent-soft: var(--dash-accent-soft);
+  --adm-accent-ink: var(--dash-accent-ink);
+  --adm-ok: var(--dash-ok);
+  --adm-ok-bg: var(--dash-ok-bg);
+  --adm-danger: var(--dash-danger);
+  --adm-danger-bg: var(--dash-danger-bg);
+}
+
 /* Light Theme (Warm Paper matching Landing Page Daylight Mode) */
 html[data-dash-theme="light"],
 .adminShell[data-theme="light"] {
@@ -89,14 +123,14 @@ html[data-dash-theme="light"],
   --dash-bg: #faf8f4;
   --dash-rail: #ffffff;
   --dash-surface: #ffffff;
-  --dash-surface-2: #f4d9ca;
+  --dash-surface-2: #f5f1ea; /* fields, table heads: ivory. Peach is only for highlights (--dash-accent-soft) */
   --dash-hover: rgba(32, 32, 30, 0.045);
   --dash-border: #e9e2d8;
   --dash-border-strong: #d8cfc2;
   --dash-ink: #20201e;
   --dash-ink-2: #3a3936;
   --dash-muted: #5c5a55;
-  --dash-faint: #8a867e;
+  --dash-faint: #77736b;
   --dash-accent: #c4511f;
   --dash-accent-hover: #a8431a;
   --dash-accent-soft: #f4d9ca;
@@ -104,10 +138,12 @@ html[data-dash-theme="light"],
   --dash-accent-fg: #ffffff;
   --dash-glow: #e8b49a;
   --dash-mid: #f4d9ca;
+  --dash-ok: #4d5c45;
+  --dash-ok-bg: #edf1ea;
   --dash-danger: #dc2626;
   --dash-danger-bg: #fef2f2;
-  --dash-warn: #b45309;
-  --dash-warn-bg: #fffbeb;
+  --dash-warn: #9a3d15;
+  --dash-warn-bg: #fbf1eb;
   --dash-shadow: 0 24px 56px -34px rgba(32, 32, 30, 0.16);
   --dash-topbar-bg: rgba(250, 248, 244, 0.86);
 }
@@ -1070,9 +1106,9 @@ body:has(.cosAuthRoot) {
   --fin-brand-soft: var(--dash-accent-soft);
   --fin-primary: var(--dash-accent);
   --fin-primary-hover: var(--dash-accent-hover);
-  --fin-good: var(--dash-accent);
-  --fin-good-bg: var(--dash-accent-soft);
-  --fin-good-line: color-mix(in srgb, var(--dash-accent) 32%, transparent);
+  --fin-good: var(--dash-ok);
+  --fin-good-bg: var(--dash-ok-bg);
+  --fin-good-line: color-mix(in srgb, var(--dash-ok) 32%, transparent);
   --fin-warn: var(--dash-warn);
   --fin-warn-bg: var(--dash-warn-bg);
   --fin-warn-line: color-mix(in srgb, var(--dash-warn) 32%, transparent);
@@ -1153,7 +1189,7 @@ body:has(.cosAuthRoot) {
 }
 
 .adminShell .mobileNavItem.active {
-  color: var(--dash-accent) !important;
+  color: var(--dash-accent-ink) !important;
 }
 
 /* ============================================================================
@@ -1261,7 +1297,7 @@ body:has(.cosAuthRoot) {
   border-radius: 12px;
   border: 1px solid var(--dash-border, #d1d1d1);
   background: var(--dash-surface-2, #f7f7f7);
-  color: var(--dash-muted, #5b6478);
+  color: var(--dash-muted, #66645e);
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
@@ -1279,9 +1315,9 @@ body:has(.cosAuthRoot) {
   justify-content: center;
   gap: 4px;
   padding: 20px 16px;
-  border: 1.5px dashed var(--dash-border-strong, #c3c9d6);
+  border: 1.5px dashed var(--dash-border-strong, #d0c8bb);
   border-radius: 14px;
-  background: var(--dash-surface-2, #f7f8fa);
+  background: var(--dash-surface-2, #faf8f4);
   color: var(--dash-accent-ink, #c4511f);
   text-align: center;
   cursor: pointer;
@@ -1291,7 +1327,7 @@ body:has(.cosAuthRoot) {
 .categoryCoverDrop:hover,
 .categoryCoverDrop.isDragOver {
   border-color: var(--dash-accent, #c4511f);
-  background: color-mix(in srgb, var(--dash-accent, #c4511f) 7%, var(--dash-surface-2, #f7f8fa));
+  background: color-mix(in srgb, var(--dash-accent, #c4511f) 7%, var(--dash-surface-2, #faf8f4));
 }
 
 .categoryCoverDrop.isBusy {
@@ -1302,7 +1338,7 @@ body:has(.cosAuthRoot) {
 .categoryCoverDropText {
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--dash-ink, #11141c);
+  color: var(--dash-ink, #141413);
 }
 
 .categoryCoverDropText b {
@@ -1312,7 +1348,7 @@ body:has(.cosAuthRoot) {
 .categoryCoverDropHint {
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--dash-muted, #6b7488);
+  color: var(--dash-muted, #77746d);
 }
 
 .categoryCoverDropError {
@@ -1405,4 +1441,19 @@ body:has(.cosAuthRoot) {
 
 .adminShell .dashboardWorkspaceRecentOrders {
   overflow-x: auto;
+}
+
+/* Dark theme: pure white is for headings only, other text is ivory. */
+html[data-dash-theme="dark"] :is(.adminShell, .cosAuthRoot, .pcModalOverlay, .adminOverlay) :is(h1, h2, h3),
+.adminShell .adminSidebar :is(h1, h2, h3) {
+  color: #ffffff !important;
+}
+
+/* Small orange text is hard to read on charcoal: it uses the text shade of the accent (peach in dark, dark orange in light). */
+.adminShell .fin-tab.active,
+.adminShell .inventorySystem .inventoryViewBar button.active,
+.adminShell .inventorySystem .inventoryDialog > button:not(.dialogSave):hover,
+.adminShell .eventsWorkspaceTabs > button > span:last-child:not(:first-of-type),
+.adminShell .eventsWorkspaceTabs .eventsWorkspaceSettingsTab:hover {
+  color: var(--dash-accent-ink) !important;
 }

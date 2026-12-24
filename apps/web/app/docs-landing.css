@@ -105,8 +105,8 @@
   --docs-accent: var(--mm-accent);
   --docs-accent-soft: color-mix(in srgb, var(--mm-accent) 13%, transparent);
   --docs-accent-border: color-mix(in srgb, var(--mm-accent) 35%, transparent);
-  --docs-code-bg: color-mix(in srgb, #05070a 88%, var(--mm-accent));
-  --docs-code-header: color-mix(in srgb, #0b0e13 92%, var(--mm-accent));
+  --docs-code-bg: color-mix(in srgb, #000000 88%, var(--mm-accent));
+  --docs-code-header: color-mix(in srgb, #0e0e0d 92%, var(--mm-accent));
   --docs-code-border: color-mix(in srgb, var(--mm-fg) 10%, transparent);
 
   min-height: 0;
@@ -173,26 +173,26 @@
   color: var(--docs-text-secondary);
 }
 .cosDocsRoot.isLanding .cosDocsCallout.tip {
-  background: color-mix(in srgb, #10b981 12%, transparent);
-  border-color: color-mix(in srgb, #10b981 35%, transparent);
-  color: color-mix(in srgb, #10b981 55%, var(--mm-fg));
+  background: color-mix(in srgb, #97a88f 12%, transparent);
+  border-color: color-mix(in srgb, #97a88f 35%, transparent);
+  color: color-mix(in srgb, #97a88f 55%, var(--mm-fg));
 }
 .cosDocsRoot.isLanding .cosDocsCallout.warning {
-  background: color-mix(in srgb, #f59e0b 12%, transparent);
-  border-color: color-mix(in srgb, #f59e0b 35%, transparent);
-  color: color-mix(in srgb, #f59e0b 55%, var(--mm-fg));
+  background: color-mix(in srgb, #e9a47f 12%, transparent);
+  border-color: color-mix(in srgb, #e9a47f 35%, transparent);
+  color: color-mix(in srgb, #e9a47f 55%, var(--mm-fg));
 }
 .cosDocsRoot.isLanding .cosDocsMethod.GET {
-  background: color-mix(in srgb, #3b82f6 18%, transparent);
-  color: color-mix(in srgb, #3b82f6 70%, var(--mm-fg));
+  background: color-mix(in srgb, #d8622e 18%, transparent);
+  color: color-mix(in srgb, #d8622e 70%, var(--mm-fg));
 }
 .cosDocsRoot.isLanding .cosDocsMethod.POST {
-  background: color-mix(in srgb, #22c55e 18%, transparent);
-  color: color-mix(in srgb, #22c55e 70%, var(--mm-fg));
+  background: color-mix(in srgb, #a1b099 18%, transparent);
+  color: color-mix(in srgb, #a1b099 70%, var(--mm-fg));
 }
 .cosDocsRoot.isLanding .cosDocsMethod.PUT {
-  background: color-mix(in srgb, #f59e0b 18%, transparent);
-  color: color-mix(in srgb, #f59e0b 70%, var(--mm-fg));
+  background: color-mix(in srgb, #e9a47f 18%, transparent);
+  color: color-mix(in srgb, #e9a47f 70%, var(--mm-fg));
 }
 .cosDocsRoot.isLanding .cosDocsMethod.DELETE {
   background: color-mix(in srgb, #ef4444 18%, transparent);

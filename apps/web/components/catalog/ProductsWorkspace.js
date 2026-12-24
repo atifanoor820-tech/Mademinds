@@ -277,7 +277,7 @@ export default function ProductsWorkspace({
 
   const productStatusVisual = [
     { label: "Active", value: activeCount, color: "#c4511f" },
-    { label: "Low / Out of stock", value: lowStockCount + outOfStockCount, color: "#c58a17" },
+    { label: "Low / Out of stock", value: lowStockCount + outOfStockCount, color: "#e9a47f" },
     { label: "Missing cost", value: missingCostCount, color: "#c4320a" },
     { label: "Draft / Archived", value: draftCount + archivedCount, color: "#a3a3a3" },
   ].filter((item) => item.value > 0);
@@ -285,7 +285,7 @@ export default function ProductsWorkspace({
   const collectionVisual = collections.slice(0, 6).map((collection, index) => ({
     label: collection,
     value: nonArchivedProducts.filter((product) => (product.category || productCollection(product)) === collection).length,
-    color: index === 0 ? "#c4511f" : "#303030",
+    color: index === 0 ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-ink, #303030)",
   }));
 
   function exportProducts() {
@@ -517,11 +517,11 @@ export default function ProductsWorkspace({
         <div
           className="inventoryAlert"
           style={{
-            background: missingCostCount > 0 ? "#fffbeb" : "#fef2f2",
-            borderColor: missingCostCount > 0 ? "#fde68a" : "#fecaca",
+            background: missingCostCount > 0 ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-danger-bg, #fef2f2)",
+            borderColor: missingCostCount > 0 ? "var(--dash-border, #f7e3d7)" : "#fecaca",
           }}
         >
-          <AlertTriangle color={missingCostCount > 0 ? "#d97706" : "#dc2626"} />
+          <AlertTriangle color={missingCostCount > 0 ? "#c4511f" : "#dc2626"} />
           <div style={{ flex: 1 }}>
             <b>
               {missingCostCount > 0
@@ -581,7 +581,7 @@ export default function ProductsWorkspace({
                       opacity: 0.85,
                       padding: "1px 6px",
                       borderRadius: "999px",
-                      background: tab === item ? "rgba(255,255,255,0.22)" : "rgba(15, 23, 42,0.08)",
+                      background: tab === item ? "rgba(32,32,30,0.28)" : "rgba(24, 24, 22,0.08)",
                     }}
                   >
                     {tabCounts[item]}
@@ -598,11 +598,11 @@ export default function ProductsWorkspace({
               style={{
                 padding: "7px 11px",
                 borderRadius: "8px",
-                border: "1px solid #d4d9e6",
+                border: "1px solid var(--dash-border-strong, #e0d8cc)",
                 fontSize: "12.5px",
                 fontWeight: 600,
-                color: "#11141c",
-                background: "#fff",
+                color: "var(--dash-ink, #141413)",
+                background: "var(--dash-surface, #fff)",
               }}
               aria-label="Filter by category"
             >
@@ -620,11 +620,11 @@ export default function ProductsWorkspace({
               style={{
                 padding: "7px 11px",
                 borderRadius: "8px",
-                border: "1px solid #d4d9e6",
+                border: "1px solid var(--dash-border-strong, #e0d8cc)",
                 fontSize: "12.5px",
                 fontWeight: 600,
-                color: "#11141c",
-                background: "#fff",
+                color: "var(--dash-ink, #141413)",
+                background: "var(--dash-surface, #fff)",
               }}
               aria-label="Sort products"
             >
@@ -685,9 +685,9 @@ export default function ProductsWorkspace({
         </div>
 
         {bulkFeedback && (
-          <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#166534", padding: "8px 14px", borderRadius: "8px", fontSize: "12.5px", fontWeight: 600, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+          <div style={{ background: "var(--dash-ok-bg, #edf1ea)", border: "1px solid var(--dash-border-strong, #e6ebe2)", color: "var(--dash-muted, #4d5c45)", padding: "8px 14px", borderRadius: "8px", fontSize: "12.5px", fontWeight: 600, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
             <span>{bulkFeedback}</span>
-            <button type="button" onClick={() => setBulkFeedback("")} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#166534" }}><X size={14} /></button>
+            <button type="button" onClick={() => setBulkFeedback("")} style={{ border: "none", background: "transparent", cursor: "pointer", color: "var(--dash-muted, #4d5c45)" }}><X size={14} /></button>
           </div>
         )}
 
@@ -762,12 +762,12 @@ export default function ProductsWorkspace({
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                             <b>{product.name}</b>
                             {product.isNew && (
-                              <span style={{ fontSize: "10px", fontWeight: 700, padding: "1px 6px", borderRadius: "4px", background: "#dcfce7", color: "#166534" }}>
+                              <span style={{ fontSize: "10px", fontWeight: 700, padding: "1px 6px", borderRadius: "4px", background: "var(--dash-ok-bg, #edf1ea)", color: "var(--dash-muted, #4d5c45)" }}>
                                 NEW
                               </span>
                             )}
                             {product.isBestseller && (
-                              <span style={{ fontSize: "10px", fontWeight: 700, padding: "1px 6px", borderRadius: "4px", background: "#fef3c7", color: "#92400e" }}>
+                              <span style={{ fontSize: "10px", fontWeight: 700, padding: "1px 6px", borderRadius: "4px", background: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #9a3d15)" }}>
                                 BESTSELLER
                               </span>
                             )}
@@ -794,9 +794,9 @@ export default function ProductsWorkspace({
                               fontSize: "11px",
                               padding: "2px 6px",
                               borderRadius: "6px",
-                              border: "1px solid #d4d9e6",
-                              background: "#fafbfd",
-                              color: "#2d3444",
+                              border: "1px solid var(--dash-border-strong, #e0d8cc)",
+                              background: "var(--dash-surface-2, #faf8f4)",
+                              color: "var(--dash-ink-2, #353431)",
                               cursor: "pointer",
                             }}
                             title="Quick change product status"
@@ -835,14 +835,14 @@ export default function ProductsWorkspace({
 
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <b style={{ fontSize: "13px", color: "#11141c" }}>{product.category || productCollection(product)}</b>
+                        <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>{product.category || productCollection(product)}</b>
                         {product.subcategory && (
                           <small className="trackingNumber" style={{ fontSize: "11px" }}>
                             Sub: {product.subcategory}
                           </small>
                         )}
                         {Array.isArray(product.categories) && product.categories.length > 1 && (
-                          <small style={{ fontSize: "11px", color: "#c4511f", fontWeight: 600 }}>
+                          <small style={{ fontSize: "11px", color: "var(--dash-accent-ink, #c4511f)", fontWeight: 600 }}>
                             +{product.categories.length - 1} more collection{product.categories.length > 2 ? "s" : ""}
                           </small>
                         )}
@@ -851,17 +851,17 @@ export default function ProductsWorkspace({
 
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        <b style={{ fontSize: "14px", color: "#11141c" }}>
+                        <b style={{ fontSize: "14px", color: "var(--dash-ink, #141413)" }}>
                           {getCurrencySymbol()}
                           {price.toLocaleString()}
                         </b>
                         {compareAt > price && (
-                          <small style={{ fontSize: "11px", color: "#6b7488" }}>
+                          <small style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                             <span style={{ textDecoration: "line-through" }}>
                               {getCurrencySymbol()}
                               {compareAt.toLocaleString()}
                             </span>{" "}
-                            <span style={{ color: "#15803d", fontWeight: 700 }}>
+                            <span style={{ color: "var(--dash-ok, #62745a)", fontWeight: 700 }}>
                               (-{Math.round(((compareAt - price) / compareAt) * 100)}%)
                             </span>
                           </small>
@@ -873,7 +873,7 @@ export default function ProductsWorkspace({
                       {cost > 0 ? (
                         <div style={{ display: "flex", flexDirection: "column", gap: "3px", alignItems: "flex-start" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            <b style={{ fontSize: "13px", color: "#11141c" }}>
+                            <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>
                               {getCurrencySymbol()}
                               {cost.toLocaleString()}
                             </b>
@@ -884,15 +884,15 @@ export default function ProductsWorkspace({
                                   fontWeight: 700,
                                   padding: "1px 7px",
                                   borderRadius: "999px",
-                                  background: marginPct >= 30 ? "#dcfce7" : marginPct >= 18 ? "#fef3c7" : "#fee2e2",
-                                  color: marginPct >= 30 ? "#166534" : marginPct >= 18 ? "#92400e" : "#991b1b",
+                                  background: marginPct >= 30 ? "var(--dash-ok-bg, #edf1ea)" : marginPct >= 18 ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-danger-bg, #fee2e2)",
+                                  color: marginPct >= 30 ? "var(--dash-muted, #4d5c45)" : marginPct >= 18 ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-danger, #991b1b)",
                                 }}
                               >
                                 {marginPct}% margin
                               </span>
                             )}
                           </div>
-                          <small style={{ fontSize: "11px", color: profit >= 0 ? "#15803d" : "#dc2626", fontWeight: 600 }}>
+                          <small style={{ fontSize: "11px", color: profit >= 0 ? "var(--dash-ok, #62745a)" : "var(--dash-danger, #dc2626)", fontWeight: 600 }}>
                             {profit >= 0
                               ? `+${getCurrencySymbol()}${profit.toLocaleString()} profit/unit`
                               : `-${getCurrencySymbol()}${Math.abs(profit).toLocaleString()} loss/unit`}
@@ -909,8 +909,8 @@ export default function ProductsWorkspace({
                             padding: "5px 10px",
                             borderRadius: "7px",
                             border: "1px dashed #dc2626",
-                            background: "#fef2f2",
-                            color: "#b91c1c",
+                            background: "var(--dash-danger-bg, #fef2f2)",
+                            color: "var(--dash-danger, #b91c1c)",
                             fontSize: "11.5px",
                             fontWeight: 700,
                             cursor: "pointer",
@@ -1206,9 +1206,9 @@ export function ProductEditorModal({
                     }}
                   />
                   {detectedColorsHint.length > 0 && (
-                    <div style={{ marginTop: "6px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", fontSize: "12px", color: "#166534" }}>
+                    <div style={{ marginTop: "6px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", fontSize: "12px", color: "var(--dash-muted, #4d5c45)" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 600 }}>
-                        <Sparkles size={13} color="#16a34a" /> Auto-detected color{detectedColorsHint.length > 1 ? "s" : ""}:
+                        <Sparkles size={13} color="#7f9277" /> Auto-detected color{detectedColorsHint.length > 1 ? "s" : ""}:
                       </span>
                       {detectedColorsHint.map((c) => (
                         <span
@@ -1217,9 +1217,9 @@ export function ProductEditorModal({
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "5px",
-                            background: "#dcfce7",
-                            color: "#15803d",
-                            border: "1px solid #86efac",
+                            background: "var(--dash-ok-bg, #edf1ea)",
+                            color: "var(--dash-ok, #62745a)",
+                            border: "1px solid var(--dash-border-strong, #d3dccf)",
                             padding: "2px 8px",
                             borderRadius: "12px",
                             fontWeight: 500,
@@ -1276,9 +1276,9 @@ export function ProductEditorModal({
                           height: "30px",
                           padding: "0 11px",
                           borderRadius: "7px",
-                          border: "1px solid #bfe5d9",
-                          background: productAiDetecting ? "#ecf6f3" : "#f5f7ff",
-                          color: "#c4511f",
+                          border: "1px solid var(--dash-border, #f4d9ca)",
+                          background: productAiDetecting ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface-2, #f5f7ff)",
+                          color: "var(--dash-accent-ink, #c4511f)",
                           fontSize: "12px",
                           fontWeight: 600,
                           cursor: productAiDetecting ? "wait" : "pointer",
@@ -1309,18 +1309,18 @@ export function ProductEditorModal({
                       padding: "10px 12px",
                       borderRadius: "8px",
                       border: productAiDetecting
-                        ? "1px solid #bfe5d9"
+                        ? "1px solid #f4d9ca"
                         : productAiResult?.ok
-                          ? "1px solid #bbf7d0"
+                          ? "1px solid #e6ebe2"
                           : productAiResult?.configured === false
-                            ? "1px solid #fde68a"
+                            ? "1px solid #f7e3d7"
                             : "1px solid #fecaca",
                       background: productAiDetecting
-                        ? "#f8faff"
+                        ? "#faf8f4"
                         : productAiResult?.ok
-                          ? "#f0fdf4"
+                          ? "#edf1ea"
                           : productAiResult?.configured === false
-                            ? "#fffbeb"
+                            ? "#fbf1eb"
                             : "#fef2f2",
                       fontSize: "12.5px",
                       display: "grid",
@@ -1328,15 +1328,15 @@ export function ProductEditorModal({
                     }}
                   >
                     {productAiDetecting ? (
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "#1e3a8a", fontWeight: 600 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--dash-accent-ink, #693016)", fontWeight: 600 }}>
                         <Loader2 size={14} className="animate-spin" />
                         <span>TypeSafe Jev is analyzing product shade &amp; category...</span>
                       </div>
                     ) : productAiResult?.ok ? (
                       <>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#166534", fontWeight: 650 }}>
-                            <Sparkles size={13} color="#16a34a" />
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--dash-muted, #4d5c45)", fontWeight: 650 }}>
+                            <Sparkles size={13} color="#7f9277" />
                             Jev AI detected:{" "}
                             <span
                               style={{
@@ -1345,9 +1345,9 @@ export function ProductEditorModal({
                                 gap: "5px",
                                 padding: "2px 8px",
                                 borderRadius: "999px",
-                                background: "#ffffff",
-                                border: "1px solid #86efac",
-                                color: "#14532d",
+                                background: "var(--dash-surface, #ffffff)",
+                                border: "1px solid var(--dash-border-strong, #d3dccf)",
+                                color: "var(--dash-ink-2, #3f4d38)",
                               }}
                             >
                               <span
@@ -1355,26 +1355,26 @@ export function ProductEditorModal({
                                   width: "9px",
                                   height: "9px",
                                   borderRadius: "50%",
-                                  border: "1px solid rgba(15,23,42,0.18)",
+                                  border: "1px solid rgba(24,24,22,0.18)",
                                   background: productAiResult.primaryHex || getColorHex(productAiResult.primaryColor),
                                 }}
                               />
                               {productAiResult.primaryColor}
                             </span>
                             {typeof productAiResult.confidence === "number" && (
-                              <span style={{ fontSize: "11.5px", fontWeight: 500, color: "#15803d" }}>
+                              <span style={{ fontSize: "11.5px", fontWeight: 500, color: "var(--dash-ok, #62745a)" }}>
                                 ({Math.round(productAiResult.confidence * 100)}% confidence)
                               </span>
                             )}
                           </span>
-                          <span style={{ fontSize: "11px", color: "#465066" }}>
+                          <span style={{ fontSize: "11px", color: "var(--dash-muted, #52504b)" }}>
                             Auto-added to Color Variants
                           </span>
                         </div>
 
                         {Array.isArray(productAiResult.suggestedColors) && productAiResult.suggestedColors.length > 0 && (
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                            <span style={{ fontSize: "11.5px", color: "#2d3444", fontWeight: 500 }}>Secondary shades:</span>
+                            <span style={{ fontSize: "11.5px", color: "var(--dash-ink-2, #353431)", fontWeight: 500 }}>Secondary shades:</span>
                             {productAiResult.suggestedColors
                               .filter((s) => !selectedColors.includes(s.name))
                               .map((s) => (
@@ -1391,9 +1391,9 @@ export function ProductEditorModal({
                                     gap: "5px",
                                     padding: "2px 8px",
                                     borderRadius: "999px",
-                                    border: "1px solid #d4d9e6",
-                                    background: "#ffffff",
-                                    color: "#11141c",
+                                    border: "1px solid var(--dash-border-strong, #e0d8cc)",
+                                    background: "var(--dash-surface, #ffffff)",
+                                    color: "var(--dash-ink, #141413)",
                                     fontSize: "11.5px",
                                     fontWeight: 600,
                                     cursor: "pointer",
@@ -1405,7 +1405,7 @@ export function ProductEditorModal({
                                       height: "8px",
                                       borderRadius: "50%",
                                       background: s.hex || getColorHex(s.name),
-                                      border: "1px solid rgba(15,23,42,0.18)",
+                                      border: "1px solid rgba(24,24,22,0.18)",
                                     }}
                                   />
                                   + {s.name} ({Math.round((s.probability || 0) * 100)}%)
@@ -1418,7 +1418,7 @@ export function ProductEditorModal({
                           normalizeCategory(productAiResult.suggestedCategory).toLowerCase() !==
                             normalizeCategory(productCategory).toLowerCase() && (
                             <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                              <span style={{ fontSize: "11.5px", color: "#2d3444" }}>
+                              <span style={{ fontSize: "11.5px", color: "var(--dash-ink-2, #353431)" }}>
                                 Suggested category: <b>{productAiResult.suggestedCategory}</b>
                               </span>
                               <button
@@ -1427,9 +1427,9 @@ export function ProductEditorModal({
                                 style={{
                                   padding: "2px 8px",
                                   borderRadius: "6px",
-                                  border: "1px solid #93c5fd",
-                                  background: "#eff6ff",
-                                  color: "#1d4ed8",
+                                  border: "1px solid #edb597",
+                                  background: "var(--dash-accent-soft, #fbf1eb)",
+                                  color: "var(--dash-accent-ink, #9a3d15)",
                                   fontSize: "11.5px",
                                   fontWeight: 600,
                                   cursor: "pointer",
@@ -1441,13 +1441,13 @@ export function ProductEditorModal({
                           )}
                       </>
                     ) : productAiResult?.configured === false ? (
-                      <div style={{ color: "#92400e", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
+                      <div style={{ color: "var(--dash-accent-ink, #9a3d15)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
                         <span>
                           <b>Jev AI ready:</b> Add <code>TYPESAFE_API_KEY=...</code> to your <code>.env</code> file, then click <b>Detect Colors (Jev AI)</b>.
                         </span>
                       </div>
                     ) : (
-                      <div style={{ color: "#b91c1c" }}>
+                      <div style={{ color: "var(--dash-danger, #b91c1c)" }}>
                         {productAiResult?.error || productAiResult?.message || "Unable to run Jev AI color detection."}
                       </div>
                     )}
@@ -1593,8 +1593,8 @@ export function ProductEditorModal({
                         padding: "5px 12px",
                         borderRadius: "7px",
                         border: "1px solid #c4511f",
-                        background: "#f0fdf4",
-                        color: "#c4511f",
+                        background: "var(--dash-ok-bg, #edf1ea)",
+                        color: "var(--dash-accent-ink, #c4511f)",
                         fontSize: "12px",
                         fontWeight: "750",
                         cursor: "pointer",
@@ -2031,7 +2031,7 @@ export function ProductEditorModal({
                                     style={{
                                       background: "none",
                                       border: "none",
-                                      color: "#ef4444",
+                                      color: "var(--dash-danger, #ef4444)",
                                       cursor: "pointer",
                                       padding: "4px 8px",
                                       fontSize: "16px",
@@ -2185,7 +2185,7 @@ export function ProductEditorModal({
                 </div>
 
                 {/* Multi-Category Selection & Category Pricing */}
-                <div className="shopifyField" style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid #eef1f7" }}>
+                <div className="shopifyField" style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid var(--dash-border, #f3eee5)" }}>
                   <label className="shopifyLabel">
                     Also Show In (Multiple Categories)
                     <span className="shopifyLabelHint">Show this product in other categories simultaneously</span>
@@ -2197,8 +2197,8 @@ export function ProductEditorModal({
                         const isChecked = additionalCategories.some((c) => normalizeCategory(c).toLowerCase() === normalizeCategory(cat.name).toLowerCase());
                         const overridePrice = categoryPrices[cat.name] ?? "";
                         return (
-                          <div key={cat.slug} style={{ background: isChecked ? "#f0fdf4" : "#f7f7f7", border: isChecked ? "1.5px solid #16a34a" : "1px solid #e3e3e3", borderRadius: "8px", padding: "10px 12px" }}>
-                            <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "13px", fontWeight: isChecked ? 650 : 500, color: "#11141c", margin: 0 }}>
+                          <div key={cat.slug} style={{ background: isChecked ? "var(--dash-ok-bg, #edf1ea)" : "var(--dash-surface-2, #f7f7f7)", border: isChecked ? "1.5px solid #7f9277" : "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", padding: "10px 12px" }}>
+                            <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "13px", fontWeight: isChecked ? 650 : 500, color: "var(--dash-ink, #141413)", margin: 0 }}>
                               <input
                                 type="checkbox"
                                 checked={isChecked}
@@ -2214,19 +2214,19 @@ export function ProductEditorModal({
                                     });
                                   }
                                 }}
-                                style={{ width: "16px", height: "16px", accentColor: "#16a34a" }}
+                                style={{ width: "16px", height: "16px", accentColor: "#7f9277" }}
                               />
                               <span>{cat.name}</span>
                             </label>
                             {isChecked && (
                               <div style={{ marginTop: "8px", paddingLeft: "24px" }}>
-                                <label style={{ fontSize: "11.5px", color: "#465066", display: "block", marginBottom: "4px" }}>
+                                <label style={{ fontSize: "11.5px", color: "var(--dash-muted, #52504b)", display: "block", marginBottom: "4px" }}>
                                   Display Price in {cat.name} ({getCurrencySymbol()}):
                                 </label>
                                 <input
                                   type="number"
                                   className="shopifyInput"
-                                  style={{ padding: "6px 10px", fontSize: "12.5px", width: "100%", maxWidth: "220px", background: "#fff" }}
+                                  style={{ padding: "6px 10px", fontSize: "12.5px", width: "100%", maxWidth: "220px", background: "var(--dash-surface, #fff)" }}
                                   value={overridePrice}
                                   placeholder={`Base: ${getCurrencySymbol()}${Number(productPrice || 0).toLocaleString()}`}
                                   onChange={(e) => {
@@ -2237,7 +2237,7 @@ export function ProductEditorModal({
                                     }));
                                   }}
                                 />
-                                <p style={{ margin: "4px 0 0", fontSize: "11px", color: "#6b7488" }}>
+                                <p style={{ margin: "4px 0 0", fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                                   Leave empty to use base price ({getCurrencySymbol()}
                                   {Number(productPrice || 0).toLocaleString()}).
                                 </p>

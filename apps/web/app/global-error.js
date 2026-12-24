@@ -19,7 +19,7 @@ export default function GlobalError({ error, reset }) {
           padding: "32px 20px",
           textAlign: "center",
           background: "#fafafc",
-          color: "#11141c",
+          color: "#141413",
         }}
       >
         <div
@@ -27,23 +27,23 @@ export default function GlobalError({ error, reset }) {
             maxWidth: 440,
             width: "100%",
             background: "#ffffff",
-            border: "1px solid #e5e8f0",
+            border: "1px solid #e9e2d8",
             borderRadius: 14,
             padding: "34px 28px",
-            boxShadow: "0 12px 32px rgba(17, 20, 28, 0.06)",
+            boxShadow: "0 12px 32px rgba(20, 20, 19, 0.06)",
           }}
         >
           <h1 style={{ fontSize: "24px", fontWeight: 700, letterSpacing: "-0.02em", margin: "0 0 10px" }}>
             Something went wrong
           </h1>
-          <p style={{ color: "#5a6376", fontSize: "14px", lineHeight: 1.55, margin: "0 0 22px" }}>
+          <p style={{ color: "#65635d", fontSize: "14px", lineHeight: 1.55, margin: "0 0 22px" }}>
             {error?.message || "An unexpected system error occurred."}
           </p>
           <button
             type="button"
             onClick={() => reset()}
             style={{
-              background: "#2447c5",
+              background: "#c4511f",
               color: "#ffffff",
               border: "none",
               padding: "11px 22px",

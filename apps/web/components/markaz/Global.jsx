@@ -26,7 +26,7 @@ const C = {
 /* One customer per market: what they see on the storefront and how it ships. */
 const MARKETS = [
   {
-    cc: "PK", city: "Karachi", lat: 24.9, lon: 67.0, dir: "rtl", store: "Noor & Thread", was: "Rs 5,200", badge: "-13%", rating: "4.9", reviews: 318, swatches: ["#cfe0c9", "#f1ece2", "#7a8fa6"],
+    cc: "PK", city: "Karachi", lat: 24.9, lon: 67.0, dir: "rtl", store: "Noor & Thread", was: "Rs 5,200", badge: "-13%", rating: "4.9", reviews: 318, swatches: ["#cfe0c9", "#f1ece2", "#918c84"],
     photo: "kurtaMan", product: "لینن کرتا", price: "Rs 4,500", cta: "ابھی خریدیں",
     customer: "HK",
     ship: [[C.TCS, "Rs 250", "1 day", true], [C.LEOPARDS, "Rs 200", "1–2 days"], [C.DHL, "Rs 1,900", "1–2 days"]],
@@ -56,7 +56,7 @@ const MARKETS = [
     ship: [[C.UPS, "$12.40", "2–3 days", true], [C.FEDEX, "$15.10", "1–2 days"], [C.DHL, "$18.40", "2–4 days"]],
   },
   {
-    cc: "CA", city: "Toronto", lat: 43.7, lon: -79.4, dir: "ltr", store: "Weave & Co", was: null, badge: "New", rating: "4.8", reviews: 104, swatches: ["#c9a46a", "#6b5b3e"],
+    cc: "CA", city: "Toronto", lat: 43.7, lon: -79.4, dir: "ltr", store: "Weave & Co", was: null, badge: "New", rating: "4.8", reviews: 104, swatches: ["#e7966e", "#9a3d15"],
     photo: "tote", product: "Hand-woven tote", price: "CA$64.00", cta: "Buy now",
     customer: "LT",
     ship: [[C.CPOST, "CA$14.50", "3–5 days", true], [C.UPS, "CA$27.40", "4–6 days"], [C.DHL, "CA$32.00", "2–4 days"]],

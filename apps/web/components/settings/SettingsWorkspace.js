@@ -594,7 +594,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
         <form onSubmit={handleSaveWorkspace} className="adminCard" style={{ padding: "22px", display: "grid", gap: "18px" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: "17px" }}>Workspace Identity &amp; Defaults</h2>
-            <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#6b7488" }}>
+            <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
               Organization-wide settings shared across all connected stores in {tenant?.activeWorkspace?.name}.
             </p>
           </div>
@@ -617,15 +617,15 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
             </label>
           </div>
 
-          <div style={{ borderTop: "1px solid #e3e3e3", paddingTop: "16px" }}>
+          <div style={{ borderTop: "1px solid var(--dash-border, #e3e3e3)", paddingTop: "16px" }}>
             <h3 style={{ margin: "0 0 8px", fontSize: "15px", display: "flex", alignItems: "center", gap: "7px" }}>
               <Sliders size={16} color="#c4511f" /> Optional SaaS Modules (Feature Flags)
             </h3>
-            <p style={{ margin: "0 0 12px", fontSize: "12.5px", color: "#5b6478" }}>
+            <p style={{ margin: "0 0 12px", fontSize: "12.5px", color: "var(--dash-muted, #66645e)" }}>
               Tailor the platform to your business vertical. Disabled modules stay cleanly hidden from navigation without deleting data.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "12px" }}>
-              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid #e3e3e3", borderRadius: "10px", background: "#f7f7f7", cursor: "pointer" }}>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "10px", background: "var(--dash-surface-2, #f7f7f7)", cursor: "pointer" }}>
                 <input
                   type="checkbox"
                   checked={featureFlags.manufacturingEnabled}
@@ -634,11 +634,11 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                 />
                 <div>
                   <b style={{ fontSize: "13px", display: "block" }}>Manufacturing &amp; Margin Calculator</b>
-                  <small style={{ color: "#6b7488" }}>Enables Apparel Cost Margin Calculator &amp; Production Batches inside Inventory for maker brands.</small>
+                  <small style={{ color: "var(--dash-muted, #77746d)" }}>Enables Apparel Cost Margin Calculator &amp; Production Batches inside Inventory for maker brands.</small>
                 </div>
               </label>
 
-              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid #e3e3e3", borderRadius: "10px", background: "#f7f7f7", cursor: "pointer" }}>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "10px", background: "var(--dash-surface-2, #f7f7f7)", cursor: "pointer" }}>
                 <input
                   type="checkbox"
                   checked={featureFlags.codSettlementsEnabled}
@@ -647,11 +647,11 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                 />
                 <div>
                   <b style={{ fontSize: "13px", display: "block" }}>COD Remittance &amp; Settlements</b>
-                  <small style={{ color: "#6b7488" }}>Tracks Cash on Delivery carrier receivables and payout reconciliation batches.</small>
+                  <small style={{ color: "var(--dash-muted, #77746d)" }}>Tracks Cash on Delivery carrier receivables and payout reconciliation batches.</small>
                 </div>
               </label>
 
-              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid #e3e3e3", borderRadius: "10px", background: "#f7f7f7", cursor: "pointer" }}>
+              <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "10px", background: "var(--dash-surface-2, #f7f7f7)", cursor: "pointer" }}>
                 <input
                   type="checkbox"
                   checked={featureFlags.pixelEventsEnabled}
@@ -660,7 +660,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                 />
                 <div>
                   <b style={{ fontSize: "13px", display: "block" }}>Pixel &amp; CAPI Diagnostics</b>
-                  <small style={{ color: "#6b7488" }}>Server-side Meta Conversions API tracking &amp; storefront funnel telemetry.</small>
+                  <small style={{ color: "var(--dash-muted, #77746d)" }}>Server-side Meta Conversions API tracking &amp; storefront funnel telemetry.</small>
                 </div>
               </label>
             </div>
@@ -679,12 +679,12 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
         <form onSubmit={handleSaveStore} className="adminCard" style={{ padding: "22px", display: "grid", gap: "16px" }}>
           <div>
             <h2 style={{ margin: 0, fontSize: "17px" }}>Active Store Details</h2>
-            <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#6b7488" }}>
+            <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
               {storeRecord ? `Editing store: ${storeRecord.name} (${storeRecord.platformType})` : "Select a store from the top bar or configure your primary store."}
             </p>
           </div>
           {loadingStore ? (
-            <div style={{ padding: "20px", color: "#6b7488" }}>Loading store details...</div>
+            <div style={{ padding: "20px", color: "var(--dash-muted, #77746d)" }}>Loading store details...</div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
               <label className="shopifyFieldLabel">
@@ -836,7 +836,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "17px" }}>Active Team Members &amp; Store Access</h2>
-                <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#6b7488" }}>
+                <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
                   Assign roles and restrict operators to specific stores (enforced across All Stores consolidated views).
                 </p>
               </div>
@@ -865,7 +865,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                         <td>
                           <b>{m.name}</b>
                           <br />
-                          <small style={{ color: "#6b7488" }}>{m.email}</small>
+                          <small style={{ color: "var(--dash-muted, #77746d)" }}>{m.email}</small>
                         </td>
                         <td>
                           {isOwner ? (
@@ -884,13 +884,13 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                         </td>
                         <td>
                           {isOwner ? (
-                            <small style={{ color: "#166534", fontWeight: 600 }}>All Stores (Owner)</small>
+                            <small style={{ color: "var(--dash-muted, #4d5c45)", fontWeight: 600 }}>All Stores (Owner)</small>
                           ) : (
                             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                               {(tenant?.stores || []).map((st) => {
                                 const checked = memberStores.includes(st.id);
                                 return (
-                                  <label key={st.id} style={{ fontSize: "11.5px", display: "inline-flex", alignItems: "center", gap: "4px", padding: "2px 6px", border: "1px solid #e3e3e3", borderRadius: "6px" }}>
+                                  <label key={st.id} style={{ fontSize: "11.5px", display: "inline-flex", alignItems: "center", gap: "4px", padding: "2px 6px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "6px" }}>
                                     <input
                                       type="checkbox"
                                       checked={checked}
@@ -905,7 +905,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                                   </label>
                                 );
                               })}
-                              {memberStores.length === 0 && <small style={{ color: "#6b7488" }}>All stores (unrestricted)</small>}
+                              {memberStores.length === 0 && <small style={{ color: "var(--dash-muted, #77746d)" }}>All stores (unrestricted)</small>}
                             </div>
                           )}
                         </td>
@@ -942,7 +942,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "18px" }}>
             <form onSubmit={handleSendInvite} className="adminCard" style={{ padding: "20px", display: "grid", gap: "12px" }}>
               <h3 style={{ margin: 0, fontSize: "15.5px", display: "flex", alignItems: "center", gap: "7px" }}>
-                <Mail size={16} color="#166534" /> Invite Member via Token Link
+                <Mail size={16} color="#4d5c45" /> Invite Member via Token Link
               </h3>
               <label className="shopifyFieldLabel">
                 Email Address
@@ -984,8 +984,8 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
               </button>
 
               {lastCreatedInviteUrl && (
-                <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "10px", borderRadius: "8px", fontSize: "12px" }}>
-                  <div style={{ fontWeight: 700, color: "#166534", marginBottom: "4px" }}>Shareable Invite Link (valid 7 days):</div>
+                <div style={{ background: "var(--dash-ok-bg, #edf1ea)", border: "1px solid var(--dash-border-strong, #e6ebe2)", padding: "10px", borderRadius: "8px", fontSize: "12px" }}>
+                  <div style={{ fontWeight: 700, color: "var(--dash-muted, #4d5c45)", marginBottom: "4px" }}>Shareable Invite Link (valid 7 days):</div>
                   <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
                     <input readOnly value={lastCreatedInviteUrl} className="shopifyInput" style={{ fontSize: "11.5px" }} />
                     <button
@@ -1007,7 +1007,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
             {/* Quick Direct Add User */}
             <form onSubmit={handleDirectAddMember} className="adminCard" style={{ padding: "20px", display: "grid", gap: "12px" }}>
               <h3 style={{ margin: 0, fontSize: "15.5px", display: "flex", alignItems: "center", gap: "7px" }}>
-                <KeyRound size={16} color="#166534" /> Direct Create User (Immediate Password)
+                <KeyRound size={16} color="#4d5c45" /> Direct Create User (Immediate Password)
               </h3>
               <label className="shopifyFieldLabel">
                 Full Name
@@ -1107,15 +1107,15 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                 <tbody>
                   {rolesList.filter((r) => !r.slug.startsWith("member_")).map((r) => (
                     <tr key={r.id}>
-                      <td><b>{r.name}</b> <small style={{ color: "#6b7488" }}>({r.slug})</small></td>
+                      <td><b>{r.name}</b> <small style={{ color: "var(--dash-muted, #77746d)" }}>({r.slug})</small></td>
                       <td>{r.isSystem ? "System" : "Custom"}</td>
                       <td>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
                           {(r.permissions || []).slice(0, 8).map((p) => (
-                            <span key={p} style={{ fontSize: "11px", padding: "2px 6px", background: "#f3f5fa", borderRadius: "4px" }}>{p}</span>
+                            <span key={p} style={{ fontSize: "11px", padding: "2px 6px", background: "var(--dash-surface-2, #faf8f4)", borderRadius: "4px" }}>{p}</span>
                           ))}
                           {(r.permissions || []).length > 8 && (
-                            <span style={{ fontSize: "11px", color: "#6b7488" }}>+{r.permissions.length - 8} more</span>
+                            <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>+{r.permissions.length - 8} more</span>
                           )}
                         </div>
                       </td>
@@ -1144,7 +1144,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
           <form onSubmit={handleCreateApiKey} className="adminCard" style={{ padding: "20px", display: "grid", gap: "14px" }}>
             <div>
               <h2 style={{ margin: 0, fontSize: "17px" }}>Create Scoped API Key</h2>
-              <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#6b7488" }}>
+              <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
                 Generate least-privilege API keys (`cos_live_...`) for headless automation, ERP scripts, or custom storefronts.
               </p>
             </div>
@@ -1181,7 +1181,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
 
             {allPermissions.length > 0 && (
               <div>
-                <div style={{ fontSize: "12.5px", fontWeight: 600, marginBottom: "8px", color: "#2d3444" }}>
+                <div style={{ fontSize: "12.5px", fontWeight: 600, marginBottom: "8px", color: "var(--dash-ink-2, #353431)" }}>
                   Granted Scopes
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: "8px" }}>
@@ -1202,8 +1202,8 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
             )}
 
             {createdKeySecret && (
-              <div style={{ background: "#f0fdf4", border: "1px solid #86efac", padding: "12px 14px", borderRadius: "8px" }}>
-                <div style={{ fontWeight: 700, fontSize: "12.5px", color: "#166534", marginBottom: "6px" }}>
+              <div style={{ background: "var(--dash-ok-bg, #edf1ea)", border: "1px solid var(--dash-border-strong, #d3dccf)", padding: "12px 14px", borderRadius: "8px" }}>
+                <div style={{ fontWeight: 700, fontSize: "12.5px", color: "var(--dash-muted, #4d5c45)", marginBottom: "6px" }}>
                   One-Time Secret API Key (save now — never displayed again):
                 </div>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
@@ -1249,10 +1249,10 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                         <td>
                           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
                             {(k.scopes || []).slice(0, 5).map((s) => (
-                              <span key={s} style={{ fontSize: "11px", padding: "2px 6px", background: "#f3f5fa", borderRadius: "4px" }}>{s}</span>
+                              <span key={s} style={{ fontSize: "11px", padding: "2px 6px", background: "var(--dash-surface-2, #faf8f4)", borderRadius: "4px" }}>{s}</span>
                             ))}
                             {(k.scopes || []).length > 5 && (
-                              <span style={{ fontSize: "11px", color: "#6b7488" }}>+{k.scopes.length - 5} more</span>
+                              <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>+{k.scopes.length - 5} more</span>
                             )}
                           </div>
                         </td>
@@ -1267,7 +1267,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                   })}
                   {!apiKeys.length && (
                     <tr>
-                      <td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>
+                      <td colSpan={6} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>
                         {apiKeysLoading ? "Loading API keys..." : "No active API keys created yet."}
                       </td>
                     </tr>
@@ -1285,7 +1285,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
             <div>
               <h2 style={{ margin: 0, fontSize: "17px" }}>Immutable Audit Trail</h2>
-              <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "#6b7488" }}>
+              <p style={{ margin: "4px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
                 Append-only security &amp; operational activity log across orders, inventory, finance, stores, and team access.
               </p>
             </div>
@@ -1324,7 +1324,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                     <td style={{ whiteSpace: "nowrap", fontSize: "12px" }}>{new Date(l.createdAt).toLocaleString()}</td>
                     <td>
                       <b>{l.actorName || "System"}</b>
-                      {l.actorRole && <small style={{ display: "block", color: "#6b7488" }}>{l.actorRole}</small>}
+                      {l.actorRole && <small style={{ display: "block", color: "var(--dash-muted, #77746d)" }}>{l.actorRole}</small>}
                     </td>
                     <td><code>{l.action}</code></td>
                     <td>{l.entityType}</td>
@@ -1335,7 +1335,7 @@ export default function SettingsWorkspace({ initialTab = "", onConfirmAction }) 
                 ))}
                 {!auditLogs.length && (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>
+                    <td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>
                       {auditLoading ? "Loading audit logs..." : "No matching audit records found."}
                     </td>
                   </tr>

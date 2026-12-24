@@ -644,10 +644,10 @@ export default function CodConfirmationWorkspace() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: "15.5px", fontWeight: 700, color: "#1a1a1a" }}>
+                <h3 style={{ margin: 0, fontSize: "15.5px", fontWeight: 700, color: "var(--dash-ink, #1a1a1a)" }}>
                   Reject COD Order #{rejectTarget.orderNumber}
                 </h3>
-                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "#616161" }}>
+                <p style={{ margin: "3px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #616161)" }}>
                   This cancels the order and automatically releases reserved inventory.
                 </p>
               </div>
@@ -690,7 +690,7 @@ export default function CodConfirmationWorkspace() {
         >
           <div className="adminCard" style={{ width: "100%", maxWidth: "580px", maxHeight: "90vh", overflowY: "auto", padding: "20px", display: "grid", gap: "14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h3 style={{ margin: 0, fontSize: "15.5px", fontWeight: 700, display: "flex", alignItems: "center", gap: "7px", color: "#1a1a1a" }}>
+              <h3 style={{ margin: 0, fontSize: "15.5px", fontWeight: 700, display: "flex", alignItems: "center", gap: "7px", color: "var(--dash-ink, #1a1a1a)" }}>
                 <PhoneCall size={15} /> COD Messaging Channels &amp; Templates
               </h3>
               <button type="button" className="codIconBtn" onClick={() => setShowChannelsModal(false)} aria-label="Close">
@@ -701,12 +701,12 @@ export default function CodConfirmationWorkspace() {
             {messagingAccounts.length > 0 && (
               <div style={{ display: "grid", gap: "8px" }}>
                 {messagingAccounts.map((acc) => (
-                  <div key={acc.id} style={{ padding: "10px 12px", border: "1px solid #e3e3e3", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
+                  <div key={acc.id} style={{ padding: "10px 12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
                     <div style={{ minWidth: 0 }}>
-                      <b style={{ fontSize: "13px", color: "#1a1a1a" }}>{acc.name}</b>{" "}
-                      <code style={{ fontSize: "11px", color: "#616161" }}>({acc.provider})</code>
+                      <b style={{ fontSize: "13px", color: "var(--dash-ink, #1a1a1a)" }}>{acc.name}</b>{" "}
+                      <code style={{ fontSize: "11px", color: "var(--dash-muted, #616161)" }}>({acc.provider})</code>
                       <span className="wsStatusPill isPaid" style={{ marginLeft: "8px" }}>{acc.status}</span>
-                      <div style={{ fontSize: "11.5px", color: "#616161", marginTop: "2px" }}>
+                      <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #616161)", marginTop: "2px" }}>
                         {acc.hasCredentials ? "Encrypted API credentials saved" : "Template-only / Click-to-chat"}
                       </div>
                     </div>
@@ -718,8 +718,8 @@ export default function CodConfirmationWorkspace() {
               </div>
             )}
 
-            <form onSubmit={handleSaveChannel} style={{ borderTop: "1px solid #ededed", paddingTop: "14px", display: "grid", gap: "10px" }}>
-              <h4 style={{ margin: 0, fontSize: "13.5px", fontWeight: 650, color: "#1a1a1a" }}>Connect WhatsApp / SMS Channel</h4>
+            <form onSubmit={handleSaveChannel} style={{ borderTop: "1px solid var(--dash-border, #ededed)", paddingTop: "14px", display: "grid", gap: "10px" }}>
+              <h4 style={{ margin: 0, fontSize: "13.5px", fontWeight: 650, color: "var(--dash-ink, #1a1a1a)" }}>Connect WhatsApp / SMS Channel</h4>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                 <label className="shopifyFieldLabel">
                   Provider

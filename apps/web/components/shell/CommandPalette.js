@@ -112,7 +112,7 @@ export default function CommandPalette({
         position: "fixed",
         inset: 0,
         zIndex: 10500,
-        background: "rgba(15, 23, 42, 0.44)",
+        background: "rgba(24, 24, 22, 0.44)",
         backdropFilter: "blur(4px)",
         WebkitBackdropFilter: "blur(4px)",
         display: "flex",
@@ -161,12 +161,12 @@ export default function CommandPalette({
 
         <div style={{ maxHeight: "62vh", overflowY: "auto", padding: "10px" }}>
           {searching && (
-            <div style={{ padding: "8px 12px", fontSize: "12.5px", color: "#6b7488" }}>Searching workspace...</div>
+            <div style={{ padding: "8px 12px", fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>Searching workspace...</div>
           )}
 
           {results.orders.length > 0 && (
             <div style={{ marginBottom: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7488", padding: "4px 10px", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #77746d)", padding: "4px 10px", textTransform: "uppercase" }}>
                 Orders
               </div>
               {results.orders.map((o) => (
@@ -193,10 +193,10 @@ export default function CommandPalette({
                   className="cmdPaletteRow"
                 >
                   <div>
-                    <b style={{ fontSize: "13px", color: "#11141c" }}>#{o.orderNumber}</b>{" "}
-                    <span style={{ fontSize: "12.5px", color: "#465066" }}>— {o.customer}</span>
+                    <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>#{o.orderNumber}</b>{" "}
+                    <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #52504b)" }}>— {o.customer}</span>
                   </div>
-                  <span style={{ fontSize: "12px", color: "#0f766e", fontWeight: 600 }}>
+                  <span style={{ fontSize: "12px", color: "var(--dash-ok, #5c6e54)", fontWeight: 600 }}>
                     {formatTenantMoney((o.totalMinor || 0) / 100, o.currencyCode)} · {o.status}
                   </span>
                 </button>
@@ -206,7 +206,7 @@ export default function CommandPalette({
 
           {results.products.length > 0 && (
             <div style={{ marginBottom: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7488", padding: "4px 10px", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #77746d)", padding: "4px 10px", textTransform: "uppercase" }}>
                 Products
               </div>
               {results.products.map((p) => (
@@ -232,10 +232,10 @@ export default function CommandPalette({
                   className="cmdPaletteRow"
                 >
                   <div>
-                    <b style={{ fontSize: "13px", color: "#11141c" }}>{p.title}</b>{" "}
-                    {p.brand && <span style={{ fontSize: "12px", color: "#6b7488" }}>({p.brand})</span>}
+                    <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>{p.title}</b>{" "}
+                    {p.brand && <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>({p.brand})</span>}
                   </div>
-                  <span style={{ fontSize: "12px", color: "#465066" }}>
+                  <span style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>
                     {p.sku || "No SKU"} · {p.status}
                   </span>
                 </button>
@@ -245,7 +245,7 @@ export default function CommandPalette({
 
           {results.customers.length > 0 && (
             <div style={{ marginBottom: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7488", padding: "4px 10px", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #77746d)", padding: "4px 10px", textTransform: "uppercase" }}>
                 Customers
               </div>
               {results.customers.map((c) => (
@@ -271,17 +271,17 @@ export default function CommandPalette({
                   className="cmdPaletteRow"
                 >
                   <div>
-                    <b style={{ fontSize: "13px", color: "#11141c" }}>{c.fullName}</b>{" "}
-                    <span style={{ fontSize: "12px", color: "#6b7488" }}>{c.email || c.phone || ""}</span>
+                    <b style={{ fontSize: "13px", color: "var(--dash-ink, #141413)" }}>{c.fullName}</b>{" "}
+                    <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{c.email || c.phone || ""}</span>
                   </div>
-                  <span style={{ fontSize: "12px", color: "#465066" }}>{c.city || "—"}</span>
+                  <span style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>{c.city || "—"}</span>
                 </button>
               ))}
             </div>
           )}
 
           <div>
-            <div style={{ fontSize: "11px", fontWeight: 700, color: "#6b7488", padding: "4px 10px", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "5px" }}>
+            <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #77746d)", padding: "4px 10px", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "5px" }}>
               <Command size={11} /> Navigation
             </div>
             {routeList.map((r) => {
@@ -308,10 +308,10 @@ export default function CommandPalette({
                   }}
                   className="cmdPaletteRow"
                 >
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "9px", fontSize: "13px", fontWeight: 600, color: "#11141c" }}>
-                    <Icon size={15} color="#0f766e" /> {r.label}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "9px", fontSize: "13px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>
+                    <Icon size={15} color="#5c6e54" /> {r.label}
                   </span>
-                  <ArrowRight size={14} color="#9aa3b5" />
+                  <ArrowRight size={14} color="#a8a298" />
                 </button>
               );
             })}

@@ -9,15 +9,15 @@ import { formatTenantMoney } from "../../lib/formatCurrency";
    Keys are encrypted on the server; only masked hints come back. */
 
 const card = { background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px 22px", display: "grid", gap: "14px" };
-const input = { height: 36, borderRadius: 8, border: "1px solid #d1d6e2", padding: "0 10px", fontSize: 13, width: "100%", boxSizing: "border-box" };
-const lbl = { display: "grid", gap: 5, fontSize: 12.5, fontWeight: 600, color: "#2d3444" };
+const input = { height: 36, borderRadius: 8, border: "1px solid #ddd5c9", padding: "0 10px", fontSize: 13, width: "100%", boxSizing: "border-box" };
+const lbl = { display: "grid", gap: 5, fontSize: 12.5, fontWeight: 600, color: "#353431" };
 const pill = (bg, fg) => ({ fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 999, background: bg, color: fg, letterSpacing: ".02em" });
 
 const STATUS_STYLE = {
-  paid: pill("#e3f5ee", "#9a3d15"),
-  pending: pill("#fff4e0", "#9a5b00"),
+  paid: pill("#fbf1eb", "#9a3d15"),
+  pending: pill("#fff4e0", "#b3491b"),
   failed: pill("#fde8eb", "#b4232f"),
-  cancelled: pill("#eef0f5", "#5b6478"),
+  cancelled: pill("#f3eee5", "#66645e"),
 };
 
 const TIMEOUT_CHOICES = [
@@ -56,7 +56,7 @@ function TimeoutSetting({ value, onSaved, onError }) {
   return (
     <section style={card}>
       <h3 style={{ margin: 0, fontSize: 15 }}>Unpaid online orders</h3>
-      <p style={{ margin: 0, fontSize: 12.5, color: "#5b6478", maxWidth: 680 }}>
+      <p style={{ margin: 0, fontSize: 12.5, color: "var(--dash-muted, #66645e)", maxWidth: 680 }}>
         If a customer picks online payment but never pays, the order is cancelled automatically, its reserved stock goes back on sale and any
         gift-card balance is returned. Payments that arrive later are still recorded, and you&apos;ll get an alert to restore or refund.
       </p>
@@ -202,21 +202,21 @@ export default function PaymentGatewaysPanel() {
     <div style={{ display: "grid", gap: 20 }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
+        <div style={{ background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f4d9ca)", color: "var(--dash-accent-ink, #9a3d15)", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
           {notice}
         </div>
       )}
 
       <section style={card}>
         <div>
-          <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: 8 }}>
+          <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "var(--dash-ink, #141413)", display: "flex", alignItems: "center", gap: 8 }}>
             <CreditCard size={17} color="#c4511f" /> Online payments
           </h2>
-          <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "#5b6478", maxWidth: 680 }}>
+          <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "var(--dash-muted, #66645e)", maxWidth: 680 }}>
             Connect your own payment account. Paste the API keys from your gateway dashboard and money goes straight to you.
             An order is marked <b>paid</b> only after the gateway confirms it, and you get a dashboard alert + email for every payment.
           </p>
-          <p style={{ margin: "8px 0 0", fontSize: 12.5, fontWeight: 650, color: activeCount ? "#9a3d15" : "#9a5b00" }}>
+          <p style={{ margin: "8px 0 0", fontSize: 12.5, fontWeight: 650, color: activeCount ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-accent-ink, #b3491b)" }}>
             {activeCount ? `${activeCount} payment method${activeCount > 1 ? "s" : ""} live at checkout.` : "No gateway connected — checkout offers COD / bank transfer only."}
           </p>
         </div>
@@ -225,21 +225,21 @@ export default function PaymentGatewaysPanel() {
           {(data?.catalog || []).map((entry) => {
             const g = connected(entry.provider);
             return (
-              <div key={entry.provider} style={{ border: g?.isActive ? "1.5px solid #8fd3bb" : "1px solid #e5e8f0", borderRadius: 12, padding: 14, display: "grid", gap: 8, alignContent: "start", opacity: entry.supportsStoreCurrency ? 1 : 0.6 }}>
+              <div key={entry.provider} style={{ border: g?.isActive ? "1.5px solid var(--dash-border-strong, #bdc9b7)" : "1px solid var(--dash-border, #e9e2d8)", borderRadius: 12, padding: 14, display: "grid", gap: 8, alignContent: "start", opacity: entry.supportsStoreCurrency ? 1 : 0.6 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                   <strong style={{ fontSize: 15 }}>{entry.label}</strong>
                   {g ? (
-                    <span style={g.isActive ? pill("#e3f5ee", "#9a3d15") : pill("#eef0f5", "#5b6478")}>
+                    <span style={g.isActive ? pill("#fbf1eb", "#9a3d15") : pill("#f3eee5", "#66645e")}>
                       {g.isActive ? (g.mode === "live" ? "LIVE" : "TEST") : "OFF"}
                     </span>
                   ) : null}
                 </div>
-                <span style={{ fontSize: 12.5, color: "#5b6478" }}>{entry.tagline}</span>
+                <span style={{ fontSize: 12.5, color: "var(--dash-muted, #66645e)" }}>{entry.tagline}</span>
                 {!entry.supportsStoreCurrency && (
-                  <span style={{ fontSize: 12, color: "#9a5b00" }}>Doesn&apos;t support {currency}.</span>
+                  <span style={{ fontSize: 12, color: "var(--dash-accent-ink, #b3491b)" }}>Doesn&apos;t support {currency}.</span>
                 )}
                 {g && (
-                  <div style={{ fontSize: 12, color: "#5b6478", display: "grid", gap: 3 }}>
+                  <div style={{ fontSize: 12, color: "var(--dash-muted, #66645e)", display: "grid", gap: 3 }}>
                     {Object.entries(g.credentialHints || {}).map(([k, v]) => (
                       <span key={k} style={{ display: "flex", gap: 6, alignItems: "center" }}>
                         <KeyRound size={11} /> {entry.fields.find((f) => f.key === k)?.label?.split(" (")[0] || k}: <code>{v}</code>
@@ -269,7 +269,7 @@ export default function PaymentGatewaysPanel() {
                   )}
                 </div>
                 {g?.webhookUrl && (
-                  <div style={{ fontSize: 11.5, color: "#5b6478", display: "grid", gap: 4 }}>
+                  <div style={{ fontSize: 11.5, color: "var(--dash-muted, #66645e)", display: "grid", gap: 4 }}>
                     Webhook URL (optional, for instant confirmation):
                     <button
                       type="button"
@@ -312,9 +312,9 @@ export default function PaymentGatewaysPanel() {
                   cursor: "pointer",
                   fontWeight: 700,
                   fontSize: 13,
-                  border: form.mode === m ? "1.5px solid #c4511f" : "1px solid #e5e8f0",
-                  background: form.mode === m ? "#ecf6f3" : "#fff",
-                  color: form.mode === m ? "#9a3d15" : "#2d3444",
+                  border: form.mode === m ? "1.5px solid #c4511f" : "1px solid var(--dash-border, #e9e2d8)",
+                  background: form.mode === m ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface, #fff)",
+                  color: form.mode === m ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-ink-2, #353431)",
                 }}
               >
                 {m === "test" ? "Test / sandbox (no real money)" : "Live (real payments)"}
@@ -326,7 +326,7 @@ export default function PaymentGatewaysPanel() {
             {form.entry.fields.map((f) => (
               <label key={f.key} style={lbl}>
                 <span>
-                  {f.label} {f.required ? <span style={{ color: "#c5283d" }}>*</span> : <span style={{ color: "#8a91a3", fontWeight: 500 }}>(optional)</span>}
+                  {f.label} {f.required ? <span style={{ color: "var(--dash-danger, #c5283d)" }}>*</span> : <span style={{ color: "var(--dash-faint, #959188)", fontWeight: 500 }}>(optional)</span>}
                 </span>
                 <input
                   style={input}
@@ -338,15 +338,15 @@ export default function PaymentGatewaysPanel() {
                   value={form.credentials[f.key]}
                   onChange={(e) => setForm({ ...form, credentials: { ...form.credentials, [f.key]: e.target.value } })}
                 />
-                {f.help && <span style={{ fontSize: 11.5, fontWeight: 500, color: "#5b6478" }}>{f.help}</span>}
+                {f.help && <span style={{ fontSize: 11.5, fontWeight: 500, color: "var(--dash-muted, #66645e)" }}>{f.help}</span>}
               </label>
             ))}
             <label style={lbl}>
-              <span>Payment alert email <span style={{ color: "#8a91a3", fontWeight: 500 }}>(optional)</span></span>
+              <span>Payment alert email <span style={{ color: "var(--dash-faint, #959188)", fontWeight: 500 }}>(optional)</span></span>
               <input style={input} type="email" placeholder="Defaults to the store / owner email" value={form.alertEmail} onChange={(e) => setForm({ ...form, alertEmail: e.target.value })} />
             </label>
           </div>
-          <p style={{ margin: 0, fontSize: 12, color: "#5b6478" }}>
+          <p style={{ margin: 0, fontSize: 12, color: "var(--dash-muted, #66645e)" }}>
             Keys are encrypted before they are stored and are never shown again in full. We check them with {form.entry.label} where possible before saving.
           </p>
           <div style={{ display: "flex", gap: 8 }}>
@@ -372,12 +372,12 @@ export default function PaymentGatewaysPanel() {
       <section style={card}>
         <h3 style={{ margin: 0, fontSize: 15 }}>Recent online payments</h3>
         {(data?.recent || []).length === 0 ? (
-          <p style={{ margin: 0, fontSize: 13, color: "#5b6478" }}>No online payments yet.</p>
+          <p style={{ margin: 0, fontSize: 13, color: "var(--dash-muted, #66645e)" }}>No online payments yet.</p>
         ) : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
-                <tr style={{ textAlign: "left", color: "#5b6478", fontSize: 12 }}>
+                <tr style={{ textAlign: "left", color: "var(--dash-muted, #66645e)", fontSize: 12 }}>
                   <th style={{ padding: "6px 8px" }}>Order</th>
                   <th style={{ padding: "6px 8px" }}>Gateway</th>
                   <th style={{ padding: "6px 8px" }}>Amount</th>
@@ -387,17 +387,17 @@ export default function PaymentGatewaysPanel() {
               </thead>
               <tbody>
                 {data.recent.map((p) => (
-                  <tr key={p.id} style={{ borderTop: "1px solid #eef0f5" }}>
+                  <tr key={p.id} style={{ borderTop: "1px solid var(--dash-border, #f3eee5)" }}>
                     <td style={{ padding: "8px" }}>{p.orderNumber}</td>
                     <td style={{ padding: "8px", textTransform: "capitalize" }}>
                       {p.provider}
-                      {p.mode === "test" ? <span style={{ color: "#8a91a3" }}> · test</span> : null}
+                      {p.mode === "test" ? <span style={{ color: "var(--dash-faint, #959188)" }}> · test</span> : null}
                     </td>
                     <td style={{ padding: "8px", fontWeight: 650 }}>{money(p.amountMinor, p.currencyCode)}</td>
                     <td style={{ padding: "8px" }}>
                       <span style={STATUS_STYLE[p.status] || STATUS_STYLE.pending} title={p.failureReason || ""}>{p.status.toUpperCase()}</span>
                     </td>
-                    <td style={{ padding: "8px", color: "#5b6478" }}>{new Date(p.paidAt || p.createdAt).toLocaleString()}</td>
+                    <td style={{ padding: "8px", color: "var(--dash-muted, #66645e)" }}>{new Date(p.paidAt || p.createdAt).toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>

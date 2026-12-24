@@ -75,8 +75,8 @@ function formToPayload(form) {
 }
 
 const card = { background: "#ffffff", border: "1px solid #e3e3e3", borderRadius: "12px", padding: "20px 22px", display: "grid", gap: "14px" };
-const input = { height: 36, borderRadius: 8, border: "1px solid #d1d6e2", padding: "0 10px", fontSize: 13, width: "100%", boxSizing: "border-box" };
-const lbl = { display: "grid", gap: 5, fontSize: 12.5, fontWeight: 600, color: "#2d3444" };
+const input = { height: 36, borderRadius: 8, border: "1px solid #ddd5c9", padding: "0 10px", fontSize: 13, width: "100%", boxSizing: "border-box" };
+const lbl = { display: "grid", gap: 5, fontSize: 12.5, fontWeight: 600, color: "#353431" };
 
 export default function ShippingZonesPanel() {
   const [zones, setZones] = useState([]);
@@ -190,7 +190,7 @@ export default function ShippingZonesPanel() {
     <div style={{ display: "grid", gap: 20 }}>
       {error && <div className="adminErrorBanner">{error}</div>}
       {notice && (
-        <div style={{ background: "#ecf6f3", border: "1px solid #bfe5d9", color: "#9a3d15", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
+        <div style={{ background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f4d9ca)", color: "var(--dash-accent-ink, #9a3d15)", padding: "11px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600 }}>
           {notice}
         </div>
       )}
@@ -198,10 +198,10 @@ export default function ShippingZonesPanel() {
       <section style={card}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "#11141c", display: "flex", alignItems: "center", gap: 8 }}>
+            <h2 style={{ margin: 0, fontSize: 17, fontWeight: 750, color: "var(--dash-ink, #141413)", display: "flex", alignItems: "center", gap: 8 }}>
               <Truck size={17} color="#c4511f" /> Shipping zones &amp; rates
             </h2>
-            <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "#5b6478", maxWidth: 640 }}>
+            <p style={{ margin: "4px 0 0", fontSize: 12.5, color: "var(--dash-muted, #66645e)", maxWidth: 640 }}>
               Charge different delivery fees by city or country. At checkout the most specific zone wins (city → country → rest of
               world). With no zones, your flat fee from <b>Shipping Defaults</b> is used. Customers outside every zone can’t check out.
             </p>
@@ -214,18 +214,18 @@ export default function ShippingZonesPanel() {
         </div>
 
         {zones.length === 0 && !form && (
-          <div style={{ padding: "22px", border: "1px dashed #d1d6e2", borderRadius: 10, fontSize: 13, color: "#5b6478", textAlign: "center" }}>
+          <div style={{ padding: "22px", border: "1px dashed var(--dash-border-strong, #ddd5c9)", borderRadius: 10, fontSize: 13, color: "var(--dash-muted, #66645e)", textAlign: "center" }}>
             No zones yet — every order uses your flat delivery fee.
           </div>
         )}
 
         {zones.map((z) => (
-          <div key={z.id} style={{ border: "1px solid #e5e8f0", borderRadius: 10, padding: "14px 16px", display: "grid", gap: 8, opacity: z.isActive ? 1 : 0.6 }}>
+          <div key={z.id} style={{ border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: 10, padding: "14px 16px", display: "grid", gap: 8, opacity: z.isActive ? 1 : 0.6 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
               <div>
                 <strong style={{ fontSize: 14.5 }}>{z.name}</strong>
-                {!z.isActive && <span style={{ marginLeft: 8, fontSize: 11, color: "#b45309", fontWeight: 700 }}>INACTIVE</span>}
-                <div style={{ fontSize: 12.5, color: "#5b6478", display: "flex", gap: 12, flexWrap: "wrap", marginTop: 3 }}>
+                {!z.isActive && <span style={{ marginLeft: 8, fontSize: 11, color: "var(--dash-accent-ink, #9a3d15)", fontWeight: 700 }}>INACTIVE</span>}
+                <div style={{ fontSize: 12.5, color: "var(--dash-muted, #66645e)", display: "flex", gap: 12, flexWrap: "wrap", marginTop: 3 }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                     <Globe2 size={12} /> {z.countries.length ? z.countries.join(", ") : "All countries"}
                   </span>
@@ -245,21 +245,21 @@ export default function ShippingZonesPanel() {
             </div>
             <div style={{ display: "grid", gap: 4 }}>
               {z.rates.map((r) => (
-                <div key={r.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13, background: "#fafbfd", borderRadius: 8, padding: "7px 10px" }}>
+                <div key={r.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13, background: "var(--dash-surface-2, #faf8f4)", borderRadius: 8, padding: "7px 10px" }}>
                   <span>
                     {r.name}
-                    {r.etaLabel ? <span style={{ color: "#5b6478" }}> · {r.etaLabel}</span> : null}
+                    {r.etaLabel ? <span style={{ color: "var(--dash-muted, #66645e)" }}> · {r.etaLabel}</span> : null}
                     {r.type === "weight" && (
-                      <span style={{ color: "#5b6478" }}> · {r.minValue ?? 0}–{r.maxValue ?? "∞"} g</span>
+                      <span style={{ color: "var(--dash-muted, #66645e)" }}> · {r.minValue ?? 0}–{r.maxValue ?? "∞"} g</span>
                     )}
                     {r.type === "subtotal" && (
-                      <span style={{ color: "#5b6478" }}> · orders {money(r.minValue ?? 0)}–{r.maxValue == null ? "∞" : money(r.maxValue)}</span>
+                      <span style={{ color: "var(--dash-muted, #66645e)" }}> · orders {money(r.minValue ?? 0)}–{r.maxValue == null ? "∞" : money(r.maxValue)}</span>
                     )}
-                    {r.codAvailable === false && <span style={{ color: "#b45309" }}> · no COD</span>}
+                    {r.codAvailable === false && <span style={{ color: "var(--dash-accent-ink, #9a3d15)" }}> · no COD</span>}
                   </span>
                   <span style={{ fontWeight: 700 }}>
                     {Number(r.priceMinor) === 0 ? "Free" : money(r.priceMinor)}
-                    {r.freeAboveMinor ? <span style={{ fontWeight: 500, color: "#5b6478" }}> (free over {money(r.freeAboveMinor)})</span> : null}
+                    {r.freeAboveMinor ? <span style={{ fontWeight: 500, color: "var(--dash-muted, #66645e)" }}> (free over {money(r.freeAboveMinor)})</span> : null}
                   </span>
                 </div>
               ))}
@@ -301,7 +301,7 @@ export default function ShippingZonesPanel() {
           <div style={{ display: "grid", gap: 10 }}>
             <strong style={{ fontSize: 13.5 }}>Rates ({currency})</strong>
             {form.rates.map((r, i) => (
-              <div key={i} style={{ border: "1px solid #e5e8f0", borderRadius: 10, padding: 12, display: "grid", gap: 10 }}>
+              <div key={i} style={{ border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: 10, padding: 12, display: "grid", gap: 10 }}>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
                   <label style={lbl}>Name<input style={input} required value={r.name} onChange={(e) => setRate(i, "name", e.target.value)} /></label>
                   <label style={lbl}>
@@ -360,7 +360,7 @@ export default function ShippingZonesPanel() {
           <button type="submit" className="shopifyBtnSecondary">Check rates</button>
         </div>
         {testResult && (
-          <div style={{ fontSize: 13, background: "#fafbfd", border: "1px solid #e5e8f0", borderRadius: 8, padding: "10px 12px" }}>
+          <div style={{ fontSize: 13, background: "var(--dash-surface-2, #faf8f4)", border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: 8, padding: "10px 12px" }}>
             {testResult.error
               ? testResult.error
               : !testResult.configured

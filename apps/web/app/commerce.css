@@ -81,17 +81,17 @@
 .pcPreview { display: flex; flex-direction: column; gap: 8px; }
 
 /* Reviews */
-.pcStars { color: #e8a317; letter-spacing: 1px; white-space: nowrap; }
+.pcStars { color: #e9a47f; letter-spacing: 1px; white-space: nowrap; }
 .pcStarsOff { color: var(--ws-line-strong); }
 .pcDist { display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
 .pcDistRow { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; color: var(--ws-muted); }
 .pcDistBar { height: 8px; border-radius: 99px; background: var(--ws-hover); overflow: hidden; }
-.pcDistBar > span { display: block; height: 100%; background: #e8a317; border-radius: inherit; }
+.pcDistBar > span { display: block; height: 100%; background: #e9a47f; border-radius: inherit; }
 .pcBulk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: var(--ws-radius-sm); background: var(--ws-brand-soft); border: 1px solid var(--ws-brand-line); font-size: 13px; }
 .pcReviewList { display: flex; flex-direction: column; }
 .pcReview { display: flex; gap: 12px; padding: 14px 4px; border-bottom: 1px solid var(--ws-line-soft); }
 .pcReview:last-child { border-bottom: 0; }
-.pcReview.isFeatured { background: linear-gradient(90deg, rgba(232, 163, 23, 0.07), transparent 60%); }
+.pcReview.isFeatured { background: linear-gradient(90deg, rgba(233, 164, 127, 0.07), transparent 60%); }
 .pcReviewMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .pcReviewMain h4 { margin: 0; font-size: 14px; }
 .pcReviewMain p { margin: 0; font-size: 13px; color: var(--ws-ink-2); line-height: 1.5; white-space: pre-wrap; }
@@ -123,9 +123,9 @@
 
 /* Online store */
 .pcSerp { border: 1px solid var(--ws-line); border-radius: var(--ws-radius-md); padding: 12px 14px; background: var(--ws-surface); display: flex; flex-direction: column; gap: 3px; font-family: arial, sans-serif; }
-.pcSerp small { color: #202124; font-size: 12px; }
+.pcSerp small { color: var(--adm-ink, #20201e); font-size: 12px; }
 .pcSerp strong { color: #1a0dab; font-size: 17px; font-weight: 400; }
-.pcSerp p { color: #4d5156; font-size: 13px; margin: 0; line-height: 1.45; }
+.pcSerp p { color: var(--adm-muted, #52504c); font-size: 13px; margin: 0; line-height: 1.45; }
 
 /* Sales channels switch */
 .pcSwitch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }

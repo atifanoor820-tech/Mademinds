@@ -689,7 +689,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   const orderStatusVisual = orderStatusCounts.filter((item) => item.label !== "Total Orders" && item.count > 0).map((item) => ({
     label: item.label,
     value: item.count,
-    color: item.label === "Delivered" ? "#c4511f" : item.label === "Booked" ? "#52606d" : item.label === "Unbooked" ? "#c58a17" : item.label === "Attempted" ? "#2a6f97" : item.label === "Returned" ? "#c4320a" : item.label === "Cancelled" ? "#a3a3a3" : "#52606d",
+    color: item.label === "Delivered" ? "var(--dash-accent-ink, #c4511f)" : item.label === "Booked" ? "var(--dash-muted, #605e59)" : item.label === "Unbooked" ? "var(--dash-faint, #a9b8a2)" : item.label === "Attempted" ? "#e9a47f" : item.label === "Returned" ? "var(--dash-danger, #c4320a)" : item.label === "Cancelled" ? "var(--dash-faint, #a3a3a3)" : "var(--dash-muted, #605e59)",
   }));
   // Delivered only: the chart is labelled "delivered order value", and counting
   // cancelled and returned parcels here inflated every city's revenue.
@@ -700,7 +700,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
   }, {})).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([label, value], index) => ({
     label,
     value,
-    color: index === 0 ? "#c4511f" : "#303030",
+    color: index === 0 ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-ink, #303030)",
   }));
 
   function updateLocalOrder(orderId, changes) {
@@ -1113,7 +1113,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
           {bulkFeedback && (
             <div className="wsNoticeBanner" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
               <span>{bulkFeedback}</span>
-              <button type="button" onClick={() => setBulkFeedback("")} aria-label="Dismiss notice" style={{ border: "none", background: "transparent", cursor: "pointer", color: "#9a3d15", display: "inline-flex" }}><X size={14} /></button>
+              <button type="button" onClick={() => setBulkFeedback("")} aria-label="Dismiss notice" style={{ border: "none", background: "transparent", cursor: "pointer", color: "var(--dash-accent-ink, #9a3d15)", display: "inline-flex" }}><X size={14} /></button>
             </div>
           )}
 
@@ -1160,12 +1160,12 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
 
             {/* Saved Views Strip (only shown when user has saved custom views) */}
             {savedViews.length > 0 && (
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", padding: "8px 14px", borderBottom: "1px solid #eef1f7", background: "#fafbfd" }}>
-                <span style={{ fontSize: "10.5px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase", letterSpacing: "0.05em" }}>Views</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", padding: "8px 14px", borderBottom: "1px solid var(--dash-border, #f3eee5)", background: "var(--dash-surface-2, #faf8f4)" }}>
+                <span style={{ fontSize: "10.5px", fontWeight: 700, color: "var(--dash-muted, #77746d)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Views</span>
                 {savedViews.map((v) => (
-                  <span key={v.id} style={{ display: "inline-flex", alignItems: "center", gap: "5px", background: "#ecf6f3", border: "1px solid #bfe5d9", borderRadius: "999px", padding: "2px 9px", fontSize: "11.5px", fontWeight: 600 }}>
-                    <button type="button" onClick={() => applySavedView(v)} style={{ border: "none", background: "transparent", cursor: "pointer", color: "#c4511f", fontWeight: 600, padding: 0 }}>{v.name}</button>
-                    <button type="button" onClick={() => deleteSavedView(v.id)} title="Remove saved view" style={{ border: "none", background: "transparent", cursor: "pointer", color: "#6b7488", padding: 0, display: "inline-flex" }}><X size={11} /></button>
+                  <span key={v.id} style={{ display: "inline-flex", alignItems: "center", gap: "5px", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f4d9ca)", borderRadius: "999px", padding: "2px 9px", fontSize: "11.5px", fontWeight: 600 }}>
+                    <button type="button" onClick={() => applySavedView(v)} style={{ border: "none", background: "transparent", cursor: "pointer", color: "var(--dash-accent-ink, #c4511f)", fontWeight: 600, padding: 0 }}>{v.name}</button>
+                    <button type="button" onClick={() => deleteSavedView(v.id)} title="Remove saved view" style={{ border: "none", background: "transparent", cursor: "pointer", color: "var(--dash-muted, #77746d)", padding: 0, display: "inline-flex" }}><X size={11} /></button>
                   </span>
                 ))}
               </div>
@@ -1195,7 +1195,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 onClick={saveCurrentView}
                 disabled={savingView}
                 title="Save current filters as a reusable view"
-                style={{ marginLeft: "auto", fontSize: "12px", fontWeight: 600, padding: "5px 10px", borderRadius: "7px", border: "1px dashed #d4d9e6", background: "transparent", color: "#5b6478", cursor: "pointer" }}
+                style={{ marginLeft: "auto", fontSize: "12px", fontWeight: 600, padding: "5px 10px", borderRadius: "7px", border: "1px dashed var(--dash-border-strong, #e0d8cc)", background: "transparent", color: "var(--dash-muted, #66645e)", cursor: "pointer" }}
               >
                 + Save view
               </button>
@@ -1204,7 +1204,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
             {/* Orders Toolbar */}
             <div className="shopifyOrdersToolbar">
               <div className="shopifySearchWrap">
-                <Search size={14} color="#6b7488" />
+                <Search size={14} color="#77746d" />
                 <input
                   value={orderSearch}
                   onChange={(event) => setOrderSearch(event.target.value)}
@@ -1223,7 +1223,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 <select
                   value={sourceFilter}
                   onChange={(e) => { setSourceFilter(e.target.value); triggerServerFilters({ source: e.target.value }); }}
-                  style={{ padding: "5px 9px", borderRadius: "7px", border: "1px solid #d4d9e6", fontSize: "12px", background: "#fff", color: "#2d3444" }}
+                  style={{ padding: "5px 9px", borderRadius: "7px", border: "1px solid var(--dash-border-strong, #e0d8cc)", fontSize: "12px", background: "var(--dash-surface, #fff)", color: "var(--dash-ink-2, #353431)" }}
                   aria-label="Filter by source"
                 >
                   <option value="">All Channels</option>
@@ -1235,7 +1235,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 <select
                   value={paymentFilter}
                   onChange={(e) => { setPaymentFilter(e.target.value); triggerServerFilters({ paymentStatus: e.target.value }); }}
-                  style={{ padding: "5px 9px", borderRadius: "6px", border: "1px solid #d4d9e6", fontSize: "12px", background: "#fff" }}
+                  style={{ padding: "5px 9px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)", fontSize: "12px", background: "var(--dash-surface, #fff)" }}
                   aria-label="Filter by payment status"
                 >
                   <option value="">All Payments</option>
@@ -1244,7 +1244,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                   <option value="verified">Verified</option>
                   <option value="failed">Rejected / Failed</option>
                 </select>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "#465066", cursor: "pointer" }}>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", color: "var(--dash-muted, #52504b)", cursor: "pointer" }}>
                   <input
                     type="checkbox"
                     checked={includeArchived}
@@ -1308,7 +1308,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
               </div>
               <button type="button" onClick={() => !orderCsvImport.importing && setOrderCsvImport({ isOpen: false, fileName: "", csvText: "", rowCount: 0, importing: false, error: "" })}><X /></button>
             </div>
-            <p style={{ fontSize: "12.5px", color: "#465066", margin: "8px 0" }}>
+            <p style={{ fontSize: "12.5px", color: "var(--dash-muted, #52504b)", margin: "8px 0" }}>
               Expected columns: <code>CustomerName, Phone, Email, Address, City, ItemTitle, SKU, Quantity, UnitPrice, PaymentMethod, Status</code>
             </p>
             {orderCsvImport.error && <div className="adminErrorBanner">{orderCsvImport.error}</div>}
@@ -1350,7 +1350,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
               transform: "translate(-50%, -50%)",
               zIndex: 10051,
               width: "min(520px, 92vw)",
-              background: "#ffffff",
+              background: "var(--dash-surface, #ffffff)",
               borderRadius: "14px",
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08)",
               padding: "26px",
@@ -1366,8 +1366,8 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                   width: "44px",
                   height: "44px",
                   borderRadius: "50%",
-                  background: "#fee4e2",
-                  color: "#c4320a",
+                  background: "var(--dash-border, #fee4e2)",
+                  color: "var(--dash-danger, #c4320a)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -1377,12 +1377,12 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 <AlertCircle size={22} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: "19px", fontWeight: 700, color: "#11141c" }}>
+                <h3 style={{ margin: 0, fontSize: "19px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                   {String(orderToDelete.status || orderToDelete.raw?.status || "").trim().toLowerCase() === "draft"
                     ? "Delete Draft Order"
                     : "Cancel & Archive Order"}
                 </h3>
-                <span style={{ fontSize: "13px", color: "#6b7488" }}>
+                <span style={{ fontSize: "13px", color: "var(--dash-muted, #77746d)" }}>
                   {String(orderToDelete.status || orderToDelete.raw?.status || "").trim().toLowerCase() === "draft"
                     ? "Permanently remove this unpublished draft order?"
                     : "Cancel this order, release reserved stock, and archive it safely?"}
@@ -1392,37 +1392,37 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
 
             <div
               style={{
-                background: "#fef2f2",
+                background: "var(--dash-danger-bg, #fef2f2)",
                 border: "1px solid #fecaca",
                 borderRadius: "10px",
                 padding: "16px",
                 fontSize: "13px",
-                color: "#991b1b",
+                color: "var(--dash-danger, #991b1b)",
                 lineHeight: "1.5",
               }}
             >
               <p style={{ margin: "0 0 10px 0", fontWeight: 700, fontSize: "13.5px" }}>
                 To prevent accidental deletion, please confirm:
               </p>
-              <div style={{ background: "#ffffff", padding: "12px 14px", borderRadius: "8px", border: "1px solid #fee2e2", marginBottom: "10px", display: "grid", gap: "4px" }}>
+              <div style={{ background: "var(--dash-surface, #ffffff)", padding: "12px 14px", borderRadius: "8px", border: "1px solid var(--dash-border, #fee2e2)", marginBottom: "10px", display: "grid", gap: "4px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#6b7488" }}>Order ID:</span>
-                  <b style={{ color: "#11141c" }}>{orderToDelete.id || orderToDelete.order_number}</b>
+                  <span style={{ color: "var(--dash-muted, #77746d)" }}>Order ID:</span>
+                  <b style={{ color: "var(--dash-ink, #141413)" }}>{orderToDelete.id || orderToDelete.order_number}</b>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#6b7488" }}>Customer:</span>
-                  <b style={{ color: "#11141c" }}>{orderToDelete.customer}</b>
+                  <span style={{ color: "var(--dash-muted, #77746d)" }}>Customer:</span>
+                  <b style={{ color: "var(--dash-ink, #141413)" }}>{orderToDelete.customer}</b>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#6b7488" }}>City:</span>
-                  <span style={{ color: "#11141c" }}>{orderToDelete.city || "—"}</span>
+                  <span style={{ color: "var(--dash-muted, #77746d)" }}>City:</span>
+                  <span style={{ color: "var(--dash-ink, #141413)" }}>{orderToDelete.city || "—"}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#6b7488" }}>Total Amount:</span>
-                  <b style={{ color: "#059669" }}>{getCurrencySymbol(orderToDelete.currencyCode)}{orderMoney(orderToDelete).total?.toLocaleString()}</b>
+                  <span style={{ color: "var(--dash-muted, #77746d)" }}>Total Amount:</span>
+                  <b style={{ color: "var(--dash-ok, #76896e)" }}>{getCurrencySymbol(orderToDelete.currencyCode)}{orderMoney(orderToDelete).total?.toLocaleString()}</b>
                 </div>
               </div>
-              <p style={{ margin: 0, fontSize: "12px", color: "#b91c1c", fontWeight: 500 }}>
+              <p style={{ margin: 0, fontSize: "12px", color: "var(--dash-danger, #b91c1c)", fontWeight: 500 }}>
                 {String(orderToDelete.status || orderToDelete.raw?.status || "").trim().toLowerCase() === "draft"
                   ? "This draft order will be permanently deleted from the database."
                   : "Placed orders are safely cancelled and archived (never hard-deleted). Any reserved stock will be automatically released and logged in the audit trail."}
@@ -1430,7 +1430,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
             </div>
 
             {deleteError && (
-              <div style={{ background: "#fef2f2", color: "#dc2626", padding: "10px 14px", borderRadius: "8px", fontSize: "12.5px", border: "1px solid #fca5a5" }}>
+              <div style={{ background: "var(--dash-danger-bg, #fef2f2)", color: "var(--dash-danger, #dc2626)", padding: "10px 14px", borderRadius: "8px", fontSize: "12.5px", border: "1px solid #fca5a5" }}>
                 {deleteError}
               </div>
             )}
@@ -1441,9 +1441,9 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
                 disabled={deletingOrder}
                 onClick={() => setOrderToDelete(null)}
                 style={{
-                  background: "#f3f5fa",
-                  color: "#2d3444",
-                  border: "1px solid #d4d9e6",
+                  background: "var(--dash-surface-2, #faf8f4)",
+                  color: "var(--dash-ink-2, #353431)",
+                  border: "1px solid var(--dash-border-strong, #e0d8cc)",
                   padding: "10px 18px",
                   borderRadius: "8px",
                   fontWeight: 600,
@@ -1728,12 +1728,12 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
           </label>
         </div>
 
-        <div className="adminCard" style={{ padding: "12px 14px", marginBottom: "12px", background: "#f7f7f7", border: "1px solid #e3e3e3" }}>
+        <div className="adminCard" style={{ padding: "12px 14px", marginBottom: "12px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #e3e3e3)" }}>
           <label style={{ margin: 0 }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
-              <Warehouse size={14} color="#0f766e" />
+              <Warehouse size={14} color="#5c6e54" />
               <b>Ship From / Pickup Warehouse (PostEx Origin)</b>
-              {pickupLoading && <span style={{ fontSize: "11px", color: "#6b7488" }}>Loading saved addresses...</span>}
+              {pickupLoading && <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>Loading saved addresses...</span>}
             </span>
             <select
               value={selectedPickupCode}
@@ -1742,7 +1742,7 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
                 setSelectedPickupCode(newCode);
                 if (sameReturnAddress) setSelectedReturnCode(newCode);
               }}
-              style={{ fontWeight: 600, color: "#11141c", background: "#ffffff", border: "1px solid #d4d9e6" }}
+              style={{ fontWeight: 600, color: "var(--dash-ink, #141413)", background: "var(--dash-surface, #ffffff)", border: "1px solid var(--dash-border-strong, #e0d8cc)" }}
             >
               {postexPickupAddresses.length > 0 ? (
                 postexPickupAddresses.map((addr) => (
@@ -1757,14 +1757,14 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
               )}
             </select>
             {selectedPickupObj?.address && (
-              <small style={{ color: "#465066", marginTop: "3px", display: "block" }}>
+              <small style={{ color: "var(--dash-muted, #52504b)", marginTop: "3px", display: "block" }}>
                 <b>Pickup Address:</b> {selectedPickupObj.address}
               </small>
             )}
           </label>
 
-          <div style={{ marginTop: "10px", paddingTop: "8px", borderTop: "1px dashed #d4d9e6", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "6px" }}>
-            <label style={{ display: "inline-flex", alignItems: "center", gap: "7px", cursor: "pointer", fontSize: "12.5px", fontWeight: 600, color: "#2d3444", margin: 0 }}>
+          <div style={{ marginTop: "10px", paddingTop: "8px", borderTop: "1px dashed var(--dash-border-strong, #e0d8cc)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "6px" }}>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: "7px", cursor: "pointer", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)", margin: 0 }}>
               <input
                 type="checkbox"
                 checked={sameReturnAddress}
@@ -1773,28 +1773,28 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
                   setSameReturnAddress(checked);
                   if (checked) setSelectedReturnCode(selectedPickupCode);
                 }}
-                style={{ width: "16px", height: "16px", cursor: "pointer", accentColor: "#0f766e" }}
+                style={{ width: "16px", height: "16px", cursor: "pointer", accentColor: "#5c6e54" }}
               />
               <span>Return address is same as pickup address</span>
             </label>
             {sameReturnAddress && (
-              <span style={{ fontSize: "11px", color: "#059669", fontWeight: 600 }}>
+              <span style={{ fontSize: "11px", color: "var(--dash-ok, #76896e)", fontWeight: 600 }}>
                 ✓ Return to: {selectedPickupObj?.cityName || "same origin"} ({selectedPickupCode})
               </span>
             )}
           </div>
 
           {!sameReturnAddress && (
-            <div style={{ marginTop: "8px", padding: "8px 10px", background: "#fef3c7", borderRadius: "6px", border: "1px solid #fde68a" }}>
+            <div style={{ marginTop: "8px", padding: "8px 10px", background: "var(--dash-accent-soft, #fbf1eb)", borderRadius: "6px", border: "1px solid var(--dash-border, #f7e3d7)" }}>
               <label style={{ margin: 0 }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#92400e", marginBottom: "4px", fontSize: "12px", fontWeight: 700 }}>
-                  <RotateCcw size={13} color="#b45309" />
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--dash-accent-ink, #9a3d15)", marginBottom: "4px", fontSize: "12px", fontWeight: 700 }}>
+                  <RotateCcw size={13} color="#9a3d15" />
                   <b>Return Address (RTO Warehouse in case parcel returns)</b>
                 </span>
                 <select
                   value={selectedReturnCode}
                   onChange={(e) => setSelectedReturnCode(e.target.value)}
-                  style={{ fontWeight: 600, color: "#11141c", background: "#ffffff", border: "1px solid #f59e0b" }}
+                  style={{ fontWeight: 600, color: "var(--dash-ink, #141413)", background: "var(--dash-surface, #ffffff)", border: "1px solid #e9a47f" }}
                 >
                   {postexPickupAddresses.length > 0 ? (
                     postexPickupAddresses.map((addr) => (
@@ -1809,7 +1809,7 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
                   )}
                 </select>
                 {selectedReturnObj?.address && (
-                  <small style={{ color: "#78350f", marginTop: "3px", display: "block" }}>
+                  <small style={{ color: "var(--dash-accent-ink, #78350f)", marginTop: "3px", display: "block" }}>
                     <b>RTO Delivery Address:</b> {selectedReturnObj.address}
                   </small>
                 )}
@@ -1850,11 +1850,11 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
           const isCustomSize = entry.size === "Custom" || (entry.size && !sizes.filter((s) => s !== "Custom").includes(entry.size));
 
           return (
-            <div className="adminCard" key={entry.key} style={{ padding: "14px", marginBottom: "10px", background: "#f7f7f7", border: "1px solid #e3e3e3" }}>
+            <div className="adminCard" key={entry.key} style={{ padding: "14px", marginBottom: "10px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #e3e3e3)" }}>
               <div className="inventoryListHead">
                 <b>Item {index + 1}</b>
                 {draftItems.length > 1 && (
-                  <button type="button" onClick={() => setDraftItems((items) => items.filter((item) => item.key !== entry.key))} style={{ color: "#ef4444" }}>
+                  <button type="button" onClick={() => setDraftItems((items) => items.filter((item) => item.key !== entry.key))} style={{ color: "var(--dash-danger, #ef4444)" }}>
                     Remove
                   </button>
                 )}
@@ -1941,32 +1941,32 @@ function DraftOrderDialog({ products = [], onClose, onCreate, saving = false }) 
 
         <input type="hidden" name="itemsJson" value={JSON.stringify(preparedItems)} />
 
-        <div className="adminCard" style={{ padding: "14px", marginBottom: "12px", background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
+        <div className="adminCard" style={{ padding: "14px", marginBottom: "12px", background: "var(--dash-ok-bg, #edf1ea)", border: "1px solid var(--dash-border-strong, #e6ebe2)" }}>
           <div className="formRow" style={{ marginBottom: "6px" }}>
             <span>Products Subtotal: <b>{getCurrencySymbol()}{productSubtotal.toLocaleString()}</b></span>
             <span>Delivery: <b>{deliveryFee ? `${getCurrencySymbol()}${deliveryFee.toLocaleString()}` : "Free"}</b></span>
           </div>
           <div className="formRow" style={{ marginBottom: "6px" }}>
-            <span style={{ color: "#15803d" }}>Advance Received: <b>{getCurrencySymbol()}{amountPayableInAdvance.toLocaleString()}</b></span>
-            <span style={{ color: amountPayableOnDelivery === 0 ? "#15803d" : "#1e40af" }}>
+            <span style={{ color: "var(--dash-ok, #62745a)" }}>Advance Received: <b>{getCurrencySymbol()}{amountPayableInAdvance.toLocaleString()}</b></span>
+            <span style={{ color: amountPayableOnDelivery === 0 ? "var(--dash-ok, #62745a)" : "var(--dash-accent-ink, #7a3415)" }}>
               Pay on Delivery (COD): <b>{getCurrencySymbol()}{amountPayableOnDelivery.toLocaleString()}</b>
             </span>
           </div>
-          <div style={{ fontSize: "15px", fontWeight: 700, color: "#166534", borderTop: "1px solid #dcfce7", paddingTop: "6px" }}>
+          <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--dash-muted, #4d5c45)", borderTop: "1px solid var(--dash-border-strong, #edf1ea)", paddingTop: "6px" }}>
             Total Order Value: {getCurrencySymbol()}{orderTotal.toLocaleString()}
           </div>
         </div>
 
-        <div className="adminCard" style={{ padding: "14px", marginBottom: "12px", background: "#fefce8", border: "1px solid #fde047" }}>
+        <div className="adminCard" style={{ padding: "14px", marginBottom: "12px", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f4d9ca)" }}>
           <label style={{ margin: 0 }}>
-            <b style={{ color: "#5e4200" }}>Internal Notes &amp; Special Instructions</b>
+            <b style={{ color: "var(--dash-accent-ink, #7a3415)" }}>Internal Notes &amp; Special Instructions</b>
             <textarea
               name="notes"
               rows="3"
               placeholder="Enter Instagram DM link, customer phone verification note, rider instructions, custom sizing remarks..."
-              style={{ background: "#fff", border: "1px solid #facc15", marginTop: "6px" }}
+              style={{ background: "var(--dash-surface, #fff)", border: "1px solid #f1c9b3", marginTop: "6px" }}
             />
-            <small style={{ color: "#a16207", display: "block", marginTop: "4px" }}>
+            <small style={{ color: "var(--dash-accent-ink, #bd4e1d)", display: "block", marginTop: "4px" }}>
               These internal notes will be saved and permanently shown on the order details card and list.
             </small>
           </label>
@@ -2546,15 +2546,15 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       main{padding:32px}
       header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #c4511f;padding-bottom:18px;margin-bottom:22px}
       h1{margin:0;font-size:28px;letter-spacing:.02em}
-      p{margin:4px 0;color:#5b6478;line-height:1.45}
-      .box{border:1px solid #dde1eb;border-radius:10px;padding:16px;margin:14px 0}
+      p{margin:4px 0;color:#66645e;line-height:1.45}
+      .box{border:1px solid #e9e2d8;border-radius:10px;padding:16px;margin:14px 0}
       .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
       table{width:100%;border-collapse:collapse;margin-top:18px}
-      th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5b6478;border-bottom:1px solid #dde1eb;padding:10px}
-      td{border-bottom:1px solid #eef1f7;padding:12px 10px;vertical-align:top}
-      td small{display:block;color:#6b7488;margin-top:4px}
+      th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#66645e;border-bottom:1px solid #e9e2d8;padding:10px}
+      td{border-bottom:1px solid #f3eee5;padding:12px 10px;vertical-align:top}
+      td small{display:block;color:#77746d;margin-top:4px}
       .total{margin-left:auto;max-width:320px}
-      .total div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eef1f7}
+      .total div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f3eee5}
       .total b{font-size:18px}
       @media print{button{display:none} main{padding:20px}}
     </style></head><body><main>
@@ -2637,9 +2637,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
     step: "Step 1: Contact & Verify",
     actionEng: "Contact customer via WhatsApp or phone to confirm delivery address and order details",
     badge: "Verification Needed",
-    bg: "#fff1d6",
-    border: "#fce0a2",
-    text: "#5e4200",
+    bg: "#fbf1eb",
+    border: "var(--dash-border, #f4d9ca)",
+    text: "#7a3415",
     ctaText: "WhatsApp Customer",
     ctaType: "link",
     ctaHref: waLink,
@@ -2651,9 +2651,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       step: "Completed",
       actionEng: `Order delivered and payment (${orderSymbol}${currentCod.toLocaleString()} COD) settled`,
       badge: "Delivered",
-      bg: "#ecf6f3",
-      border: "#bfe5d9",
-      text: "#0c5132",
+      bg: "#fbf1eb",
+      border: "var(--dash-border, #f4d9ca)",
+      text: "#3f4d38",
       ctaText: "View Invoice",
       ctaType: "invoice",
       icon: "OK"
@@ -2664,7 +2664,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       actionEng: "Shipment returned to warehouse. Inspect items for restocking and refund processing",
       badge: "Returned",
       bg: "#fee4e2",
-      border: "#fecac5",
+      border: "var(--dash-border-strong, #fecac5)",
       text: "#8e1f0b",
       ctaText: "Open Notes & Returns",
       ctaType: "tab_notes",
@@ -2676,7 +2676,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       actionEng: "Order is cancelled and reserved inventory has been released",
       badge: "Cancelled",
       bg: "#f3f3f3",
-      border: "#dcdcdc",
+      border: "var(--dash-border-strong, #dcdcdc)",
       text: "#4a4a4a",
       icon: "--"
     };
@@ -2685,9 +2685,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       step: "Step 4: Out For Delivery",
       actionEng: `Courier out for delivery. COD due: ${orderSymbol}${currentCod.toLocaleString()}`,
       badge: "Out for Delivery",
-      bg: "#e0f2fe",
-      border: "#bae6fd",
-      text: "#075985",
+      bg: "#fbf1eb",
+      border: "var(--dash-border, #f4d9ca)",
+      text: "#8f3a15",
       ctaText: "Check Live Status",
       ctaType: "check_status",
       icon: "4"
@@ -2697,9 +2697,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       step: "Step 4: In Transit",
       actionEng: "Shipment is in transit with the carrier. Refresh tracking for live updates",
       badge: "In Transit",
-      bg: "#e0f2fe",
-      border: "#bae6fd",
-      text: "#075985",
+      bg: "#fbf1eb",
+      border: "var(--dash-border, #f4d9ca)",
+      text: "#8f3a15",
       ctaText: "Check Live Status",
       ctaType: "check_status",
       icon: "4"
@@ -2709,9 +2709,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       step: "Step 3: Ready for Handover",
       actionEng: `Booked with carrier (Tracking: ${tracking}). Print packing slip and hand over to courier`,
       badge: "Booked with Courier",
-      bg: "#ecf6f3",
-      border: "#bfe5d9",
-      text: "#0c5132",
+      bg: "#fbf1eb",
+      border: "var(--dash-border, #f4d9ca)",
+      text: "#3f4d38",
       ctaText: "Print Packing Slip",
       ctaType: "packing_slip",
       icon: "3"
@@ -2721,9 +2721,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       step: "Step 3: Carrier Booking",
       actionEng: "Order verified and packed. Book shipment with an active carrier to generate tracking",
       badge: "Ready for Courier",
-      bg: "#ecf6f3",
-      border: "#bfe5d9",
-      text: "#0c5132",
+      bg: "#fbf1eb",
+      border: "var(--dash-border, #f4d9ca)",
+      text: "#3f4d38",
       ctaText: "Book Shipment",
       ctaType: "book_postex",
       icon: "3"
@@ -2897,7 +2897,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             </div>
           )}
           {savedMoney.codMismatch && (
-            <div style={{ background: "#fffbeb", border: "1px solid #fde68a", color: "#92400e", padding: "10px 14px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
+            <div style={{ background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f7e3d7)", color: "var(--dash-accent-ink, #9a3d15)", padding: "10px 14px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600, display: "flex", alignItems: "center", gap: "8px" }}>
               <AlertCircle size={15} /> Carrier COD amount ({orderSymbol}{savedMoney.bookedCod?.toLocaleString()}) differs from current balance due ({orderSymbol}{savedMoney.cod?.toLocaleString()}).
             </div>
           )}
@@ -2911,11 +2911,11 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Package size={17} color="#465066" />
-                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>
+                  <Package size={17} color="#52504b" />
+                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                     {isDelivered ? "Fulfilled" : isBooked ? "Ready for Courier Handover" : "Unfulfilled"} ({orderItems.length})
                   </h3>
-                  <span style={{ fontSize: "12px", color: "#6b7488" }}>• CommerceOS Warehouse</span>
+                  <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>• CommerceOS Warehouse</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <button
@@ -2932,7 +2932,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       type="button"
                       className="shopifyRowBtn"
                       onClick={handleAddProductItem}
-                      style={{ padding: "5px 12px", fontSize: "12px", background: "#f0fdf4", color: "#166534", borderColor: "#86efac", display: "inline-flex", alignItems: "center", gap: "4px" }}
+                      style={{ padding: "5px 12px", fontSize: "12px", background: "var(--dash-ok-bg, #edf1ea)", color: "var(--dash-muted, #4d5c45)", borderColor: "var(--dash-border-strong, #d3dccf)", display: "inline-flex", alignItems: "center", gap: "4px" }}
                     >
                       <Plus size={12} />
                       <span>Add Item</span>
@@ -2946,16 +2946,16 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 <div className={`shopifyFulfillmentAlert ${isDelivered ? "delivered" : isBooked ? "booked" : "unfulfilled"}`}>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                     {isDelivered ? (
-                      <CheckCircle2 size={16} color="#15803d" />
+                      <CheckCircle2 size={16} color="#62745a" />
                     ) : isBooked ? (
-                      <Truck size={16} color="#166534" />
+                      <Truck size={16} color="#4d5c45" />
                     ) : (
                       <Package size={16} color="#854d0e" />
                     )}
                     <b style={{ fontSize: "13.5px" }}>
                       {isDelivered ? "Fulfilled & Delivered" : isBooked ? "Ready for Carrier Handover" : isPacking ? "In Packing & Fulfillment" : "Unfulfilled (Ready for Shipment Booking)"}
                     </b>
-                    <span style={{ fontSize: "12.5px", color: isDelivered ? "#15803d" : isBooked ? "#166534" : "#854d0e" }}>
+                    <span style={{ fontSize: "12.5px", color: isDelivered ? "var(--dash-ok, #62745a)" : isBooked ? "var(--dash-muted, #4d5c45)" : "var(--dash-accent-ink, #854d0e)" }}>
                       {isDelivered
                         ? `· Delivery complete. Total ${orderSymbol}${currentCod.toLocaleString()} collected`
                         : isBooked
@@ -2976,9 +2976,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                             fontSize: "12px",
                             fontWeight: 600,
                             borderRadius: "6px",
-                            border: "1px solid #d4d9e6",
-                            background: "#ffffff",
-                            color: "#11141c",
+                            border: "1px solid var(--dash-border-strong, #e0d8cc)",
+                            background: "var(--dash-surface, #ffffff)",
+                            color: "var(--dash-ink, #141413)",
                             cursor: "pointer",
                             maxWidth: "180px",
                           }}
@@ -3056,7 +3056,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                             {imgSource ? (
                               <img src={imgSource} alt={item.name} className="shopifyItemThumb" />
                             ) : (
-                              <div className="shopifyItemThumb"><ShoppingBag size={20} color="#9aa3b5" /></div>
+                              <div className="shopifyItemThumb"><ShoppingBag size={20} color="#a8a298" /></div>
                             )}
                             <div className="shopifyItemDetails">
                               <span className="itemTitle">{item.name || item.title || "Product"}</span>
@@ -3077,7 +3077,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                   </span>
                                 )}
                                 {item.sku && (
-                                  <span style={{ fontSize: "11px", color: "#6b7488" }}>
+                                  <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                                     SKU: {item.sku}
                                   </span>
                                 )}
@@ -3121,7 +3121,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                 <select
                                   value={catalogProducts.some((p) => p.name === (item.name || item.title)) ? (item.name || item.title) : "__custom__"}
                                   onChange={(e) => handleSelectProduct(index, e.target.value)}
-                                  style={{ padding: "6px 8px", fontSize: "12px", borderRadius: "6px", border: "1px solid #d1d1d1", width: "100%" }}
+                                  style={{ padding: "6px 8px", fontSize: "12px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #d1d1d1)", width: "100%" }}
                                 >
                                   <optgroup label="Store Catalog Products">
                                     {catalogProducts.map((p) => (
@@ -3199,7 +3199,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                   <button
                                     type="button"
                                     onClick={() => handleRemoveProductItem(index)}
-                                    style={{ background: "none", border: "none", color: "#dc2626", cursor: "pointer", fontSize: "14px" }}
+                                    style={{ background: "none", border: "none", color: "var(--dash-danger, #dc2626)", cursor: "pointer", fontSize: "14px" }}
                                     title="Remove item"
                                   >
                                     <Trash2 size={14} />
@@ -3220,8 +3220,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <CreditCard size={15} color="#5b6478" />
-                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: "#11141c" }}>
+                  <CreditCard size={15} color="#66645e" />
+                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                     Payment
                   </h3>
                 </div>
@@ -3254,7 +3254,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   {Number(advancePaidAmount || 0) > 0 && (
                     <div className="wsOrderLedgerRow">
                       <span>Advance received</span>
-                      <span style={{ color: "#047857", fontWeight: 600 }}>
+                      <span style={{ color: "var(--dash-ok, #5c6e54)", fontWeight: 600 }}>
                         − {orderSymbol}{Number(advancePaidAmount || 0).toLocaleString()}
                       </span>
                     </div>
@@ -3363,27 +3363,27 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 </details>
 
                 {/* Dynamic Context-Aware Payment & Fulfillment Action Area */}
-                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #eef1f7", paddingTop: "14px" }}>
+                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "14px" }}>
                   {/* Status Note on the Left */}
                   <div style={{ fontSize: "12.5px" }}>
                     {isCodOrder ? (
-                      <span style={{ color: "#465066", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                        <Clock size={14} color="#6b7488" />
+                      <span style={{ color: "var(--dash-muted, #52504b)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                        <Clock size={14} color="#77746d" />
                         <span><b>Cash on Delivery:</b> No advance payment required. Full {orderSymbol}{currentCod.toLocaleString()} to be collected by rider.</span>
                       </span>
                     ) : isPaymentPaidOrVerified ? (
-                      <span style={{ color: "#166534", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
-                        <CheckCircle2 size={15} color="#16a34a" />
+                      <span style={{ color: "var(--dash-muted, #4d5c45)", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
+                        <CheckCircle2 size={15} color="#7f9277" />
                         <span>Payment Verified: {orderSymbol}{Number(advancePaidAmount || calculatedOrderTotal).toLocaleString()} received {paymentReference ? `(TID: ${paymentReference})` : ""}</span>
                       </span>
                     ) : isPaymentRejected ? (
-                      <span style={{ color: "#991b1b", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
+                      <span style={{ color: "var(--dash-danger, #991b1b)", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
                         <AlertCircle size={15} color="#dc2626" />
                         <span>Payment proof rejected. Awaiting revised payment or COD conversion.</span>
                       </span>
                     ) : (
-                      <span style={{ color: "#b45309", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
-                        <AlertCircle size={15} color="#d97706" />
+                      <span style={{ color: "var(--dash-accent-ink, #9a3d15)", display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 600 }}>
+                        <AlertCircle size={15} color="#c4511f" />
                         <span>Advance payment of {orderSymbol}{advNum.toLocaleString()} received — verify transaction to approve.</span>
                       </span>
                     )}
@@ -3456,7 +3456,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         }}
                         disabled={saving}
                         className="shopifyRowBtn"
-                        style={{ fontSize: "12px", padding: "7px 12px", color: "#b45309", borderColor: "#fde68a", background: "#fffbeb" }}
+                        style={{ fontSize: "12px", padding: "7px 12px", color: "var(--dash-accent-ink, #9a3d15)", borderColor: "var(--dash-border, #f7e3d7)", background: "var(--dash-accent-soft, #fbf1eb)" }}
                         title="Reset payment to unverified (voids finance entry)"
                       >
                         Unverify Payment
@@ -3538,8 +3538,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <FileText size={17} color="#465066" />
-                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>
+                  <FileText size={17} color="#52504b" />
+                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                     Notes &amp; Activity Timeline
                   </h3>
                 </div>
@@ -3547,13 +3547,13 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
 
               <div className="shopifySectionBody">
                 <div>
-                  <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#2d3444" }}>Internal Notes &amp; Fulfillment Instructions:</span>
+                  <span style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)" }}>Internal Notes &amp; Fulfillment Instructions:</span>
                   <textarea
                     value={notes}
                     onChange={(event) => setNotes(event.target.value)}
                     rows="3"
                     placeholder="Add internal notes, packing preferences, or delivery instructions..."
-                    style={{ width: "100%", padding: "10px", fontSize: "13px", borderRadius: "8px", border: "1px solid #d4d9e6", marginTop: "6px" }}
+                    style={{ width: "100%", padding: "10px", fontSize: "13px", borderRadius: "8px", border: "1px solid var(--dash-border-strong, #e0d8cc)", marginTop: "6px" }}
                   />
                   <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
                     <button
@@ -3570,34 +3570,34 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 </div>
 
                 {/* Collapsible Returns Workflow */}
-                <details style={{ background: "#fafbfd", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "12px 16px" }}>
-                  <summary style={{ fontSize: "13px", fontWeight: 700, color: "#2d3444", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <details style={{ background: "var(--dash-surface-2, #faf8f4)", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", padding: "12px 16px" }}>
+                  <summary style={{ fontSize: "13px", fontWeight: 700, color: "var(--dash-ink-2, #353431)", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                       <RefreshCw size={13} />
                       <span>Returns &amp; Exchanges Workflow {returnStatus !== "No return" ? `(${returnStatus})` : ""}</span>
                     </span>
-                    <span style={{ fontSize: "11px", color: "#6b7488" }}>Expand ▼</span>
+                    <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>Expand ▼</span>
                   </summary>
-                  <div style={{ marginTop: "12px", borderTop: "1px solid #e3e3e3", paddingTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <div style={{ marginTop: "12px", borderTop: "1px solid var(--dash-border, #e3e3e3)", paddingTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Return Status</span>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Return Status</span>
                         <select value={returnStatus} onChange={(event) => setReturnStatus(event.target.value)} style={{ padding: "6px", fontSize: "12px" }}>
                           {returnStatusOptions.map((status) => <option key={status}>{status}</option>)}
                         </select>
                       </label>
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Return Reason</span>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Return Reason</span>
                         <input value={returnReason} onChange={(event) => setReturnReason(event.target.value)} placeholder="Size issue, defect..." style={{ padding: "6px", fontSize: "12px" }} />
                       </label>
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Resolution Notes</span>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Resolution Notes</span>
                         <input value={returnResolution} onChange={(event) => setReturnResolution(event.target.value)} placeholder="Replacement dispatched..." style={{ padding: "6px", fontSize: "12px" }} />
                       </label>
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Refund Amount ({orderSymbol})</span>
+                        <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Refund Amount ({orderSymbol})</span>
                         <input type="number" min="0" max={calculatedOrderTotal} value={refundAmount} onChange={(event) => setRefundAmount(event.target.value)} disabled={!canRecordRefund} style={{ padding: "6px", fontSize: "12px" }} />
                       </label>
                     </div>
@@ -3614,8 +3614,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 </details>
 
                 {/* Order Activity & Audit Timeline */}
-                <div style={{ borderTop: "1px solid #eef1f7", paddingTop: "14px" }}>
-                  <span style={{ fontSize: "13px", fontWeight: 750, color: "#11141c", marginBottom: "10px", display: "block" }}>Order Audit Timeline</span>
+                <div style={{ borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "14px" }}>
+                  <span style={{ fontSize: "13px", fontWeight: 750, color: "var(--dash-ink, #141413)", marginBottom: "10px", display: "block" }}>Order Audit Timeline</span>
                   <div className="shopifyTimeline">
                     <div className="shopifyTimelineItem">
                       <div className="shopifyTimelineDot" />
@@ -3665,8 +3665,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <User size={17} color="#465066" />
-                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>Customer</h3>
+                  <User size={17} color="#52504b" />
+                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>Customer</h3>
                 </div>
                 <span className="shopifyCityPill" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                   <MapPin size={11} /> {order.city || "Pakistan"}
@@ -3678,7 +3678,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   <div className="shopifyCustomerAvatar">{customerInitials}</div>
                   <div>
                     <div className="shopifyCustomerNameLarge">{order.customer || "Guest Customer"}</div>
-                    <div style={{ fontSize: "12px", color: "#6b7488" }}>Customer since {order.date}</div>
+                    <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Customer since {order.date}</div>
                   </div>
                 </div>
 
@@ -3703,7 +3703,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       className="shopifyRowBtn"
                       style={{ flex: 1, justifyContent: "center", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", height: "34px" }}
                     >
-                      <Phone size={13} color="#5b6478" />
+                      <Phone size={13} color="#66645e" />
                       <span>{order.phone}</span>
                     </a>
                   )}
@@ -3712,7 +3712,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 {/* Shipping Address */}
                 <div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase", letterSpacing: "0.05em" }}>Shipping Address</span>
+                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #77746d)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Shipping Address</span>
                     <button
                       type="button"
                       className="wsOrderCopyChip"
@@ -3722,13 +3722,13 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       <span>{copiedAddress ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
-                  <div className="shopifyAddressBlock" style={{ background: "#f7f7f7", border: "1px solid #eef1f7", borderRadius: "9px", padding: "10px 12px", fontSize: "12.5px", color: "#2d3444", lineHeight: 1.5 }}>
+                  <div className="shopifyAddressBlock" style={{ background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #f3eee5)", borderRadius: "9px", padding: "10px 12px", fontSize: "12.5px", color: "var(--dash-ink-2, #353431)", lineHeight: 1.5 }}>
                     <div>{order.address || order.city || "No street address provided"}</div>
                     {order.city && (
-                      <div style={{ fontSize: "12px", color: "#5b6478", marginTop: "2px" }}>City: <b style={{ color: "#11141c" }}>{order.city}</b></div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)", marginTop: "2px" }}>City: <b style={{ color: "var(--dash-ink, #141413)" }}>{order.city}</b></div>
                     )}
                     {order.email && (
-                      <div style={{ fontSize: "12px", color: "#5b6478", marginTop: "2px" }}>{order.email}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)", marginTop: "2px" }}>{order.email}</div>
                     )}
                   </div>
                 </div>
@@ -3741,7 +3741,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 <div className="shopifySectionHeader">
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <ShieldAlert size={16} color="#c4511f" />
-                    <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>COD Risk Shield</h3>
+                    <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>COD Risk Shield</h3>
                   </div>
                   {jevCodShield?.ok ? (
                     <span
@@ -3754,20 +3754,20 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                           jevCodShield.riskLevel === "critical" || jevCodShield.riskLevel === "high"
                             ? "#fee2e2"
                             : jevCodShield.riskLevel === "medium"
-                              ? "#fef3c7"
-                              : "#dcfce7",
+                              ? "#fbf1eb"
+                              : "#edf1ea",
                         color:
                           jevCodShield.riskLevel === "critical" || jevCodShield.riskLevel === "high"
                             ? "#991b1b"
                             : jevCodShield.riskLevel === "medium"
-                              ? "#92400e"
-                              : "#166534",
+                              ? "#9a3d15"
+                              : "#4d5c45",
                       }}
                     >
                       {(jevCodShield.riskLevel || "low").toUpperCase()} · {jevCodShield.riskScore}/100
                     </span>
                   ) : (
-                    <span style={{ fontSize: "11px", fontWeight: 600, color: "#6b7488" }}>Jev AI</span>
+                    <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--dash-muted, #77746d)" }}>Jev AI</span>
                   )}
                 </div>
 
@@ -3780,18 +3780,18 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                           borderRadius: "8px",
                           background:
                             jevCodShield.recommendedAction === "auto_confirm"
-                              ? "#f0fdf4"
+                              ? "#edf1ea"
                               : jevCodShield.recommendedAction === "hold_fake_order"
                                 ? "#fef2f2"
                                 : "#f7f7f7",
                           border:
                             jevCodShield.recommendedAction === "auto_confirm"
-                              ? "1px solid #bbf7d0"
+                              ? "1px solid #e6ebe2"
                               : jevCodShield.recommendedAction === "hold_fake_order"
                                 ? "1px solid #fecaca"
                                 : "1px solid #e3e3e3",
                           fontSize: "12.5px",
-                          color: "#11141c",
+                          color: "var(--dash-ink, #141413)",
                         }}
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: "5px", fontWeight: 700, marginBottom: "3px" }}>
@@ -3799,22 +3799,22 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                           <span>{jevCodShield.recommendedActionLabel || jevCodShield.recommendedAction}</span>
                         </div>
                         {Array.isArray(jevCodShield.reasons) && jevCodShield.reasons.length > 0 && (
-                          <div style={{ fontSize: "11.5px", color: "#465066", lineHeight: 1.45 }}>
+                          <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #52504b)", lineHeight: 1.45 }}>
                             {jevCodShield.reasons.join(" · ")}
                           </div>
                         )}
                       </div>
 
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", fontSize: "11.5px" }}>
-                        <div style={{ padding: "7px 9px", borderRadius: "7px", background: "#f7f7f7", border: "1px solid #eef1f7" }}>
-                          <div style={{ color: "#6b7488", fontWeight: 600 }}>Address Detail</div>
-                          <b style={{ color: jevCodShield.isVagueAddress ? "#b45309" : "#15803d" }}>
+                        <div style={{ padding: "7px 9px", borderRadius: "7px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #f3eee5)" }}>
+                          <div style={{ color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Address Detail</div>
+                          <b style={{ color: jevCodShield.isVagueAddress ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-ok, #62745a)" }}>
                             {jevCodShield.isVagueAddress ? "Needs Landmark" : "Complete"}
                           </b>
                         </div>
-                        <div style={{ padding: "7px 9px", borderRadius: "7px", background: "#f7f7f7", border: "1px solid #eef1f7" }}>
-                          <div style={{ color: "#6b7488", fontWeight: 600 }}>Buyer Signal</div>
-                          <b style={{ color: jevCodShield.isSuspiciousFake ? "#b91c1c" : "#15803d" }}>
+                        <div style={{ padding: "7px 9px", borderRadius: "7px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #f3eee5)" }}>
+                          <div style={{ color: "var(--dash-muted, #77746d)", fontWeight: 600 }}>Buyer Signal</div>
+                          <b style={{ color: jevCodShield.isSuspiciousFake ? "var(--dash-danger, #b91c1c)" : "var(--dash-ok, #62745a)" }}>
                             {jevCodShield.isSuspiciousFake ? "Suspicious" : "Genuine"}
                           </b>
                         </div>
@@ -3848,12 +3848,12 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       </div>
                     </>
                   ) : jevCodShield && jevCodShield.configured === false ? (
-                    <div style={{ fontSize: "12px", color: "#92400e", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "8px", padding: "8px 10px" }}>
+                    <div style={{ fontSize: "12px", color: "var(--dash-accent-ink, #9a3d15)", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f7e3d7)", borderRadius: "8px", padding: "8px 10px" }}>
                       Add <code>TYPESAFE_API_KEY</code> in <code>.env</code> to enable Jev COD Risk Shield.
                     </div>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
-                      <span style={{ fontSize: "12px", color: "#5b6478", lineHeight: 1.4 }}>
+                      <span style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)", lineHeight: 1.4 }}>
                         Check street address completeness, fake buyer signals &amp; RTO probability.
                       </span>
                       <button
@@ -3861,7 +3861,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         className="shopifyRowBtn"
                         disabled={jevCodScanning || !order.rawId}
                         onClick={handleRunJevCodScan}
-                        style={{ whiteSpace: "nowrap", color: "#c4511f", borderColor: "#bfe5d9", background: "#f8faff", display: "inline-flex", alignItems: "center", gap: "5px" }}
+                        style={{ whiteSpace: "nowrap", color: "var(--dash-accent-ink, #c4511f)", borderColor: "var(--dash-border, #f4d9ca)", background: "var(--dash-surface-2, #faf8f4)", display: "inline-flex", alignItems: "center", gap: "5px" }}
                       >
                         {jevCodScanning ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
                         <span>{jevCodScanning ? "Scanning..." : "Scan Risk"}</span>
@@ -3876,8 +3876,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Truck size={17} color="#465066" />
-                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>Logistics &amp; Fulfillment</h3>
+                  <Truck size={17} color="#52504b" />
+                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>Logistics &amp; Fulfillment</h3>
                 </div>
                 <span className={`shopifyPill ${tracking ? "in_transit" : "unfulfilled"}`}>
                   <span className="pillDot" /> {tracking ? "Booked" : "Unbooked"}
@@ -3886,25 +3886,25 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
 
               <div className="shopifySectionBody">
                 {/* Ship From & Return Address */}
-                <div style={{ marginBottom: "12px", padding: "12px", background: "#f7f7f7", borderRadius: "9px", border: "1px solid #eef1f7" }}>
+                <div style={{ marginBottom: "12px", padding: "12px", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "9px", border: "1px solid var(--dash-border, #f3eee5)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "#5b6478", textTransform: "uppercase", letterSpacing: "0.05em", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-muted, #66645e)", textTransform: "uppercase", letterSpacing: "0.05em", display: "inline-flex", alignItems: "center", gap: "5px" }}>
                       <Warehouse size={13} color="#c4511f" />
                       {tracking ? "Dispatch Origin" : "Ship From & Return Warehouse"}
                     </span>
-                    {!tracking && pickupLoading && <span style={{ fontSize: "10.5px", color: "#6b7488" }}>Loading...</span>}
+                    {!tracking && pickupLoading && <span style={{ fontSize: "10.5px", color: "var(--dash-muted, #77746d)" }}>Loading...</span>}
                   </div>
 
                   {!tracking ? (
                     <div>
                       {/* Pickup Address Selector */}
                       <label style={{ display: "flex", flexDirection: "column", gap: "3px", margin: 0 }}>
-                        <span style={{ fontSize: "11px", fontWeight: 700, color: "#2d3444" }}>Ship From (Pickup Origin)</span>
+                        <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-ink-2, #353431)" }}>Ship From (Pickup Origin)</span>
                         <select
                           value={drawerPickupCode}
                           onChange={(e) => handlePickupAddressChange(e.target.value)}
                           disabled={saving || bookingPostex}
-                          style={{ width: "100%", padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6", background: "#ffffff", fontWeight: 600, color: "#11141c" }}
+                          style={{ width: "100%", padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)", background: "var(--dash-surface, #ffffff)", fontWeight: 600, color: "var(--dash-ink, #141413)" }}
                         >
                           {postexPickupAddresses.length > 0 ? (
                             postexPickupAddresses.map((addr) => (
@@ -3920,14 +3920,14 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                         </select>
                       </label>
                       {selectedPickupObj?.address && (
-                        <div style={{ fontSize: "11px", color: "#465066", marginTop: "3px", lineHeight: 1.35 }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #52504b)", marginTop: "3px", lineHeight: 1.35 }}>
                           <b>Pickup:</b> {selectedPickupObj.address}
                         </div>
                       )}
 
                       {/* Same Return Address Toggle */}
-                      <div style={{ marginTop: "8px", paddingTop: "6px", borderTop: "1px dashed #d4d9e6", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "4px" }}>
-                        <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer", fontSize: "11.5px", fontWeight: 600, color: "#2d3444", margin: 0 }}>
+                      <div style={{ marginTop: "8px", paddingTop: "6px", borderTop: "1px dashed var(--dash-border-strong, #e0d8cc)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "4px" }}>
+                        <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer", fontSize: "11.5px", fontWeight: 600, color: "var(--dash-ink-2, #353431)", margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={sameReturnAddress}
@@ -3936,12 +3936,12 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                               setSameReturnAddress(checked);
                               if (checked) handleReturnAddressChange(drawerPickupCode);
                             }}
-                            style={{ width: "15px", height: "15px", cursor: "pointer", accentColor: "#0f766e" }}
+                            style={{ width: "15px", height: "15px", cursor: "pointer", accentColor: "#5c6e54" }}
                           />
                           <span>Return address same as pickup</span>
                         </label>
                         {sameReturnAddress && (
-                          <span style={{ fontSize: "10.5px", color: "#059669", fontWeight: 600 }}>
+                          <span style={{ fontSize: "10.5px", color: "var(--dash-ok, #76896e)", fontWeight: 600 }}>
                             ✓ Return: {selectedPickupObj?.cityName || "same"}
                           </span>
                         )}
@@ -3949,16 +3949,16 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
 
                       {/* Different Return Address Dropdown */}
                       {!sameReturnAddress && (
-                        <div style={{ marginTop: "6px", padding: "6px 8px", background: "#fef3c7", borderRadius: "6px", border: "1px solid #fde68a" }}>
+                        <div style={{ marginTop: "6px", padding: "6px 8px", background: "var(--dash-accent-soft, #fbf1eb)", borderRadius: "6px", border: "1px solid var(--dash-border, #f7e3d7)" }}>
                           <label style={{ display: "flex", flexDirection: "column", gap: "3px", margin: 0 }}>
-                            <span style={{ fontSize: "11px", fontWeight: 700, color: "#92400e", display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                              <RotateCcw size={11} color="#b45309" /> Return Address (RTO Warehouse)
+                            <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-accent-ink, #9a3d15)", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <RotateCcw size={11} color="#9a3d15" /> Return Address (RTO Warehouse)
                             </span>
                             <select
                               value={drawerReturnCode}
                               onChange={(e) => handleReturnAddressChange(e.target.value)}
                               disabled={saving || bookingPostex}
-                              style={{ width: "100%", padding: "6px 8px", fontSize: "12px", borderRadius: "5px", border: "1px solid #f59e0b", background: "#ffffff", fontWeight: 600, color: "#11141c" }}
+                              style={{ width: "100%", padding: "6px 8px", fontSize: "12px", borderRadius: "5px", border: "1px solid #e9a47f", background: "var(--dash-surface, #ffffff)", fontWeight: 600, color: "var(--dash-ink, #141413)" }}
                             >
                               {postexPickupAddresses.length > 0 ? (
                                 postexPickupAddresses.map((addr) => (
@@ -3974,7 +3974,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                             </select>
                           </label>
                           {selectedReturnObj?.address && (
-                            <div style={{ fontSize: "10.5px", color: "#78350f", marginTop: "3px", lineHeight: 1.3 }}>
+                            <div style={{ fontSize: "10.5px", color: "var(--dash-accent-ink, #78350f)", marginTop: "3px", lineHeight: 1.3 }}>
                               <b>Return To:</b> {selectedReturnObj.address}
                             </div>
                           )}
@@ -3982,24 +3982,24 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                       )}
                     </div>
                   ) : (
-                    <div style={{ display: "flex", flexDirection: "column", gap: "5px", fontSize: "12.5px", color: "#2d3444" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "5px", fontSize: "12.5px", color: "var(--dash-ink-2, #353431)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                         <span>Origin: <b>{order.pickupCity || selectedPickupObj?.cityName || "Primary Warehouse"}</b></span>
-                        <span style={{ fontSize: "11px", color: "#6b7488" }}>({order.pickupAddressCode || drawerPickupCode || "001"})</span>
+                        <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>({order.pickupAddressCode || drawerPickupCode || "001"})</span>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                         <span>Returns to: <b>{order.returnCity || selectedReturnObj?.cityName || order.pickupCity || "Same origin"}</b></span>
-                        <span style={{ fontSize: "11px", color: "#6b7488" }}>({order.returnAddressCode || effectiveReturnCode || "001"})</span>
+                        <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>({order.returnAddressCode || effectiveReturnCode || "001"})</span>
                       </div>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase" }}>Tracking Number</span>
+                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #77746d)", textTransform: "uppercase" }}>Tracking Number</span>
                   {!tracking ? (
                     <div style={{ marginTop: "6px" }}>
-                      <div style={{ fontSize: "13px", color: "#b45309", fontWeight: 600 }}>
+                      <div style={{ fontSize: "13px", color: "var(--dash-accent-ink, #9a3d15)", fontWeight: 600 }}>
                         Consignment unbooked with courier
                       </div>
                       <button
@@ -4016,7 +4016,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   ) : (
                     <div style={{ marginTop: "6px", display: "flex", flexDirection: "column", gap: "8px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        <code style={{ fontSize: "13px", fontWeight: 700, color: "#9a3d15", background: "#ecf6f3", border: "1px solid #bfe5d9", padding: "5px 9px", borderRadius: "7px", flex: 1 }}>
+                        <code style={{ fontSize: "13px", fontWeight: 700, color: "var(--dash-accent-ink, #9a3d15)", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f4d9ca)", padding: "5px 9px", borderRadius: "7px", flex: 1 }}>
                           {tracking}
                         </code>
                         <button
@@ -4069,9 +4069,9 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 </div>
 
                 {/* Clean Status & Delivery Selectors */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px", borderTop: "1px solid #eef1f7", paddingTop: "12px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px", borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "12px" }}>
                   <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Fulfillment &amp; Courier Stage</span>
+                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Fulfillment &amp; Courier Stage</span>
                     {(() => {
                       const currentNorm = normalizeOrderStatus(orderStage);
                       const allowedNext = getAllowedNextStatuses(currentNorm);
@@ -4105,7 +4105,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                                 fulfillmentStatus: newFulfillment
                               });
                             }}
-                            style={{ padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6" }}
+                            style={{ padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)" }}
                           >
                             {stageOptions.map((opt) => {
                               const optNorm = normalizeOrderStatus(opt.value);
@@ -4117,7 +4117,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                               );
                             })}
                           </select>
-                          <small style={{ fontSize: "11px", color: "#6b7488" }}>
+                          <small style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                             State: {ORDER_STATUS_LABELS[currentNorm] || currentNorm}
                             {allowedNext.length ? ` · Next: ${allowedNext.map((s) => ORDER_STATUS_LABELS[s] || s).join(", ")}` : " · Terminal state"}
                           </small>
@@ -4127,14 +4127,14 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   </label>
 
                   <label style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#465066" }}>Delivery Method</span>
+                    <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #52504b)" }}>Delivery Method</span>
                     <select
                       value={deliveryMethod}
                       onChange={(e) => {
                         setDeliveryMethod(e.target.value);
                         saveChanges({ deliveryMethod: e.target.value });
                       }}
-                      style={{ padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6" }}
+                      style={{ padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)" }}
                     >
                       <option>PostEx</option>
                       <option>Rider / same city</option>
@@ -4151,32 +4151,32 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
             <div className="shopifySectionCard">
               <div className="shopifySectionHeader">
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <Tags size={17} color="#465066" />
-                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "#11141c" }}>Channel &amp; Tags</h3>
+                  <Tags size={17} color="#52504b" />
+                  <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>Channel &amp; Tags</h3>
                 </div>
               </div>
 
               <div className="shopifySectionBody">
                 <div>
-                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase" }}>Order Channel</span>
+                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #77746d)", textTransform: "uppercase" }}>Order Channel</span>
                   <div style={{ marginTop: "4px" }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", background: "#f3f5fa", border: "1px solid #d4d9e6", padding: "4px 10px", borderRadius: "6px", fontSize: "12.5px", fontWeight: 600, color: "#11141c" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", background: "var(--dash-surface-2, #faf8f4)", border: "1px solid var(--dash-border-strong, #e0d8cc)", padding: "4px 10px", borderRadius: "6px", fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>
                       {orderSourceBadge(order.source).label}
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#6b7488", textTransform: "uppercase" }}>Order Tags</span>
+                  <span style={{ fontSize: "11.5px", fontWeight: 700, color: "var(--dash-muted, #77746d)", textTransform: "uppercase" }}>Order Tags</span>
                   <input
                     value={tags}
                     onChange={(event) => setTags(event.target.value)}
                     placeholder="e.g. VIP, Urgent, Stitching"
-                    style={{ width: "100%", padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6", marginTop: "4px" }}
+                    style={{ width: "100%", padding: "7px 10px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)", marginTop: "4px" }}
                   />
                   <div style={{ display: "flex", gap: "4px", flexWrap: "wrap", marginTop: "6px" }}>
                     {tags.split(",").map((t) => t.trim()).filter(Boolean).map((tag) => (
-                      <span key={tag} style={{ background: "#eef1f7", border: "1px solid #d4d9e6", color: "#11141c", padding: "2px 7px", borderRadius: "4px", fontSize: "11px", fontWeight: 600 }}>
+                      <span key={tag} style={{ background: "var(--dash-surface-2, #f3eee5)", border: "1px solid var(--dash-border-strong, #e0d8cc)", color: "var(--dash-ink, #141413)", padding: "2px 7px", borderRadius: "4px", fontSize: "11px", fontWeight: 600 }}>
                         {tag}
                       </span>
                     ))}
@@ -4184,8 +4184,8 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                 </div>
 
                 {/* Meta Pixel & Events Log Link */}
-                <div style={{ borderTop: "1px solid #eef1f7", paddingTop: "10px", fontSize: "12px", color: "#6b7488" }}>
-                  <div>Shared Event ID: <code style={{ color: "#11141c" }}>{order.order_number || String(order.id).replace(/^#/, "")}</code></div>
+                <div style={{ borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "10px", fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
+                  <div>Shared Event ID: <code style={{ color: "var(--dash-ink, #141413)" }}>{order.order_number || String(order.id).replace(/^#/, "")}</code></div>
                   <div style={{ marginTop: "6px", display: "flex", gap: "6px" }}>
                     {onNavigateToEvents && (
                       <button
@@ -4379,7 +4379,7 @@ function OrderTable({
                     <div className="wsOrderMetaSub">
                       {order.city || order.phone || "—"}
                       {order.jevCodShield?.ok && Number(order.jevCodShield.riskScore || 0) >= 55 && (
-                        <span style={{ color: "#b91c1c", fontWeight: 600 }}> · High RTO Risk</span>
+                        <span style={{ color: "var(--dash-danger, #b91c1c)", fontWeight: 600 }}> · High RTO Risk</span>
                       )}
                     </div>
                   </td>
@@ -4559,7 +4559,7 @@ function OrderTable({
                           {note ? (
                             <div className="orderExpandedNoteBox">{note}</div>
                           ) : (
-                            <p style={{ color: "#9aa3b5", fontStyle: "italic" }}>No special instructions or internal notes.</p>
+                            <p style={{ color: "var(--dash-faint, #a8a298)", fontStyle: "italic" }}>No special instructions or internal notes.</p>
                           )}
                           {onSelect && (
                             <button
@@ -4585,8 +4585,8 @@ function OrderTable({
                             </div>
                           </dl>
                           {order.tracking && (
-                            <div style={{ marginTop: "8px", paddingTop: "8px", borderTop: "1px solid #e3e3e3", fontSize: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
-                              <Truck size={13} color="#4338ca" />
+                            <div style={{ marginTop: "8px", paddingTop: "8px", borderTop: "1px solid var(--dash-border, #e3e3e3)", fontSize: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+                              <Truck size={13} color="#8a3815" />
                               <span>Tracking: <b>{order.tracking}</b></span>
                             </div>
                           )}

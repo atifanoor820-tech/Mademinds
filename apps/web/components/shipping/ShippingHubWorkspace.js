@@ -37,39 +37,39 @@ function openPrintableLabel(shipment) {
     .join("");
   win.document.write(`<!doctype html><html><head><title>AWB Label — ${escapeHtml(shipment.order_number)}</title>
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;padding:24px;color:#11141c;margin:0}
-    .label{border:2px solid #11141c;padding:18px;max-width:440px;margin:auto}
-    .row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #9aa3b5;padding:10px 0}
-    .track{font-family:monospace;font-size:20px;font-weight:700;letter-spacing:1.5px;text-align:center;padding:12px;background:#f7f7f7;border:1px solid #d4d9e6;margin:10px 0}
+    body{font-family:system-ui,-apple-system,sans-serif;padding:24px;color:#141413;margin:0}
+    .label{border:2px solid #141413;padding:18px;max-width:440px;margin:auto}
+    .row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #a8a298;padding:10px 0}
+    .track{font-family:monospace;font-size:20px;font-weight:700;letter-spacing:1.5px;text-align:center;padding:12px;background:#f7f7f7;border:1px solid #e0d8cc;margin:10px 0}
     .cod{font-size:18px;font-weight:700}
     ul{margin:6px 0 0;padding-left:18px;font-size:13px}
     @media print { .no-print { display: none; } }
   </style></head><body>
   <div class="label">
     <div class="row">
-      <div><b style="font-size:17px">DISPATCH AWB SLIP</b><div style="font-size:12px;color:#465066">${escapeHtml(shipment.courierName || shipment.provider)}</div></div>
-      <div style="text-align:right"><b>#${escapeHtml(shipment.order_number)}</b><div style="font-size:11px;color:#6b7488">${escapeHtml(new Date(shipment.created_at).toLocaleDateString())}</div></div>
+      <div><b style="font-size:17px">DISPATCH AWB SLIP</b><div style="font-size:12px;color:#52504b">${escapeHtml(shipment.courierName || shipment.provider)}</div></div>
+      <div style="text-align:right"><b>#${escapeHtml(shipment.order_number)}</b><div style="font-size:11px;color:#77746d">${escapeHtml(new Date(shipment.created_at).toLocaleDateString())}</div></div>
     </div>
     <div class="track">${escapeHtml(shipment.courier_tracking_number || shipment.order_number)}</div>
     <div class="row">
       <div>
-        <div style="font-size:11px;color:#6b7488;font-weight:700">CONSIGNEE</div>
+        <div style="font-size:11px;color:#77746d;font-weight:700">CONSIGNEE</div>
         <div style="font-weight:700;font-size:15px">${escapeHtml(shipment.shipping_full_name)}</div>
         <div style="font-size:13px">${escapeHtml(shipment.shipping_phone || "—")}</div>
         <div style="font-size:13px;margin-top:4px">${escapeHtml(shipment.shipping_address || "")}, <b>${escapeHtml(shipment.shipping_city || "")}</b></div>
       </div>
     </div>
     <div class="row">
-      <div style="font-size:12px;color:#465066">AMOUNT TO COLLECT (COD)</div>
+      <div style="font-size:12px;color:#52504b">AMOUNT TO COLLECT (COD)</div>
       <div class="cod">${escapeHtml(formatTenantMoney(shipment.cod_amount || 0, shipment.currency_code || "USD"))}</div>
     </div>
     <div style="padding-top:10px">
-      <div style="font-size:11px;color:#6b7488;font-weight:700">CONTENTS</div>
+      <div style="font-size:11px;color:#77746d;font-weight:700">CONTENTS</div>
       <ul>${itemsHtml || "<li>Order items</li>"}</ul>
     </div>
   </div>
   <div class="no-print" style="text-align:center;margin-top:16px">
-    <button onclick="window.print()" style="padding:10px 20px;background:#11141c;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700">Print Shipping Label</button>
+    <button onclick="window.print()" style="padding:10px 20px;background:#141413;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700">Print Shipping Label</button>
   </div>
   </body></html>`);
   win.document.close();
@@ -454,7 +454,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
         </div>
 
         <div style={{ position: "relative" }}>
-          <Search size={14} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "#9aa3b5" }} />
+          <Search size={14} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--dash-faint, #a8a298)" }} />
           <input
             className="shopifyInput"
             style={{ paddingLeft: "30px", width: "220px" }}
@@ -482,7 +482,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
               <tbody>
                 {filterBySearch(awaitingBooking).length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "#6b7488" }}>
+                    <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "var(--dash-muted, #77746d)" }}>
                       {loading ? "Loading booking queue..." : "All confirmed orders have shipments booked."}
                     </td>
                   </tr>
@@ -493,29 +493,29 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                       <tr key={o.id}>
                         <td>
                           <b>#{o.order_number}</b>
-                          <div style={{ fontSize: "11px", color: "#6b7488" }}>{o.order_status} · COD: {o.cod_confirmation_status}</div>
-                          <div style={{ fontSize: "11.5px", color: "#465066" }}>{(o.items || []).map((i) => `${i.title} ×${i.remainingQty || i.quantity}`).join(", ")}</div>
+                          <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{o.order_status} · COD: {o.cod_confirmation_status}</div>
+                          <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #52504b)" }}>{(o.items || []).map((i) => `${i.title} ×${i.remainingQty || i.quantity}`).join(", ")}</div>
                         </td>
                         <td>
                           <b>{o.shipping_full_name}</b>
-                          <div style={{ fontSize: "12px", color: "#465066" }}><MapPin size={11} style={{ display: "inline" }} /> {o.shipping_city || "—"}</div>
+                          <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}><MapPin size={11} style={{ display: "inline" }} /> {o.shipping_city || "—"}</div>
                         </td>
                         <td>
                           <b>{o.payment_method}</b>
-                          <div style={{ fontSize: "12px", color: "#465066" }}>COD: {formatTenantMoney(o.cod_amount, o.currency_code)}</div>
+                          <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>COD: {formatTenantMoney(o.cod_amount, o.currency_code)}</div>
                         </td>
                         <td>
                           {o.recommendedCarrier ? (
                             <div>
-                              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "3px 8px", borderRadius: "6px", background: "#ecf6f3", color: "#c4511f", fontWeight: 650, fontSize: "12px" }}>
+                              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "3px 8px", borderRadius: "6px", background: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #c4511f)", fontWeight: 650, fontSize: "12px" }}>
                                 {o.recommendedCarrier.name}
                               </span>
-                              <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "2px" }}>
+                              <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "2px" }}>
                                 {o.recommendedCarrier.reason} {o.recommendedCarrier.estimatedCostPkr ? `· Est. ${getCurrencySymbol()}${o.recommendedCarrier.estimatedCostPkr}` : ""}
                               </div>
                             </div>
                           ) : (
-                            <span style={{ fontSize: "12px", color: "#6b7488" }}>Manual / No carrier</span>
+                            <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>Manual / No carrier</span>
                           )}
                         </td>
                         <td>
@@ -567,7 +567,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
               <tbody>
                 {filterBySearch(shipments).length === 0 ? (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: "center", padding: "28px", color: "#6b7488" }}>
+                    <td colSpan={6} style={{ textAlign: "center", padding: "28px", color: "var(--dash-muted, #77746d)" }}>
                       {loading ? "Loading shipments..." : "No shipments booked yet."}
                     </td>
                   </tr>
@@ -576,11 +576,11 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                     <tr key={s.id}>
                       <td>
                         <b>#{s.order_number}</b>
-                        <div style={{ fontFamily: "monospace", fontSize: "12px", color: "#1d4ed8", fontWeight: 700 }}>{s.courier_tracking_number || "—"}</div>
+                        <div style={{ fontFamily: "monospace", fontSize: "12px", color: "var(--dash-accent-ink, #9a3d15)", fontWeight: 700 }}>{s.courier_tracking_number || "—"}</div>
                       </td>
                       <td>
                         <b>{s.shipping_full_name}</b>
-                        <div style={{ fontSize: "12px", color: "#6b7488" }}>{s.shipping_city || "—"}</div>
+                        <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{s.shipping_city || "—"}</div>
                       </td>
                       <td>{s.courierName}</td>
                       <td><b>{formatTenantMoney(s.cod_amount, s.currency_code)}</b></td>
@@ -589,7 +589,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                           {s.courier_raw_status || s.courier_normalized_status}
                         </span>
                         {s.isDelayed && (
-                          <div style={{ fontSize: "11px", color: "#b91c1c", fontWeight: 700, marginTop: "2px" }}>
+                          <div style={{ fontSize: "11px", color: "var(--dash-danger, #b91c1c)", fontWeight: 700, marginTop: "2px" }}>
                             <Clock size={10} style={{ display: "inline" }} /> SLA Delayed &gt;5d
                           </div>
                         )}
@@ -633,7 +633,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
               <tbody>
                 {filterBySearch(ndrQueue).length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ textAlign: "center", padding: "28px", color: "#15803d", fontWeight: 600 }}>
+                    <td colSpan={5} style={{ textAlign: "center", padding: "28px", color: "var(--dash-ok, #62745a)", fontWeight: 600 }}>
                       <CheckCircle2 size={18} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
                       Zero NDR exceptions or delayed shipments right now.
                     </td>
@@ -647,14 +647,14 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                       </td>
                       <td>
                         <b>{s.shipping_full_name}</b>
-                        <div style={{ fontSize: "12px", color: "#1d4ed8" }}>{s.shipping_phone || "No phone"}</div>
+                        <div style={{ fontSize: "12px", color: "var(--dash-accent-ink, #9a3d15)" }}>{s.shipping_phone || "No phone"}</div>
                       </td>
                       <td style={{ fontSize: "12px", maxWidth: "240px" }}>
                         <b>{s.shipping_city}</b> — {s.shipping_address || "—"}
                       </td>
                       <td>
                         <span className="statusBadge cancelled">{s.courier_raw_status || s.courier_normalized_status}</span>
-                        {s.isDelayed && <div style={{ fontSize: "11px", color: "#b91c1c" }}>Delayed &gt; 5 days</div>}
+                        {s.isDelayed && <div style={{ fontSize: "11px", color: "var(--dash-danger, #b91c1c)" }}>Delayed &gt; 5 days</div>}
                       </td>
                       <td>
                         <button type="button" className="shopifyBtnPrimary" onClick={() => openNdrModal(s)}>
@@ -676,7 +676,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <h2 style={{ margin: 0, fontSize: "17px" }}>Connected Carriers &amp; Smart Routing Rules</h2>
-              <small style={{ color: "#6b7488" }}>Configure city coverage, COD/Prepaid eligibility, priority weight, and base shipping cost</small>
+              <small style={{ color: "var(--dash-muted, #77746d)" }}>Configure city coverage, COD/Prepaid eligibility, priority weight, and base shipping cost</small>
             </div>
             <button type="button" className="shopifyBtnPrimary" onClick={() => openEditCarrier(null)}>
               <Plus size={14} /> Add Carrier
@@ -687,14 +687,14 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
               const s = c.settings || {};
               const cities = Array.isArray(s.coveredCities) && s.coveredCities.length ? s.coveredCities.join(", ") : "All Cities";
               return (
-                <div key={c.id} className="adminCard" style={{ padding: "14px", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
+                <div key={c.id} className="adminCard" style={{ padding: "14px", border: "1px solid var(--dash-border, #e3e3e3)", display: "grid", gap: "8px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <b style={{ fontSize: "15px" }}>{c.name}</b> <code style={{ fontSize: "11px" }}>({c.provider})</code>
                     </div>
                     <span className={`statusBadge ${c.status === "active" ? "activeStatus" : "pending"}`}>{c.status}</span>
                   </div>
-                  <div style={{ fontSize: "12px", color: "#465066" }}>
+                  <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>
                     <div><b>Cities:</b> {cities}</div>
                     <div><b>Est. Cost:</b> {s.estimatedCostPkr ? `Rs. ${s.estimatedCostPkr}` : "Auto"} · <b>Priority:</b> {s.priority ?? 0}</div>
                     <div><b>Modes:</b> {s.codEnabled !== false ? "COD" : ""} {s.prepaidEnabled !== false ? "Prepaid" : ""}</div>
@@ -722,7 +722,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
 
       {/* PARTIAL / SPLIT FULFILLMENT BOOKING MODAL */}
       {bookModalOrder && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleConfirmModalBook} className="adminCard" style={{ width: "100%", maxWidth: "500px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>Split / Item Fulfillment — #{bookModalOrder.order_number}</h3>
@@ -738,8 +738,8 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
             <div style={{ display: "grid", gap: "6px" }}>
               <div style={{ fontSize: "12px", fontWeight: 700 }}>Quantities to Include in This Shipment</div>
               {(bookModalOrder.items || []).map((it) => (
-                <div key={it.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "13px", border: "1px solid #e3e3e3", padding: "8px", borderRadius: "6px" }}>
-                  <div>{it.title} <small style={{ color: "#6b7488" }}>(Remaining: {it.remainingQty ?? it.quantity})</small></div>
+                <div key={it.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "13px", border: "1px solid var(--dash-border, #e3e3e3)", padding: "8px", borderRadius: "6px" }}>
+                  <div>{it.title} <small style={{ color: "var(--dash-muted, #77746d)" }}>(Remaining: {it.remainingQty ?? it.quantity})</small></div>
                   <input
                     className="shopifyInput"
                     type="number"
@@ -762,17 +762,17 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
 
       {/* SHIPMENT TIMELINE DRAWER */}
       {timelineShipment && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.45)", zIndex: 1050, display: "flex", justifyContent: "flex-end" }}>
-          <div style={{ width: "100%", maxWidth: "520px", background: "#fff", height: "100%", overflowY: "auto", padding: "22px", display: "grid", alignContent: "start", gap: "14px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #e3e3e3", paddingBottom: "10px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.45)", zIndex: 1050, display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ width: "100%", maxWidth: "520px", background: "var(--dash-surface, #fff)", height: "100%", overflowY: "auto", padding: "22px", display: "grid", alignContent: "start", gap: "14px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--dash-border, #e3e3e3)", paddingBottom: "10px" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "18px" }}>Tracking #{timelineShipment.order_number}</h2>
-                <div style={{ fontSize: "12.5px", color: "#1d4ed8", fontFamily: "monospace" }}>{timelineShipment.courier_tracking_number}</div>
+                <div style={{ fontSize: "12.5px", color: "var(--dash-accent-ink, #9a3d15)", fontFamily: "monospace" }}>{timelineShipment.courier_tracking_number}</div>
               </div>
               <button type="button" className="shopifyRowBtn" onClick={() => setTimelineShipment(null)}><X size={15} /></button>
             </div>
 
-            <div style={{ background: "#f7f7f7", padding: "12px", borderRadius: "8px", border: "1px solid #e3e3e3", fontSize: "12.5px" }}>
+            <div style={{ background: "var(--dash-surface-2, #f7f7f7)", padding: "12px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)", fontSize: "12.5px" }}>
               <div><b>Consignee:</b> {timelineShipment.shipping_full_name} ({timelineShipment.shipping_phone || "—"})</div>
               <div><b>Destination:</b> {timelineShipment.shipping_address} · <b>{timelineShipment.shipping_city}</b></div>
               <div><b>Status:</b> {timelineShipment.courier_raw_status}</div>
@@ -780,14 +780,14 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
 
             <h4 style={{ margin: "4px 0 0", fontSize: "14px" }}>Shipment Events</h4>
             {(timelineShipment.events || []).length === 0 ? (
-              <div style={{ fontSize: "13px", color: "#6b7488" }}>No tracking scan events logged yet.</div>
+              <div style={{ fontSize: "13px", color: "var(--dash-muted, #77746d)" }}>No tracking scan events logged yet.</div>
             ) : (
               <div style={{ display: "grid", gap: "8px" }}>
                 {timelineShipment.events.map((ev) => (
-                  <div key={ev.id} style={{ padding: "10px", borderLeft: "3px solid #c4511f", background: "#f7f7f7", borderRadius: "4px" }}>
+                  <div key={ev.id} style={{ padding: "10px", borderLeft: "3px solid #c4511f", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "4px" }}>
                     <div style={{ fontSize: "12px", fontWeight: 700 }}>{ev.rawStatus || ev.status}</div>
-                    <div style={{ fontSize: "12px", color: "#2d3444" }}>{ev.description}</div>
-                    <div style={{ fontSize: "11px", color: "#6b7488", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: "var(--dash-ink-2, #353431)" }}>{ev.description}</div>
+                    <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)", marginTop: "2px" }}>
                       {ev.location ? `${ev.location} · ` : ""}{new Date(ev.occurredAt).toLocaleString()}
                     </div>
                   </div>
@@ -809,7 +809,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
 
       {/* NDR RESOLUTION MODAL */}
       {ndrOrder && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1060, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1060, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleResolveNdr} className="adminCard" style={{ width: "100%", maxWidth: "480px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>Resolve NDR — #{ndrOrder.order_number}</h3>
@@ -857,7 +857,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
           aria-label="Connect Carrier"
           onClick={(e) => { if (e.target === e.currentTarget) setCarrierModalOpen(false); }}
           onKeyDown={(e) => { if (e.key === "Escape") setCarrierModalOpen(false); }}
-          style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1060, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}
+          style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1060, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}
         >
           <form onSubmit={handleSaveCarrier} className="adminCard" style={{ width: "100%", maxWidth: "540px", maxHeight: "90vh", overflowY: "auto", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -890,7 +890,7 @@ export default function ShippingHubWorkspace({ initialTab = "awaiting" }) {
                 <input className="shopifyInput" type="password" placeholder="Optional" value={carrierForm.apiSecret} onChange={(e) => setCarrierForm((p) => ({ ...p, apiSecret: e.target.value }))} />
               </label>
             </div>
-            <label style={{ display: "flex", gap: "6px", alignItems: "center", fontSize: "13px", color: "#2d3444" }}>
+            <label style={{ display: "flex", gap: "6px", alignItems: "center", fontSize: "13px", color: "var(--dash-ink-2, #353431)" }}>
               <input type="checkbox" checked={carrierForm.sandbox} onChange={(e) => setCarrierForm((p) => ({ ...p, sandbox: e.target.checked }))} /> Enable Sandbox Mode (test AWB booking without calling live courier API)
             </label>
             <label className="shopifyFieldLabel">Covered Cities (comma-separated, leave empty for all)

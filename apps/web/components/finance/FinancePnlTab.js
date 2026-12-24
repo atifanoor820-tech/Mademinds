@@ -115,7 +115,7 @@ export default function FinancePnlTab({
 
           {editingSettings && (
             <form
-              style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px solid #e3e3e3", display: "flex", flexDirection: "column", gap: "10px" }}
+              style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px solid var(--dash-border, #e3e3e3)", display: "flex", flexDirection: "column", gap: "10px" }}
               onSubmit={async (e) => {
                 e.preventDefault();
                 const saved = await onSaveSettings({

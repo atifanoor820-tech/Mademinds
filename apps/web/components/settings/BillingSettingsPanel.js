@@ -36,12 +36,12 @@ function formatMinor(amountMinor, currencyCode = "USD") {
 function StatusBadge({ status }) {
   const map = {
     active: { bg: "var(--dash-accent-soft)", color: "var(--dash-accent)", border: "var(--dash-border)", label: "Active" },
-    paid: { bg: "#ecfdf5", color: "#047857", border: "#a7f3d0", label: "Paid" },
+    paid: { bg: "#edf1ea", color: "var(--dash-ok, #5c6e54)", border: "var(--dash-border-strong, #dee5db)", label: "Paid" },
     trialing: { bg: "var(--dash-surface-2)", color: "var(--dash-ink-2)", border: "var(--dash-border)", label: "Trialing" },
-    under_review: { bg: "#fffbeb", color: "#b45309", border: "#fde68a", label: "Under Review" },
+    under_review: { bg: "#fbf1eb", color: "var(--dash-accent-ink, #9a3d15)", border: "var(--dash-border, #f7e3d7)", label: "Under Review" },
     pending: { bg: "var(--dash-surface-2)", color: "var(--dash-muted)", border: "var(--dash-border)", label: "Pending" },
-    past_due: { bg: "#fef2f2", color: "#b91c1c", border: "#fecaca", label: "Past Due" },
-    rejected: { bg: "#fef2f2", color: "#b91c1c", border: "#fecaca", label: "Rejected" },
+    past_due: { bg: "#fef2f2", color: "var(--dash-danger, #b91c1c)", border: "#fecaca", label: "Past Due" },
+    rejected: { bg: "#fef2f2", color: "var(--dash-danger, #b91c1c)", border: "#fecaca", label: "Rejected" },
     cancelled: { bg: "var(--dash-surface-2)", color: "var(--dash-muted)", border: "var(--dash-border)", label: "Cancelled" },
   };
   const style = map[String(status || "").toLowerCase()] || map.pending;
@@ -73,7 +73,7 @@ function QuotaMeterCard({ label, metric }) {
     metric.status === "blocked"
       ? "#dc2626"
       : metric.status === "grace_overage" || metric.status === "warning"
-        ? "#d97706"
+        ? "#c4511f"
         : "var(--dash-accent)";
 
   return (
@@ -362,7 +362,7 @@ export default function BillingSettingsPanel() {
             </span>
             <StatusBadge status={sub?.status || "trialing"} />
             {sub?.cancelAtPeriodEnd && (
-              <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#b45309", background: "#fffbeb", border: "1px solid #fde68a", padding: "2px 8px", borderRadius: "999px" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: 600, color: "var(--dash-accent-ink, #9a3d15)", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f7e3d7)", padding: "2px 8px", borderRadius: "999px" }}>
                 Cancels at period end
               </span>
             )}
@@ -453,7 +453,7 @@ export default function BillingSettingsPanel() {
                     cursor: "pointer",
                     background: billingCycle === opt.id ? "var(--dash-surface)" : "transparent",
                     color: billingCycle === opt.id ? "var(--dash-accent)" : "var(--dash-muted)",
-                    boxShadow: billingCycle === opt.id ? "0 1px 3px rgba(17,20,28,0.08)" : "none",
+                    boxShadow: billingCycle === opt.id ? "0 1px 3px rgba(20,20,19,0.08)" : "none",
                   }}
                 >
                   {opt.label}
@@ -580,7 +580,7 @@ export default function BillingSettingsPanel() {
                         </div>
                       )}
                       {inv.rejectionReason && (
-                        <div style={{ fontSize: "11.5px", color: "#b91c1c", marginTop: "3px" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-danger, #b91c1c)", marginTop: "3px" }}>
                           Reason: {inv.rejectionReason}
                         </div>
                       )}
@@ -609,7 +609,7 @@ export default function BillingSettingsPanel() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(17, 20, 28, 0.52)",
+            background: "rgba(20, 20, 19, 0.52)",
             backdropFilter: "blur(3px)",
             zIndex: 10450,
             display: "grid",
@@ -626,7 +626,7 @@ export default function BillingSettingsPanel() {
               borderRadius: "14px",
               border: "1px solid var(--dash-border)",
               padding: "24px",
-              boxShadow: "0 24px 60px rgba(17, 20, 28, 0.24)",
+              boxShadow: "0 24px 60px rgba(20, 20, 19, 0.24)",
               display: "grid",
               gap: "16px",
             }}

@@ -65,7 +65,7 @@ function CodeBlockCard({ tabs = [], title = "" }) {
         )}
 
         <button type="button" className="cosDocsCopyBtn" onClick={handleCopy}>
-          {copied ? <Check size={12} color="#34d399" /> : <Copy size={12} />}
+          {copied ? <Check size={12} color="#b1bfab" /> : <Copy size={12} />}
           <span>{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
@@ -343,7 +343,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
         {/* Left Navigation Sidebar */}
         <aside className={`cosDocsSidebar ${mobileNavOpen ? "isOpen" : ""}`} aria-label="Documentation chapters">
           {groupedNav.length === 0 ? (
-            <div style={{ padding: "14px 10px", fontSize: "12.5px", color: "#64748b" }}>
+            <div style={{ padding: "14px 10px", fontSize: "12.5px", color: "#76736c" }}>
               No documentation chapters matched &ldquo;{searchQuery}&rdquo;.
             </div>
           ) : (
@@ -419,7 +419,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                         <span>{step.sub}</span>
                       </div>
                       {i < sec.flow.length - 1 && (
-                        <ArrowRight size={15} color="#94a3b8" style={{ flexShrink: 0 }} />
+                        <ArrowRight size={15} color="#a7a197" style={{ flexShrink: 0 }} />
                       )}
                     </div>
                   ))}
@@ -596,9 +596,9 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                       fontSize: "11.5px",
                       padding: "8px 9px",
                       borderRadius: "7px",
-                      background: liveTest.status === "ok" ? "#ecfdf5" : "#fef2f2",
-                      color: liveTest.status === "ok" ? "#065f46" : "#b91c1c",
-                      border: liveTest.status === "ok" ? "1px solid #a7f3d0" : "1px solid #fecaca",
+                      background: liveTest.status === "ok" ? "#edf1ea" : "#fef2f2",
+                      color: liveTest.status === "ok" ? "#485841" : "#b91c1c",
+                      border: liveTest.status === "ok" ? "1px solid #dee5db" : "1px solid #fecaca",
                       fontWeight: 600,
                     }}
                   >
@@ -608,7 +608,7 @@ export default function DocumentationWorkspace({ embedded = false, initialChapte
                 )}
               </>
             ) : (
-              <div style={{ fontSize: "12px", color: "#475569", display: "grid", gap: "8px" }}>
+              <div style={{ fontSize: "12px", color: "var(--docs-text-secondary, #56544f)", display: "grid", gap: "8px" }}>
                 <span>Sign in to auto-fill all code snippets with your live Storefront Key and SKU.</span>
                 <Link href="/login" className="cosDocsHeaderBtn" style={{ justifyContent: "center" }}>
                   Sign in to Personalize

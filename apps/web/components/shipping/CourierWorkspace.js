@@ -304,7 +304,7 @@ export function CourierOperationsPanel() {
         <div
           style={{
             padding: "10px 16px",
-            borderBottom: "1px solid #eef1f7",
+            borderBottom: "1px solid var(--dash-border, #f3eee5)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -327,8 +327,8 @@ export function CourierOperationsPanel() {
                     fontWeight: 650,
                     padding: "1px 6px",
                     borderRadius: "999px",
-                    background: t.active ? "#ecf6f3" : "#f3f5fa",
-                    color: t.active ? "#c4511f" : "#6b7488",
+                    background: t.active ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface-2, #faf8f4)",
+                    color: t.active ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-muted, #77746d)",
                   }}
                 >
                   {t.count}
@@ -337,7 +337,7 @@ export function CourierOperationsPanel() {
             ))}
           </div>
 
-          <span style={{ fontSize: "12px", color: "#6b7488" }}>
+          <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
             {rows.length} {rows.length === 1 ? "shipment" : "shipments"}
           </span>
         </div>
@@ -346,8 +346,8 @@ export function CourierOperationsPanel() {
         <div
           style={{
             padding: "10px 16px",
-            background: "#fafbfe",
-            borderBottom: "1px solid #eef1f7",
+            background: "var(--dash-surface-2, #faf8f4)",
+            borderBottom: "1px solid var(--dash-border, #f3eee5)",
             display: "flex",
             alignItems: "center",
             gap: "8px",
@@ -431,7 +431,7 @@ export function CourierOperationsPanel() {
                     <td>
                       <b>#{shipment.order_number}</b>
                       {shipment.shipping_city && (
-                        <small style={{ display: "block", color: "#6b7488", fontSize: "11.5px" }}>
+                        <small style={{ display: "block", color: "var(--dash-muted, #77746d)", fontSize: "11.5px" }}>
                           {shipment.shipping_city}
                         </small>
                       )}
@@ -446,18 +446,18 @@ export function CourierOperationsPanel() {
                           style={{ fontFamily: "monospace", fontSize: "12px" }}
                         >
                           <span>{awb}</span>
-                          {copiedId === shipment.id ? <Check size={11} color="#047857" /> : <Copy size={11} />}
+                          {copiedId === shipment.id ? <Check size={11} color="#5c6e54" /> : <Copy size={11} />}
                         </button>
                       ) : (
-                        <span style={{ color: "#848ea3", fontSize: "12px" }}>Unassigned</span>
+                        <span style={{ color: "var(--dash-faint, #928d85)", fontSize: "12px" }}>Unassigned</span>
                       )}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 600, color: "#11141c", fontSize: "12.5px" }}>
+                      <div style={{ fontWeight: 600, color: "var(--dash-ink, #141413)", fontSize: "12.5px" }}>
                         {shipment.courierName || shipment.provider || "—"}
                       </div>
                       {shipment.courier_service_type && (
-                        <small style={{ color: "#6b7488", fontSize: "11px" }}>{shipment.courier_service_type}</small>
+                        <small style={{ color: "var(--dash-muted, #77746d)", fontSize: "11px" }}>{shipment.courier_service_type}</small>
                       )}
                     </td>
                     <td>
@@ -467,12 +467,12 @@ export function CourierOperationsPanel() {
                       {shipment.courier_raw_status &&
                         shipment.courier_raw_status.toLowerCase() !==
                           formatStatusLabel(shipment.courier_normalized_status).toLowerCase() && (
-                          <small style={{ display: "block", color: "#6b7488", fontSize: "11px", marginTop: "2px" }}>
+                          <small style={{ display: "block", color: "var(--dash-muted, #77746d)", fontSize: "11px", marginTop: "2px" }}>
                             {shipment.courier_raw_status}
                           </small>
                         )}
                     </td>
-                    <td style={{ fontSize: "12px", color: "#5b6478", whiteSpace: "nowrap" }}>
+                    <td style={{ fontSize: "12px", color: "var(--dash-muted, #66645e)", whiteSpace: "nowrap" }}>
                       {shipment.courier_last_synced_at
                         ? new Date(shipment.courier_last_synced_at).toLocaleString(undefined, {
                             day: "numeric",
@@ -484,13 +484,13 @@ export function CourierOperationsPanel() {
                     </td>
                     <td>
                       {shipment.courier_sync_error ? (
-                        <span style={{ fontSize: "12px", color: "#b91c1c", fontWeight: 550 }}>
+                        <span style={{ fontSize: "12px", color: "var(--dash-danger, #b91c1c)", fontWeight: 550 }}>
                           {shipment.courier_sync_error}
                         </span>
                       ) : shipment.isDelayed ? (
-                        <span style={{ fontSize: "12px", color: "#b45309", fontWeight: 600 }}>Delayed SLA</span>
+                        <span style={{ fontSize: "12px", color: "var(--dash-accent-ink, #9a3d15)", fontWeight: 600 }}>Delayed SLA</span>
                       ) : (
-                        <span style={{ color: "#9aa3b5" }}>—</span>
+                        <span style={{ color: "var(--dash-faint, #a8a298)" }}>—</span>
                       )}
                     </td>
                     <td style={{ textAlign: "right" }}>
@@ -505,7 +505,7 @@ export function CourierOperationsPanel() {
                           {syncing === shipment.id ? "Syncing" : shipment.courier_sync_error ? "Retry" : "Sync"}
                         </button>
                       ) : (
-                        <span style={{ color: "#9aa3b5", fontSize: "12px" }}>—</span>
+                        <span style={{ color: "var(--dash-faint, #a8a298)", fontSize: "12px" }}>—</span>
                       )}
                     </td>
                   </tr>
@@ -520,8 +520,8 @@ export function CourierOperationsPanel() {
                         width: "40px",
                         height: "40px",
                         borderRadius: "10px",
-                        background: "#ecf6f3",
-                        color: "#c4511f",
+                        background: "var(--dash-accent-soft, #fbf1eb)",
+                        color: "var(--dash-accent-ink, #c4511f)",
                         display: "grid",
                         placeItems: "center",
                         margin: "0 auto 10px",
@@ -529,10 +529,10 @@ export function CourierOperationsPanel() {
                     >
                       <Truck size={18} />
                     </div>
-                    <b style={{ display: "block", fontSize: "13.5px", color: "#11141c" }}>
+                    <b style={{ display: "block", fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>
                       {hasActiveFilters ? "No shipments match your filters" : "No courier shipments tracked yet"}
                     </b>
-                    <span style={{ fontSize: "12.5px", color: "#6b7488" }}>
+                    <span style={{ fontSize: "12.5px", color: "var(--dash-muted, #77746d)" }}>
                       {hasActiveFilters
                         ? "Try clearing your status or carrier filters."
                         : "Booked orders with tracking numbers appear here automatically."}
@@ -737,7 +737,7 @@ export function CouriersPanel() {
         <div
           style={{
             padding: "14px 18px",
-            borderBottom: "1px solid #eef1f7",
+            borderBottom: "1px solid var(--dash-border, #f3eee5)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -746,8 +746,8 @@ export function CouriersPanel() {
           }}
         >
           <div>
-            <h2 style={{ margin: 0, fontSize: "14.5px", fontWeight: 650, color: "#11141c" }}>Carrier Accounts</h2>
-            <span style={{ fontSize: "12px", color: "#6b7488" }}>
+            <h2 style={{ margin: 0, fontSize: "14.5px", fontWeight: 650, color: "var(--dash-ink, #141413)" }}>Carrier Accounts</h2>
+            <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
               API keys and secrets are encrypted server-side and never exposed in the browser.
             </span>
           </div>
@@ -795,9 +795,9 @@ export function CouriersPanel() {
                               fontWeight: 650,
                               padding: "1px 7px",
                               borderRadius: "999px",
-                              background: "#ecf6f3",
-                              color: "#c4511f",
-                              border: "1px solid #bfe5d9",
+                              background: "var(--dash-accent-soft, #fbf1eb)",
+                              color: "var(--dash-accent-ink, #c4511f)",
+                              border: "1px solid var(--dash-border, #f4d9ca)",
                             }}
                           >
                             Default
@@ -805,7 +805,7 @@ export function CouriersPanel() {
                         )}
                       </div>
                       {item.code && (
-                        <small style={{ fontFamily: "monospace", fontSize: "11px", color: "#848ea3" }}>
+                        <small style={{ fontFamily: "monospace", fontSize: "11px", color: "var(--dash-faint, #928d85)" }}>
                           {item.code}
                         </small>
                       )}
@@ -813,10 +813,10 @@ export function CouriersPanel() {
                     <td>
                       {courierProviderOptions.find(([id]) => id === item.provider)?.[1] || item.provider}
                     </td>
-                    <td style={{ fontSize: "12px", color: "#465066" }}>
+                    <td style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>
                       <div>{citySummary}</div>
                       {Number(item.settings?.estimatedCostPkr || 0) > 0 && (
-                        <small style={{ color: "#848ea3" }}>
+                        <small style={{ color: "var(--dash-faint, #928d85)" }}>
                           Est. {sym}{Number(item.settings.estimatedCostPkr).toLocaleString()} / parcel
                         </small>
                       )}
@@ -832,9 +832,9 @@ export function CouriersPanel() {
                                 fontWeight: 550,
                                 padding: "1px 7px",
                                 borderRadius: "6px",
-                                background: "#f3f5fa",
-                                color: "#465066",
-                                border: "1px solid #e3e3e3",
+                                background: "var(--dash-surface-2, #faf8f4)",
+                                color: "var(--dash-muted, #52504b)",
+                                border: "1px solid var(--dash-border, #e3e3e3)",
                                 textTransform: "capitalize",
                               }}
                             >
@@ -843,7 +843,7 @@ export function CouriersPanel() {
                           ))}
                         </div>
                       ) : (
-                        <span style={{ color: "#9aa3b5" }}>—</span>
+                        <span style={{ color: "var(--dash-faint, #a8a298)" }}>—</span>
                       )}
                     </td>
                     <td>
@@ -854,7 +854,7 @@ export function CouriersPanel() {
                           gap: "5px",
                           fontSize: "12px",
                           fontWeight: 600,
-                          color: hasCreds ? "#047857" : "#6b7488",
+                          color: hasCreds ? "var(--dash-ok, #5c6e54)" : "var(--dash-muted, #77746d)",
                         }}
                       >
                         <span
@@ -862,7 +862,7 @@ export function CouriersPanel() {
                             width: "6px",
                             height: "6px",
                             borderRadius: "999px",
-                            background: hasCreds ? "#10b981" : "#cbd5e1",
+                            background: hasCreds ? "#97a88f" : "var(--dash-border, #d8cfc2)",
                           }}
                         />
                         {hasCreds ? "Saved" : item.provider === "manual" ? "Not required" : "Not added"}
@@ -902,8 +902,8 @@ export function CouriersPanel() {
                         width: "40px",
                         height: "40px",
                         borderRadius: "10px",
-                        background: "#ecf6f3",
-                        color: "#c4511f",
+                        background: "var(--dash-accent-soft, #fbf1eb)",
+                        color: "var(--dash-accent-ink, #c4511f)",
                         display: "grid",
                         placeItems: "center",
                         margin: "0 auto 10px",
@@ -911,10 +911,10 @@ export function CouriersPanel() {
                     >
                       <Truck size={18} />
                     </div>
-                    <b style={{ display: "block", fontSize: "13.5px", color: "#11141c" }}>
+                    <b style={{ display: "block", fontSize: "13.5px", color: "var(--dash-ink, #141413)" }}>
                       No carriers connected yet
                     </b>
-                    <span style={{ display: "block", fontSize: "12.5px", color: "#6b7488", marginBottom: "12px" }}>
+                    <span style={{ display: "block", fontSize: "12.5px", color: "var(--dash-muted, #77746d)", marginBottom: "12px" }}>
                       Connect PostEx, TCS, Leopards, Trax, or a manual rider account to start booking shipments.
                     </span>
                     <button
@@ -950,7 +950,7 @@ export function CouriersPanel() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(15, 23, 42, 0.45)",
+            background: "rgba(24, 24, 22, 0.45)",
             backdropFilter: "blur(3px)",
             zIndex: 10200,
             display: "flex",
@@ -973,14 +973,14 @@ export function CouriersPanel() {
               overflowY: "auto",
               padding: 0,
               borderRadius: "14px",
-              boxShadow: "0 24px 56px rgba(15, 23, 42, 0.2)",
+              boxShadow: "0 24px 56px rgba(24, 24, 22, 0.2)",
             }}
           >
             {/* Modal Header */}
             <div
               style={{
                 padding: "16px 20px",
-                borderBottom: "1px solid #eef1f7",
+                borderBottom: "1px solid var(--dash-border, #f3eee5)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -988,10 +988,10 @@ export function CouriersPanel() {
               }}
             >
               <div>
-                <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#11141c" }}>
+                <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                   {editing.id ? `Configure ${editing.name}` : "Connect Carrier"}
                 </h3>
-                <span style={{ fontSize: "12px", color: "#6b7488" }}>
+                <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>
                   {isPostex
                     ? "Enter your PostEx merchant API token. Endpoints and settlements are preconfigured."
                     : "Configure credentials, city routing rules, and supported capabilities."}
@@ -1070,7 +1070,7 @@ export function CouriersPanel() {
                     </label>
                   </div>
 
-                  <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "12.5px", fontWeight: 550, color: "#2d3444", cursor: "pointer" }}>
+                  <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "12.5px", fontWeight: 550, color: "var(--dash-ink-2, #353431)", cursor: "pointer" }}>
                     <input name="isDefault" type="checkbox" defaultChecked={Boolean(courier.isDefault)} />
                     Set PostEx as default dispatch carrier
                   </label>
@@ -1131,14 +1131,14 @@ export function CouriersPanel() {
                         placeholder="Optional"
                       />
                     </label>
-                    <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", height: "36px", fontSize: "12.5px", fontWeight: 550, color: "#2d3444", cursor: "pointer" }}>
+                    <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", height: "36px", fontSize: "12.5px", fontWeight: 550, color: "var(--dash-ink-2, #353431)", cursor: "pointer" }}>
                       <input name="isDefault" type="checkbox" defaultChecked={Boolean(courier.isDefault)} />
                       Set as default carrier
                     </label>
                   </div>
 
-                  <div style={{ borderTop: "1px solid #eef1f7", paddingTop: "12px", display: "grid", gap: "10px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: 650, color: "#11141c" }}>Routing &amp; Cost Rules</span>
+                  <div style={{ borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "12px", display: "grid", gap: "10px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 650, color: "var(--dash-ink, #141413)" }}>Routing &amp; Cost Rules</span>
                     <div style={{ display: "grid", gridTemplateColumns: "1.3fr 0.7fr", gap: "12px" }}>
                       <label className="shopifyFieldLabel">
                         Covered Cities <span className="shopifyLabelHint">(blank = all)</span>
@@ -1176,7 +1176,7 @@ export function CouriersPanel() {
                           defaultValue={courier.settings?.priority || 0}
                         />
                       </label>
-                      <div style={{ display: "flex", gap: "16px", height: "36px", alignItems: "center", fontSize: "12.5px", color: "#2d3444" }}>
+                      <div style={{ display: "flex", gap: "16px", height: "36px", alignItems: "center", fontSize: "12.5px", color: "var(--dash-ink-2, #353431)" }}>
                         <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer" }}>
                           <input
                             name="codEnabled"
@@ -1197,9 +1197,9 @@ export function CouriersPanel() {
                     </div>
                   </div>
 
-                  <div style={{ borderTop: "1px solid #eef1f7", paddingTop: "12px", display: "grid", gap: "10px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: 650, color: "#11141c" }}>
-                      API Credentials <span style={{ fontWeight: 400, color: "#848ea3" }}>(leave blank to keep existing)</span>
+                  <div style={{ borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "12px", display: "grid", gap: "10px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 650, color: "var(--dash-ink, #141413)" }}>
+                      API Credentials <span style={{ fontWeight: 400, color: "var(--dash-faint, #928d85)" }}>(leave blank to keep existing)</span>
                     </span>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
                       <label className="shopifyFieldLabel">
@@ -1245,9 +1245,9 @@ export function CouriersPanel() {
                     </div>
                   </div>
 
-                  <div style={{ borderTop: "1px solid #eef1f7", paddingTop: "12px", display: "grid", gap: "8px" }}>
-                    <span style={{ fontSize: "12px", fontWeight: 650, color: "#11141c" }}>Capabilities</span>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "8px", fontSize: "12.5px", color: "#2d3444" }}>
+                  <div style={{ borderTop: "1px solid var(--dash-border, #f3eee5)", paddingTop: "12px", display: "grid", gap: "8px" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 650, color: "var(--dash-ink, #141413)" }}>Capabilities</span>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "8px", fontSize: "12.5px", color: "var(--dash-ink-2, #353431)" }}>
                       {[
                         ["booking", "Create shipment"],
                         ["tracking", "Tracking sync"],
@@ -1270,8 +1270,8 @@ export function CouriersPanel() {
             <div
               style={{
                 padding: "14px 20px",
-                background: "#fafbfe",
-                borderTop: "1px solid #eef1f7",
+                background: "var(--dash-surface-2, #faf8f4)",
+                borderTop: "1px solid var(--dash-border, #f3eee5)",
                 display: "flex",
                 justifyContent: "flex-end",
                 gap: "8px",

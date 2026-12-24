@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
   background:
-    radial-gradient(70% 45% at 0% 0%, color-mix(in srgb, var(--dash-accent, #e06a35) 14%, transparent), transparent 70%),
+    radial-gradient(70% 45% at 0% 0%, color-mix(in srgb, var(--dash-accent, #c4511f) 14%, transparent), transparent 70%),
     var(--dash-rail, #070d0b);
   color: var(--ink);
   font-family: var(--font-body);
@@ -139,7 +139,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--dash-accent, #e06a35);
+  background: var(--dash-accent, #c4511f);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -175,7 +175,7 @@
 }
 
 .cosAuthStep--done:not(:last-child)::before {
-  background: var(--dash-accent, #e06a35);
+  background: var(--dash-accent, #c4511f);
 }
 
 .cosAuthStepDot {
@@ -186,18 +186,18 @@
   align-items: center;
   justify-content: center;
   border: 2px solid color-mix(in srgb, var(--dash-ink, #f2f4f3) 28%, transparent);
-  color: var(--dash-accent-fg, #04120c);
+  color: var(--dash-accent-fg, #0d100c);
   transition: all 0.25s ease;
 }
 
 .cosAuthStep--active .cosAuthStepDot {
-  border-color: var(--dash-accent, #e06a35);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dash-accent, #e06a35) 16%, transparent);
+  border-color: var(--dash-accent, #c4511f);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dash-accent, #c4511f) 16%, transparent);
 }
 
 .cosAuthStep--done .cosAuthStepDot {
-  border-color: var(--dash-accent, #e06a35);
-  background: var(--dash-accent, #e06a35);
+  border-color: var(--dash-accent, #c4511f);
+  background: var(--dash-accent, #c4511f);
 }
 
 .cosAuthStepText b {
@@ -281,14 +281,14 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  background: #bcc8b6;
+  box-shadow: 0 0 0 0 rgba(188, 200, 182, 0.6);
   animation: cosAuthPulse 2s infinite;
 }
 
 @keyframes cosAuthPulse {
-  70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  70% { box-shadow: 0 0 0 7px rgba(188, 200, 182, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(188, 200, 182, 0); }
 }
 
 .cosAuthAsideBack {
@@ -371,9 +371,9 @@
 }
 
 .cosAuthMeter .s1 { background: #ef4444; }
-.cosAuthMeter .s2 { background: #f59e0b; }
-.cosAuthMeter .s3 { background: #84cc16; }
-.cosAuthMeter .s4 { background: #16a34a; }
+.cosAuthMeter .s2 { background: #e9a47f; }
+.cosAuthMeter .s3 { background: #aebda8; }
+.cosAuthMeter .s4 { background: #7f9277; }
 
 @keyframes cosAuthRise {
   from { opacity: 0; transform: translateY(8px); }
@@ -453,7 +453,7 @@
 .cosAuthSwitchTabActive {
   background: var(--dash-surface, #ffffff);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(17, 20, 28, 0.08);
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
 }
 
 .cosAuthHeading {
@@ -570,7 +570,7 @@
 
 .cosAuthPassOk {
   display: inline-flex;
-  color: #16a34a;
+  color: #7f9277;
   font-weight: 600;
 }
 

@@ -358,10 +358,10 @@ export default function ArticlePriceCalculator({
     netMarginPercent < 0
       ? { label: "Loss", color: "#b91c1c", bg: "#fef2f2", border: "#fecaca" }
       : netMarginPercent < 20
-        ? { label: "Tight", color: "#b45309", bg: "#fffbeb", border: "#fde68a" }
+        ? { label: "Tight", color: "#9a3d15", bg: "#fbf1eb", border: "#f7e3d7" }
         : netMarginPercent <= 45
-          ? { label: "Healthy", color: "#047857", bg: "#ecfdf5", border: "#d1fae5" }
-          : { label: "High", color: "#c4511f", bg: "#ecf6f3", border: "#bfe5d9" };
+          ? { label: "Healthy", color: "#5c6e54", bg: "#edf1ea", border: "#edf1ea" }
+          : { label: "High", color: "var(--dash-accent-ink, #c4511f)", bg: "#fbf1eb", border: "var(--dash-border, #f4d9ca)" };
 
   function fmt(val) {
     return `${sym}${Math.round(Number(val || 0)).toLocaleString()}`;
@@ -510,7 +510,7 @@ export default function ArticlePriceCalculator({
           </button>
 
           <button type="button" className="shopifyRowBtn" onClick={handleCopySummary}>
-            {copied ? <Check size={13} color="#047857" /> : <Copy size={13} />}
+            {copied ? <Check size={13} color="#5c6e54" /> : <Copy size={13} />}
             {copied ? "Copied" : "Copy"}
           </button>
 
@@ -861,7 +861,7 @@ export default function ArticlePriceCalculator({
               <div className="mcDivider" />
               <div className="mcLedgerRow isStrong">
                 <span>Net Profit / Unit</span>
-                <span style={{ color: netProfit >= 0 ? "#047857" : "#b91c1c" }}>
+                <span style={{ color: netProfit >= 0 ? "var(--dash-ok, #5c6e54)" : "var(--dash-danger, #b91c1c)" }}>
                   {netProfit >= 0 ? `+${fmt(netProfit)}` : `-${fmt(Math.abs(netProfit))}`}
                 </span>
               </div>

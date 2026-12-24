@@ -20,14 +20,13 @@ import { uploadBrandImage } from "../../lib/brandUpload";
 import { resolveRealAssetUrl } from "../../lib/brandHelpers";
 
 const ACCENT_PRESETS = [
-  { name: "Royal Cobalt", hex: "#c4511f" },
+  { name: "MadeMinds Orange", hex: "#c4511f" },
   { name: "Obsidian Ink", hex: "#11141C" },
   { name: "Indigo Studio", hex: "#4338CA" },
   { name: "Ocean Slate", hex: "#0369A1" },
   { name: "Crimson Atelier", hex: "#BE123C" },
-  { name: "Warm Amber", hex: "#B45309" },
+  { name: "Warm Amber", hex: "#9a3d15" },
 ];
-
 function BrandAssetUploader({
   label,
   hint,
@@ -64,7 +63,7 @@ function BrandAssetUploader({
     <div style={{ display: "grid", gap: "8px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "8px" }}>
         <span className="shopifyFieldLabel" style={{ margin: 0 }}>{label}</span>
-        {hint && <small style={{ fontSize: "11px", color: "#6b7488" }}>{hint}</small>}
+        {hint && <small style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{hint}</small>}
       </div>
 
       <div
@@ -85,8 +84,8 @@ function BrandAssetUploader({
           gap: "12px",
           padding: "12px",
           borderRadius: "10px",
-          border: dragging ? "1.5px dashed #c4511f" : "1px dashed #cfd6e3",
-          background: dragging ? "#ecf6f3" : "#fafbfd",
+          border: dragging ? "1.5px dashed #c4511f" : "1px dashed var(--dash-border-strong, #ddd5c8)",
+          background: dragging ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface-2, #faf8f4)",
           transition: "border-color 0.15s ease, background 0.15s ease",
         }}
       >
@@ -95,8 +94,8 @@ function BrandAssetUploader({
             width: previewSize,
             height: previewSize,
             borderRadius: "10px",
-            border: "1px solid #e3e7f0",
-            background: "#ffffff",
+            border: "1px solid var(--dash-border, #e9e2d8)",
+            background: "var(--dash-surface, #ffffff)",
             display: "grid",
             placeItems: "center",
             overflow: "hidden",
@@ -110,15 +109,15 @@ function BrandAssetUploader({
               style={{ width: "100%", height: "100%", objectFit: "contain", padding: "4px" }}
             />
           ) : (
-            <ImagePlus size={Math.max(16, Math.round(previewSize * 0.36))} color="#8a93a6" />
+            <ImagePlus size={Math.max(16, Math.round(previewSize * 0.36))} color="#979289" />
           )}
         </div>
 
         <div style={{ flex: 1, minWidth: 0, display: "grid", gap: "4px" }}>
-          <div style={{ fontSize: "12.5px", fontWeight: 650, color: "#11141c" }}>
+          <div style={{ fontSize: "12.5px", fontWeight: 650, color: "var(--dash-ink, #141413)" }}>
             {realUrl ? "Uploaded asset active" : emptyTitle}
           </div>
-          <div style={{ fontSize: "11.5px", color: "#6b7488", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {realUrl ? realUrl : "Drag and drop a file here or click Upload"}
           </div>
           <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "2px" }}>
@@ -165,7 +164,7 @@ function BrandAssetUploader({
       />
 
       {uploadError && (
-        <div style={{ fontSize: "12px", color: "#b91c1c", fontWeight: 600 }}>{uploadError}</div>
+        <div style={{ fontSize: "12px", color: "var(--dash-danger, #b91c1c)", fontWeight: 600 }}>{uploadError}</div>
       )}
     </div>
   );
@@ -358,9 +357,9 @@ export default function BrandingWhiteLabelPanel() {
       {notice && (
         <div
           style={{
-            background: "#ecf6f3",
-            border: "1px solid #bfe5d9",
-            color: "#9a3d15",
+            background: "var(--dash-accent-soft, #fbf1eb)",
+            border: "1px solid var(--dash-border, #f4d9ca)",
+            color: "var(--dash-accent-ink, #9a3d15)",
             padding: "10px 14px",
             borderRadius: "8px",
             fontSize: "13px",
@@ -377,8 +376,8 @@ export default function BrandingWhiteLabelPanel() {
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Palette size={17} color={activeAccent} />
             <div>
-              <h2 style={{ margin: 0, fontSize: "16px", color: "#11141c" }}>White-Label Brand Identity</h2>
-              <p style={{ margin: "2px 0 0", fontSize: "12.5px", color: "#5a6376" }}>
+              <h2 style={{ margin: 0, fontSize: "16px", color: "var(--dash-ink, #141413)" }}>White-Label Brand Identity</h2>
+              <p style={{ margin: "2px 0 0", fontSize: "12.5px", color: "var(--dash-muted, #65635d)" }}>
                 Applies dynamically across your Storefront, Express Checkout Links, Public Order Tracking, and Self-Service Returns Portal.
               </p>
             </div>
@@ -436,7 +435,7 @@ export default function BrandingWhiteLabelPanel() {
                   type="color"
                   value={activeAccent}
                   onChange={(e) => setForm((p) => ({ ...p, accentColor: e.target.value.toUpperCase() }))}
-                  style={{ width: "42px", height: "36px", padding: "2px", border: "1px solid #d1d6e2", borderRadius: "8px", background: "#fff", cursor: "pointer" }}
+                  style={{ width: "42px", height: "36px", padding: "2px", border: "1px solid var(--dash-border-strong, #ddd5c9)", borderRadius: "8px", background: "var(--dash-surface, #fff)", cursor: "pointer" }}
                 />
                 <input
                   className="shopifyInput"
@@ -455,7 +454,7 @@ export default function BrandingWhiteLabelPanel() {
                       height: "24px",
                       borderRadius: "999px",
                       background: preset.hex,
-                      border: form.accentColor.toUpperCase() === preset.hex ? "2px solid #11141c" : "1px solid #d1d6e2",
+                      border: form.accentColor.toUpperCase() === preset.hex ? "2px solid #141413" : "1px solid #ddd5c9",
                       cursor: "pointer",
                     }}
                   />
@@ -512,10 +511,10 @@ export default function BrandingWhiteLabelPanel() {
               gap: "12px",
               padding: "10px 12px",
               borderRadius: "10px",
-              border: "1px solid #e5e8f0",
-              background: form.hidePoweredBy ? "#ecf6f3" : "#fafbfd",
+              border: "1px solid var(--dash-border, #e9e2d8)",
+              background: form.hidePoweredBy ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface-2, #faf8f4)",
               fontSize: "13px",
-              color: "#11141c",
+              color: "var(--dash-ink, #141413)",
               cursor: "pointer",
             }}
           >
@@ -533,8 +532,8 @@ export default function BrandingWhiteLabelPanel() {
                 fontWeight: 700,
                 padding: "2px 8px",
                 borderRadius: "999px",
-                background: form.hidePoweredBy ? "#c4511f" : "#e5e8f0",
-                color: form.hidePoweredBy ? "#ffffff" : "#465066",
+                background: form.hidePoweredBy ? "#c4511f" : "var(--dash-border, #e9e2d8)",
+                color: form.hidePoweredBy ? "#ffffff" : "var(--dash-muted, #52504b)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -554,20 +553,20 @@ export default function BrandingWhiteLabelPanel() {
           {/* Live Brand Preview */}
           <section className="adminCard" style={{ padding: "18px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#5a6376", textTransform: "uppercase" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "var(--dash-muted, #65635d)", textTransform: "uppercase" }}>
                 Live Customer Portal Preview
               </div>
-              <span style={{ fontSize: "11px", color: "#6b7488" }}>
+              <span style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                 {form.customDomain || "Default storefront URL"}
               </span>
             </div>
 
-            <div style={{ border: "1px solid #e5e8f0", borderRadius: "12px", overflow: "hidden", background: "#fafafc" }}>
+            <div style={{ border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: "12px", overflow: "hidden", background: "var(--dash-surface-2, #fafafc)" }}>
               {/* Browser Tab Strip with Favicon */}
               <div
                 style={{
-                  background: "#f1f4f9",
-                  borderBottom: "1px solid #e5e8f0",
+                  background: "var(--dash-surface-2, #faf8f4)",
+                  borderBottom: "1px solid var(--dash-border, #e9e2d8)",
                   padding: "7px 12px",
                   display: "flex",
                   alignItems: "center",
@@ -579,13 +578,13 @@ export default function BrandingWhiteLabelPanel() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "6px",
-                    background: "#ffffff",
-                    border: "1px solid #dfe4ee",
+                    background: "var(--dash-surface, #ffffff)",
+                    border: "1px solid var(--dash-border, #e9e2d8)",
                     borderRadius: "6px",
                     padding: "4px 10px",
                     fontSize: "11.5px",
                     fontWeight: 600,
-                    color: "#11141c",
+                    color: "var(--dash-ink, #141413)",
                     maxWidth: "240px",
                   }}
                 >
@@ -596,22 +595,22 @@ export default function BrandingWhiteLabelPanel() {
                       style={{ width: "14px", height: "14px", objectFit: "contain", borderRadius: "3px" }}
                     />
                   ) : (
-                    <Globe size={13} color="#8a93a6" />
+                    <Globe size={13} color="#979289" />
                   )}
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {form.brandName || "Storefront Title"}
                   </span>
                 </div>
                 {!realFavicon && (
-                  <span style={{ fontSize: "11px", color: "#8a93a6" }}>No favicon set</span>
+                  <span style={{ fontSize: "11px", color: "var(--dash-faint, #979289)" }}>No favicon set</span>
                 )}
               </div>
 
               {/* Storefront Header Preview */}
               <div
                 style={{
-                  background: "#ffffff",
-                  borderBottom: "1px solid #e5e8f0",
+                  background: "var(--dash-surface, #ffffff)",
+                  borderBottom: "1px solid var(--dash-border, #e9e2d8)",
                   padding: "14px 16px",
                   display: "flex",
                   justifyContent: "space-between",
@@ -629,8 +628,8 @@ export default function BrandingWhiteLabelPanel() {
                         height: "36px",
                         borderRadius: "8px",
                         objectFit: "contain",
-                        border: "1px solid #e5e8f0",
-                        background: "#ffffff",
+                        border: "1px solid var(--dash-border, #e9e2d8)",
+                        background: "var(--dash-surface, #ffffff)",
                         padding: "3px",
                       }}
                     />
@@ -640,8 +639,8 @@ export default function BrandingWhiteLabelPanel() {
                         width: "36px",
                         height: "36px",
                         borderRadius: "8px",
-                        border: "1px dashed #cfd6e3",
-                        background: "#f8fafc",
+                        border: "1px dashed var(--dash-border-strong, #ddd5c8)",
+                        background: "var(--dash-surface-2, #faf8f4)",
                         display: "grid",
                         placeItems: "center",
                         fontSize: "13px",
@@ -654,10 +653,10 @@ export default function BrandingWhiteLabelPanel() {
                     </div>
                   )}
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: "14px", color: "#11141c" }}>
+                    <div style={{ fontWeight: 700, fontSize: "14px", color: "var(--dash-ink, #141413)" }}>
                       {form.brandName || "Unnamed Brand"}
                     </div>
-                    <div style={{ fontSize: "11.5px", color: form.tagline ? "#5a6376" : "#9aa3b5" }}>
+                    <div style={{ fontSize: "11.5px", color: form.tagline ? "var(--dash-muted, #65635d)" : "var(--dash-faint, #a8a298)" }}>
                       {form.tagline || "No tagline configured"}
                     </div>
                   </div>
@@ -682,7 +681,7 @@ export default function BrandingWhiteLabelPanel() {
                 style={{
                   padding: "12px 16px",
                   fontSize: "12px",
-                  color: "#5a6376",
+                  color: "var(--dash-muted, #65635d)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
@@ -698,17 +697,17 @@ export default function BrandingWhiteLabelPanel() {
                       alignItems: "center",
                       gap: "4px",
                       fontSize: "11px",
-                      color: "#6b7488",
+                      color: "var(--dash-muted, #77746d)",
                       padding: "2px 8px",
                       borderRadius: "999px",
-                      border: "1px solid #e5e8f0",
-                      background: "#ffffff",
+                      border: "1px solid var(--dash-border, #e9e2d8)",
+                      background: "var(--dash-surface, #ffffff)",
                     }}
                   >
                     <Sparkles size={10} /> Powered by CommerceOS
                   </span>
                 ) : (
-                  <span style={{ fontSize: "11px", color: "#c4511f", fontWeight: 600 }}>
+                  <span style={{ fontSize: "11px", color: "var(--dash-accent-ink, #c4511f)", fontWeight: 600 }}>
                     White-label footer (badge hidden)
                   </span>
                 )}
@@ -721,7 +720,7 @@ export default function BrandingWhiteLabelPanel() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Globe size={16} color={activeAccent} />
-                <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Custom Domain DNS</h3>
+                <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Custom Domain DNS</h3>
               </div>
               {form.customDomain && (
                 <span
@@ -733,9 +732,9 @@ export default function BrandingWhiteLabelPanel() {
                     borderRadius: "999px",
                     fontSize: "11.5px",
                     fontWeight: 700,
-                    background: domainMeta.domainVerified ? "#ecf6f3" : "#fffbeb",
-                    color: domainMeta.domainVerified ? "#9a3d15" : "#b45309",
-                    border: `1px solid ${domainMeta.domainVerified ? "#bfe5d9" : "#fde68a"}`,
+                    background: domainMeta.domainVerified ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-accent-soft, #fbf1eb)",
+                    color: domainMeta.domainVerified ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-accent-ink, #9a3d15)",
+                    border: `1px solid ${domainMeta.domainVerified ? "#f4d9ca" : "#f7e3d7"}`,
                   }}
                 >
                   <ShieldCheck size={12} /> {domainMeta.domainVerified ? "Verified" : "Pending DNS"}
@@ -744,21 +743,21 @@ export default function BrandingWhiteLabelPanel() {
             </div>
 
             {!form.customDomain ? (
-              <p style={{ margin: 0, fontSize: "12.5px", color: "#5a6376" }}>
+              <p style={{ margin: 0, fontSize: "12.5px", color: "var(--dash-muted, #65635d)" }}>
                 Enter and save a custom domain (e.g. <code>shop.yourbrand.com</code>) on the left to generate your DNS CNAME and TXT verification records.
               </p>
             ) : (
               <div style={{ display: "grid", gap: "10px", fontSize: "12.5px" }}>
-                <div style={{ background: "#f4f6fb", border: "1px solid #e5e8f0", borderRadius: "8px", padding: "10px 12px" }}>
-                  <div style={{ fontWeight: 700, color: "#11141c" }}>1. CNAME Record</div>
-                  <div style={{ fontFamily: "monospace", marginTop: "4px", color: "#2d3444" }}>
+                <div style={{ background: "var(--dash-surface-2, #faf8f4)", border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: "8px", padding: "10px 12px" }}>
+                  <div style={{ fontWeight: 700, color: "var(--dash-ink, #141413)" }}>1. CNAME Record</div>
+                  <div style={{ fontFamily: "monospace", marginTop: "4px", color: "var(--dash-ink-2, #353431)" }}>
                     Host: <b>{form.customDomain}</b> &rarr; Target: <b>{domainMeta.cnameTarget}</b>
                   </div>
                 </div>
                 {domainMeta.domainVerificationToken && (
-                  <div style={{ background: "#f4f6fb", border: "1px solid #e5e8f0", borderRadius: "8px", padding: "10px 12px" }}>
+                  <div style={{ background: "var(--dash-surface-2, #faf8f4)", border: "1px solid var(--dash-border, #e9e2d8)", borderRadius: "8px", padding: "10px 12px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <b style={{ color: "#11141c" }}>2. TXT Verification Record</b>
+                      <b style={{ color: "var(--dash-ink, #141413)" }}>2. TXT Verification Record</b>
                       <button
                         type="button"
                         className="shopifyRowBtn"
@@ -768,7 +767,7 @@ export default function BrandingWhiteLabelPanel() {
                         <Copy size={11} /> {copiedKey === "txt" ? "Copied" : "Copy"}
                       </button>
                     </div>
-                    <div style={{ fontFamily: "monospace", marginTop: "4px", wordBreak: "break-all", color: "#2d3444" }}>
+                    <div style={{ fontFamily: "monospace", marginTop: "4px", wordBreak: "break-all", color: "var(--dash-ink-2, #353431)" }}>
                       Host: <b>_commerceos.{form.customDomain}</b><br />
                       Value: <b>{domainMeta.domainVerificationToken}</b>
                     </div>
@@ -790,7 +789,7 @@ export default function BrandingWhiteLabelPanel() {
 
           {/* Customer-Facing Portal Links */}
           <section className="adminCard" style={{ padding: "18px", display: "grid", gap: "10px" }}>
-            <h3 style={{ margin: 0, fontSize: "15px", color: "#11141c" }}>Customer-Facing White-Label Portals</h3>
+            <h3 style={{ margin: 0, fontSize: "15px", color: "var(--dash-ink, #141413)" }}>Customer-Facing White-Label Portals</h3>
             {[
               ...(portalLinks.storefrontPath
                 ? [{ key: "storefront", label: "Hosted Storefront & Landing Page", path: portalLinks.storefrontPath }]
@@ -808,13 +807,13 @@ export default function BrandingWhiteLabelPanel() {
                     alignItems: "center",
                     gap: "8px",
                     padding: "10px 12px",
-                    border: "1px solid #e5e8f0",
+                    border: "1px solid var(--dash-border, #e9e2d8)",
                     borderRadius: "8px",
-                    background: "#fafafc",
+                    background: "var(--dash-surface-2, #fafafc)",
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#11141c" }}>{item.label}</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>{item.label}</div>
                     <div style={{ fontSize: "11.5px", fontFamily: "monospace", color: activeAccent, overflow: "hidden", textOverflow: "ellipsis" }}>
                       {item.path}
                     </div>

@@ -111,8 +111,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22a55b;
-  box-shadow: 0 0 0 3px rgba(34, 165, 91, 0.18);
+  background: #83967b;
+  box-shadow: 0 0 0 3px rgba(131, 150, 123, 0.18);
   animation: blink 2s ease-in-out infinite;
 }
 .dcard__body {
@@ -157,7 +157,7 @@
 .dcard__verified {
   flex: none;
   color: #fff;
-  fill: #2f7de1;
+  fill: #ce5a27;
   stroke: #fff;
 }
 .dcard__title p {
@@ -197,8 +197,8 @@
   color: var(--ink-55);
 }
 .dcard__star {
-  color: #e8a33d;
-  fill: #e8a33d;
+  color: #e9a47f;
+  fill: #e9a47f;
 }
 .dcard__visit {
   margin-top: auto;

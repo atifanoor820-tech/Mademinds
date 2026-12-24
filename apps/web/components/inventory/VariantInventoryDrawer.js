@@ -126,21 +126,21 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
             className="adminCard"
             style={{
               padding: "12px 16px",
-              background: "#f7f7f7",
-              border: "1px solid #dde1eb",
+              background: "var(--dash-surface-2, #f7f7f7)",
+              border: "1px solid var(--dash-border, #e9e2d8)",
               borderRadius: "10px",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#11141c" }}>Bulk distribute total stock:</span>
+                <span style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>Bulk distribute total stock:</span>
                 <input
                   type="number"
                   min="0"
                   placeholder="Total units (e.g. 100)"
                   value={distributeQty}
                   onChange={(e) => setDistributeQty(e.target.value)}
-                  style={{ width: "120px", padding: "5px 9px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6" }}
+                  style={{ width: "120px", padding: "5px 9px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)" }}
                 />
                 <button
                   type="button"
@@ -153,13 +153,13 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#11141c" }}>All variants alert threshold:</span>
+                <span style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--dash-ink, #141413)" }}>All variants alert threshold:</span>
                 <input
                   type="number"
                   min="0"
                   value={globalThreshold}
                   onChange={(e) => applyThresholdToAll(e.target.value)}
-                  style={{ width: "70px", padding: "5px 9px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid #d4d9e6" }}
+                  style={{ width: "70px", padding: "5px 9px", fontSize: "12.5px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)" }}
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
                           </span>
                         </td>
                         <td>
-                          <small style={{ fontFamily: "monospace", color: "#5b6478" }}>{variant.sku}</small>
+                          <small style={{ fontFamily: "monospace", color: "var(--dash-muted, #66645e)" }}>{variant.sku}</small>
                         </td>
                         <td>
                           <input
@@ -228,8 +228,8 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
                               width: "70px",
                               padding: "4px 8px",
                               borderRadius: "6px",
-                              border: isOut ? "1.5px solid #d9534f" : isLow ? "1.5px solid #e09f3e" : "1px solid #d4d9e6",
-                              background: isOut ? "#fff5f5" : isLow ? "#fafbfd" : "#fff",
+                              border: isOut ? "1.5px solid #d9534f" : isLow ? "1.5px solid #e79971" : "1px solid var(--dash-border-strong, #e0d8cc)",
+                              background: isOut ? "var(--dash-surface-2, #fff5f5)" : isLow ? "var(--dash-surface-2, #faf8f4)" : "var(--dash-surface, #fff)",
                               fontWeight: 700,
                               textAlign: "center",
                             }}
@@ -244,7 +244,7 @@ export default function VariantInventoryDrawer({ product, onClose, onSaveVariant
                             onChange={(e) =>
                               updateVariant(idx, { low: Math.max(0, parseInt(e.target.value, 10) || 0) })
                             }
-                            style={{ width: "60px", padding: "4px 6px", borderRadius: "6px", border: "1px solid #d4d9e6", textAlign: "center" }}
+                            style={{ width: "60px", padding: "4px 6px", borderRadius: "6px", border: "1px solid var(--dash-border-strong, #e0d8cc)", textAlign: "center" }}
                           />
                         </td>
                         <td>

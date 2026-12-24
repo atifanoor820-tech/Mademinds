@@ -55,12 +55,12 @@ export default function BackendHealthPanel() {
         <div className="wsMetricStrip" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))", marginBottom: "16px" }}>
           <div className="wsMetricCell">
             <span className="wsMetricLabel">Healthy Services</span>
-            <strong className="wsMetricValue" style={{ color: "#047857" }}>{okCount}</strong>
+            <strong className="wsMetricValue" style={{ color: "var(--dash-ok, #5c6e54)" }}>{okCount}</strong>
             <span className="wsMetricSub">Passing live checks</span>
           </div>
           <div className="wsMetricCell">
             <span className="wsMetricLabel">Degraded / Optional</span>
-            <strong className="wsMetricValue" style={{ color: warnCount > 0 ? "#b45309" : "#11141c" }}>{warnCount}</strong>
+            <strong className="wsMetricValue" style={{ color: warnCount > 0 ? "var(--dash-accent-ink, #9a3d15)" : "var(--dash-ink, #141413)" }}>{warnCount}</strong>
             <span className="wsMetricSub">Warnings or fallbacks</span>
           </div>
           <div className="wsMetricCell">
@@ -70,25 +70,25 @@ export default function BackendHealthPanel() {
           </div>
         </div>
         <div className="visualProgressGrid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px", marginBottom: "16px" }}>
-          <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#f7f7f7", border: "1px solid #e3e3e3" }}>
+          <div style={{ padding: "12px 14px", borderRadius: "10px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #e3e3e3)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
               <span>Infrastructure health</span>
               <span>{Math.round((okCount / totalCount) * 100)}%</span>
             </div>
-            <div style={{ height: "8px", borderRadius: "999px", background: "#e3e3e3", overflow: "hidden" }}>
+            <div style={{ height: "8px", borderRadius: "999px", background: "var(--dash-border, #e3e3e3)", overflow: "hidden" }}>
               <div style={{ width: `${Math.round((okCount / totalCount) * 100)}%`, height: "100%", background: "#c4511f" }} />
             </div>
-            <small style={{ color: "#6b7488", fontSize: "12px" }}>{okCount} passing · {warnCount} warnings · {failCount} errors</small>
+            <small style={{ color: "var(--dash-muted, #77746d)", fontSize: "12px" }}>{okCount} passing · {warnCount} warnings · {failCount} errors</small>
           </div>
-          <div style={{ padding: "12px 14px", borderRadius: "10px", background: "#f7f7f7", border: "1px solid #e3e3e3" }}>
+          <div style={{ padding: "12px 14px", borderRadius: "10px", background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #e3e3e3)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}>
               <span>Security controls</span>
               <span>{Math.round((Number(securitySummary.passed || 0) / secTotal) * 100)}%</span>
             </div>
-            <div style={{ height: "8px", borderRadius: "999px", background: "#e3e3e3", overflow: "hidden" }}>
+            <div style={{ height: "8px", borderRadius: "999px", background: "var(--dash-border, #e3e3e3)", overflow: "hidden" }}>
               <div style={{ width: `${Math.round((Number(securitySummary.passed || 0) / secTotal) * 100)}%`, height: "100%", background: "#c4511f" }} />
             </div>
-            <small style={{ color: "#6b7488", fontSize: "12px" }}>{securitySummary.passed || 0} of {secTotal} security controls enforced</small>
+            <small style={{ color: "var(--dash-muted, #77746d)", fontSize: "12px" }}>{securitySummary.passed || 0} of {secTotal} security controls enforced</small>
           </div>
         </div>
         <div className="adminTableWrap">

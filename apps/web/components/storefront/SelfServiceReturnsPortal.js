@@ -126,7 +126,7 @@ export default function SelfServiceReturnsPortal() {
       style={{
         minHeight: "100vh",
         background: "#fafafc",
-        color: "#11141c",
+        color: "#141413",
         fontFamily: "var(--font-sans, system-ui, -apple-system, sans-serif)",
         padding: "32px 16px 64px",
       }}
@@ -141,7 +141,7 @@ export default function SelfServiceReturnsPortal() {
             flexWrap: "wrap",
             gap: "12px",
             background: "#ffffff",
-            border: "1px solid #e5e8f0",
+            border: "1px solid #e9e2d8",
             borderRadius: "14px",
             padding: "16px 20px",
           }}
@@ -157,7 +157,7 @@ export default function SelfServiceReturnsPortal() {
                   borderRadius: "10px",
                   objectFit: "contain",
                   background: "#ffffff",
-                  border: "1px solid #e5e8f0",
+                  border: "1px solid #e9e2d8",
                   padding: "3px",
                 }}
               />
@@ -167,8 +167,8 @@ export default function SelfServiceReturnsPortal() {
                   width: "40px",
                   height: "40px",
                   borderRadius: "10px",
-                  background: "#ecf6f3",
-                  border: "1px solid #bfe5d9",
+                  background: "#fbf1eb",
+                  border: "1px solid #f4d9ca",
                   display: "grid",
                   placeItems: "center",
                   color: accentColor,
@@ -181,7 +181,7 @@ export default function SelfServiceReturnsPortal() {
               <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 800 }}>
                 {lookupData?.store?.name ? `${lookupData.store.name} — Returns & Exchanges` : "Self-Service Returns & Exchanges"}
               </h1>
-              <p style={{ margin: "2px 0 0", fontSize: "12.5px", color: "#5a6376" }}>
+              <p style={{ margin: "2px 0 0", fontSize: "12.5px", color: "#65635d" }}>
                 Start a return, swap for an exchange, or claim instant store credit in seconds
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function SelfServiceReturnsPortal() {
               textDecoration: "none",
               padding: "7px 12px",
               borderRadius: "8px",
-              border: "1px solid #d1d6e2",
+              border: "1px solid #ddd5c9",
               background: "#ffffff",
             }}
           >
@@ -225,7 +225,7 @@ export default function SelfServiceReturnsPortal() {
             onSubmit={handleLookup}
             style={{
               background: "#ffffff",
-              border: "1px solid #e5e8f0",
+              border: "1px solid #e9e2d8",
               borderRadius: "16px",
               padding: "28px",
               display: "grid",
@@ -234,13 +234,13 @@ export default function SelfServiceReturnsPortal() {
           >
             <div>
               <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 800 }}>Find Your Order</h2>
-              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#5a6376" }}>
+              <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#65635d" }}>
                 Enter your Order Number and the phone number or email address used at checkout.
               </p>
             </div>
 
             <div style={{ display: "grid", gap: "12px" }}>
-              <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 600, color: "#2d3444" }}>
+              <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 600, color: "#353431" }}>
                 Order Number *
                 <input
                   required
@@ -251,12 +251,12 @@ export default function SelfServiceReturnsPortal() {
                     height: "42px",
                     padding: "0 12px",
                     borderRadius: "9px",
-                    border: "1px solid #d1d6e2",
+                    border: "1px solid #ddd5c9",
                     fontSize: "14px",
                   }}
                 />
               </label>
-              <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 600, color: "#2d3444" }}>
+              <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 600, color: "#353431" }}>
                 Phone Number or Email Address *
                 <input
                   required
@@ -267,7 +267,7 @@ export default function SelfServiceReturnsPortal() {
                     height: "42px",
                     padding: "0 12px",
                     borderRadius: "9px",
-                    border: "1px solid #d1d6e2",
+                    border: "1px solid #ddd5c9",
                     fontSize: "14px",
                   }}
                 />
@@ -304,7 +304,7 @@ export default function SelfServiceReturnsPortal() {
             <div
               style={{
                 background: "#ffffff",
-                border: "1px solid #e5e8f0",
+                border: "1px solid #e9e2d8",
                 borderRadius: "14px",
                 padding: "18px 20px",
                 display: "flex",
@@ -315,7 +315,7 @@ export default function SelfServiceReturnsPortal() {
               }}
             >
               <div>
-                <div style={{ fontSize: "12px", color: "#5a6376", fontWeight: 600 }}>
+                <div style={{ fontSize: "12px", color: "#65635d", fontWeight: 600 }}>
                   Verified Order · {lookupData.order.customerMaskedName} ({lookupData.order.city || "Verified"})
                 </div>
                 <div style={{ fontSize: "18px", fontWeight: 800, marginTop: "2px" }}>
@@ -337,9 +337,9 @@ export default function SelfServiceReturnsPortal() {
                   gap: "6px",
                   padding: "7px 12px",
                   borderRadius: "8px",
-                  border: "1px solid #d1d6e2",
+                  border: "1px solid #ddd5c9",
                   background: "#ffffff",
-                  color: "#2d3444",
+                  color: "#353431",
                   fontWeight: 600,
                   fontSize: "12.5px",
                   cursor: "pointer",
@@ -353,8 +353,8 @@ export default function SelfServiceReturnsPortal() {
             {(lookupData.existingReturns || []).length > 0 && (
               <div
                 style={{
-                  background: "#ecf6f3",
-                  border: "1px solid #bfe5d9",
+                  background: "#fbf1eb",
+                  border: "1px solid #f4d9ca",
                   borderRadius: "12px",
                   padding: "16px 18px",
                   display: "grid",
@@ -369,7 +369,7 @@ export default function SelfServiceReturnsPortal() {
                     key={r.id}
                     style={{
                       background: "#ffffff",
-                      border: "1px solid #bfe5d9",
+                      border: "1px solid #f4d9ca",
                       borderRadius: "8px",
                       padding: "10px 12px",
                       display: "flex",
@@ -383,13 +383,13 @@ export default function SelfServiceReturnsPortal() {
                     <div>
                       <b style={{ fontFamily: "monospace", color: accentColor }}>{r.rmaNumber}</b> ·{" "}
                       <span>{r.resolutionType.replace("_", " ")}</span>
-                      <div style={{ fontSize: "12px", color: "#5a6376" }}>{r.returnReason}</div>
+                      <div style={{ fontSize: "12px", color: "#65635d" }}>{r.returnReason}</div>
                     </div>
                     <span
                       style={{
                         padding: "3px 10px",
                         borderRadius: "999px",
-                        background: "#ecf6f3",
+                        background: "#fbf1eb",
                         color: "#9a3d15",
                         fontWeight: 700,
                         fontSize: "12px",
@@ -407,7 +407,7 @@ export default function SelfServiceReturnsPortal() {
                 onSubmit={handleSubmitReturn}
                 style={{
                   background: "#ffffff",
-                  border: "1px solid #e5e8f0",
+                  border: "1px solid #e9e2d8",
                   borderRadius: "16px",
                   padding: "24px",
                   display: "grid",
@@ -431,15 +431,15 @@ export default function SelfServiceReturnsPortal() {
                             gap: "12px",
                             padding: "12px",
                             borderRadius: "10px",
-                            border: chosenQty > 0 ? `1.5px solid ${accentColor}` : "1px solid #e5e8f0",
-                            background: chosenQty > 0 ? "#f4f6fb" : "#ffffff",
+                            border: chosenQty > 0 ? `1.5px solid ${accentColor}` : "1px solid #e9e2d8",
+                            background: chosenQty > 0 ? "#faf8f4" : "#ffffff",
                           }}
                         >
                           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                            <Package size={16} color="#5a6376" />
+                            <Package size={16} color="#65635d" />
                             <div>
                               <div style={{ fontWeight: 700, fontSize: "13.5px" }}>{it.title}</div>
-                              <div style={{ fontSize: "12px", color: "#5a6376" }}>
+                              <div style={{ fontSize: "12px", color: "#65635d" }}>
                                 {it.sku ? `SKU: ${it.sku} · ` : ""}
                                 Ordered: {it.quantity} · {money(it.unitPriceMinor, lookupData.order.currencyCode)}
                               </div>
@@ -463,7 +463,7 @@ export default function SelfServiceReturnsPortal() {
                                 height: "34px",
                                 padding: "0 8px",
                                 borderRadius: "8px",
-                                border: "1px solid #d1d6e2",
+                                border: "1px solid #ddd5c9",
                               }}
                             />
                           </label>
@@ -490,18 +490,18 @@ export default function SelfServiceReturnsPortal() {
                             textAlign: "left",
                             padding: "12px 14px",
                             borderRadius: "10px",
-                            border: active ? `1.5px solid ${accentColor}` : "1px solid #e5e8f0",
-                            background: active ? "#ecf6f3" : "#ffffff",
+                            border: active ? `1.5px solid ${accentColor}` : "1px solid #e9e2d8",
+                            background: active ? "#fbf1eb" : "#ffffff",
                             cursor: "pointer",
                             display: "flex",
                             alignItems: "flex-start",
                             gap: "10px",
                           }}
                         >
-                          <Icon size={17} color={active ? accentColor : "#5a6376"} style={{ marginTop: "2px" }} />
+                          <Icon size={17} color={active ? accentColor : "#65635d"} style={{ marginTop: "2px" }} />
                           <div>
-                            <div style={{ fontWeight: 700, fontSize: "13.5px", color: "#11141c" }}>{opt.label}</div>
-                            <div style={{ fontSize: "12px", color: "#5a6376", marginTop: "2px" }}>{opt.desc}</div>
+                            <div style={{ fontWeight: 700, fontSize: "13.5px", color: "#141413" }}>{opt.label}</div>
+                            <div style={{ fontSize: "12px", color: "#65635d", marginTop: "2px" }}>{opt.desc}</div>
                           </div>
                         </button>
                       );
@@ -509,7 +509,7 @@ export default function SelfServiceReturnsPortal() {
                   </div>
                 </div>
 
-                <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 700, color: "#2d3444" }}>
+                <label style={{ display: "grid", gap: "6px", fontSize: "13px", fontWeight: 700, color: "#353431" }}>
                   3. Reason for Return / Exchange *
                   <textarea
                     required
@@ -520,7 +520,7 @@ export default function SelfServiceReturnsPortal() {
                     style={{
                       padding: "10px 12px",
                       borderRadius: "9px",
-                      border: "1px solid #d1d6e2",
+                      border: "1px solid #ddd5c9",
                       fontSize: "13.5px",
                       fontFamily: "inherit",
                     }}
@@ -553,7 +553,7 @@ export default function SelfServiceReturnsPortal() {
           <div
             style={{
               background: "#ffffff",
-              border: "1px solid #bfe5d9",
+              border: "1px solid #f4d9ca",
               borderRadius: "16px",
               padding: "32px 24px",
               textAlign: "center",
@@ -567,7 +567,7 @@ export default function SelfServiceReturnsPortal() {
                 width: "52px",
                 height: "52px",
                 borderRadius: "999px",
-                background: "#ecf6f3",
+                background: "#fbf1eb",
                 color: accentColor,
                 display: "grid",
                 placeItems: "center",
@@ -582,15 +582,15 @@ export default function SelfServiceReturnsPortal() {
                 fontSize: "18px",
                 fontWeight: 800,
                 color: accentColor,
-                background: "#f4f6fb",
+                background: "#faf8f4",
                 padding: "8px 16px",
                 borderRadius: "8px",
-                border: "1px solid #bfe5d9",
+                border: "1px solid #f4d9ca",
               }}
             >
               {submittedRma.rmaNumber}
             </div>
-            <p style={{ margin: 0, fontSize: "13.5px", color: "#5a6376", maxWidth: "460px" }}>
+            <p style={{ margin: 0, fontSize: "13.5px", color: "#65635d", maxWidth: "460px" }}>
               Your <b>{submittedRma.resolutionType.replace("_", " ")}</b> request has been logged with the brand&apos;s operations desk. You can re-enter your order details here anytime to check inspection and approval status.
             </p>
             <button
@@ -604,9 +604,9 @@ export default function SelfServiceReturnsPortal() {
                 marginTop: "8px",
                 padding: "9px 18px",
                 borderRadius: "9px",
-                border: "1px solid #d1d6e2",
+                border: "1px solid #ddd5c9",
                 background: "#ffffff",
-                color: "#11141c",
+                color: "#141413",
                 fontWeight: 700,
                 fontSize: "13px",
                 cursor: "pointer",

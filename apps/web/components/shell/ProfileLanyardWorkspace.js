@@ -75,12 +75,12 @@ async function renderFrontBadgeTexture({ name, role, email, storeName, workspace
 
   // Verified badge
   drawRoundedRect(ctx, W - 290, 118, 218, 56, 28);
-  ctx.fillStyle = "#ecfdf5";
+  ctx.fillStyle = "#edf1ea";
   ctx.fill();
-  ctx.strokeStyle = "#a7f3d0";
+  ctx.strokeStyle = "#dee5db";
   ctx.lineWidth = 3;
   ctx.stroke();
-  ctx.fillStyle = "#047857";
+  ctx.fillStyle = "#5c6e54";
   ctx.font = "700 26px Inter, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("✓ VERIFIED", W - 181, 156);

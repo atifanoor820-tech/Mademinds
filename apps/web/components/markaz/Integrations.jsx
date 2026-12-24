@@ -32,7 +32,7 @@ const GROUPS = [
       { name: "Apple Pay", icon: siApplepay },
       { name: "Google Pay", icon: siGooglepay },
       { name: "PayPal", icon: siPaypal },
-      { name: "mada", text: "mada", color: "#1C8D3F", cc: "SA" },
+      { name: "mada", text: "mada", color: "#6d8065", cc: "SA" },
       { name: "stc bank (STC Pay)", site: "stcbank.com.sa", cc: "SA" },
       { name: "JazzCash", site: "jazzcash.com.pk", cc: "PK" },
       { name: "Easypaisa", site: "easypaisa.com.pk", via: "d", cc: "PK" },

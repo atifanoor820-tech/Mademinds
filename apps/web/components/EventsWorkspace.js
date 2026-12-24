@@ -47,11 +47,11 @@ const PERIODS = [
 ];
 
 const EVENT_COLORS = {
-  PageView: { background: "#f3f3f3", color: "#303030", border: "#dcdcdc" },
-  ViewContent: { background: "#f3f3f3", color: "#303030", border: "#dcdcdc" },
-  AddToCart: { background: "#fff1d6", color: "#5e4200", border: "#fce0a2" },
-  InitiateCheckout: { background: "#e0f2fe", color: "#075985", border: "#bae6fd" },
-  Purchase: { background: "#cdfee1", color: "#0c5132", border: "#a8f5c7" },
+  PageView: { background: "var(--dash-surface-2, #f3f3f3)", color: "var(--dash-ink, #303030)", border: "var(--dash-border-strong, #dcdcdc)" },
+  ViewContent: { background: "var(--dash-surface-2, #f3f3f3)", color: "var(--dash-ink, #303030)", border: "var(--dash-border-strong, #dcdcdc)" },
+  AddToCart: { background: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #7a3415)", border: "var(--dash-border, #f4d9ca)" },
+  InitiateCheckout: { background: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #8f3a15)", border: "var(--dash-border, #f4d9ca)" },
+  Purchase: { background: "var(--dash-ok-bg, #edf1ea)", color: "var(--dash-ink-2, #3f4d38)", border: "var(--dash-border-strong, #e0e6dc)" },
 };
 
 function formatMoney(value, currency) {
@@ -81,7 +81,7 @@ function safeNumber(value, fallback = 0) {
 }
 
 function EventBadge({ name }) {
-  const palette = EVENT_COLORS[name] || { background: "#f3f5fa", color: "#465066", border: "#e3e3e3" };
+  const palette = EVENT_COLORS[name] || { background: "#faf8f4", color: "#52504b", border: "#e3e3e3" };
   return (
     <span
       className="eventsWorkspaceBadge"
@@ -179,7 +179,7 @@ function TrackingHealth({ health, onSettings, onOpenTests }) {
                 width: 6,
                 height: 6,
                 borderRadius: "50%",
-                background: isCritical ? "#ef4444" : isWarning ? "#f59e0b" : "#22c55e",
+                background: isCritical ? "#ef4444" : isWarning ? "#e9a47f" : "#a1b099",
                 display: "inline-block",
                 marginRight: 4,
               }}
@@ -217,7 +217,7 @@ function TrackingHealth({ health, onSettings, onOpenTests }) {
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <button type="button" className="eventsWorkspaceQuietButton" onClick={onOpenTests} title="Send a safe test event to Meta">
-          <Zap size={14} color="#166534" /> Test CAPI
+          <Zap size={14} color="#4d5c45" /> Test CAPI
         </button>
         <button type="button" className="eventsWorkspaceQuietButton" onClick={onSettings} title="Open Tracking Settings">
           <Settings size={14} /> Configure
@@ -299,7 +299,7 @@ function Overview({ analytics = {}, counts = {}, health, onSettings, onOpenTests
 
                 <div>
                   <span className="eventsWorkspaceFunnelLabel">{step.name}</span>
-                  <strong style={{ display: "block", fontSize: 22, fontWeight: 700, color: "#1a1a1a", marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
+                  <strong style={{ display: "block", fontSize: 22, fontWeight: 700, color: "var(--dash-ink, #1a1a1a)", marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
                     {step.count.toLocaleString("en-US")}
                   </strong>
                 </div>
@@ -388,7 +388,7 @@ function Overview({ analytics = {}, counts = {}, health, onSettings, onOpenTests
                 <div className="eventsWorkspaceMiniRow" key={product.id || product.name}>
                   <div>
                     <strong>
-                      <span style={{ color: "#166534", marginRight: 6 }}>#{i + 1}</span>
+                      <span style={{ color: "var(--dash-muted, #4d5c45)", marginRight: 6 }}>#{i + 1}</span>
                       {product.name || product.id}
                     </strong>
                     <span>SKU: {product.id}</span>
@@ -562,7 +562,7 @@ function ActivityTable({ events, selectedEvent, onSelect, loading, filterState, 
               onClick={() => setFilterState((state) => ({ ...state, query: "" }))}
               style={{ background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
             >
-              <X size={14} color="#848ea3" />
+              <X size={14} color="#928d85" />
             </button>
           )}
         </label>
@@ -614,10 +614,10 @@ function ActivityTable({ events, selectedEvent, onSelect, loading, filterState, 
 
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <span style={{ fontWeight: 650, color: "#11141c", fontSize: 12 }}>
+                        <span style={{ fontWeight: 650, color: "var(--dash-ink, #141413)", fontSize: 12 }}>
                           {event.channelDisplay || event.source || "Browser Pixel"}
                         </span>
-                        <small style={{ color: "#6b7488" }}>
+                        <small style={{ color: "var(--dash-muted, #77746d)" }}>
                           {event.dedupBadge || event.dedupOutcome || "Paired CAPI"}
                         </small>
                       </div>
@@ -628,7 +628,7 @@ function ActivityTable({ events, selectedEvent, onSelect, loading, filterState, 
                     </td>
 
                     <td>
-                      <b style={{ color: event.value ? "#166534" : "#9aa3b5", fontWeight: 750 }}>
+                      <b style={{ color: event.value ? "var(--dash-muted, #4d5c45)" : "var(--dash-faint, #a8a298)", fontWeight: 750 }}>
                         {event.value ? formatMoney(event.value, event.currency) : "—"}
                       </b>
                     </td>
@@ -647,7 +647,7 @@ function ActivityTable({ events, selectedEvent, onSelect, loading, filterState, 
                           <ShoppingBag size={11} /> #{String(event.orderRef || orderId).replace(/^#/, "")}
                         </span>
                       ) : (
-                        <span style={{ color: "#9aa3b5" }}>—</span>
+                        <span style={{ color: "var(--dash-faint, #a8a298)" }}>—</span>
                       )}
                     </td>
 
@@ -659,7 +659,7 @@ function ActivityTable({ events, selectedEvent, onSelect, loading, filterState, 
                           gap: 4,
                           fontSize: 11.5,
                           fontWeight: 700,
-                          color: "#166534",
+                          color: "var(--dash-muted, #4d5c45)",
                         }}
                       >
                         Inspect <ChevronRight size={14} />
@@ -962,7 +962,7 @@ function TestsPanel({ busyAction, onAction, actionMessage, suiteResults }) {
 
         {suiteResults && (
           <div className="eventsWorkspaceSuiteResults">
-            <span style={{ fontSize: 12, fontWeight: 750, color: "#11141c", marginBottom: 4 }}>
+            <span style={{ fontSize: 12, fontWeight: 750, color: "var(--dash-ink, #141413)", marginBottom: 4 }}>
               Diagnostic Results from Meta Graph API:
             </span>
             {Object.entries(suiteResults).map(([name, result]) => (
@@ -1136,7 +1136,7 @@ export default function EventsWorkspace({ onNavigateToSettings, onNavigateToOrde
       <div className="eventsWorkspaceHeader">
         <div className="eventsWorkspaceHeaderCopy">
           <span className="eventsWorkspaceLive">
-            <i style={{ background: health.configured ? undefined : "#f59e0b" }} />{" "}
+            <i style={{ background: health.configured ? undefined : "#e9a47f" }} />{" "}
             {health.configured ? "Live Tracking Active" : "Tracking Not Configured"}
           </span>
           <h1>Events & Pixel Diagnostics</h1>

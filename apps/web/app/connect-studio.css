@@ -12,8 +12,8 @@
 .cnStatus > span { flex: 1; min-width: 0; line-height: 1.4; }
 .cnStatus .shopifyRowBtn { flex-shrink: 0; }
 /* Tints of the page's own surface, so the text stays readable in light and dark mode. */
-.cnStatus.is-ok { --cn-tone: #16a34a; }
-.cnStatus.is-empty { --cn-tone: var(--dash-warn, #b45309); }
+.cnStatus.is-ok { --cn-tone: #7f9277; }
+.cnStatus.is-empty { --cn-tone: var(--dash-warn, #9a3d15); }
 .cnStatus.is-error { --cn-tone: var(--dash-danger, #dc2626); }
 .cnStatus:is(.is-ok, .is-empty, .is-error) { background: color-mix(in srgb, var(--cn-tone) 10%, var(--ws-surface)); border-color: color-mix(in srgb, var(--cn-tone) 40%, var(--ws-surface)); }
 .cnStatus:is(.is-ok, .is-empty, .is-error) > svg { color: var(--cn-tone); }
@@ -45,7 +45,7 @@
 
 .cnHowTo { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; line-height: 1.5; color: var(--ws-ink-2); }
 .cnActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.cnWarn { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--dash-warn, #b45309); }
+.cnWarn { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--dash-warn, #9a3d15); }
 .cnNote { font-size: 12px; color: var(--ws-muted); }
 
 .cnPreview summary, .cnManual summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--ws-ink-2); }

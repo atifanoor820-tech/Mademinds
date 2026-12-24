@@ -65,21 +65,21 @@ const ARCS = [
 
 // Luminous golden city-light clusters like orbital night earth imagery
 const CITY_LIGHTS = [
-  { location: [25.2048, 55.2708], size: 0.085, color: [1.0, 0.9, 0.62] }, // Dubai
-  { location: [24.4539, 54.3773], size: 0.05, color: [1.0, 0.85, 0.52] }, // Abu Dhabi
-  { location: [24.7136, 46.6753], size: 0.065, color: [1.0, 0.88, 0.58] }, // Riyadh
-  { location: [21.4858, 39.1925], size: 0.055, color: [1.0, 0.86, 0.55] }, // Jeddah
-  { location: [31.5204, 74.3587], size: 0.075, color: [1.0, 0.9, 0.62] }, // Lahore
-  { location: [24.8607, 67.0011], size: 0.06, color: [1.0, 0.86, 0.54] }, // Karachi
-  { location: [33.6844, 73.0479], size: 0.045, color: [1.0, 0.85, 0.52] }, // Islamabad
-  { location: [51.5072, -0.1276], size: 0.08, color: [1.0, 0.92, 0.68] }, // London
-  { location: [52.3676, 4.9041], size: 0.055, color: [1.0, 0.88, 0.6] }, // Amsterdam
-  { location: [48.8566, 2.3522], size: 0.055, color: [1.0, 0.88, 0.6] }, // Paris
-  { location: [41.0082, 28.9784], size: 0.06, color: [1.0, 0.86, 0.55] }, // Istanbul
-  { location: [40.7128, -74.006], size: 0.08, color: [1.0, 0.92, 0.68] }, // New York
-  { location: [43.6532, -79.3832], size: 0.055, color: [1.0, 0.88, 0.6] }, // Toronto
-  { location: [1.3521, 103.8198], size: 0.065, color: [1.0, 0.9, 0.62] }, // Singapore
-  { location: [-33.8688, 151.2093], size: 0.055, color: [1.0, 0.86, 0.55] }, // Sydney
+  { location: [25.2048, 55.2708], size: 0.085, color: [0.96, 0.62, 0.42] }, // Dubai
+  { location: [24.4539, 54.3773], size: 0.05, color: [0.96, 0.62, 0.42] }, // Abu Dhabi
+  { location: [24.7136, 46.6753], size: 0.065, color: [0.96, 0.62, 0.42] }, // Riyadh
+  { location: [21.4858, 39.1925], size: 0.055, color: [0.96, 0.62, 0.42] }, // Jeddah
+  { location: [31.5204, 74.3587], size: 0.075, color: [0.96, 0.62, 0.42] }, // Lahore
+  { location: [24.8607, 67.0011], size: 0.06, color: [0.96, 0.62, 0.42] }, // Karachi
+  { location: [33.6844, 73.0479], size: 0.045, color: [0.96, 0.62, 0.42] }, // Islamabad
+  { location: [51.5072, -0.1276], size: 0.08, color: [0.96, 0.62, 0.42] }, // London
+  { location: [52.3676, 4.9041], size: 0.055, color: [0.96, 0.62, 0.42] }, // Amsterdam
+  { location: [48.8566, 2.3522], size: 0.055, color: [0.96, 0.62, 0.42] }, // Paris
+  { location: [41.0082, 28.9784], size: 0.06, color: [0.96, 0.62, 0.42] }, // Istanbul
+  { location: [40.7128, -74.006], size: 0.08, color: [0.96, 0.62, 0.42] }, // New York
+  { location: [43.6532, -79.3832], size: 0.055, color: [0.96, 0.62, 0.42] }, // Toronto
+  { location: [1.3521, 103.8198], size: 0.065, color: [0.96, 0.62, 0.42] }, // Singapore
+  { location: [-33.8688, 151.2093], size: 0.055, color: [0.96, 0.62, 0.42] }, // Sydney
 ];
 
 const STARS = [
@@ -182,9 +182,9 @@ export default function GlobalNetworkSection({ theme = "dark", accent = "jade", 
         mapSamples: 32000,
         mapBrightness: 10.5,
         mapBaseBrightness: 0.08,
-        baseColor: [0.1, 0.64, 0.54],
-        markerColor: [1.0, 0.9, 0.62],
-        glowColor: [0.14, 0.68, 0.56],
+        baseColor: [0.72, 0.5, 0.4],
+        markerColor: [0.96, 0.62, 0.42],
+        glowColor: [0.77, 0.32, 0.12],
         arcColor: [0.98, 0.97, 0.9],
         arcWidth: 0.62,
         arcHeight: 0.26,

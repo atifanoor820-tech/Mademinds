@@ -380,7 +380,7 @@ export default function PluginsWorkspace({ currentAdminUser }) {
         </div>
 
         <div className="pluginsWorkspaceSearchWrap">
-          <Search size={14} color="#848ea3" />
+          <Search size={14} color="#928d85" />
           <input
             type="text"
             placeholder="Search installed apps or webhooks..."
@@ -521,7 +521,7 @@ export default function PluginsWorkspace({ currentAdminUser }) {
 
         {!filteredPlugins.length && (
           <div className="pluginsEmptyState">
-            <Boxes size={36} color="#9aa3b5" />
+            <Boxes size={36} color="#a8a298" />
             <h3>No plugins found</h3>
             <p>Try searching for a different keyword or create your own custom plugin.</p>
             <button

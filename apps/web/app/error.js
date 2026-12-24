@@ -16,7 +16,7 @@ export default function Error({ error, reset }) {
         placeItems: "center",
         padding: "32px",
         background: "#fafafc",
-        color: "#11141c",
+        color: "#141413",
         fontFamily: '"Segoe UI Variable Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
@@ -26,16 +26,16 @@ export default function Error({ error, reset }) {
           width: "100%",
           textAlign: "center",
           background: "#ffffff",
-          border: "1px solid #e5e8f0",
+          border: "1px solid #e9e2d8",
           borderRadius: 14,
           padding: "36px 32px",
-          boxShadow: "0 12px 32px rgba(17, 20, 28, 0.06)",
+          boxShadow: "0 12px 32px rgba(20, 20, 19, 0.06)",
         }}
       >
         <img src="/mark.png" alt="CommerceOS" style={{ width: 36, height: 36, margin: "0 auto 14px", display: "block" }} />
-        <p style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#2447c5", margin: "0 0 8px" }}>COMMERCEOS</p>
+        <p style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#c4511f", margin: "0 0 8px" }}>COMMERCEOS</p>
         <h1 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>Something went wrong</h1>
-        <p style={{ color: "#5a6376", fontSize: 14, lineHeight: 1.55, marginBottom: 22 }}>
+        <p style={{ color: "#65635d", fontSize: 14, lineHeight: 1.55, marginBottom: 22 }}>
           {error?.message || "An unexpected error occurred while rendering this workspace."}
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
@@ -46,7 +46,7 @@ export default function Error({ error, reset }) {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              background: "#2447c5",
+              background: "#c4511f",
               color: "#ffffff",
               border: "none",
               borderRadius: 8,
@@ -54,7 +54,7 @@ export default function Error({ error, reset }) {
               fontSize: 13.5,
               fontWeight: 600,
               cursor: "pointer",
-              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 2px rgba(17,20,28,0.12)",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 2px rgba(20,20,19,0.12)",
             }}
           >
             <RefreshCw size={15} /> Reload View
@@ -65,8 +65,8 @@ export default function Error({ error, reset }) {
               display: "inline-flex",
               alignItems: "center",
               background: "#ffffff",
-              color: "#2d3444",
-              border: "1px solid #d1d6e2",
+              color: "#353431",
+              border: "1px solid #ddd5c9",
               borderRadius: 8,
               padding: "10px 16px",
               fontSize: 13.5,

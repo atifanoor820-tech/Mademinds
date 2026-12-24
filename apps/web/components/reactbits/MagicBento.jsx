@@ -20,11 +20,11 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const THEMES = {
   dark: {
-    '--mb-surface': 'linear-gradient(180deg, #1a1820 0%, #121116 100%)',
+    '--mb-surface': 'linear-gradient(180deg, #191918 0%, #121211 100%)',
     '--mb-edge': 'rgba(255, 255, 255, 0.07)',
     '--mb-highlight': 'rgba(255, 255, 255, 0.06)',
     '--mb-shadow': '0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 8px 18px -12px rgba(0, 0, 0, 0.6)',
-    '--mb-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
+    '--mb-tile': 'linear-gradient(180deg, #3a3936 0%, #262623 100%)',
     '--mb-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--mb-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--mb-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
@@ -34,34 +34,34 @@ const THEMES = {
     '--mb-muted': 'rgba(244, 244, 245, 0.6)',
     '--mb-faint': 'rgba(244, 244, 245, 0.3)',
     '--mb-line': 'rgba(244, 244, 245, 0.1)',
-    '--mb-secondary': '#a1a1aa',
-    '--mb-secondary-ink': '#121016',
-    '--mb-cursor-stroke': 'rgba(18, 16, 22, 0.9)',
-    '--mb-ring': 'rgba(18, 16, 22, 0.85)',
+    '--mb-secondary': '#a7a197',
+    '--mb-secondary-ink': '#111110',
+    '--mb-cursor-stroke': 'rgba(17, 17, 16, 0.9)',
+    '--mb-ring': 'rgba(17, 17, 16, 0.85)',
     '--mb-focus': 'rgba(244, 244, 245, 0.5)',
     '--mb-glow-alpha': 0.85,
     '--mb-spot-alpha': 0.07
   },
   light: {
     '--mb-surface': 'linear-gradient(180deg, #ffffff 0%, #f7f7f9 100%)',
-    '--mb-edge': 'rgba(24, 24, 27, 0.08)',
+    '--mb-edge': 'rgba(24, 24, 23, 0.08)',
     '--mb-highlight': 'rgba(255, 255, 255, 1)',
-    '--mb-shadow': '0 24px 48px -30px rgba(24, 24, 27, 0.28), 0 8px 18px -14px rgba(24, 24, 27, 0.16)',
+    '--mb-shadow': '0 24px 48px -30px rgba(24, 24, 23, 0.28), 0 8px 18px -14px rgba(24, 24, 23, 0.16)',
     '--mb-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
-    '--mb-tile-edge': 'rgba(24, 24, 27, 0.08)',
+    '--mb-tile-edge': 'rgba(24, 24, 23, 0.08)',
     '--mb-tile-highlight': 'rgba(255, 255, 255, 1)',
-    '--mb-tile-shadow': '0 4px 10px -5px rgba(24, 24, 27, 0.22)',
-    '--mb-well': 'rgba(24, 24, 27, 0.025)',
-    '--mb-well-edge': 'rgba(24, 24, 27, 0.06)',
-    '--mb-ink': '#18181b',
-    '--mb-muted': 'rgba(24, 24, 27, 0.6)',
-    '--mb-faint': 'rgba(24, 24, 27, 0.3)',
-    '--mb-line': 'rgba(24, 24, 27, 0.08)',
-    '--mb-secondary': '#71717a',
+    '--mb-tile-shadow': '0 4px 10px -5px rgba(24, 24, 23, 0.22)',
+    '--mb-well': 'rgba(24, 24, 23, 0.025)',
+    '--mb-well-edge': 'rgba(24, 24, 23, 0.06)',
+    '--mb-ink': '#181817',
+    '--mb-muted': 'rgba(24, 24, 23, 0.6)',
+    '--mb-faint': 'rgba(24, 24, 23, 0.3)',
+    '--mb-line': 'rgba(24, 24, 23, 0.08)',
+    '--mb-secondary': '#75716b',
     '--mb-secondary-ink': '#ffffff',
     '--mb-cursor-stroke': '#ffffff',
     '--mb-ring': '#ffffff',
-    '--mb-focus': 'rgba(24, 24, 27, 0.4)',
+    '--mb-focus': 'rgba(24, 24, 23, 0.4)',
     '--mb-glow-alpha': 0.5,
     '--mb-spot-alpha': 0.035
   }
@@ -110,7 +110,7 @@ const parseRgb = value => {
 
 const inkFor = rgb => {
   const [r, g, b] = rgb.map(channel => channel / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? '#121016' : '#ffffff';
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? '#111110' : '#ffffff';
 };
 
 const CHART = [3.1, 3.8, 3.5, 4.9, 4.4, 5.8, 5.3, 6.9, 6.5, 8.2, 9.4, 12.4];

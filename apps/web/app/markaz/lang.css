@@ -179,10 +179,10 @@
 .lphone__rating span {
   display: inline-flex;
   gap: 1px;
-  color: #e8a33d;
+  color: #e9a47f;
 }
 .lphone__rating .icon {
-  fill: #e8a33d;
+  fill: #e9a47f;
 }
 .lphone__sizes {
   display: flex;
@@ -301,7 +301,7 @@
   height: 22px;
   padding: 4px;
   border-radius: 50%;
-  background: #22a55b;
+  background: #83967b;
   color: #fff;
 }
 

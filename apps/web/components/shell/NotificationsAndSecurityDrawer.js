@@ -263,7 +263,7 @@ export default function NotificationsAndSecurityDrawer() {
         }}
         title="Workspace setup checklist & account security"
       >
-        <ShieldCheck size={13} color="#34d399" />
+        <ShieldCheck size={13} color="#b1bfab" />
         <span>Setup {onboarding ? `${onboarding.completionPct}%` : ""}</span>
       </button>
 
@@ -308,18 +308,18 @@ export default function NotificationsAndSecurityDrawer() {
             right: "20px",
             zIndex: 1200,
             maxWidth: "360px",
-            background: "#11141c",
+            background: "#141413",
             color: "#f7f7f7",
             border: "1px solid rgba(255,255,255,0.16)",
             borderRadius: "10px",
             padding: "12px 14px",
-            boxShadow: "0 12px 32px rgba(15,23,42,0.32)",
+            boxShadow: "0 12px 32px rgba(24,24,22,0.32)",
             display: "flex",
             alignItems: "flex-start",
             gap: "10px",
           }}
         >
-          <Bell size={16} style={{ marginTop: "2px", flexShrink: 0, color: "#38bdf8" }} />
+          <Bell size={16} style={{ marginTop: "2px", flexShrink: 0, color: "#e9a47f" }} />
           <div
             style={{ flex: 1, minWidth: 0, cursor: "pointer" }}
             onClick={() => {
@@ -330,7 +330,7 @@ export default function NotificationsAndSecurityDrawer() {
           >
             <div style={{ fontSize: "13px", fontWeight: 700, lineHeight: 1.3 }}>{liveToast.title}</div>
             {liveToast.body && (
-              <div style={{ fontSize: "12px", color: "#d4d9e6", marginTop: "3px", lineHeight: 1.35 }}>
+              <div style={{ fontSize: "12px", color: "#e0d8cc", marginTop: "3px", lineHeight: 1.35 }}>
                 {liveToast.body}
               </div>
             )}
@@ -342,7 +342,7 @@ export default function NotificationsAndSecurityDrawer() {
             style={{
               background: "transparent",
               border: "none",
-              color: "#9aa3b5",
+              color: "var(--dash-faint, #a8a298)",
               cursor: "pointer",
               padding: "2px",
               display: "inline-flex",
@@ -367,7 +367,7 @@ export default function NotificationsAndSecurityDrawer() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(17, 20, 28, 0.48)",
+            background: "rgba(20, 20, 19, 0.48)",
             backdropFilter: "blur(3px)",
             zIndex: 10400,
             display: "flex",
@@ -402,7 +402,7 @@ export default function NotificationsAndSecurityDrawer() {
 
             {error && <div className="adminErrorBanner">{error}</div>}
             {notice && (
-              <div style={{ background: "var(--dash-accent-soft, #3a2417)", border: "1px solid color-mix(in srgb, var(--dash-accent, #e06a35) 32%, transparent)", color: "var(--dash-accent-ink, #f4d9ca)", padding: "9px 12px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600 }}>
+              <div style={{ background: "var(--dash-accent-soft, #3a2417)", border: "1px solid color-mix(in srgb, var(--dash-accent, #c4511f) 32%, transparent)", color: "var(--dash-accent-ink, #f4d9ca)", padding: "9px 12px", borderRadius: "10px", fontSize: "12.5px", fontWeight: 600 }}>
                 {notice}
               </div>
             )}
@@ -429,7 +429,7 @@ export default function NotificationsAndSecurityDrawer() {
                       borderRadius: "999px",
                       fontSize: "12.5px",
                       fontWeight: active ? 600 : 500,
-                      border: active ? "1px solid color-mix(in srgb, var(--dash-accent, #e06a35) 36%, transparent)" : "1px solid var(--dash-border, rgba(255,255,255,0.09))",
+                      border: active ? "1px solid color-mix(in srgb, var(--dash-accent, #c4511f) 36%, transparent)" : "1px solid var(--dash-border, rgba(255,255,255,0.09))",
                       background: active ? "var(--dash-accent-soft, #3a2417)" : "var(--dash-surface-2, #101916)",
                       color: active ? "var(--dash-accent-ink, #f4d9ca)" : "var(--dash-muted, #a8a197)",
                       cursor: "pointer",
@@ -463,21 +463,21 @@ export default function NotificationsAndSecurityDrawer() {
                       color: "inherit",
                       padding: "12px",
                       borderRadius: "8px",
-                      border: al.severity === "critical" ? "1px solid #fecaca" : "1px solid #fde68a",
-                      background: al.severity === "critical" ? "#fef2f2" : "#fffbeb",
+                      border: al.severity === "critical" ? "1px solid #fecaca" : "1px solid var(--dash-border, #f7e3d7)",
+                      background: al.severity === "critical" ? "var(--dash-danger-bg, #fef2f2)" : "var(--dash-accent-soft, #fbf1eb)",
                       display: "grid",
                       gap: "4px",
                     }}
                   >
-                    <div style={{ fontWeight: 700, fontSize: "13px", color: al.severity === "critical" ? "#991b1b" : "#92400e", display: "flex", alignItems: "center", gap: "6px" }}>
+                    <div style={{ fontWeight: 700, fontSize: "13px", color: al.severity === "critical" ? "var(--dash-danger, #991b1b)" : "var(--dash-accent-ink, #9a3d15)", display: "flex", alignItems: "center", gap: "6px" }}>
                       <AlertTriangle size={14} /> {al.title}
                     </div>
-                    <div style={{ fontSize: "12px", color: "#465066" }}>{al.body}</div>
+                    <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)" }}>{al.body}</div>
                   </a>
                 ))}
 
                 {notifications.length === 0 && liveAlerts.length === 0 && (
-                  <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #6b7488)", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "8px", fontSize: "13px" }}>
+                  <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #77746d)", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "8px", fontSize: "13px" }}>
                     All caught up! Zero unread alerts.
                   </div>
                 )}
@@ -488,20 +488,20 @@ export default function NotificationsAndSecurityDrawer() {
                     style={{
                       padding: "10px 12px",
                       borderRadius: "8px",
-                      border: "1px solid #e3e3e3",
-                      background: n.isRead ? "#fff" : "#ecf6f3",
+                      border: "1px solid var(--dash-border, #e3e3e3)",
+                      background: n.isRead ? "var(--dash-surface, #fff)" : "var(--dash-accent-soft, #fbf1eb)",
                     }}
                   >
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#6b7488" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                       <span style={{ textTransform: "uppercase", fontWeight: 700 }}>{n.category}</span>
                       <span>{new Date(n.createdAt).toLocaleString()}</span>
                     </div>
                     <div style={{ fontWeight: 700, fontSize: "13px", marginTop: "2px" }}>{n.title}</div>
-                    {n.body && <div style={{ fontSize: "12px", color: "#465066", marginTop: "2px" }}>{n.body}</div>}
+                    {n.body && <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)", marginTop: "2px" }}>{n.body}</div>}
                   </div>
                 ))}
 
-                <form onSubmit={handleCreateNotification} style={{ borderTop: "1px solid #e3e3e3", paddingTop: "12px", display: "grid", gap: "8px" }}>
+                <form onSubmit={handleCreateNotification} style={{ borderTop: "1px solid var(--dash-border, #e3e3e3)", paddingTop: "12px", display: "grid", gap: "8px" }}>
                   <div style={{ fontSize: "12.5px", fontWeight: 700 }}>Broadcast Team Notification</div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "6px" }}>
                     <select className="shopifyInput" value={noteCategory} onChange={(e) => setNoteCategory(e.target.value)}>
@@ -523,13 +523,13 @@ export default function NotificationsAndSecurityDrawer() {
 
             {/* TAB 2: ONBOARDING CHECKLIST */}
             {activeTab === "onboarding" && !onboarding && (
-              <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #5b6478)", background: "var(--dash-surface-2, #f3f5fa)", borderRadius: "10px", fontSize: "13px" }}>
+              <div style={{ padding: "24px", textAlign: "center", color: "var(--dash-muted, #66645e)", background: "var(--dash-surface-2, #faf8f4)", borderRadius: "10px", fontSize: "13px" }}>
                 Loading workspace setup progress...
               </div>
             )}
             {activeTab === "onboarding" && onboarding && (
               <div style={{ display: "grid", gap: "12px" }}>
-                <div style={{ padding: "14px", background: "var(--dash-surface-2, #f3f5fa)", borderRadius: "10px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
+                <div style={{ padding: "14px", background: "var(--dash-surface-2, #faf8f4)", borderRadius: "10px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, fontSize: "13.5px" }}>
                     <span>Workspace Setup Progress</span>
                     <span>{onboarding.completedSteps} / {onboarding.totalSteps} ({onboarding.completionPct}%)</span>
@@ -550,17 +550,17 @@ export default function NotificationsAndSecurityDrawer() {
                       padding: "12px",
                       borderRadius: "8px",
                       border: step.completed ? "1px solid color-mix(in srgb, var(--dash-accent, #c4511f) 36%, transparent)" : "1px solid var(--dash-border, #e3e3e3)",
-                      background: step.completed ? "var(--dash-accent-soft, #ecf6f3)" : "var(--dash-surface-2, #ffffff)",
+                      background: step.completed ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface-2, #ffffff)",
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 600, fontSize: "13px" }}>
-                      <CheckCircle2 size={16} color={step.completed ? "#c4511f" : "#9aa3b5"} />
+                      <CheckCircle2 size={16} color={step.completed ? "#c4511f" : "#a8a298"} />
                       {step.title}
                     </div>
-                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-muted, #5b6478)" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 700, color: step.completed ? "var(--dash-accent-ink, #c4511f)" : "var(--dash-muted, #66645e)" }}>
                       {step.completed ? "Done" : "Open ->"}
                     </span>
                   </a>
@@ -571,13 +571,13 @@ export default function NotificationsAndSecurityDrawer() {
             {/* TAB 3: ACCOUNT SECURITY & 2FA */}
             {activeTab === "security" && (
               <div style={{ display: "grid", gap: "16px" }}>
-                <div style={{ padding: "14px", borderRadius: "10px", border: "1px solid #e3e3e3", display: "grid", gap: "10px" }}>
+                <div style={{ padding: "14px", borderRadius: "10px", border: "1px solid var(--dash-border, #e3e3e3)", display: "grid", gap: "10px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <b style={{ fontSize: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
                         <KeyRound size={15} /> Two-Factor Authentication (TOTP)
                       </b>
-                      <small style={{ color: "#6b7488" }}>Protect admin login with Google Authenticator or Authy</small>
+                      <small style={{ color: "var(--dash-muted, #77746d)" }}>Protect admin login with Google Authenticator or Authy</small>
                     </div>
                     <span className={`statusBadge ${security?.twoFactorEnabled ? "activeStatus" : "pending"}`}>
                       {security?.twoFactorEnabled ? "Enabled" : "Disabled"}
@@ -585,19 +585,19 @@ export default function NotificationsAndSecurityDrawer() {
                   </div>
 
                   {recoveryCodes.length > 0 && (
-                    <div style={{ padding: "10px", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: "8px", fontSize: "12px" }}>
+                    <div style={{ padding: "10px", background: "var(--dash-accent-soft, #fbf1eb)", border: "1px solid var(--dash-border, #f7e3d7)", borderRadius: "8px", fontSize: "12px" }}>
                       <b>One-Time Recovery Codes (shown once — save securely):</b>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px", marginTop: "6px", fontFamily: "monospace", fontWeight: 700 }}>
                         {recoveryCodes.map((rc) => (
-                          <span key={rc} style={{ padding: "4px 6px", background: "#fff", border: "1px solid #e3e3e3", borderRadius: "4px" }}>{rc}</span>
+                          <span key={rc} style={{ padding: "4px 6px", background: "var(--dash-surface, #fff)", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "4px" }}>{rc}</span>
                         ))}
                       </div>
                     </div>
                   )}
 
                   {security?.twoFactorEnabled ? (
-                    <form onSubmit={handleDisable2fa} style={{ display: "grid", gap: "8px", background: "#fef2f2", padding: "10px", borderRadius: "8px", border: "1px solid #fecaca" }}>
-                      <div style={{ fontSize: "12px", fontWeight: 600, color: "#991b1b" }}>
+                    <form onSubmit={handleDisable2fa} style={{ display: "grid", gap: "8px", background: "var(--dash-danger-bg, #fef2f2)", padding: "10px", borderRadius: "8px", border: "1px solid #fecaca" }}>
+                      <div style={{ fontSize: "12px", fontWeight: 600, color: "var(--dash-danger, #991b1b)" }}>
                         Re-authenticate to disable 2FA ({security.recoveryCodesRemaining ?? 0} recovery codes remaining)
                       </div>
                       <input
@@ -625,10 +625,10 @@ export default function NotificationsAndSecurityDrawer() {
                       Generate 2FA Authenticator Key
                     </button>
                   ) : (
-                    <form onSubmit={handleEnable2fa} style={{ display: "grid", gap: "8px", background: "#f7f7f7", padding: "12px", borderRadius: "8px" }}>
-                      <div style={{ fontSize: "12px", color: "#2d3444" }}>
+                    <form onSubmit={handleEnable2fa} style={{ display: "grid", gap: "8px", background: "var(--dash-surface-2, #f7f7f7)", padding: "12px", borderRadius: "8px" }}>
+                      <div style={{ fontSize: "12px", color: "var(--dash-ink-2, #353431)" }}>
                         Enter this Base32 secret in your Authenticator app:
-                        <div style={{ fontFamily: "monospace", fontWeight: 700, fontSize: "14px", padding: "6px", background: "#fff", border: "1px solid #d4d9e6", borderRadius: "4px", marginTop: "4px", letterSpacing: "1px" }}>
+                        <div style={{ fontFamily: "monospace", fontWeight: 700, fontSize: "14px", padding: "6px", background: "var(--dash-surface, #fff)", border: "1px solid var(--dash-border-strong, #e0d8cc)", borderRadius: "4px", marginTop: "4px", letterSpacing: "1px" }}>
                           {totpSetup.secret}
                         </div>
                       </div>
@@ -640,7 +640,7 @@ export default function NotificationsAndSecurityDrawer() {
                   )}
                 </div>
 
-                <form onSubmit={handleChangePassword} style={{ padding: "14px", borderRadius: "10px", border: "1px solid #e3e3e3", display: "grid", gap: "10px" }}>
+                <form onSubmit={handleChangePassword} style={{ padding: "14px", borderRadius: "10px", border: "1px solid var(--dash-border, #e3e3e3)", display: "grid", gap: "10px" }}>
                   <b style={{ fontSize: "14px" }}>Change Account Password</b>
                   <label className="shopifyFieldLabel">Current Password
                     <input className="shopifyInput" type="password" required value={pwdForm.currentPassword} onChange={(e) => setPwdForm((p) => ({ ...p, currentPassword: e.target.value }))} />

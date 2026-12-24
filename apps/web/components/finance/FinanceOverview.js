@@ -229,7 +229,7 @@ export default function FinanceOverview({
           </div>
 
           {sortedAccounts.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "28px 12px", color: "#5b6478", fontSize: "13px" }}>
+            <div style={{ textAlign: "center", padding: "28px 12px", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
               No accounts yet. Create your first bank or cash account.
             </div>
           ) : (
@@ -277,7 +277,7 @@ export default function FinanceOverview({
           <div className="fin-cardHead">
             <div>
               <h3>Cash Flow &amp; Trend</h3>
-              <p>30-day projected cash: <b style={{ color: "#11141c" }}>{money(cash.expectedClosingCashPkr)}</b></p>
+              <p>30-day projected cash: <b style={{ color: "var(--dash-ink, #141413)" }}>{money(cash.expectedClosingCashPkr)}</b></p>
             </div>
             <button type="button" className="fin-btn fin-btn-ghost fin-btn-sm" onClick={() => onNavigate("reports")}>
               Reports <ArrowRight size={13} />
@@ -312,7 +312,7 @@ export default function FinanceOverview({
               </div>
             </>
           ) : (
-            <div style={{ height: "130px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", color: "#5b6478", fontSize: "13px" }}>
+            <div style={{ height: "130px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", color: "var(--dash-muted, #66645e)", fontSize: "13px" }}>
               {trendLoading ? <><Loader2 size={16} className="fin-spin" /> Loading trend...</> : "No monthly trend data yet."}
             </div>
           )}
@@ -369,7 +369,7 @@ export default function FinanceOverview({
               ) : (
                 recentEntries.map((entry) => (
                   <tr key={entry.id}>
-                    <td style={{ whiteSpace: "nowrap", color: "#5b6478" }}>{formatDate(entry.occurred_on)}</td>
+                    <td style={{ whiteSpace: "nowrap", color: "var(--dash-muted, #66645e)" }}>{formatDate(entry.occurred_on)}</td>
                     <td>
                       <b>{entry.title}</b>
                       {entry.category ? <span className="fin-muted" style={{ fontSize: "12px", marginLeft: "6px" }}>· {entry.category}</span> : null}

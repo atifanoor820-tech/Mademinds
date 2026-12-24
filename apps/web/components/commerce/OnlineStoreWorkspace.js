@@ -160,8 +160,8 @@ function ContentEditor({ kind, initial, baseUrl, onClose, onSaved }) {
             <Field label="Author"><input className="shopifyInput" value={f.authorName} onChange={(e) => set({ authorName: e.target.value })} /></Field>
             <Field label="Cover image">
               <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                <div style={{ width: 42, height: 36, borderRadius: 6, border: "1px solid var(--ws-line)", background: "#f8fafc", overflow: "hidden", display: "grid", placeItems: "center", flexShrink: 0 }}>
-                  {realCover ? <img src={realCover} alt="Cover" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <ImagePlus size={14} color="#8a93a6" />}
+                <div style={{ width: 42, height: 36, borderRadius: 6, border: "1px solid var(--ws-line)", background: "var(--dash-surface-2, #faf8f4)", overflow: "hidden", display: "grid", placeItems: "center", flexShrink: 0 }}>
+                  {realCover ? <img src={realCover} alt="Cover" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <ImagePlus size={14} color="#979289" />}
                 </div>
                 <input className="shopifyInput" value={realCover} onChange={(e) => set({ coverImageUrl: e.target.value })} placeholder="Upload or paste image URL" />
                 <button type="button" className="shopifyRowBtn" disabled={uploadingCover} onClick={() => coverRef.current?.click()}>
@@ -403,9 +403,9 @@ function SeoPanel({ seo, reload }) {
               gap: "12px",
               padding: "16px 18px",
               borderRadius: "10px",
-              background: "#ecf6f3",
-              border: "1px solid #bfe5d9",
-              color: "#9a3d15",
+              background: "var(--dash-accent-soft, #fbf1eb)",
+              border: "1px solid var(--dash-border, #f4d9ca)",
+              color: "var(--dash-accent-ink, #9a3d15)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

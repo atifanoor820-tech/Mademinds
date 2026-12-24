@@ -29,26 +29,26 @@ import MessagingAutomationsPanel from "./MessagingAutomationsPanel";
 import LoyaltyWalletPanel from "./LoyaltyWalletPanel";
 
 const SEGMENT_BADGE_STYLES = {
-  VIP: { bg: "#fef3c7", color: "#92400e", border: "#fde68a" },
-  "High Value": { bg: "#ede9fe", color: "#5b21b6", border: "#ddd6fe" },
-  Returning: { bg: "#dbeafe", color: "#1e40af", border: "#bfdbfe" },
-  New: { bg: "#f3f5fa", color: "#2d3444", border: "#e3e3e3" },
-  "At-Risk COD": { bg: "#fee2e2", color: "#991b1b", border: "#fecaca" },
-  "Inactive 60d+": { bg: "#ffedd5", color: "#9a3412", border: "#fed7aa" },
-  Blocked: { bg: "#11141c", color: "#f7f7f7", border: "#11141c" },
+  VIP: { bg: "#fbf1eb", color: "var(--dash-accent-ink, #9a3d15)", border: "var(--dash-border, #f7e3d7)" },
+  "High Value": { bg: "#f9e9df", color: "var(--dash-accent-ink, #7a3415)", border: "var(--dash-border, #f4d9ca)" },
+  Returning: { bg: "#f8e5db", color: "var(--dash-accent-ink, #7a3415)", border: "var(--dash-border-strong, #f3d2c0)" },
+  New: { bg: "#faf8f4", color: "var(--dash-ink-2, #353431)", border: "var(--dash-border, #e3e3e3)" },
+  "At-Risk COD": { bg: "#fee2e2", color: "var(--dash-danger, #991b1b)", border: "#fecaca" },
+  "Inactive 60d+": { bg: "#fbf1eb", color: "var(--dash-accent-ink, #9a3412)", border: "#fed7aa" },
+  Blocked: { bg: "#141413", color: "#f7f7f7", border: "#141413" },
 };
 
 function RiskBadge({ score = 0, blocked = false }) {
   if (blocked) {
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "2px 8px", borderRadius: "999px", fontSize: "11px", fontWeight: 700, background: "#11141c", color: "#fff" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "2px 8px", borderRadius: "999px", fontSize: "11px", fontWeight: 700, background: "#141413", color: "#fff" }}>
         <Ban size={11} /> Blocked
       </span>
     );
   }
   const level = score >= 55 ? { label: `High (${score})`, bg: "#fef2f2", color: "#b91c1c", border: "#fecaca" }
-    : score >= 25 ? { label: `Med (${score})`, bg: "#fffbeb", color: "#b45309", border: "#fde68a" }
-    : { label: `Low (${score})`, bg: "#f0fdf4", color: "#15803d", border: "#bbf7d0" };
+    : score >= 25 ? { label: `Med (${score})`, bg: "#fbf1eb", color: "#9a3d15", border: "#f7e3d7" }
+    : { label: `Low (${score})`, bg: "#edf1ea", color: "var(--dash-ok, #62745a)", border: "var(--dash-border-strong, #e6ebe2)" };
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", padding: "2px 8px", borderRadius: "999px", fontSize: "11px", fontWeight: 700, background: level.bg, color: level.color, border: `1px solid ${level.border}` }}>
       {score >= 55 ? <ShieldAlert size={11} /> : <ShieldCheck size={11} />}
@@ -634,9 +634,9 @@ export default function CustomersCrmWorkspace() {
                     borderRadius: "999px",
                     fontSize: "12px",
                     fontWeight: 600,
-                    border: segmentFilter === chip.key ? "1px solid #11141c" : "1px solid #e3e3e3",
-                    background: segmentFilter === chip.key ? "#11141c" : "#f7f7f7",
-                    color: segmentFilter === chip.key ? "#fff" : "#2d3444",
+                    border: segmentFilter === chip.key ? "1px solid #141413" : "1px solid var(--dash-border, #e3e3e3)",
+                    background: segmentFilter === chip.key ? "#141413" : "var(--dash-surface-2, #f7f7f7)",
+                    color: segmentFilter === chip.key ? "#fff" : "var(--dash-ink-2, #353431)",
                     cursor: "pointer",
                   }}
                 >
@@ -646,7 +646,7 @@ export default function CustomersCrmWorkspace() {
             </div>
             <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
               <div style={{ position: "relative" }}>
-                <Search size={14} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "#9aa3b5" }} />
+                <Search size={14} style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)", color: "var(--dash-faint, #a8a298)" }} />
                 <input
                   className="shopifyInput"
                   style={{ paddingLeft: "30px", width: "240px" }}
@@ -704,36 +704,36 @@ export default function CustomersCrmWorkspace() {
                         <button
                           type="button"
                           onClick={() => openCustomer360(c.id)}
-                          style={{ background: "none", border: "none", padding: 0, textAlign: "left", cursor: "pointer", fontWeight: 700, color: "#1d4ed8", fontSize: "13.5px" }}
+                          style={{ background: "none", border: "none", padding: 0, textAlign: "left", cursor: "pointer", fontWeight: 700, color: "var(--dash-accent-ink, #9a3d15)", fontSize: "13.5px" }}
                         >
                           {c.fullName}
                         </button>
-                        <div style={{ fontSize: "11.5px", color: "#6b7488" }}>
+                        <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>
                           {c.phone || "No phone"} {c.email ? `· ${c.email}` : ""}
                         </div>
                       </td>
                       <td>{c.city || "—"}</td>
                       <td>
                         <b>{c.ordersCount}</b>
-                        <div style={{ fontSize: "11px", color: "#6b7488" }}>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>
                           {c.deliveredCount} deliv · {c.rtoOrReturnedCount} ret
                         </div>
                       </td>
                       <td>
                         <b>{formatTenantMoney(c.lifetimeValue, cur)}</b>
-                        <div style={{ fontSize: "11px", color: "#6b7488" }}>AOV {formatTenantMoney(c.avgOrderValue, cur)}</div>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>AOV {formatTenantMoney(c.avgOrderValue, cur)}</div>
                       </td>
                       <td>
-                        <span style={{ fontWeight: 700, color: c.codReliabilityPct < 70 ? "#b91c1c" : "#15803d" }}>
+                        <span style={{ fontWeight: 700, color: c.codReliabilityPct < 70 ? "var(--dash-danger, #b91c1c)" : "var(--dash-ok, #62745a)" }}>
                           {c.codReliabilityPct}%
                         </span>
-                        <div style={{ fontSize: "11px", color: "#6b7488" }}>{c.codOrdersCount} COD order(s)</div>
+                        <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{c.codOrdersCount} COD order(s)</div>
                       </td>
                       <td><RiskBadge score={c.computedRiskScore} blocked={c.isBlocked} /></td>
                       <td>
                         <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
                           {(c.computedSegments || []).slice(0, 3).map((seg) => {
-                            const st = SEGMENT_BADGE_STYLES[seg] || { bg: "#f3f5fa", color: "#2d3444", border: "#e3e3e3" };
+                            const st = SEGMENT_BADGE_STYLES[seg] || { bg: "#faf8f4", color: "#353431", border: "#e3e3e3" };
                             return (
                               <span key={seg} style={{ padding: "2px 7px", borderRadius: "6px", fontSize: "11px", fontWeight: 600, background: st.bg, color: st.color, border: `1px solid ${st.border}` }}>
                                 {seg}
@@ -767,7 +767,7 @@ export default function CustomersCrmWorkspace() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <h2 style={{ margin: 0, fontSize: "17px" }}>Customer Segments (System &amp; Custom Rules)</h2>
-              <small style={{ color: "#6b7488" }}>Click any segment to filter the Customer CRM directory</small>
+              <small style={{ color: "var(--dash-muted, #77746d)" }}>Click any segment to filter the Customer CRM directory</small>
             </div>
             <button type="button" className="shopifyBtnPrimary" onClick={() => setShowSegModal(true)}>
               <Plus size={14} /> Create Custom Segment
@@ -775,13 +775,13 @@ export default function CustomersCrmWorkspace() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "12px" }}>
             {segments.map((seg) => (
-              <div key={seg.id} className="adminCard" style={{ padding: "14px", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
+              <div key={seg.id} className="adminCard" style={{ padding: "14px", border: "1px solid var(--dash-border, #e3e3e3)", display: "grid", gap: "8px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: "14.5px", color: "#11141c" }}>{seg.name}</div>
-                    <div style={{ fontSize: "12px", color: "#6b7488" }}>{seg.description || "Custom dynamic rule"}</div>
+                    <div style={{ fontWeight: 700, fontSize: "14.5px", color: "var(--dash-ink, #141413)" }}>{seg.name}</div>
+                    <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{seg.description || "Custom dynamic rule"}</div>
                   </div>
-                  <span style={{ padding: "2px 8px", borderRadius: "999px", fontSize: "12px", fontWeight: 700, background: "#ecf6f3", color: "#3730a3" }}>
+                  <span style={{ padding: "2px 8px", borderRadius: "999px", fontSize: "12px", fontWeight: 700, background: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #6e3115)" }}>
                     {seg.customerCount}
                   </span>
                 </div>
@@ -816,23 +816,23 @@ export default function CustomersCrmWorkspace() {
               <h2 style={{ margin: 0, fontSize: "17px", display: "flex", alignItems: "center", gap: "7px" }}>
                 <GitMerge size={17} /> Duplicate Detection &amp; 1-Click Profile Merge
               </h2>
-              <small style={{ color: "#6b7488" }}>Profiles sharing normalized phone numbers or email addresses across orders</small>
+              <small style={{ color: "var(--dash-muted, #77746d)" }}>Profiles sharing normalized phone numbers or email addresses across orders</small>
             </div>
             <button type="button" className="shopifyRowBtn" onClick={loadDuplicates} disabled={loading}>
               <RefreshCw size={13} /> Rescan
             </button>
           </div>
           {duplicateGroups.length === 0 ? (
-            <div style={{ padding: "32px", textAlign: "center", color: "#15803d", background: "#f0fdf4", borderRadius: "10px", fontWeight: 600 }}>
+            <div style={{ padding: "32px", textAlign: "center", color: "var(--dash-ok, #62745a)", background: "var(--dash-ok-bg, #edf1ea)", borderRadius: "10px", fontWeight: 600 }}>
               <CheckCircle2 size={20} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
               Zero duplicate customer profiles detected.
             </div>
           ) : (
             <div style={{ display: "grid", gap: "12px" }}>
               {duplicateGroups.map((g, idx) => (
-                <div key={`${g.matchType}-${g.matchKey}-${idx}`} className="adminCard" style={{ padding: "14px", border: "1px solid #fde68a", background: "#fffbeb" }}>
+                <div key={`${g.matchType}-${g.matchKey}-${idx}`} className="adminCard" style={{ padding: "14px", border: "1px solid var(--dash-border, #f7e3d7)", background: "var(--dash-accent-soft, #fbf1eb)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px", flexWrap: "wrap", gap: "8px" }}>
-                    <div style={{ fontWeight: 700, fontSize: "13.5px", color: "#92400e" }}>
+                    <div style={{ fontWeight: 700, fontSize: "13.5px", color: "var(--dash-accent-ink, #9a3d15)" }}>
                       <AlertTriangle size={14} style={{ display: "inline", marginRight: "5px", verticalAlign: "middle" }} />
                       Matched on {g.matchType.toUpperCase()}: <code>{g.matchKey}</code>
                     </div>
@@ -841,17 +841,17 @@ export default function CustomersCrmWorkspace() {
                     </button>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
-                    <div style={{ background: "#fff", padding: "10px", borderRadius: "8px", border: "2px solid #22c55e" }}>
-                      <div style={{ fontSize: "11px", fontWeight: 700, color: "#15803d" }}>PRIMARY (KEEP)</div>
+                    <div style={{ background: "var(--dash-surface, #fff)", padding: "10px", borderRadius: "8px", border: "2px solid #a1b099" }}>
+                      <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-ok, #62745a)" }}>PRIMARY (KEEP)</div>
                       <div style={{ fontWeight: 700, marginTop: "2px" }}>{g.primary.fullName}</div>
-                      <div style={{ fontSize: "12px", color: "#6b7488" }}>{g.primary.phone || "—"} · {g.primary.email || "—"}</div>
+                      <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{g.primary.phone || "—"} · {g.primary.email || "—"}</div>
                       <div style={{ fontSize: "12px", marginTop: "4px" }}>Orders: <b>{g.primary.ordersCount}</b> · City: {g.primary.city || "—"}</div>
                     </div>
                     {g.duplicates.map((d) => (
-                      <div key={d.id} style={{ background: "#fff", padding: "10px", borderRadius: "8px", border: "1px solid #e3e3e3" }}>
-                        <div style={{ fontSize: "11px", fontWeight: 700, color: "#b45309" }}>DUPLICATE (MERGE &amp; REMOVE)</div>
+                      <div key={d.id} style={{ background: "var(--dash-surface, #fff)", padding: "10px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)" }}>
+                        <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--dash-accent-ink, #9a3d15)" }}>DUPLICATE (MERGE &amp; REMOVE)</div>
                         <div style={{ fontWeight: 700, marginTop: "2px" }}>{d.fullName}</div>
-                        <div style={{ fontSize: "12px", color: "#6b7488" }}>{d.phone || "—"} · {d.email || "—"}</div>
+                        <div style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>{d.phone || "—"} · {d.email || "—"}</div>
                         <div style={{ fontSize: "12px", marginTop: "4px" }}>Orders: <b>{d.ordersCount}</b> · City: {d.city || "—"}</div>
                       </div>
                     ))}
@@ -889,7 +889,7 @@ export default function CustomersCrmWorkspace() {
               </thead>
               <tbody>
                 {subscribers.length === 0 ? (
-                  <tr><td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "#6b7488" }}>No newsletter subscribers yet.</td></tr>
+                  <tr><td colSpan={5} style={{ textAlign: "center", padding: "24px", color: "var(--dash-muted, #77746d)" }}>No newsletter subscribers yet.</td></tr>
                 ) : (
                   subscribers.map((s) => (
                     <tr key={s.id}>
@@ -919,7 +919,7 @@ export default function CustomersCrmWorkspace() {
 
       {/* ADD CUSTOMER MODAL */}
       {showAddModal && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleCreateCustomer} className="adminCard" style={{ width: "100%", maxWidth: "480px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>New Customer Profile</h3>
@@ -961,7 +961,7 @@ export default function CustomersCrmWorkspace() {
 
       {/* CUSTOM SEGMENT MODAL */}
       {showSegModal && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.5)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
           <form onSubmit={handleSaveSegment} className="adminCard" style={{ width: "100%", maxWidth: "460px", padding: "20px", display: "grid", gap: "12px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: 0 }}>Create Custom Customer Segment</h3>
@@ -1000,9 +1000,9 @@ export default function CustomersCrmWorkspace() {
 
       {/* CUSTOMER 360 SLIDE-OVER DRAWER */}
       {drawerOpen && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.45)", zIndex: 1050, display: "flex", justifyContent: "flex-end" }}>
-          <div style={{ width: "100%", maxWidth: "680px", background: "#fff", height: "100%", overflowY: "auto", padding: "22px", display: "grid", alignContent: "start", gap: "16px", boxShadow: "-8px 0 30px rgba(15,23,42,0.18)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px", borderBottom: "1px solid #e3e3e3", paddingBottom: "12px" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(24,24,22,0.45)", zIndex: 1050, display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ width: "100%", maxWidth: "680px", background: "var(--dash-surface, #fff)", height: "100%", overflowY: "auto", padding: "22px", display: "grid", alignContent: "start", gap: "16px", boxShadow: "-8px 0 30px rgba(24,24,22,0.18)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px", borderBottom: "1px solid var(--dash-border, #e3e3e3)", paddingBottom: "12px" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "20px", display: "flex", alignItems: "center", gap: "8px" }}>
                   {profileData?.customer?.fullName || "Customer 360"}
@@ -1011,14 +1011,14 @@ export default function CustomersCrmWorkspace() {
                   )}
                 </h2>
                 {profileData?.customer && (
-                  <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "6px", fontSize: "12.5px", color: "#465066" }}>
+                  <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "6px", fontSize: "12.5px", color: "var(--dash-muted, #52504b)" }}>
                     {profileData.customer.phone && (
-                      <a href={`tel:${profileData.customer.phone}`} style={{ color: "#1d4ed8", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <a href={`tel:${profileData.customer.phone}`} style={{ color: "var(--dash-accent-ink, #9a3d15)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
                         <Phone size={12} /> {profileData.customer.phone}
                       </a>
                     )}
                     {profileData.customer.email && (
-                      <a href={`mailto:${profileData.customer.email}`} style={{ color: "#1d4ed8", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <a href={`mailto:${profileData.customer.email}`} style={{ color: "var(--dash-accent-ink, #9a3d15)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
                         <Mail size={12} /> {profileData.customer.email}
                       </a>
                     )}
@@ -1042,7 +1042,7 @@ export default function CustomersCrmWorkspace() {
             </div>
 
             {drawerLoading || !profileData ? (
-              <div style={{ padding: "40px", textAlign: "center", color: "#6b7488" }}>Loading Customer 360 intelligence...</div>
+              <div style={{ padding: "40px", textAlign: "center", color: "var(--dash-muted, #77746d)" }}>Loading Customer 360 intelligence...</div>
             ) : (
               <>
                 {/* 360 Financial & Reliability Strip */}
@@ -1053,15 +1053,15 @@ export default function CustomersCrmWorkspace() {
                     { label: "COD Reliability", val: `${profileData.customer.codReliabilityPct}%` },
                     { label: "Refunded", val: formatTenantMoney(profileData.customer.totalRefunded, profileData.customer.currencyCode || cur) },
                   ].map((s) => (
-                    <div key={s.label} style={{ background: "#f7f7f7", border: "1px solid #e3e3e3", borderRadius: "8px", padding: "10px" }}>
-                      <div style={{ fontSize: "11px", color: "#6b7488" }}>{s.label}</div>
-                      <div style={{ fontSize: "16px", fontWeight: 700, color: "#11141c" }}>{s.val}</div>
+                    <div key={s.label} style={{ background: "var(--dash-surface-2, #f7f7f7)", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", padding: "10px" }}>
+                      <div style={{ fontSize: "11px", color: "var(--dash-muted, #77746d)" }}>{s.label}</div>
+                      <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>{s.val}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Drawer Tabs */}
-                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", borderBottom: "1px solid #e3e3e3", paddingBottom: "8px" }}>
+                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", borderBottom: "1px solid var(--dash-border, #e3e3e3)", paddingBottom: "8px" }}>
                   {[
                     { id: "profile", label: "Profile & Risk" },
                     { id: "addresses", label: `Addresses (${profileData.addresses?.length || 0})` },
@@ -1077,9 +1077,9 @@ export default function CustomersCrmWorkspace() {
                         borderRadius: "7px",
                         fontSize: "12.5px",
                         fontWeight: drawerTab === t.id ? 700 : 600,
-                        border: drawerTab === t.id ? "1px solid #c4511f" : "1px solid #e3e3e3",
-                        background: drawerTab === t.id ? "#ecf6f3" : "#fff",
-                        color: drawerTab === t.id ? "#3730a3" : "#465066",
+                        border: drawerTab === t.id ? "1px solid #c4511f" : "1px solid var(--dash-border, #e3e3e3)",
+                        background: drawerTab === t.id ? "var(--dash-accent-soft, #fbf1eb)" : "var(--dash-surface, #fff)",
+                        color: drawerTab === t.id ? "var(--dash-accent-ink, #6e3115)" : "var(--dash-muted, #52504b)",
                         cursor: "pointer",
                       }}
                     >
@@ -1128,7 +1128,7 @@ export default function CustomersCrmWorkspace() {
                         <input type="checkbox" checked={editProfile.marketingOptIn} onChange={(e) => setEditProfile((p) => ({ ...p, marketingOptIn: e.target.checked }))} />
                         Marketing Opt-In
                       </label>
-                      <label style={{ display: "flex", gap: "6px", alignItems: "center", fontSize: "13px", color: "#b91c1c", fontWeight: 600 }}>
+                      <label style={{ display: "flex", gap: "6px", alignItems: "center", fontSize: "13px", color: "var(--dash-danger, #b91c1c)", fontWeight: 600 }}>
                         <input type="checkbox" checked={editProfile.isBlocked} onChange={(e) => setEditProfile((p) => ({ ...p, isBlocked: e.target.checked }))} />
                         Block from COD Checkout
                       </label>
@@ -1144,21 +1144,21 @@ export default function CustomersCrmWorkspace() {
                   <div style={{ display: "grid", gap: "14px" }}>
                     <div style={{ display: "grid", gap: "8px" }}>
                       {(profileData.addresses || []).length === 0 ? (
-                        <div style={{ padding: "14px", background: "#f7f7f7", borderRadius: "8px", color: "#6b7488", fontSize: "13px" }}>
+                        <div style={{ padding: "14px", background: "var(--dash-surface-2, #f7f7f7)", borderRadius: "8px", color: "var(--dash-muted, #77746d)", fontSize: "13px" }}>
                           No saved addresses yet. Add a shipping or billing address below.
                         </div>
                       ) : (
                         profileData.addresses.map((addr) => (
-                          <div key={addr.id} style={{ padding: "12px", border: addr.isDefault ? "1.5px solid #c4511f" : "1px solid #e3e3e3", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px" }}>
+                          <div key={addr.id} style={{ padding: "12px", border: addr.isDefault ? "1.5px solid #c4511f" : "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px", display: "flex", justifyContent: "space-between", alignItems: "start", gap: "10px" }}>
                             <div>
                               <div style={{ fontWeight: 700, fontSize: "13.5px" }}>
                                 {addr.label} — {addr.fullName}
                                 {addr.isDefault && <span className="statusBadge activeStatus" style={{ marginLeft: "6px" }}>Default</span>}
                               </div>
-                              <div style={{ fontSize: "12.5px", color: "#2d3444", marginTop: "2px" }}>
+                              <div style={{ fontSize: "12.5px", color: "var(--dash-ink-2, #353431)", marginTop: "2px" }}>
                                 {addr.line1}{addr.line2 ? `, ${addr.line2}` : ""}, {addr.city} {addr.state} {addr.postalCode}
                               </div>
-                              <div style={{ fontSize: "11.5px", color: "#6b7488" }}>{addr.phone}</div>
+                              <div style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>{addr.phone}</div>
                             </div>
                             <div style={{ display: "flex", gap: "6px" }}>
                               {!addr.isDefault && (
@@ -1175,7 +1175,7 @@ export default function CustomersCrmWorkspace() {
                       )}
                     </div>
 
-                    <form onSubmit={handleAddAddress} style={{ borderTop: "1px solid #e3e3e3", paddingTop: "12px", display: "grid", gap: "10px" }}>
+                    <form onSubmit={handleAddAddress} style={{ borderTop: "1px solid var(--dash-border, #e3e3e3)", paddingTop: "12px", display: "grid", gap: "10px" }}>
                       <h4 style={{ margin: 0, fontSize: "14px" }}>Add Address</h4>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
                         <input className="shopifyInput" required placeholder="Label (Home/Office)" value={addrForm.label} onChange={(e) => setAddrForm((p) => ({ ...p, label: e.target.value }))} />
@@ -1203,23 +1203,23 @@ export default function CustomersCrmWorkspace() {
                   <div style={{ display: "grid", gap: "14px" }}>
                     <h4 style={{ margin: 0, fontSize: "14px" }}>Orders ({profileData.orders?.length || 0})</h4>
                     {(profileData.orders || []).length === 0 ? (
-                      <div style={{ fontSize: "13px", color: "#6b7488" }}>No orders linked to this customer yet.</div>
+                      <div style={{ fontSize: "13px", color: "var(--dash-muted, #77746d)" }}>No orders linked to this customer yet.</div>
                     ) : (
                       <div style={{ display: "grid", gap: "8px" }}>
                         {profileData.orders.map((o) => (
-                          <div key={o.id} style={{ padding: "10px 12px", border: "1px solid #e3e3e3", borderRadius: "8px" }}>
+                          <div key={o.id} style={{ padding: "10px 12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                               <div>
                                 <b>#{o.orderNumber}</b>{" "}
                                 <span className="statusBadge">{o.orderStatus}</span>
-                                <span style={{ fontSize: "11.5px", color: "#6b7488", marginLeft: "6px" }}>
+                                <span style={{ fontSize: "11.5px", color: "var(--dash-muted, #77746d)", marginLeft: "6px" }}>
                                   {new Date(o.createdAt).toLocaleDateString()} · {o.paymentMethod}
                                 </span>
                               </div>
                               <b>{formatTenantMoney(o.total, o.currencyCode || cur)}</b>
                             </div>
                             {o.items?.length > 0 && (
-                              <div style={{ fontSize: "12px", color: "#465066", marginTop: "4px" }}>
+                              <div style={{ fontSize: "12px", color: "var(--dash-muted, #52504b)", marginTop: "4px" }}>
                                 {o.items.map((it) => `${it.title} ×${it.quantity}`).join(", ")}
                               </div>
                             )}
@@ -1232,9 +1232,9 @@ export default function CustomersCrmWorkspace() {
                       <>
                         <h4 style={{ margin: "6px 0 0", fontSize: "14px" }}>Returns &amp; Refunds</h4>
                         {profileData.returns.map((r) => (
-                          <div key={r.id} style={{ padding: "10px 12px", border: "1px solid #fecaca", background: "#fef2f2", borderRadius: "8px", fontSize: "12.5px" }}>
+                          <div key={r.id} style={{ padding: "10px 12px", border: "1px solid #fecaca", background: "var(--dash-danger-bg, #fef2f2)", borderRadius: "8px", fontSize: "12.5px" }}>
                             <b>{r.rmaNumber || "RMA"}</b> · Status: <b>{r.returnStatus}</b> · Refund: <b>{formatTenantMoney(r.refundAmount, cur)}</b>
-                            {r.returnReason && <div style={{ color: "#6b7488" }}>{r.returnReason}</div>}
+                            {r.returnReason && <div style={{ color: "var(--dash-muted, #77746d)" }}>{r.returnReason}</div>}
                           </div>
                         ))}
                       </>
@@ -1245,7 +1245,7 @@ export default function CustomersCrmWorkspace() {
                 {/* Drawer Tab: Communications Log */}
                 {drawerTab === "comms" && (
                   <div style={{ display: "grid", gap: "14px" }}>
-                    <form onSubmit={handleLogCommunication} style={{ background: "#f7f7f7", padding: "12px", borderRadius: "8px", border: "1px solid #e3e3e3", display: "grid", gap: "8px" }}>
+                    <form onSubmit={handleLogCommunication} style={{ background: "var(--dash-surface-2, #f7f7f7)", padding: "12px", borderRadius: "8px", border: "1px solid var(--dash-border, #e3e3e3)", display: "grid", gap: "8px" }}>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
                         <select className="shopifyInput" value={commForm.channel} onChange={(e) => setCommForm((p) => ({ ...p, channel: e.target.value }))}>
                           <option value="whatsapp">WhatsApp</option>
@@ -1275,15 +1275,15 @@ export default function CustomersCrmWorkspace() {
 
                     <div style={{ display: "grid", gap: "8px" }}>
                       {(profileData.communications || []).length === 0 ? (
-                        <div style={{ fontSize: "13px", color: "#6b7488" }}>No logged interactions yet.</div>
+                        <div style={{ fontSize: "13px", color: "var(--dash-muted, #77746d)" }}>No logged interactions yet.</div>
                       ) : (
                         profileData.communications.map((cm) => (
-                          <div key={cm.id} style={{ padding: "10px 12px", border: "1px solid #e3e3e3", borderRadius: "8px" }}>
-                            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11.5px", color: "#6b7488" }}>
-                              <span><b style={{ textTransform: "uppercase", color: "#3730a3" }}>{cm.channel}</b> · {cm.direction} · {cm.outcome}</span>
+                          <div key={cm.id} style={{ padding: "10px 12px", border: "1px solid var(--dash-border, #e3e3e3)", borderRadius: "8px" }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11.5px", color: "var(--dash-muted, #77746d)" }}>
+                              <span><b style={{ textTransform: "uppercase", color: "var(--dash-accent-ink, #6e3115)" }}>{cm.channel}</b> · {cm.direction} · {cm.outcome}</span>
                               <span>{new Date(cm.createdAt).toLocaleString()}</span>
                             </div>
-                            <div style={{ fontSize: "13px", marginTop: "4px", color: "#11141c" }}>{cm.summary}</div>
+                            <div style={{ fontSize: "13px", marginTop: "4px", color: "var(--dash-ink, #141413)" }}>{cm.summary}</div>
                           </div>
                         ))
                       )}

@@ -51,7 +51,7 @@
 .cosLaunchCard {
   position: relative;
   border-radius: 16px;
-  border: 1px solid #eadfd3;
+  border: 1px solid var(--adm-border, #eadfd3);
   background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
   box-shadow: 0 1px 3px rgba(32, 32, 30, 0.04), 0 10px 28px -12px rgba(32, 32, 30, 0.06);
   overflow: hidden;
@@ -66,8 +66,8 @@
   gap: 14px;
   flex-wrap: wrap;
   padding: 16px 20px;
-  border-bottom: 1px solid #eef1f5;
-  background: #ffffff;
+  border-bottom: 1px solid var(--adm-border, #f3eee5);
+  background: var(--adm-surface, #ffffff);
 }
 
 .cosLaunchHead.isCollapsed {
@@ -102,7 +102,7 @@
 
 .cosLaunchRingFill {
   fill: none;
-  stroke: #c4511f;
+  stroke: var(--adm-accent-ink, #c4511f);
   stroke-width: 3.5;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
@@ -112,7 +112,7 @@
   position: absolute;
   font-size: 11px;
   font-weight: 800;
-  color: #20201e;
+  color: var(--adm-ink, #20201e);
   letter-spacing: -0.02em;
 }
 
@@ -128,7 +128,7 @@
   font-size: 15.5px;
   font-weight: 750;
   letter-spacing: -0.02em;
-  color: #20201e;
+  color: var(--adm-ink, #20201e);
 }
 
 .cosLaunchPill {
@@ -139,14 +139,14 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #bbf7d0;
+  background: var(--adm-ok-bg, #edf1ea);
+  color: var(--adm-ok, #5c6e54);
+  border: 1px solid var(--adm-border, #e6ebe2);
 }
 
 .cosLaunchSub {
   font-size: 12.5px;
-  color: #74635a;
+  color: var(--adm-muted, #74635a);
   margin-top: 2px;
 }
 
@@ -163,9 +163,9 @@
   height: 32px;
   padding: 0 11px;
   border-radius: 8px;
-  border: 1px solid #eadfd3;
-  background: #ffffff;
-  color: #4a3b34;
+  border: 1px solid var(--adm-border, #eadfd3);
+  background: var(--adm-surface, #ffffff);
+  color: var(--adm-ink-2, #4a3b34);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -173,8 +173,8 @@
 }
 
 .cosLaunchGhostBtn:hover {
-  background: #fcf8f2;
-  border-color: #dccab8;
+  background: var(--adm-surface-2, #fcf8f2);
+  border-color: var(--adm-border-strong, #dccab8);
 }
 
 /* Split-Pane Master-Detail Body */
@@ -187,8 +187,8 @@
 /* Left AnimatedList Stepper */
 .cosLaunchList {
   padding: 12px;
-  border-right: 1px solid #eef1f5;
-  background: #fbfcfd;
+  border-right: 1px solid var(--adm-border, #f3eee5);
+  background: var(--adm-surface-2, #fbfcfd);
   display: grid;
   gap: 5px;
   align-content: start;
@@ -212,12 +212,12 @@
 }
 
 .cosLaunchStepBtn:hover {
-  background: #f4ede3;
+  background: var(--adm-surface-2, #f4ede3);
 }
 
 .cosLaunchStepBtn.isSelected {
-  background: #ffffff;
-  border-color: #d1fae5;
+  background: var(--adm-surface, #ffffff);
+  border-color: var(--adm-border, #edf1ea);
   box-shadow: 0 2px 8px rgba(32, 32, 30, 0.05);
 }
 
@@ -246,16 +246,16 @@
 }
 
 .cosLaunchStepDot.isNext {
-  background: #ecfdf5;
-  color: #c4511f;
+  background: var(--adm-ok-bg, #edf1ea);
+  color: var(--adm-accent-ink, #c4511f);
   border: 1.5px solid #c4511f;
   animation: cosLaunchPulse 2.2s infinite;
 }
 
 .cosLaunchStepDot.isTodo {
-  background: #f4ede3;
-  color: #74635a;
-  border: 1px solid #dccab8;
+  background: var(--adm-surface-2, #f4ede3);
+  color: var(--adm-muted, #74635a);
+  border: 1px solid var(--adm-border-strong, #dccab8);
 }
 
 .cosLaunchStepText {
@@ -265,28 +265,28 @@
 .cosLaunchStepTitle {
   font-size: 12.8px;
   font-weight: 650;
-  color: #20201e;
+  color: var(--adm-ink, #20201e);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .cosLaunchStepBtn.isDone .cosLaunchStepTitle {
-  color: #74635a;
+  color: var(--adm-muted, #74635a);
   text-decoration: line-through;
 }
 
 .cosLaunchStepTag {
   font-size: 10.5px;
   font-weight: 600;
-  color: #74635a;
+  color: var(--adm-muted, #74635a);
 }
 
 /* Right React-Bits SpotlightCard Stage */
 .cosLaunchSpotlight {
   position: relative;
   padding: 24px 26px;
-  background: #ffffff;
+  background: var(--adm-surface, #ffffff);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -338,7 +338,7 @@
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #c4511f;
+  color: var(--adm-accent-ink, #c4511f);
 }
 
 .cosLaunchStatusTag {
@@ -349,15 +349,15 @@
 }
 
 .cosLaunchStatusTag.isDone {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #bbf7d0;
+  background: var(--adm-ok-bg, #edf1ea);
+  color: var(--adm-ok, #5c6e54);
+  border: 1px solid var(--adm-border, #e6ebe2);
 }
 
 .cosLaunchStatusTag.isPending {
-  background: #fcf8f2;
-  color: #5c4b43;
-  border: 1px solid #eadfd3;
+  background: var(--adm-surface-2, #fcf8f2);
+  color: var(--adm-muted, #5c4b43);
+  border: 1px solid var(--adm-border, #eadfd3);
 }
 
 .cosLaunchStageTitle {
@@ -365,13 +365,13 @@
   font-size: 20px;
   font-weight: 750;
   letter-spacing: -0.025em;
-  color: #20201e;
+  color: var(--adm-ink, #20201e);
 }
 
 .cosLaunchStageDesc {
   margin: 0;
   font-size: 13.8px;
-  color: #5c4b43;
+  color: var(--adm-muted, #5c4b43);
   line-height: 1.6;
   max-width: 580px;
 }
@@ -382,10 +382,10 @@
   gap: 9px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #fcf8f2;
-  border: 1px solid #eadfd3;
+  background: var(--adm-surface-2, #fcf8f2);
+  border: 1px solid var(--adm-border, #eadfd3);
   font-size: 12.5px;
-  color: #4a3b34;
+  color: var(--adm-ink-2, #4a3b34);
 }
 
 .cosLaunchStageActions {
@@ -444,7 +444,7 @@
   display: grid;
   gap: 6px;
   padding-top: 14px;
-  border-top: 1px solid #f4ede3;
+  border-top: 1px solid var(--adm-border, #f4ede3);
 }
 
 .cosLaunchFooterMeta {
@@ -452,7 +452,7 @@
   justify-content: space-between;
   font-size: 11.5px;
   font-weight: 600;
-  color: #74635a;
+  color: var(--adm-muted, #74635a);
 }
 
 .cosLaunchBarTrack {
@@ -460,7 +460,7 @@
   height: 6px;
   width: 100%;
   border-radius: 999px;
-  background: #eadfd3;
+  background: var(--adm-border, #eadfd3);
   overflow: hidden;
 }
 
@@ -491,6 +491,6 @@
   }
   .cosLaunchList {
     border-right: none;
-    border-bottom: 1px solid #eef1f5;
+    border-bottom: 1px solid var(--adm-border, #f3eee5);
   }
 }

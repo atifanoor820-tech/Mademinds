@@ -544,7 +544,7 @@ export function AdjustBalanceModal({ account, busy, onClose, onSubmit }) {
               <div className="fin-fieldGrid">
                 <div className="fin-field">
                   <label>Current System Balance</label>
-                  <input type="text" readOnly value={money(account.balancePkr)} style={{ background: "#f7f7f7" }} />
+                  <input type="text" readOnly value={money(account.balancePkr)} style={{ background: "var(--dash-surface-2, #f7f7f7)" }} />
                 </div>
                 <div className="fin-field">
                   <label>Actual Balance Today</label>
@@ -676,7 +676,7 @@ export function VoidConfirmModal({ entry, busy, onClose, onConfirm }) {
   return (
     <ModalShell title="Void Ledger Entry?" onClose={onClose} maxWidth="420px">
       <div className="fin-modalBody">
-        <p style={{ margin: 0, fontSize: "13px", color: "#5b6478", lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "var(--dash-muted, #66645e)", lineHeight: 1.5 }}>
           Voiding reverses this entry&apos;s balance impact while keeping a struck-through audit record.
         </p>
         <div className="fin-callout fin-callout-bad">
