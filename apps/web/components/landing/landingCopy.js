@@ -15,6 +15,7 @@ export const LANDING_COPY = {
       workspace: "Workspace",
       menu: [
         { href: "#product", label: "Product", sub: "Workspace" },
+        { href: "#cro", label: "Built to sell", sub: "CRO" },
         { href: "#how-it-works", label: "How it works", sub: "3 layers" },
         { href: "#why", label: "Compare", sub: "vs Shopify, Salla & Zid" },
         { href: "#global", label: "Global reach", sub: "3D globe" },
@@ -29,8 +30,8 @@ export const LANDING_COPY = {
       ],
     },
     hero: {
-      title: "What would you build if your entire store ran from one calm screen?",
-      sub: "MadeMinds powers storefronts, multi-warehouse inventory, COD verification and courier settlements across seven markets — for one setup fee and a small monthly fee.",
+      title: "We build online stores that turn visitors into buyers.",
+      sub: "Every store we build is CRO-optimized: clear product pages, a short checkout and reminders for abandoned carts. Live in 5–7 working days, for one setup fee and a small monthly fee.",
       cta: "Get my store built",
       scroll: "Scroll",
       toOpen: "to open",
@@ -38,24 +39,45 @@ export const LANDING_COPY = {
     },
     trusted: "Registered with the Pakistan Software Export Board, SECP and local chambers of commerce",
     liveProjects: {
-      phrases: [
-        "Sell everywhere people shop.",
-        "Themes ready to launch.",
-        "Locally and globally.",
-      ],
+      eyebrow: "Our Work",
+      title: "Explore",
+      titleAccent: "Live Demos",
+      sub: "Real stores you can click through, designed to sell. Open one and shop around.",
       liveTag: "Theme",
       pill: "Live demo",
       openDemo: "Open live demo",
       allThemes: "See all themes",
     },
+    cro: {
+      title: "Every part of the page has one job: get the order",
+      lead: "CRO means conversion rate optimization: removing whatever stops a visitor from buying. Most stores add it later, app by app. We build it into yours from day one.",
+      // Order matters: the numbers match the pins on the example phone in CroSection.js.
+      notes: [
+        { title: "Price and saving together", body: "Shoppers see what they pay and how much they save, without doing the maths." },
+        { title: "Reviews where people decide", body: "Your customers' own reviews sit on the product page, not on a page nobody opens." },
+        { title: "Size help beside the sizes", body: "The size chart opens right there, so nobody leaves the page to check." },
+        { title: "Stock that tells the truth", body: "“Only 3 left” comes from your real inventory. We never fake urgency." },
+        { title: "Trust under the button", body: "Cash on delivery, secure payment and your exchange promise, in plain sight." },
+        { title: "A buy bar that stays", body: "On phones, the price and cart button stay on screen while shoppers scroll." },
+      ],
+      afterTitle: "It keeps working after the product page",
+      after: [
+        { title: "A cart that adds up", body: "The cart opens at the side and shows how much more gets free delivery." },
+        { title: "A checkout with no surprises", body: "Cities are suggested while typing, and the full total is on the order button." },
+        { title: "A second chance", body: "Shoppers who leave a full cart behind get a reminder with a link back to it." },
+        { title: "A report on every step", body: "See each step from visit to order, and where you lose the most buyers." },
+      ],
+      promise:
+        "Nobody can honestly promise you a sales figure. We build in what helps people buy, then show you your real conversion rate so you can keep improving it.",
+    },
     layers: {
-      title: "Three layers between a click and settled cash",
+      title: "More orders only help if you can deliver them",
       items: [
         {
           num: "1",
           plateLabel: "Your storefronts & channels",
-          title: "Your store built and live in 5–7 working days",
-          body: "Pick your store category, connect a custom domain with instant SSL, and publish in five languages with localized currencies.",
+          title: "Your CRO-optimized store, live in 5–7 working days",
+          body: "We design it, load your products and connect your domain with SSL, in up to five languages with local currencies.",
         },
         {
           num: "2",
@@ -72,13 +94,14 @@ export const LANDING_COPY = {
       ],
     },
     compare: {
-      title: "Shopify, Salla and Zid give you tools. We give you a finished store.",
+      title: "Shopify, Salla and Zid give you tools. We give you a finished store that's built to sell.",
       lead: "On DIY platforms, building the store is your job. With MadeMinds, it's ours.",
       recommended: "Done for you",
       cta: "Get my store built",
       note: "Based on publicly available information, December 2026. Shopify, Salla and Zid are trademarks of their respective owners; MadeMinds is not affiliated with them.",
       rows: [
         ["Who builds your store", "Our team, end to end", "You do", "You do", "You do"],
+        ["Conversion (CRO)", "Built in: buy bar, trust badges, free delivery bar, funnel report", "Depends on your theme and apps", "Depends on your theme and apps", "Depends on your theme and apps"],
         ["Pricing", "Setup fee + small monthly fee, store included", "Monthly subscription, store not included", "Subscription plans", "Subscription plans"],
         ["Product upload", "We upload 30 to 300 products, by plan", "You add every product", "You add every product", "You add every product"],
         ["Time to launch", "5–7 working days", "Depends on your setup", "Depends on your setup", "Depends on your setup"],
@@ -141,6 +164,14 @@ export const LANDING_COPY = {
       sourcesLabel: "Sources",
       items: [
         {
+          q: "What does CRO-optimized mean, and will my sales grow?",
+          a: "It means the store is built to turn more of your visitors into buyers: clear prices and savings, reviews, size charts, trust badges, a buy bar on phones, a short checkout and abandoned cart reminders. We can't promise a sales figure, because that also depends on your product, price and traffic. You can see your real conversion rate and where shoppers drop off in your dashboard. Growth includes a CRO review every 3 months, and Scale includes one every month.",
+          sources: [
+            { label: "Pricing breakdown", href: "/pricing" },
+            { label: "Browse themes", href: "/themes" },
+          ],
+        },
+        {
           q: "What do I pay, and when?",
           a: "One setup fee, then a monthly fee. You pay 50% of the setup fee to start. The other 50% and your first month are due at launch. After that the monthly fee is paid in advance each month, or you can take the annual bundle: setup plus 12 months for the price of 10. Prices are shown in your local currency.",
           sources: [
@@ -191,13 +222,13 @@ export const LANDING_COPY = {
       ],
     },
     closing: {
-      title: "Close the laptop with every order already dispatched",
-      sub: "Get your storefront live in 5–7 working days, connect your couriers and start taking orders across seven markets.",
+      title: "Give your visitors a store that's built to sell",
+      sub: "We build it in 5–7 working days. You connect your couriers, take orders and watch your conversion rate.",
       ctaPrimary: "Get my store built",
       ctaSecondary: "Open workspace",
     },
     footer: {
-      blurb: "We build your online store and give you one workspace to run it, for one setup fee and a small monthly fee.",
+      blurb: "We build CRO-optimized online stores and give you one workspace to run them, for one setup fee and a small monthly fee.",
       details:
         "MadeMinds CommerceOS unifies custom multilingual storefronts, multi-warehouse inventory ledgers, automated COD risk verification, regional courier booking, and real-time P&L settlements inside one tenant-isolated platform — engineered for fast-growing e-commerce brands across North America, Europe, GCC, and South Asia.",
       credentialsLabel: "Company registrations",
@@ -234,6 +265,7 @@ export const LANDING_COPY = {
       workspace: "لوحة التحكم",
       menu: [
         { href: "#product", label: "المنتج", sub: "مساحة العمل" },
+        { href: "#cro", label: "مصمم للبيع", sub: "CRO" },
         { href: "#how-it-works", label: "كيف يعمل", sub: "٣ طبقات" },
         { href: "#why", label: "المقارنة", sub: "مقابل شوبيفاي وسلة وزد" },
         { href: "#global", label: "انتشار عالمي", sub: "خريطة ٣D" },
@@ -248,8 +280,8 @@ export const LANDING_COPY = {
       ],
     },
     hero: {
-      title: "ماذا ستبني لو أُدير متجرك بالكامل من شاشة واحدة هادئة؟",
-      sub: "MadeMinds يدير واجهة متجرك، المخزون متعدد المستودعات، تأكيد الدفع عند الاستلام وتسويات شركات الشحن عبر سبعة أسواق — برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
+      title: "نبني متاجر إلكترونية تحوّل الزوار إلى مشترين.",
+      sub: "كل متجر نبنيه محسّن لزيادة التحويل (CRO): صفحات منتجات واضحة، دفع مختصر، وتذكير بالسلات المتروكة. جاهز خلال 5–7 أيام عمل، برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
       cta: "ابنوا متجري",
       scroll: "مرّر للأسفل",
       toOpen: "للفتح",
@@ -257,24 +289,45 @@ export const LANDING_COPY = {
     },
     trusted: "مسجّلون لدى مجلس تصدير البرمجيات الباكستاني وهيئة SECP وغرف التجارة المحلية",
     liveProjects: {
-      phrases: [
-        "بِع في كل مكان يتسوق فيه عملاؤك.",
-        "قوالب جاهزة للإطلاق.",
-        "محليًا وعالميًا.",
-      ],
+      eyebrow: "أعمالنا",
+      title: "استكشف",
+      titleAccent: "العروض المباشرة",
+      sub: "متاجر حقيقية يمكنك تصفحها، مصممة للبيع. افتح أحدها وتجوّل فيه.",
       liveTag: "قالب",
       pill: "عرض مباشر",
       openDemo: "افتح العرض المباشر",
       allThemes: "كل القوالب",
     },
+    cro: {
+      title: "لكل جزء في الصفحة مهمة واحدة: إتمام الطلب",
+      lead: "تحسين معدل التحويل (CRO) يعني إزالة كل ما يمنع الزائر من الشراء. معظم المتاجر تضيفه لاحقًا، تطبيقًا بعد تطبيق. نحن نبنيه في متجرك من اليوم الأول.",
+      // Order matters: the numbers match the pins on the example phone in CroSection.js.
+      notes: [
+        { title: "السعر والتوفير معًا", body: "يرى المتسوق ما سيدفعه وكم سيوفّر دون أي حساب." },
+        { title: "التقييمات حيث يُتخذ القرار", body: "تقييمات عملائك تظهر في صفحة المنتج نفسها، لا في صفحة لا يفتحها أحد." },
+        { title: "دليل المقاسات بجانب المقاسات", body: "يفتح جدول المقاسات في مكانه، فلا يغادر أحد الصفحة للتأكد." },
+        { title: "مخزون صادق", body: "عبارة «بقي 3 فقط» مصدرها مخزونك الحقيقي. لا نصطنع الاستعجال أبدًا." },
+        { title: "الثقة تحت زر الشراء", body: "الدفع عند الاستلام والدفع الآمن ووعد الاستبدال، كلها أمام العين." },
+        { title: "شريط شراء ثابت", body: "على الجوال يبقى السعر وزر السلة ظاهرين أثناء التمرير." },
+      ],
+      afterTitle: "ويستمر العمل بعد صفحة المنتج",
+      after: [
+        { title: "سلة تشجّع على الإكمال", body: "تفتح السلة جانبيًا وتوضح كم تبقّى للحصول على توصيل مجاني." },
+        { title: "دفع بلا مفاجآت", body: "اقتراح المدن أثناء الكتابة، والمبلغ الكامل ظاهر على زر الطلب." },
+        { title: "فرصة ثانية", body: "من يترك سلته ممتلئة يصله تذكير مع رابط يعيده إليها." },
+        { title: "تقرير لكل خطوة", body: "شاهد كل خطوة من الزيارة إلى الطلب، وأين تخسر أكثر المشترين." },
+      ],
+      promise:
+        "لا أحد يستطيع أن يعدك بصدق برقم مبيعات. نحن نبني ما يساعد الناس على الشراء، ثم نعرض لك معدل التحويل الحقيقي لتواصل تحسينه.",
+    },
     layers: {
-      title: "ثلاث طبقات بين النقرة واستلام الأرباح",
+      title: "زيادة الطلبات لا تفيد إلا إذا استطعت توصيلها",
       items: [
         {
           num: "١",
           plateLabel: "واجهات متجرك وقنواتك",
-          title: "متجرك جاهز ومنشور خلال 5–7 أيام عمل",
-          body: "اختر فئة متجرك، اربط نطاقك الخاص مع شهادة SSL فورية، وانشر بخمس لغات مع عملات محلية.",
+          title: "متجرك المحسّن للتحويل جاهز خلال 5–7 أيام عمل",
+          body: "نصممه ونرفع منتجاتك ونربط نطاقك مع شهادة SSL، بما يصل إلى خمس لغات وبالعملات المحلية.",
         },
         {
           num: "٢",
@@ -291,13 +344,14 @@ export const LANDING_COPY = {
       ],
     },
     compare: {
-      title: "Shopify وسلة وزد تعطيك أدوات. نحن نعطيك متجرًا جاهزًا.",
+      title: "Shopify وسلة وزد تعطيك أدوات. نحن نعطيك متجرًا جاهزًا ومصممًا للبيع.",
       lead: "في منصات البناء الذاتي، بناء المتجر مهمتك. مع MadeMinds، هو مهمتنا.",
       recommended: "ننجزه عنك",
       cta: "ابنوا متجري الآن",
       note: "بناءً على معلومات متاحة للعامة، ديسمبر 2026. Shopify وسلة وزد علامات تجارية لأصحابها؛ ولا ترتبط MadeMinds بها.",
       rows: [
         ["من يبني متجرك", "فريقنا من البداية للنهاية", "أنت", "أنت", "أنت"],
+        ["تحسين التحويل (CRO)", "مدمج: شريط شراء، شارات ثقة، شريط التوصيل المجاني، تقرير مسار الشراء", "حسب القالب والتطبيقات", "حسب القالب والتطبيقات", "حسب القالب والتطبيقات"],
         ["التسعير", "رسوم إعداد + رسوم شهرية بسيطة، والمتجر مشمول", "اشتراك شهري، والمتجر غير مشمول", "باقات اشتراك", "باقات اشتراك"],
         ["رفع المنتجات", "نرفع من 30 إلى 300 منتج حسب الباقة", "تضيف كل منتج بنفسك", "تضيف كل منتج بنفسك", "تضيف كل منتج بنفسك"],
         ["وقت الإطلاق", "5–7 أيام عمل", "حسب إعدادك", "حسب إعدادك", "حسب إعدادك"],
@@ -360,6 +414,14 @@ export const LANDING_COPY = {
       sourcesLabel: "المصادر",
       items: [
         {
+          q: "ما معنى متجر محسّن للتحويل (CRO)، وهل ستزيد مبيعاتي؟",
+          a: "يعني أن المتجر مبني لتحويل عدد أكبر من زوارك إلى مشترين: أسعار وتوفير واضحان، تقييمات، جداول مقاسات، شارات ثقة، شريط شراء على الجوال، دفع مختصر وتذكير بالسلات المتروكة. لا يمكننا أن نعدك برقم مبيعات، فذلك يعتمد أيضًا على منتجك وسعرك وعدد زوارك. يمكنك رؤية معدل التحويل الحقيقي وأين يتوقف المتسوقون في لوحة التحكم. تشمل باقة Growth مراجعة CRO كل 3 أشهر، وباقة Scale مراجعة كل شهر.",
+          sources: [
+            { label: "تفاصيل الأسعار", href: "/pricing" },
+            { label: "تصفح القوالب", href: "/themes" },
+          ],
+        },
+        {
           q: "كم أدفع، ومتى؟",
           a: "رسوم إعداد مرة واحدة ثم رسوم شهرية. تدفع 50% من رسوم الإعداد للبدء، والنصف الآخر مع الشهر الأول عند الإطلاق. بعد ذلك تُدفع الرسوم الشهرية مقدمًا كل شهر، أو تختار الباقة السنوية: الإعداد و12 شهرًا بسعر 10 أشهر. تظهر الأسعار بعملتك المحلية.",
           sources: [
@@ -407,13 +469,13 @@ export const LANDING_COPY = {
       ],
     },
     closing: {
-      title: "أغلق الحاسوب وكل طلباتك قد شُحنت بالفعل",
-      sub: "أطلق متجرك خلال 5–7 أيام عمل، اربط شركات الشحن وابدأ باستقبال الطلبات في سبعة أسواق.",
+      title: "امنح زوارك متجرًا مصممًا للبيع",
+      sub: "نبنيه خلال 5–7 أيام عمل. وأنت تربط شركات الشحن وتستقبل الطلبات وتتابع معدل التحويل.",
       ctaPrimary: "ابنوا متجري",
       ctaSecondary: "افتح لوحة التحكم",
     },
     footer: {
-      blurb: "نبني متجرك الإلكتروني ونعطيك لوحة واحدة لإدارته، برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
+      blurb: "نبني متاجر إلكترونية محسّنة للتحويل (CRO) ونعطيك لوحة واحدة لإدارتها، برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
       details:
         "يوحّد MadeMinds CommerceOS واجهات المتاجر متعددة اللغات، إدارة المخزون عبر عدة مستودعات، تأكيد طلبات الدفع عند الاستلام، الربط الآلي مع شركات الشحن، وتسويات الأرباح الفورية في منصة واحدة معزولة بالكامل لخدمة العلامات التجارية في الخليج وأوروبا وأمريكا وجنوب آسيا.",
       credentialsLabel: "تسجيلات الشركة",
@@ -450,6 +512,7 @@ export const LANDING_COPY = {
       workspace: "Panel",
       menu: [
         { href: "#product", label: "Producto", sub: "Espacio de trabajo" },
+        { href: "#cro", label: "Hecha para vender", sub: "CRO" },
         { href: "#how-it-works", label: "Cómo funciona", sub: "3 capas" },
         { href: "#why", label: "Comparar", sub: "vs Shopify, Salla y Zid" },
         { href: "#global", label: "Alcance global", sub: "Globo 3D" },
@@ -464,8 +527,8 @@ export const LANDING_COPY = {
       ],
     },
     hero: {
-      title: "¿Qué construirías si toda tu tienda funcionara desde una sola pantalla?",
-      sub: "MadeMinds impulsa tu tienda online, inventario multialmacén, verificación contra reembolso y liquidaciones en siete mercados — por un pago inicial y una pequeña cuota mensual.",
+      title: "Creamos tiendas online que convierten visitas en compradores.",
+      sub: "Cada tienda que creamos está optimizada para convertir (CRO): fichas de producto claras, un checkout corto y recordatorios de carritos abandonados. Lista en 5–7 días laborables, por un pago inicial y una pequeña cuota mensual.",
       cta: "Quiero mi tienda",
       scroll: "Desliza",
       toOpen: "para abrir",
@@ -473,24 +536,45 @@ export const LANDING_COPY = {
     },
     trusted: "Registrados en la Junta de Exportación de Software de Pakistán, la SECP y cámaras de comercio locales",
     liveProjects: {
-      phrases: [
-        "Vende donde compran tus clientes.",
-        "Temas listos para lanzar.",
-        "Local y globalmente.",
-      ],
+      eyebrow: "Nuestro trabajo",
+      title: "Explora",
+      titleAccent: "demos en vivo",
+      sub: "Tiendas reales que puedes recorrer, diseñadas para vender. Abre una y date una vuelta.",
       liveTag: "Tema",
       pill: "Demo en vivo",
       openDemo: "Abrir demo en vivo",
       allThemes: "Ver todos los temas",
     },
+    cro: {
+      title: "Cada parte de la página tiene una misión: conseguir el pedido",
+      lead: "CRO es la optimización de la tasa de conversión: quitar todo lo que frena la compra. La mayoría de las tiendas lo añade después, app por app. Nosotros lo incluimos en la tuya desde el primer día.",
+      // Order matters: the numbers match the pins on the example phone in CroSection.js.
+      notes: [
+        { title: "Precio y ahorro juntos", body: "El comprador ve lo que paga y cuánto ahorra, sin hacer cuentas." },
+        { title: "Reseñas donde se decide", body: "Las opiniones de tus clientes están en la ficha del producto, no en una página que nadie abre." },
+        { title: "Ayuda junto a las tallas", body: "La guía de tallas se abre ahí mismo, y nadie sale de la página para comprobarla." },
+        { title: "Stock que dice la verdad", body: "«Solo quedan 3» sale de tu inventario real. Nunca fingimos urgencia." },
+        { title: "Confianza bajo el botón", body: "Contra reembolso, pago seguro y tu política de cambios, a la vista." },
+        { title: "Una barra de compra fija", body: "En el móvil, el precio y el botón siguen en pantalla al desplazarse." },
+      ],
+      afterTitle: "Y sigue trabajando después de la ficha de producto",
+      after: [
+        { title: "Un carrito que anima", body: "Se abre a un lado y muestra cuánto falta para el envío gratis." },
+        { title: "Un checkout sin sorpresas", body: "Sugiere ciudades al escribir y muestra el total en el botón de pedido." },
+        { title: "Una segunda oportunidad", body: "Quien deja el carrito lleno recibe un recordatorio con un enlace para volver." },
+        { title: "Un informe de cada paso", body: "Mira cada paso de la visita al pedido y dónde pierdes más compradores." },
+      ],
+      promise:
+        "Nadie puede prometerte con honestidad una cifra de ventas. Incluimos lo que ayuda a comprar y te mostramos tu tasa de conversión real para que sigas mejorándola.",
+    },
     layers: {
-      title: "Tres capas entre un clic y el dinero en tu banco",
+      title: "Más pedidos solo ayudan si puedes entregarlos",
       items: [
         {
           num: "1",
           plateLabel: "Tus tiendas y canales",
-          title: "Tu tienda lista y publicada en 5–7 días laborables",
-          body: "Elige tu categoría, conecta tu dominio propio con SSL automático y publica en cinco idiomas con monedas locales.",
+          title: "Tu tienda optimizada para vender, en 5–7 días laborables",
+          body: "La diseñamos, cargamos tus productos y conectamos tu dominio con SSL, en hasta cinco idiomas y con monedas locales.",
         },
         {
           num: "2",
@@ -507,13 +591,14 @@ export const LANDING_COPY = {
       ],
     },
     compare: {
-      title: "Shopify, Salla y Zid te dan herramientas. Nosotros, una tienda terminada.",
+      title: "Shopify, Salla y Zid te dan herramientas. Nosotros, una tienda terminada y hecha para vender.",
       lead: "En las plataformas DIY, construir la tienda es tu trabajo. Con MadeMinds, es el nuestro.",
       recommended: "Hecho por nosotros",
       cta: "Quiero mi tienda",
       note: "Basado en información pública, diciembre de 2026. Shopify, Salla y Zid son marcas de sus respectivos propietarios; MadeMinds no está afiliado a ellos.",
       rows: [
         ["Quién construye tu tienda", "Nuestro equipo, de principio a fin", "Tú", "Tú", "Tú"],
+        ["Conversión (CRO)", "Incluida: barra de compra, sellos de confianza, barra de envío gratis, informe de embudo", "Depende de tu tema y apps", "Depende de tu tema y apps", "Depende de tu tema y apps"],
         ["Precio", "Pago inicial + pequeña cuota mensual, tienda incluida", "Suscripción mensual, tienda no incluida", "Planes de suscripción", "Planes de suscripción"],
         ["Carga de productos", "Subimos de 30 a 300 productos, según el plan", "Subes cada producto", "Subes cada producto", "Subes cada producto"],
         ["Tiempo hasta publicar", "5–7 días laborables", "Depende de tu configuración", "Depende de tu configuración", "Depende de tu configuración"],
@@ -576,6 +661,14 @@ export const LANDING_COPY = {
       sourcesLabel: "Fuentes",
       items: [
         {
+          q: "¿Qué significa optimizada para CRO? ¿Crecerán mis ventas?",
+          a: "Significa que la tienda está hecha para convertir más visitas en compradores: precios y ahorros claros, reseñas, guías de tallas, sellos de confianza, barra de compra en el móvil, checkout corto y recordatorios de carritos abandonados. No podemos prometer una cifra de ventas, porque también depende de tu producto, tu precio y tu tráfico. En tu panel ves tu tasa de conversión real y dónde se van los compradores. Growth incluye una revisión de CRO cada 3 meses y Scale, una cada mes.",
+          sources: [
+            { label: "Detalle de precios", href: "/pricing" },
+            { label: "Ver temas", href: "/themes" },
+          ],
+        },
+        {
           q: "¿Qué pago y cuándo?",
           a: "Un pago inicial y después una cuota mensual. Pagas el 50% del pago inicial para empezar; el otro 50% y el primer mes se pagan al publicar. Después la cuota se paga por adelantado cada mes, o puedes elegir el paquete anual: pago inicial y 12 meses al precio de 10. Los precios se muestran en tu moneda local.",
           sources: [
@@ -623,13 +716,13 @@ export const LANDING_COPY = {
       ],
     },
     closing: {
-      title: "Cierra el portátil con todos los pedidos ya despachados",
-      sub: "Lanza tu tienda en 5–7 días laborables, conecta tus couriers y comienza a vender en siete mercados.",
+      title: "Dale a tus visitas una tienda hecha para vender",
+      sub: "La creamos en 5–7 días laborables. Tú conectas tus couriers, recibes pedidos y sigues tu tasa de conversión.",
       ctaPrimary: "Quiero mi tienda",
       ctaSecondary: "Abrir panel",
     },
     footer: {
-      blurb: "Construimos tu tienda online y te damos un solo panel para gestionarla, por un pago inicial y una pequeña cuota mensual.",
+      blurb: "Creamos tiendas online optimizadas para CRO y te damos un solo panel para gestionarlas, por un pago inicial y una pequeña cuota mensual.",
       details:
         "MadeMinds CommerceOS unifica tiendas multilingües, inventario multialmacén, verificación automática contra entrega (COD), reserva directa de couriers y conciliación de ganancias en vivo dentro de una plataforma aislada para marcas en Norteamérica, Europa, el Golfo y Asia del Sur.",
       credentialsLabel: "Registros de la empresa",

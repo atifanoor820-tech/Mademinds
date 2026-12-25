@@ -50,7 +50,8 @@ export const THEMES = [
   {
     id: "meva",
     name: "Meva",
-    url: "https://heros-kd3z.vercel.app/meva/",
+    // The Vercel copy is gone (404), so the demo runs from the copy built into this site.
+    url: "/theme-runtime/meva/index.html",
     domain: "meva · demo store",
     category: "food",
     blurb: "Dry-fruit house — weight variants, a build-your-own gift box and pack-date freshness labels.",

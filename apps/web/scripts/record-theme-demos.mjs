@@ -18,14 +18,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.resolve(here, "../public/themes");
+// OUT_DIR=public/home/demos records for the public /themes page only and leaves the dashboard's pictures alone.
+const outDir = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.resolve(here, "../public/themes");
 
 export const THEMES = [
   { id: "nikey", url: "https://heros-kd3z.vercel.app/nikey/" },
   { id: "bustaniya", url: "https://heros-kd3z.vercel.app/bustaniya/" },
   { id: "vitrine", url: "https://heros-kd3z.vercel.app/vitrine/", mode: "drag" },
   { id: "holey", url: "https://heros-kd3z.vercel.app/donuts/" },
-  { id: "meva", url: "https://heros-kd3z.vercel.app/meva/" },
+  { id: "meva", url: "http://localhost:3000/theme-runtime/meva/index.html" } /* start the site first */,
 ];
 
 // Viewport matches the hero laptop screen aspect (1550 x 1000).
@@ -35,7 +36,7 @@ const FPS = 25;
 // With a real GPU the screencast runs ~25-30 fps; raise SLOW if it drops (interactions run SLOW× slower
 // and the timeline is compressed by SLOW× when encoding (smooth ~20 fps result).
 const SLOW = 1;
-const PORT = 9334;
+const PORT = Number(process.env.PORT) || 9334;
 
 const CHROME =
   process.env.CHROME_PATH ||

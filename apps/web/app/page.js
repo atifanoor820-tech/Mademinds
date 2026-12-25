@@ -1,13 +1,37 @@
-import CommerceLandingPage from "../components/landing/CommerceLandingPage";
+import HomePage from "../components/home/HomePage";
+import { ASSETS } from "../components/home/homeContent";
+import { HEAD_SCRIPT } from "../components/home/homeHead";
 import { PUBLIC_ROBOTS } from "../lib/siteInfo";
 
+const title = "MadeMinds — CRO-Optimized Online Stores, Built for You";
+const description =
+  "We design and build online stores that turn visitors into buyers, live in 5–7 working days, with one workspace for orders, stock, couriers and payouts.";
+
 export const metadata = {
+  metadataBase: new URL("https://www.mademinds.site"),
   robots: PUBLIC_ROBOTS,
-  title: "MadeMinds — Commerce Operations & ERP Platform",
-  description:
-    "Create orders, manage multi-warehouse inventory, verify COD shipments, automate couriers, and launch isolated workspaces from one calm system.",
+  title,
+  description,
+  openGraph: { type: "website", siteName: "MadeMinds", title, description, url: "/", images: [{ url: ASSETS.OG_IMAGE, width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title, description, images: [ASSETS.OG_IMAGE] },
 };
 
-export default function HomePage() {
-  return <CommerceLandingPage />;
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#20201E" },
+  ],
+};
+
+export default function Page() {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
+      <HomePage />
+    </>
+  );
 }

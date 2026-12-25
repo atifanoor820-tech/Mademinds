@@ -255,12 +255,12 @@ test("Next.js /api/health liveness endpoint and next.config.mjs baseline securit
 });
 
 test("Luxury CommerceOS Landing Page on / and Workspace Dashboard on /workspace wire real order creation, workspace launch & 2FA auth", () => {
-  const landingSrc = readFileSync(path.join(webRoot, "components/landing/CommerceLandingPage.js"), "utf8");
+  const landingSrc = readFileSync(path.join(webRoot, "components/home/HomePage.js"), "utf8");
   const homePageSrc = readFileSync(path.join(webRoot, "app/page.js"), "utf8");
   const workspacePageSrc = readFileSync(path.join(webRoot, "app/workspace/page.js"), "utf8");
   const adminSrc = readFileSync(path.join(webRoot, "components/AdminDashboard.js"), "utf8");
 
-  assert.ok(homePageSrc.includes("CommerceLandingPage"), "Root / route must render CommerceLandingPage");
+  assert.ok(homePageSrc.includes("components/home/HomePage"), "Root / route must render HomePage");
   assert.ok(workspacePageSrc.includes("AdminClientWrapper"), "/workspace route must render AdminClientWrapper");
   assert.ok(adminSrc.includes('Dashboard: "/workspace"'), "AdminDashboard Overview route must map to /workspace");
   assert.ok(landingSrc.includes('"/api/v1/orders"'), "Landing page must wire live order creation");

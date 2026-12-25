@@ -29,6 +29,7 @@ import {
   Store,
   Sun,
   Tag,
+  TrendingUp,
   Truck,
   Users,
   Webhook,
@@ -381,114 +382,116 @@ export function TrustedMarquee({ copy = LANDING_COPY.en }) {
 }
 
 // ============================================================================
-// Section 3: Kinetic Headline + Asymmetric 3-Card Theme Showcase (#product)
+// Section 3: Live Demos — Fanned 3-Card Theme Showcase (#product)
 // ============================================================================
 
-export function ProductShowcase({ copy = LANDING_COPY.en }) {
-  const [activeIdx, setActiveIdx] = useState(1);
-  const lp = copy.liveProjects || LANDING_COPY.en.liveProjects;
-  const pick = (id) => THEMES.find((t) => t.id === id);
-  const [left, mid, right] = [pick("bustaniya"), pick("holey"), pick("nikey")];
+// Side cards tilt away from the centre one. `art` files are portrait crops of each theme's own store.
+const DEMO_CARDS = [
+  { id: "bustaniya", side: "left" },
+  { id: "nikey", side: "center" },
+  { id: "meva", side: "right" },
+];
 
-  const wideCard = (t, idx) => (
-    <Link
-      href={`/themes?demo=${t.id}`}
-      onMouseEnter={() => setActiveIdx(idx)}
-      aria-label={`${t.name} — ${lp.openDemo}`}
-      className={`mm-live-card mm-live-card--wide ${activeIdx === idx ? "is-active" : ""}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/themes/${t.id}-sm.webp`} srcSet={`/themes/${t.id}-sm.webp 800w, /themes/${t.id}.webp 1440w`} sizes="(max-width: 900px) 100vw, 600px" alt={`${t.name} theme`} className="mm-live-card__img" loading="lazy" decoding="async" />
-      <div className="mm-live-card__scrim" aria-hidden="true" />
-      <div className="mm-live-card__top" dir="ltr">
-        <span className="mm-live-badge">
-          <i aria-hidden="true" />
-          {lp.liveTag} · {t.name}
-        </span>
-        <span className="mm-live-arrow" aria-hidden="true">
-          <ArrowUpRight size={16} />
-        </span>
-      </div>
-      <div className="mm-live-card__bottom">
-        <span className="mm-live-shop-pill">
-          <Play size={12} fill="currentColor" strokeWidth={0} />
-          {lp.pill}
-        </span>
-        <div className="mm-live-meta">
-          <strong>{t.name}</strong>
-          <span>
-            <span aria-hidden="true" style={{ display: "inline-flex", gap: 3 }}>
-              {t.swatches.map((c) => (
-                <i key={c} style={{ width: 10, height: 10, borderRadius: 999, background: c, border: "1px solid rgba(255,255,255,.5)", display: "inline-block" }} />
-              ))}
-            </span>
-            {CAT_LABEL[t.category]} · {t.tags.slice(0, 2).join(" · ")}
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
+export function ProductShowcase({ copy = LANDING_COPY.en }) {
+  const lp = copy.liveProjects || LANDING_COPY.en.liveProjects;
 
   return (
     <section id="product" aria-labelledby="product-title" className="mm-section">
-      <div className="mm-container">
+      <div className="mm-demos">
         <Reveal>
-          <h2 id="product-title" className="mm-kinetic-heading">
-            {lp.phrases.map((phrase, idx) => (
-              <button
-                key={phrase}
-                type="button"
-                onMouseEnter={() => setActiveIdx(idx)}
-                onClick={() => setActiveIdx(idx)}
-                className={`mm-kinetic-phrase ${activeIdx === idx ? "is-lit" : ""}`}
-              >
-                {phrase}
-              </button>
-            ))}
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mm-live-grid">
-            {wideCard(left, 0)}
-
-            <Link
-              href={`/themes?demo=${mid.id}`}
-              onMouseEnter={() => setActiveIdx(1)}
-              aria-label={`${mid.name} — ${lp.openDemo}`}
-              className={`mm-live-card mm-live-card--phone ${activeIdx === 1 ? "is-active" : ""}`}
-            >
-              <div className="mm-phone-stage" dir="ltr">
-                <div className="mm-phone-bezel">
-                  <div className="mm-phone-notch" aria-hidden="true" />
-                  <div className="mm-phone-bar">
-                    <span>9:41</span>
-                    <span className="mm-phone-domain">{mid.domain}</span>
-                  </div>
-                  <div className="mm-phone-screen">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/themes/${mid.id}.webp`} alt={`${mid.name} theme on mobile`} loading="lazy" decoding="async" />
-                  </div>
-                  <div className="mm-phone-foot">
-                    <div>
-                      <strong>{mid.name}</strong>
-                      <small>{CAT_LABEL[mid.category]}</small>
-                    </div>
-                    <span className="mm-phone-cta">
-                      <ArrowUpRight size={14} />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {wideCard(right, 2)}
+          <div className="mm-demos__head">
+            <p className="mm-demos__eyebrow">
+              <span>{lp.eyebrow}</span>
+            </p>
+            <h2 id="product-title" className="mm-demos__title">
+              {lp.title} <em>{lp.titleAccent}</em>
+            </h2>
+            <p className="mm-demos__sub">{lp.sub}</p>
           </div>
         </Reveal>
 
-        <div style={{ display: "flex", justifyContent: "center", marginTop: 28 }}>
-          <Link href="/themes" className="mm-hero-cta" style={{ marginTop: 0 }}>
-            {lp.allThemes} <ArrowRight size={16} strokeWidth={1.85} />
+        <Reveal delay={0.08}>
+          <div className="mm-demos__stage" dir="ltr">
+            <svg className="mm-demos__orbit" viewBox="0 0 1100 420" fill="none" aria-hidden="true">
+              <ellipse cx="550" cy="210" rx="540" ry="120" transform="rotate(-7 550 210)" />
+            </svg>
+            <svg className="mm-demos__spark" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+              <path d="M8 40 L24 48 M18 16 L32 36 M44 6 L46 28" />
+            </svg>
+
+            <div className="mm-demos__fan">
+              {DEMO_CARDS.map(({ id, side }) => {
+                const t = THEMES.find((theme) => theme.id === id);
+                return (
+                  <Link
+                    key={id}
+                    href={`/themes?demo=${id}`}
+                    aria-label={`${t.name} — ${lp.openDemo}`}
+                    className={`mm-demo mm-demo--${side}`}
+                  >
+                    <span className="mm-demo__face">
+                      {id === "nikey" ? (
+                        <span className="mm-demo__shoe" aria-hidden="true">
+                          <b>
+                            Move
+                            <br />
+                            Better.
+                          </b>
+                          <small>Shop the look</small>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/themes/nikey-card.webp" alt="" width={860} height={354} loading="lazy" decoding="async" />
+                        </span>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={`/themes/${id}-card.webp`}
+                          alt=""
+                          width={760}
+                          height={950}
+                          className="mm-demo__img"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <span className="mm-demo__scrim" aria-hidden="true" />
+                      <span className="mm-demo__top">
+                        <span className="mm-demo__badge">
+                          <i aria-hidden="true" />
+                          {lp.liveTag} · {t.name}
+                        </span>
+                        <span className="mm-demo__arrow" aria-hidden="true">
+                          <ArrowUpRight size={15} />
+                        </span>
+                      </span>
+                      <span className="mm-demo__bottom">
+                        <span className="mm-demo__pill">
+                          <Play size={11} fill="currentColor" strokeWidth={0} />
+                          {lp.pill}
+                        </span>
+                        <strong>{t.name}</strong>
+                        <span className="mm-demo__meta">
+                          <span className="mm-demo__dots" aria-hidden="true">
+                            {t.swatches.map((c) => (
+                              <i key={c} style={{ background: c }} />
+                            ))}
+                          </span>
+                          <span>
+                            {CAT_LABEL[t.category]} · {t.tags[0]}
+                            {id !== "meva" && <span className="mm-demo__extra"> · {t.tags[1]}</span>}
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mm-demos__foot">
+          <Link href="/themes" className="mm-demos__all">
+            {lp.allThemes} <ArrowRight size={17} strokeWidth={1.85} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -594,9 +597,10 @@ const COMPARE_COLS = [
   { key: "zid", name: "Zid", site: "zid.sa" },
 ];
 
-const COMPARE_ROW_ICONS = [Users, Tag, Box, Zap, Globe, Mail];
+const COMPARE_ROW_ICONS = [Users, TrendingUp, Tag, Box, Zap, Globe, Mail];
 const COMPARE_MARKS = [
   ["y", "n", "n", "n"],
+  ["y", "-", "-", "-"],
   ["y", "-", "-", "-"],
   ["y", "n", "n", "n"],
   ["y", "-", "-", "-"],

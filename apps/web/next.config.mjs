@@ -47,7 +47,7 @@ const nextConfig = {
       // Pictures, videos and theme files in /public: browsers keep them a day, then show the old copy while they check
       // for a new one.
       {
-        source: "/:dir(themes|partners|store-assets|projects)/:file+",
+        source: "/:dir(home|themes|partners|store-assets|projects)/:file+",
         headers: staticHeaders,
       },
       { source: "/theme-runtime/:theme/assets/:file+", headers: staticHeaders },

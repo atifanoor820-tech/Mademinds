@@ -6,6 +6,7 @@ import AppLink from "@/components/shared/AppLink";
 import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import "../../app/landing-stage.css";
 import LaptopStage from "./LaptopStage";
+import CroSection from "./CroSection";
 import GlobalNetworkSection from "./GlobalNetworkSection";
 import { LANDING_COPY } from "./landingCopy";
 import {
@@ -116,6 +117,7 @@ export default function CommerceLandingPage() {
         <div id="main-sheet" className="mm-sheet">
           <TrustedMarquee copy={copy} />
           <ProductShowcase copy={copy} />
+          <CroSection copy={copy} />
           <ThreeLayersSection copy={copy} />
           <CompareSection copy={copy} />
           <GlobalNetworkSection theme={theme} accent={accent} copy={copy.global} />
