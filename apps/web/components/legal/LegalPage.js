@@ -47,7 +47,7 @@ export default function LegalPage({ title, updated, intro, current, children }) 
         </nav>
         <h1>{title}</h1>
         <p className="mm-legal__meta">
-          Last updated {updated} · {SITE_INFO.company.legalName}
+          Last updated {updated} · {SITE_INFO.brand}
         </p>
         {intro ? <p className="mm-legal__intro">{intro}</p> : null}
         {children}

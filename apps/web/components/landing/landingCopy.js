@@ -8,7 +8,7 @@ export const LANDING_COPY = {
   en: {
     dir: "ltr",
     header: {
-      tagline: "A product of Nexthorne (Pvt) Ltd",
+      tagline: "MadeMinds",
       launch: "Launch",
       store: "store",
       signIn: "Sign in",
@@ -258,7 +258,7 @@ export const LANDING_COPY = {
   ar: {
     dir: "rtl",
     header: {
-      tagline: "من منتجات Nexthorne (Pvt) Ltd",
+      tagline: "MadeMinds",
       launch: "أطلق",
       store: "متجرك",
       signIn: "تسجيل الدخول",
@@ -505,7 +505,7 @@ export const LANDING_COPY = {
   es: {
     dir: "ltr",
     header: {
-      tagline: "Un producto de Nexthorne (Pvt) Ltd",
+      tagline: "MadeMinds",
       launch: "Lanzar",
       store: "tienda",
       signIn: "Iniciar sesión",

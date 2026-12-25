@@ -7,12 +7,8 @@
 export const SITE_INFO = {
   brand: "MadeMinds",
 
-  // Registered company that owns and bills for MadeMinds.
+  // Company details shown in the footer and legal pages.
   company: {
-    legalName: "Nexthorne (Private) Limited",
-    shortName: "Nexthorne PVT LTD",
-    // Shown in the footer so visitors understand who "Nexthorne" is.
-    explainer: "MadeMinds is a product of Nexthorne (Private) Limited, the registered company that builds, runs and bills for it.",
     country: "Pakistan",
     registrationNo: "", // e.g. SECP company registration number
     address: "",

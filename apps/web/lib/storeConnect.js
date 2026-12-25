@@ -52,7 +52,7 @@ export const AI_TOOLS = [
 
 export const BUILD_GOALS = [
   { id: "new", label: "New online store", hint: "A complete store, from home page to checkout" },
-  { id: "existing", label: "My existing website", hint: "Keeps your design, adds live products and orders" },
+  { id: "existing", label: "My existing website", hint: "Your design stays the same, only the data becomes live" },
   { id: "landing", label: "One-product page", hint: "A landing page with an order form" },
 ];
 
@@ -166,8 +166,23 @@ const API_REFERENCE = `### Responses
 9. \`description\` and page \`bodyHtml\` can contain HTML: sanitize it before rendering.
 10. Photos can be \`null\`: show a neutral placeholder. A photo path that starts with \`/\` belongs to the API address, so put \`NEXT_PUBLIC_COMMERCE_API_URL\` in front of it.`;
 
+/** For websites that already have a design: connecting the API swaps the data, never the look. */
+const DESIGN_RULES = `### Design rules
+The design is finished. Connecting the API must only change where the data comes from.
+1. Don't change layout, section order, colours, fonts, spacing, animations, class names, stylesheets, navigation or routes. Don't restyle, "improve" or rebuild anything, and don't add a UI or CSS library.
+2. **Live data** (from the API): product names, photos, prices, sale prices, sizes, colours, stock, ratings, reviews, category and collection lists that link to products, cart, delivery, checkout and order tracking.
+3. **Stays hard-coded** (leave it exactly as it is): logo, menu, hero and banner text and photos, slogans, about, features, FAQ, brand story, policies, contact details, footer and every other section that isn't store data. Don't replace these with \`store\`, \`branding\` or \`pages\` values, even though the API returns them. Exception: a delivery fee, free-delivery limit, discount or payment method written in such a text must match the API. List any that don't and ask me.
+4. Keep each component's markup and classes and change only the values inside. Convert the API's fields to the props the component already takes in one small mapping file, not in the components.
+5. Keep the number of items each section shows now: a row of 4 cards shows 4 live products. If fewer come back, show those and don't fill up with samples.
+6. Live photos go in the same box, with the same size, ratio and crop as now. Long names must not break a card: cut them off the way the design already does, or with an ellipsis.
+7. If the API returns something the design has no place for, leave it out. If the design shows something the API doesn't have, leave it as it is and tell me.
+8. Loading, empty and error states keep the section's size and use the existing styles, so nothing jumps. If the API fails, never show the old sample products or prices.
+9. If something new is really needed (a cart, a delivery choice, an error text, a tracking page), ask me first and build it from the website's own components and styles.`;
+
 const GOAL_TASKS = {
   new: `Build a complete, production-ready online store in this folder.
+
+If this folder already has a designed website, stop and tell me before you change anything: I should use the "My existing website" prompt, which keeps the design.
 
 Stack: if the folder already has a project, use its stack. If it is empty, use Next.js (App Router), TypeScript and Tailwind CSS.
 
@@ -183,21 +198,23 @@ Pages:
 9. Content pages from \`pages\` in \`getBootstrap()\`
 
 Use the store's own name, logo and accent colour from \`getBootstrap()\`.`,
-  existing: `Connect the website in this folder to my store. Keep its design, routes and framework.
+  existing: `Connect the website in this folder to my store. It must look exactly the same afterwards: same design, routes and framework, with live data in the places that show store data.
 
-1. Find every place that shows products, prices, stock, a cart, a checkout or an order form, including hard-coded or sample data.
-2. Show me a short table first: what is there now, and which API call will replace it. Wait for my OK before you change files.
-3. Replace the sample data with live data, reusing the existing components and styles.
-4. Send the existing cart and order form through \`previewCart()\`, \`shippingRates()\` and \`checkout()\`. If there is no cart, add a small one in the same style.
-5. Add \`/track/[orderNumber]\` if there is no order tracking page.
-6. Remove the sample data that nothing uses any more.`,
+1. Look at every page and section and sort them into "live data" and "stays hard-coded", following the design rules below.
+2. Before you change files, take screenshots of every page at phone and desktop width if you can. Then show me a short table: section, what is there now, live or hard-coded, and which API call fills it. Wait for my OK.
+3. In the live sections, replace the sample values with API data inside the existing components. Don't touch the hard-coded sections.
+4. Connect the existing cart and order form to \`previewCart()\`, \`shippingRates()\` and \`checkout()\`. If there is no cart, order form or order tracking page, ask me whether to add one.
+5. Remove only the sample product data that nothing uses any more.
+6. Compare every page with how it looked before, at phone and desktop width. Fix every difference that isn't live data. Check the diff too: stylesheets and hard-coded sections should have no changes, except for additions I approved.
+
+${DESIGN_RULES}`,
 };
 
 function landingTask(product) {
   const sku = productSku(product) || "PRODUCT-SKU";
   return `Build a fast, mobile-first landing page that sells one product: ${oneLine(product?.title) || "my product"} (\`getProduct("${oneLine(sku, 120)}")\`).
 
-If this folder already has a project, add the page to it. If it is empty, use Next.js (App Router), TypeScript and Tailwind CSS.
+If this folder already has a project, add the page to it in the same style and leave its other pages, shared components and global styles as they are. If it is empty, use Next.js (App Router), TypeScript and Tailwind CSS.
 
 1. Above the fold: photos, title, price, sale price if \`onSale\`, and an "Order now" button
 2. Benefits and description, taken only from the product data
@@ -208,22 +225,34 @@ If this folder already has a project, add the page to it. If it is empty, use Ne
 7. Send \`landingPageUrl\` and the \`utm_*\` and \`fbclid\` values from the address with the order, so ad results can be measured`;
 }
 
+const NEW_QUALITY = `- Works from 360px wide screens up, with loading, empty and error states for every API call.
+- Accessible: labelled fields, keyboard support, visible focus, alt text on photos.
+- Fast: responsive images, lazy loading below the fold, no unneeded packages.
+- Real titles and descriptions from \`seoTitle\` and \`seoDescription\`, plus product structured data.`;
+
+/** Only what can be done without changing how the website looks. */
+const EXISTING_QUALITY = `- The design rules come first. If anything else in this prompt would change how the website looks, follow the design rules.
+- Every API call has a loading, empty and error state in the existing style.
+- Live photos have alt text and load lazily below the fold. No unneeded packages.
+- Product pages get their title and description from \`seoTitle\` and \`seoDescription\`, plus product structured data. Leave the titles of the other pages as they are.`;
+
 /** How each tool should plan its work and where it keeps the API reference for later sessions. */
-function toolInstructions(tool) {
+function toolInstructions(tool, goalId) {
+  const parts = `"API client" path, ${goalId === "existing" ? '"Design rules", ' : ""}"Responses", "Checkout body" and "Rules"`;
   if (!tool.rulesFile) {
     return `- Reply with complete files and their paths, never fragments with "rest of the code here".
 - If your platform manages environment variables itself, tell me where to add the two values.`;
   }
   const save =
     tool.id === "cursor"
-      ? `Save the "API client" path, "Responses", "Checkout body" and "Rules" from this prompt to \`${tool.rulesFile}\`, starting with this frontmatter:
+      ? `Save the ${parts} from this prompt to \`${tool.rulesFile}\`, starting with this frontmatter:
   \`\`\`
   ---
   description: Store API used by this website
   alwaysApply: true
   ---
   \`\`\``
-      : `Save the "API client" path, "Responses", "Checkout body" and "Rules" from this prompt under a "Store API" heading in \`${tool.rulesFile}\` at the project root. If the file exists, add to it and keep what is there.`;
+      : `Save the ${parts} from this prompt under a "Store API" heading in \`${tool.rulesFile}\` at the project root. If the file exists, add to it and keep what is there.`;
   return `- Read the project first, then show me a short plan before you edit.
 - ${save} Later sessions will then know the API without this prompt.
 - Work in small steps and run the project's type check, lint and build after each one. Fix what you broke before going on.`;
@@ -260,7 +289,7 @@ You are a senior frontend engineer. My store "${name}" runs on MadeMinds, which 
 ${task}
 ${extra ? `\n### My notes\n${extra}\n` : ""}
 ## How to work
-${toolInstructions(tool)}
+${toolInstructions(tool, goalId)}
 
 ## Connection
 Put these in \`.env.local\` (or this framework's env file) and make sure that file is in \`.gitignore\`:
@@ -279,10 +308,7 @@ ${buildSdkSource()}
 ${API_REFERENCE}
 
 ## Quality
-- Works from 360px wide screens up, with loading, empty and error states for every API call.
-- Accessible: labelled fields, keyboard support, visible focus, alt text on photos.
-- Fast: responsive images, lazy loading below the fold, no unneeded packages.
-- Real titles and descriptions from \`seoTitle\` and \`seoDescription\`, plus product structured data.
+${goalId === "existing" ? EXISTING_QUALITY : NEW_QUALITY}
 - No invented reviews, countdowns or stock numbers.
 
 ## Before you finish

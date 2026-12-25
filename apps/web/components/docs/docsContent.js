@@ -220,6 +220,15 @@ const { store, categories, collections, products, activePromotions } = await res
           })),
         },
         {
+          id: "ai-prompts-existing",
+          title: "Prompt for a website you already have",
+          paragraphs: ["Your design stays the same. Products, prices, stock and orders become live, and your banners, about text and other fixed sections stay as you wrote them."],
+          codeTabs: AI_TOOLS.map((t) => ({
+            label: t.label,
+            code: buildConnectPrompt({ toolId: t.id, goalId: "existing", baseUrl: safeBase, storefrontKey: safeKey, storeName, currency }),
+          })),
+        },
+        {
           id: "ai-safety",
           title: "Good to know",
           bullets: [

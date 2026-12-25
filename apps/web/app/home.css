@@ -285,6 +285,10 @@ html[data-theme="dark"] .hm-builder__tips { color: var(--peach); }
 .hm .hm-block { position: absolute; top: 0; left: 0; display: block; overflow: hidden; border: 1px solid var(--h-line); border-radius: 1.2rem; background: #fff; box-shadow: 0 .8rem 2rem -.8rem rgba(32, 32, 30, .25); color: var(--charcoal); text-align: left; cursor: grab; touch-action: none; user-select: none; }
 html[data-theme="dark"] .hm .hm-block { background: #33322f; color: var(--ivory); }
 .hm .hm-block[data-held] { z-index: 2; box-shadow: 0 0 0 2px var(--accent), 0 2rem 4rem -1rem rgba(32, 32, 30, .5); cursor: grabbing; }
+/* Where StoreBuilder.js puts the blocks (HOME), for the moment before it runs. */
+.hm-block:nth-of-type(1) { transform: translate(2.6rem, 7rem); }
+.hm-block:nth-of-type(2) { transform: translate(28.5rem, 6.6rem); }
+.hm-block:nth-of-type(3) { transform: translate(24.5rem, 13.6rem); }
 .hm-block__head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: .7rem 1.1rem; background: var(--peach); color: var(--charcoal); font-weight: 600; }
 .hm-block__head svg { width: 1.2rem; height: 1.2rem; }
 .hm-block__body { display: block; padding: .8rem 1.1rem 1rem; }
@@ -637,6 +641,7 @@ html[data-theme="dark"] .hm-demos { --frame: #2b2b28; --frame-line: rgba(250, 24
 .hm-cro__stats strong { display: block; color: var(--accent); font: 300 8rem/1 var(--serif); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 
 /* ---------- Compare ---------- */
+.hm-compare__pick { display: none; }
 .hm-compare__scroll { overflow-x: auto; }
 .hm-compare table { width: 100%; border-collapse: collapse; font-size: max(14px, 1.5rem); line-height: 1.4; }
 .hm-compare :is(td, th) { width: 18%; padding: 1.8rem 1.8rem; border-bottom: 1px solid var(--h-line); font-weight: 400; text-align: start; vertical-align: top; }
@@ -793,6 +798,7 @@ html[data-theme="dark"] .hm-plan header span { background: var(--peach); }
 .hm-final__actions .hm-textlink { margin-inline-start: 1.6rem; color: #fff; }
 .hm-grass--final { height: 22rem; filter: brightness(1.15) saturate(.7); }
 .hm-grass--final .hm-grass__picture { background-position: 50% 52%; }
+.hm .hm-footer { padding: 0; }
 .hm-footer { position: relative; overflow: hidden; background: #20201e; }
 html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
 .hm-footer .hm-section { padding-block: 7rem 4rem; }
@@ -814,6 +820,7 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
 .hm-footer__registrations b { display: block; color: var(--h-ink); font-weight: 500; }
 .hm-footer__markets { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 .hm-footer__markets li { display: flex; align-items: center; gap: .8rem; }
+.hm-footer__markets small { padding: 0 .5rem; border: 1px solid var(--h-line); border-radius: .5rem; font-size: 11px; letter-spacing: .04em; }
 .hm-footer__legal { display: flex; justify-content: space-between; gap: 1rem 5rem; margin-top: 4rem; padding-top: 2.4rem; border-top: 1px solid var(--h-line); color: var(--h-ink-2); font-size: max(12.5px, 1.25rem); }
 .hm-footer__legal p:first-child { flex: none; }
 .hm .hm-wordmark { position: relative; display: flex; justify-content: center; width: max-content; margin: 0 auto -2.4rem; color: rgba(250, 248, 244, .08); font: 300 24rem/1 var(--serif); letter-spacing: -.05em; }
@@ -843,6 +850,7 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-builder__panel { grid-template-columns: 15rem minmax(0, 1fr); }
   .hm-builder__checks { display: none; }
   .hm-bar__people, .hm-bar > i { display: none; }
+  .hm-credentials ul { display: grid; grid-template-columns: auto auto; gap: 1.6rem 3rem; }
   .hm-cards { grid-template-columns: 1fr; }
   .hm-demo__tabs { margin-inline: -3rem; padding: .6rem 3rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 3rem; scrollbar-width: none; }
   .hm-demo__tabs button { scroll-snap-align: start; }
@@ -894,20 +902,52 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-wordmark svg { top: 1.6rem; width: 3.2rem; }
 }
 
+/* The comparison, up to large phones: Mademinds next to the one platform that is picked, no sideways scrolling. */
+@media (max-width: 720px) {
+  .hm .hm-compare__pick { display: flex; gap: .8rem; margin-bottom: 2rem; }
+  .hm .hm-compare__pick button { flex: 1; min-height: 44px; border: 1px solid var(--h-line); border-radius: 99px; font-size: 14px; font-weight: 500; }
+  .hm .hm-compare__pick button[aria-pressed="true"] { border-color: var(--h-ink); background: var(--h-ink); color: var(--h-bg); }
+  .hm-compare [data-away] { display: none; }
+  .hm .hm-compare table { min-width: 0; table-layout: fixed; }
+  .hm .hm-compare :is(td, th) { width: 35%; padding: 1.4rem 1rem; overflow-wrap: break-word; hyphens: auto; }
+  .hm .hm-compare .is-us { width: 38%; }
+  .hm .hm-compare tr > :first-child { position: static; width: 27%; min-width: 0; padding-inline: 0 .8rem; }
+  .hm .hm-compare :is(.hm-yes, .hm-no) { margin-bottom: .4rem; }
+  .hm .hm-compare tbody td > span { display: block; }
+  .hm-compare__name { gap: .6rem; font-size: 15px; }
+  .hm-compare__name .hm-logo { height: 16px; }
+}
+
 /* ---------- Phones: 1rem = 1/46 of the width ---------- */
 @media (max-width: 560px) {
   html:has(.hm) { font-size: calc(100vw / 46); }
   .hm-section { padding: 7rem 2rem; }
   .hm h2, .hm-final h2 { font-size: 4.2rem; }
-  .hm .hm-signin { display: none; }
-  .hm-hero { min-height: 100rem; }
+  /* The hero and the bar at the bottom have the same button. */
+  .hm .hm-header__side .hm-btn { display: none; }
+  .hm-hero { min-height: 0; }
   .hm-hero__copy { min-height: 0; padding-bottom: 4rem; }
-  .hm-badge { font-size: 10.5px; }
+  .hm-badge { font-size: 11px; }
   .hm-hero h1 { font-size: 4.6rem; }
   .hm-hero__sub { max-width: 100%; }
   .hm-hero__actions { flex-direction: column; gap: .8rem; width: 100%; }
   .hm .hm-hero__actions > * { justify-content: center; width: 100%; min-height: 48px; font-size: 15px; }
-  .hm-builder { width: 60rem; margin: 0 0 0 2rem; }
+  .hm-builder { width: 42rem; height: 52rem; margin: 0 2rem 9rem; font-size: max(11px, 1.4rem); }
+  .hm-builder__panel { grid-template-columns: minmax(0, 1fr); }
+  .hm-builder__side, .hm-builder__tips, .hm-tools--zoom, .hm-bar b, .hm-bar > svg { display: none; }
+  .hm-builder__top { height: 5.2rem; }
+  .hm-bar { inset: 1rem 1rem auto; height: 5rem; padding-inline: 1rem .6rem; }
+  .hm-bar__draft { font-size: 11px; }
+  .hm-bar__saved { margin-left: 0; margin-right: auto; }
+  .hm .hm-bar button { height: 3.8rem; padding-inline: 1.3rem; }
+  .hm-tools--undo { top: 7.4rem; left: 1rem; }
+  .hm-tools button { width: 5rem; height: 4.4rem; }
+  .hm-hint { top: 13rem; left: 1.2rem; }
+  /* A sideways drag moves a block; an upward swipe that starts on one still scrolls the page. */
+  .hm .hm-block { touch-action: pan-y; }
+  .hm-block:nth-of-type(1) { transform: translate(15rem, 7rem); }
+  .hm-block:nth-of-type(2) { transform: translate(11.4rem, 26rem); }
+  .hm-block:nth-of-type(3) { transform: translate(1.4rem, 18rem); }
   .hm-hero__hills { bottom: -4rem; }
   .hm-marquee { bottom: 2.4rem; gap: 1.6rem; padding-inline-start: 2rem; }
   .hm-marquee li { margin-inline-end: 4rem; }
@@ -917,7 +957,6 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-header { padding-inline: 1.2rem; }
   .hm-brand { gap: .6rem; font-size: 16px; }
   .hm-header__side { gap: .6rem; }
-  .hm .hm-header__side .hm-btn { padding-inline: 1.3rem; }
   .hm-card { height: 50rem; }
   .hm-card__text { inset: 9rem 2rem auto; }
   .hm-rod { top: 17rem; }
@@ -986,8 +1025,6 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm .hm-ba__marker[data-phone="none"] { display: none; }
   .hm-cro__points { grid-template-columns: 1fr; }
   .hm-cro__stats { flex-direction: column; gap: 3rem; }
-  .hm-compare table { min-width: 760px; }
-  .hm-compare tr > :first-child { min-width: 120px; }
   .hm-compare__foot { flex-direction: column; align-items: flex-start; }
   .hm-security { grid-template-columns: 1fr; }
   .hm-security h3 { margin-top: 2rem; }
@@ -1012,6 +1049,13 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-stickybar[data-show] { transform: none; }
   .hm .hm-stickybar .hm-btn { flex: 1; min-height: 48px; font-size: 15px; }
   .hm-stickybar > a:last-child:not(.hm-btn) { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--h-line); border-radius: 50%; }
+}
+
+/* The smallest phones (320 to 360px) */
+@media (max-width: 360px) {
+  .hm-badge { font-size: 10px; letter-spacing: 0; }
+  .hm-builder { font-size: 10px; }
+  .hm-bar__save, .hm-compare__name svg, .hm-compare__name .hm-logo { display: none; }
 }
 
 @media (pointer: coarse) {

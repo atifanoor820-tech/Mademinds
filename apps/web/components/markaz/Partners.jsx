@@ -3,7 +3,7 @@
 import { siteIcon } from "./BrandIcon";
 import { useLang } from "@/i18n";
 
-/* Organisations Nexthorne (Pvt) Ltd is registered with (not partner programmes). Logos load from each organisation's own site icon.
+/* Organisations MadeMinds is registered with (not partner programmes). Logos load from each organisation's own site icon.
    For sharper artwork, put official files in /public/partners/ and set `logo`. */
 const PARTNERS = [
   { short: "PSEB", name: "Pakistan Software Export Board", site: "pseb.org.pk", logo: null },

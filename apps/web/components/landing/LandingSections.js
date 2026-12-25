@@ -318,7 +318,7 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 // Section 2: Trusted Partners & Official Registrations Marquee
 // ============================================================================
 
-// Only organisations MadeMinds / Nexthorne is actually registered with. No partner programmes are claimed.
+// Only organisations MadeMinds is actually registered with. No partner programmes are claimed.
 const TRUSTED_PARTNERS = [
   {
     id: "pseb",
@@ -1160,7 +1160,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
             </ul>
           </div>
 
-          {/* Registrations of Nexthorne (Private) Limited (PSEB, SECP, LCCI, FCCI) */}
+          {/* Company registrations (PSEB, SECP, LCCI, FCCI) */}
           <div className="mm-footer-trust-wrap">
             <p className="mm-footer-section-kicker">{f.credentialsLabel || "Company registrations"}</p>
             <div className="mm-footer-trust-grid">
@@ -1203,11 +1203,12 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
 
           <div className="mm-footer-bottom">
             <p className="mm-footer-copy">{f.rights}</p>
-            <p className="mm-footer-copy">
-              {SITE_INFO.company.explainer}
-              {SITE_INFO.company.registrationNo ? ` Company registration no. ${SITE_INFO.company.registrationNo}.` : ""}
-              {SITE_INFO.company.address ? ` ${SITE_INFO.company.address}.` : ""}
-            </p>
+            {SITE_INFO.company.registrationNo || SITE_INFO.company.address ? (
+              <p className="mm-footer-copy">
+                {SITE_INFO.company.registrationNo ? `Company registration no. ${SITE_INFO.company.registrationNo}. ` : ""}
+                {SITE_INFO.company.address ? `${SITE_INFO.company.address}.` : ""}
+              </p>
+            ) : null}
           </div>
         </div>
 

@@ -10,6 +10,8 @@ import { clamp, isTouch, prefersReducedMotion, remPx } from "./hooks";
 
 // Where the blocks start, in rem from the canvas' top left corner.
 const HOME = { visit: { x: 2.6, y: 7 }, remind: { x: 28.5, y: 6.6 }, order: { x: 24.5, y: 13.6 } };
+// On a phone the board is narrow and tall, so the same blocks run down it.
+const HOME_NARROW = { visit: { x: 15, y: 7 }, order: { x: 1.4, y: 18 }, remind: { x: 11.4, y: 26 } };
 const LINKS = [["visit", "remind"], ["visit", "order"]];
 const MENU = [
   [LayoutDashboard, "Overview"],
@@ -30,6 +32,7 @@ export default function StoreBuilder({ heroRef }) {
   const lines = useRef([]);
   const places = useRef(clone(HOME));
   const undone = useRef(null);
+  const narrow = useRef(false);
   const held = useRef(null);
   const saveTimer = useRef(0);
   const [zoom, setZoom] = useState(80);
@@ -42,6 +45,12 @@ export default function StoreBuilder({ heroRef }) {
 
   const place = useCallback(() => {
     const rem = remPx();
+    const isNarrow = boardRef.current.clientWidth / rem < 48;
+    if (isNarrow !== narrow.current) {
+      narrow.current = isNarrow;
+      places.current = clone(isNarrow ? HOME_NARROW : HOME);
+      undone.current = null;
+    }
     for (const [id, el] of Object.entries(blocks.current)) {
       if (el) el.style.transform = `translate(${places.current[id].x}rem, ${places.current[id].y}rem)`;
     }
@@ -49,6 +58,15 @@ export default function StoreBuilder({ heroRef }) {
       const a = blocks.current[from];
       const b = blocks.current[to];
       if (!a || !b || !lines.current[i]) return;
+      if (isNarrow) {
+        const left = places.current[from].x * rem + a.offsetWidth / 2;
+        const top = places.current[from].y * rem + a.offsetHeight;
+        const toLeft = places.current[to].x * rem + b.offsetWidth * (to === "remind" ? 0.8 : 0.5);
+        const toTop = places.current[to].y * rem;
+        const drop = Math.max(2 * rem, Math.abs(toTop - top) / 2);
+        lines.current[i].setAttribute("d", `M${left} ${top}C${left} ${top + drop} ${toLeft} ${toTop - drop} ${toLeft} ${toTop}`);
+        return;
+      }
       const x1 = places.current[from].x * rem + a.offsetWidth;
       const y1 = places.current[from].y * rem + a.offsetHeight / 2;
       const x2 = places.current[to].x * rem;
@@ -109,7 +127,14 @@ export default function StoreBuilder({ heroRef }) {
       moveTo(id, grip.from.x + dx, grip.from.y + dy);
     },
     onPointerUp: (event) => drop(event, id),
-    onPointerCancel: (event) => drop(event, id),
+    // The browser took the finger over to scroll the page: the block goes back.
+    onPointerCancel(event) {
+      if (held.current?.id !== id) return;
+      event.currentTarget.removeAttribute("data-held");
+      places.current[id] = held.current.from;
+      held.current = null;
+      place();
+    },
     onKeyDown(event) {
       const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
       if (!step) return;
@@ -132,7 +157,7 @@ export default function StoreBuilder({ heroRef }) {
 
   const undo = () => {
     undone.current = { places: clone(places.current), zoom };
-    places.current = clone(HOME);
+    places.current = clone(narrow.current ? HOME_NARROW : HOME);
     setZoom(80);
     place();
     save();

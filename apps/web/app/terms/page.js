@@ -9,13 +9,13 @@ export const metadata = {
 };
 
 export default function TermsPage() {
-  const { legalName, country } = SITE_INFO.company;
+  const { country } = SITE_INFO.company;
   return (
     <LegalPage
       title="Terms of service"
       updated="20 December 2026"
       current="/terms"
-      intro={`These terms are an agreement between you and ${legalName} ("MadeMinds", "we", "us"), the company that runs MadeMinds. By creating an account, ordering a store or using the MadeMinds dashboard, you agree to them.`}
+      intro={`These terms are an agreement between you and ${SITE_INFO.brand} ("we", "us"). By creating an account, ordering a store or using the MadeMinds dashboard, you agree to them.`}
     >
       <h2>1. What MadeMinds provides</h2>
       <p>

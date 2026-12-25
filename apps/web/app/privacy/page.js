@@ -8,13 +8,12 @@ export const metadata = {
 };
 
 export default function PrivacyPage() {
-  const { legalName } = SITE_INFO.company;
   return (
     <LegalPage
       title="Privacy policy"
       updated="10 December 2026"
       current="/privacy"
-      intro={`This policy explains what personal data ${legalName} ("MadeMinds", "we") collects when you visit our website, order a store or use the MadeMinds dashboard, and what we do with it.`}
+      intro={`This policy explains what personal data ${SITE_INFO.brand} ("we") collects when you visit our website, order a store or use the MadeMinds dashboard, and what we do with it.`}
     >
       <h2>1. What we collect</h2>
       <ul>

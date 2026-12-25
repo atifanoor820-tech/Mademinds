@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Mail, Plus } from "lucide-react";
 import AppLink from "@/components/shared/AppLink";
-import { CountryFlag } from "../markaz/BrandIcon";
 import { SITE_INFO, whatsappDisplay } from "../../lib/siteInfo";
 import { ASSETS, CONTENT } from "./homeContent";
 import { GrassImage } from "./Grass";
@@ -238,7 +237,7 @@ export function HomeFooter({ t, base, home = "" }) {
             <ul className="hm-footer__markets">
               {f.markets.map((m) => (
                 <li key={m.code}>
-                  <CountryFlag cc={m.code} height={13} /> {m.name}
+                  <small aria-hidden="true">{m.code}</small> {m.name}
                 </li>
               ))}
             </ul>
@@ -247,11 +246,12 @@ export function HomeFooter({ t, base, home = "" }) {
 
         <div className="hm-footer__legal">
           <p>{f.rights}</p>
-          <p>
-            {company.explainer}
-            {company.registrationNo ? ` Company registration no. ${company.registrationNo}.` : ""}
-            {company.address ? ` ${company.address}.` : ""}
-          </p>
+          {company.registrationNo || company.address ? (
+            <p>
+              {company.registrationNo ? `Company registration no. ${company.registrationNo}. ` : ""}
+              {company.address ? `${company.address}.` : ""}
+            </p>
+          ) : null}
         </div>
       </div>
 
