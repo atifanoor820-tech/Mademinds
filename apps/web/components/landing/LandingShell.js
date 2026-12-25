@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import "../../app/landing-stage.css";
+import { startChatWidget } from "../../lib/chatWidget";
 import { startSiteEvents } from "../../lib/siteEvents";
 import { LANDING_COPY } from "./landingCopy";
 import { FloatingThemeControls, LandingFooter, LandingHeader } from "./LandingSections";
@@ -20,6 +21,7 @@ export default function LandingShell({ children, className = "" }) {
   const [prefsLoaded, setPrefsLoaded] = useState(false);
 
   useEffect(startSiteEvents, []);
+  useEffect(startChatWidget, []);
 
   useEffect(() => {
     try {

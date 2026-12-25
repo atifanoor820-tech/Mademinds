@@ -7,21 +7,21 @@
 export const PITCH = {
   en: {
     hero: {
-      badge: "Pakistan ke small businesses ke liye",
+      badge: "For small businesses in Pakistan",
       title: ["Your shop is invisible online.", "We give it an online identity."],
       sub: "We build your online store for you, live in 5–7 working days, so customers can find you and order. One setup fee and a small monthly fee. You run your shop, we look after its online side.",
       cta: "Message us your business + city",
       demo: "See a demo store",
       promises: ["Free 7-day demo admin", "Late because of us? First month free", "Domain in your name"],
     },
-    sticky: { whatsapp: "WhatsApp par baat karein", demo: "Demo dekhein", start: "Get a demo call" },
+    sticky: { whatsapp: "Chat on WhatsApp", demo: "See a demo", start: "Get a demo call" },
     final: {
       title: "Find out what customers see when they search for you",
       sub: "Send your shop name and city on WhatsApp. We check Google, Instagram and Facebook, and tell you what a new customer finds. It is free, and there is nothing to buy first.",
       cta: "Get my free identity check",
-      message: "Assalam o Alaikum MadeMinds, please do a free online identity check.\nShop name: \nCity: ",
+      message: "Hello MadeMinds, please do a free online identity check.\nShop name: \nCity: ",
     },
-    like: { cta: "Meri dukaan ke liye aisa chahiye", message: "Assalam o Alaikum MadeMinds, I want a store like the {name} demo for my shop.\nMy business: \nMy city: " },
+    like: { cta: "I want one like this for my shop", message: "Hello MadeMinds, I want a store like the {name} demo for my shop.\nMy business: \nMy city: " },
     croNote: "You don't have to know any of this. We build it in.",
     heads: {
       start: { title: "Get a free demo call.", lead: "Tell us three things on WhatsApp. We show you a demo store for your kind of shop, then you decide. No payment now." },
@@ -66,7 +66,7 @@ export const PITCH = {
     },
     problem: {
       tag: "The problem",
-      title: ["Customer Google aur Instagram par", "search karta hai. Aap nahi milte."],
+      title: ["Customers search on Google and", "Instagram. They don't find you."],
       lead: "Your shop may be well known in your area. Online, a new customer has no way to find it, check it or order from it.",
       items: [
         { title: "Nobody can find you", body: "Someone searches for what you sell, sees another shop and buys there. You never know it happened." },
@@ -77,10 +77,10 @@ export const PITCH = {
     steps: {
       title: "From a shop nobody finds to customers who come back",
       items: [
-        { name: "Identity banao", body: "Your own store on your own domain, with your name, products, prices and policy in one place." },
-        { name: "Customers dekhein", body: "One link for Instagram, Facebook, WhatsApp and Google. People can look around and trust what they see." },
-        { name: "Order karein", body: "Cash on delivery, JazzCash or Easypaisa. Orders ek screen par: COD check, courier label, paisay ka hisaab." },
-        { name: "Repeat sale", body: "Every customer is saved with their order history, so you can message them again when something new arrives." },
+        { name: "Get your identity", body: "Your own store on your own domain, with your name, products, prices and policy in one place." },
+        { name: "Customers see you", body: "One link for Instagram, Facebook, WhatsApp and Google. People can look around and trust what they see." },
+        { name: "Orders come in", body: "Cash on delivery, JazzCash or Easypaisa. Every order on one screen, with COD check, courier label and payment records." },
+        { name: "Customers return", body: "Every customer is saved with their order history, so you can message them again when something new arrives." },
       ],
     },
     work: {
@@ -100,7 +100,7 @@ export const PITCH = {
       youItems: ["Send product photos, names and prices", "Tell us your delivery and exchange rules", "Check the store and approve it", "Pack and send your orders"],
     },
     compare: {
-      title: "Sirf page, ya apni online identity?",
+      title: "Only a page, or your own online identity?",
       lead: "Most shops choose between a social page, a one-time website, or doing nothing. Here is what changes.",
       cta: "Message us your business + city",
       note: "A general comparison, December 2026. What a freelancer includes varies. Shopify is a trademark of Shopify Inc.; MadeMinds is not affiliated with it.",

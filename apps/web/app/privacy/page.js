@@ -29,6 +29,10 @@ export default function PrivacyPage() {
           <strong>Usage data:</strong> pages visited, device and browser type, and error logs, used to keep the service working
           and secure.
         </li>
+        <li>
+          <strong>Chat on our own pages:</strong> the chat box on mademinds.site is run by Orbat AI. It receives your messages, any
+          name or email you give it, the pages you open here, and your browser, language and time zone.
+        </li>
         {process.env.NEXT_PUBLIC_CLARITY_ID ? (
           <li>
             <strong>How our own pages are used:</strong> clicks, scrolling and page recordings on mademinds.site, collected with

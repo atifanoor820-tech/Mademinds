@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
       <style>{`
         .mmWhatsAppFab {
           position: fixed;
-          right: 16px;
+          left: 16px; /* the chat widget has the right corner */
           bottom: 72px;
           z-index: 60;
           width: 52px;

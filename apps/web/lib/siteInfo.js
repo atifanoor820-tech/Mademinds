@@ -18,7 +18,7 @@ export const SITE_INFO = {
     // WhatsApp number in international format, digits only, e.g. "923001234567".
     // NEXT_PUBLIC_WHATSAPP_NUMBER overrides it without a code change.
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923713310372",
-    whatsappMessage: "Assalam o Alaikum MadeMinds, I want an online store. My business: \nMy city: ",
+    whatsappMessage: "Hello MadeMinds, I want an online store. My business: \nMy city: ",
     // Mail for mademinds.site is hosted at Zoho. mademinds.com has no mail server, so never publish an address there.
     email: "support@mademinds.site",
   },

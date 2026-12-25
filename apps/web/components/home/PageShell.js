@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../../app/home.css";
 import { LANDING_COPY } from "../landing/landingCopy";
+import { startChatWidget } from "../../lib/chatWidget";
 import { startSiteEvents } from "../../lib/siteEvents";
 import WhatsAppButton from "../WhatsAppButton";
 import { HOME_COPY } from "./homeContent";
@@ -76,6 +77,7 @@ export default function PageShell({ home = "", children }) {
   }, [lang]);
 
   useEffect(startSiteEvents, []);
+  useEffect(startChatWidget, []);
   useRise(pageRef);
 
   // Coming from another page to a part of this one (/#pricing), the sections are not in place yet when Next.js looks for it.

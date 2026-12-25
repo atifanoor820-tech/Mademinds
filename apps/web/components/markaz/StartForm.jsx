@@ -36,7 +36,7 @@ export default function StartForm() {
 
   const link = whatsappLink(
     [
-      "Assalam o Alaikum MadeMinds, I want a free demo call.",
+      "Hello MadeMinds, I want a free demo call.",
       `Name: ${form.name.trim()}`,
       `WhatsApp: ${form.phone.trim()}`,
       `I sell: ${form.sells.trim()}`,
