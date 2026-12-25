@@ -2,16 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Layers, Leaf, Play, Shirt } from "lucide-react";
+import { Check, Leaf, MapPin, Nut, Play } from "lucide-react";
+import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS } from "./homeContent";
+import { PITCH } from "./pitchCopy";
 import { GrassCanvas } from "./Grass";
-import StoreBuilder from "./StoreBuilder";
-import { Lines } from "./Brand";
+import HeroShop from "./HeroShop";
+import { Lines, WhatsAppIcon } from "./Brand";
 
 const LIVE_THEMES = [
+  { id: "meva", name: "Meva", glyph: <Nut strokeWidth={2.2} /> },
   { id: "bustaniya", name: "Bustaniya", glyph: <Leaf strokeWidth={2.2} /> },
   { id: "holey", name: "Holey", glyph: <i className="hm-ring" /> },
-  { id: "nikey", name: "Nikey", glyph: <Shirt strokeWidth={2.2} /> },
 ];
 
 function Marquee({ caption }) {
@@ -48,7 +50,8 @@ function Marquee({ caption }) {
   );
 }
 
-export default function HeroSection({ t }) {
+export default function HeroSection({ t, lang }) {
+  const c = PITCH[lang].hero;
   const heroRef = useRef(null);
 
   // Everything that keeps moving on its own starts after the entrance.
@@ -62,28 +65,37 @@ export default function HeroSection({ t }) {
       <div className="hm-hero__copy">
         <p className="hm-badge">
           <span>
-            <Layers size={13} strokeWidth={2} aria-hidden="true" />
+            <MapPin size={13} strokeWidth={2} aria-hidden="true" />
           </span>
-          {t.hero.badge}
+          {c.badge}
         </p>
         <h1 id="hero-title">
-          <Lines lines={t.hero.title} />
+          <Lines lines={c.title} />
         </h1>
-        <p className="hm-hero__sub">{t.hero.sub}</p>
+        <p className="hm-hero__sub">{c.sub}</p>
         <div className="hm-hero__actions">
-          <Link href="/start" className="hm-btn">
-            {t.cta}
-          </Link>
-          <a href="#themes" className="hm-textlink">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hm-btn">
+            <WhatsAppIcon />
+            {c.cta}
+          </a>
+          <a href="#demos" className="hm-textlink">
             <Play size={13} strokeWidth={2} aria-hidden="true" />
-            {t.hero.themes}
+            {c.demo}
           </a>
         </div>
+        <ul className="hm-hero__promises">
+          {c.promises.map((promise) => (
+            <li key={promise}>
+              <Check size={14} strokeWidth={2.6} aria-hidden="true" />
+              {promise}
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <StoreBuilder heroRef={heroRef} />
+      <HeroShop t={t} />
       <GrassCanvas heroRef={heroRef} />
-      <Marquee caption={t.hero.liveThemes} />
+      <Marquee caption={t.liveDemos} />
     </section>
   );
 }

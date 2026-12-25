@@ -14,7 +14,7 @@ const extra = {
       lead: "Build your store, take payments, ship orders and grow — all from one dashboard. Nothing to patch together.",
       tabs: [
         { title: "Store builder", body: "Drag-and-drop sections, industry themes and your own domain." },
-        { title: "Payments", body: "Cards, wallets, mada, JazzCash and cash on delivery — paid out to your bank." },
+        { title: "Payments", body: "Cash on delivery, JazzCash, Easypaisa and cards — paid out to your bank." },
         { title: "Shipping", body: "Rates, labels and tracking with the couriers in your market." },
         { title: "Marketing", body: "Discount codes, abandoned-cart recovery, WhatsApp and email campaigns." },
         { title: "Analytics", body: "Sales, orders and customers in real time, with exportable reports." },
@@ -51,7 +51,7 @@ const extra = {
       lead: "Crea tu tienda, cobra, envía pedidos y crece — todo desde un solo panel. Sin piezas que unir.",
       tabs: [
         { title: "Editor de tienda", body: "Secciones arrastrables, plantillas por sector y tu propio dominio." },
-        { title: "Pagos", body: "Tarjetas, monederos, mada, JazzCash y contra reembolso — directo a tu banco." },
+        { title: "Pagos", body: "Contra reembolso, JazzCash, Easypaisa y tarjetas — directo a tu banco." },
         { title: "Envíos", body: "Tarifas, etiquetas y seguimiento con las mensajerías de tu mercado." },
         { title: "Marketing", body: "Cupones, recuperación de carritos y campañas por WhatsApp y email." },
         { title: "Analítica", body: "Ventas, pedidos y clientes en tiempo real, con informes exportables." },
@@ -88,7 +88,7 @@ const extra = {
       lead: "أنشئ متجرك، واستقبل المدفوعات، واشحن الطلبات، ونمِّ أعمالك — كل ذلك من لوحة تحكم واحدة.",
       tabs: [
         { title: "مصمم المتجر", body: "أقسام بالسحب والإفلات، وقوالب لكل قطاع، ونطاقك الخاص." },
-        { title: "المدفوعات", body: "البطاقات والمحافظ ومدى وJazzCash والدفع عند الاستلام — تُحوّل إلى حسابك البنكي." },
+        { title: "المدفوعات", body: "الدفع عند الاستلام وJazzCash وEasypaisa والبطاقات — تُحوّل إلى حسابك البنكي." },
         { title: "الشحن", body: "أسعار وبوالص وتتبع مع شركات الشحن في سوقك." },
         { title: "التسويق", body: "أكواد خصم، واسترجاع السلال المتروكة، وحملات واتساب والبريد." },
         { title: "التحليلات", body: "المبيعات والطلبات والعملاء لحظيًا، مع تقارير قابلة للتصدير." },

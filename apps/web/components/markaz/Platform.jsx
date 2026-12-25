@@ -97,12 +97,12 @@ function Builder() {
 
 function Payments() {
   const methods = [
-    ["Credit & debit cards", "Visa, Mastercard, Amex", true],
-    ["Apple Pay & Google Pay", "One-tap wallet checkout", true],
-    ["mada", "Saudi debit network", true],
-    ["JazzCash & Easypaisa", "Pakistan mobile wallets", true],
-    ["Tabby", "Buy now, pay later in 4", true],
-    ["Cash on delivery", "Collect at the door", false],
+    ["Cash on delivery", "Collect at the door", true],
+    ["JazzCash", "Mobile wallet", true],
+    ["Easypaisa", "Mobile wallet", true],
+    ["Safepay", "Debit and credit cards", true],
+    ["PayFast", "Cards and bank accounts", false],
+    ["Stripe", "Cards from abroad", false],
   ];
   return (
     <div className="dp">
@@ -118,12 +118,12 @@ function Payments() {
       <div className="pay__cards">
         <div className="kpi">
           <p>Available balance</p>
-          <strong>$12,480.50</strong>
-          <span className="kpi__note">Across 4 currencies</span>
+          <strong>Rs 148,250</strong>
+          <span className="kpi__note">From 3 payment methods</span>
         </div>
         <div className="kpi">
           <p>Next payout</p>
-          <strong>$3,920.00</strong>
+          <strong>Rs 39,200</strong>
           <span className="kpi__note">Dec 2 · Meezan Bank ••42</span>
         </div>
       </div>
@@ -153,12 +153,12 @@ function Payments() {
 
 function Shipping() {
   const rows = [
-    ["#1284", "Sara Ahmed", "Dubai, AE", "Aramex", "In transit", "AED 420.00"],
-    ["#1283", "James Carter", "London, GB", "Royal Mail", "Delivered", "£86.00"],
+    ["#1284", "Sara Ahmed", "Lahore, PK", "PostEx", "In transit", "Rs 4,200"],
+    ["#1283", "Bilal Hussain", "Multan, PK", "Leopards", "Delivered", "Rs 2,860"],
     ["#1282", "Hira Khan", "Karachi, PK", "TCS", "Label printed", "Rs 9,800"],
-    ["#1281", "Omar Al-Saud", "Riyadh, SA", "SMSA", "Out for delivery", "SAR 349.00"],
-    ["#1280", "Emily Chen", "Toronto, CA", "Canada Post", "Delivered", "CA$112.00"],
-    ["#1279", "Liam Walsh", "Sydney, AU", "DHL Express", "In transit", "A$148.00"],
+    ["#1281", "Usman Ali", "Faisalabad, PK", "Trax", "Out for delivery", "Rs 3,490"],
+    ["#1280", "Ayesha Noor", "Islamabad, PK", "TCS", "Delivered", "Rs 5,120"],
+    ["#1279", "Zain Malik", "Sialkot, PK", "PostEx", "In transit", "Rs 1,480"],
   ];
   const tone = { "In transit": "blue", Delivered: "green", "Label printed": "grey", "Out for delivery": "amber" };
   return (
@@ -234,7 +234,7 @@ function Marketing() {
             <b>Abandoned checkout recovery</b>
             <span className="status status--green">On</span>
           </div>
-          <strong className="mkt__big">$6,214</strong>
+          <strong className="mkt__big">Rs 62,140</strong>
           <p className="mkt__sub">recovered this month · 18.6% recovery rate</p>
           <div className="mkt__bars">
             {[38, 52, 44, 61, 58, 72, 66, 80, 74, 88].map((h, i) => (
@@ -255,7 +255,7 @@ function Marketing() {
             </li>
             <li>
               <code>FREESHIP</code>
-              <span>Free shipping over $50</span>
+              <span>Free delivery over Rs 5,000</span>
               <em>1,108 uses</em>
             </li>
             <li>
@@ -295,10 +295,10 @@ function Marketing() {
 
 function Analytics() {
   const kpis = [
-    ["Total sales", "$48,920", "+12.4%"],
-    ["Orders", "1,284", "+8.1%"],
+    ["Total sales", "Rs 1,926,000", "+12.4%"],
+    ["Orders", "642", "+8.1%"],
     ["Conversion rate", "3.2%", "+0.4%"],
-    ["Avg. order value", "$38.10", "+3.9%"],
+    ["Avg. order value", "Rs 3,000", "+3.9%"],
   ];
   const cur = [12, 18, 15, 22, 20, 27, 24, 31, 29, 35, 33, 41, 38, 46];
   const prev = [10, 12, 13, 15, 14, 18, 17, 20, 19, 22, 23, 25, 24, 27];
@@ -369,8 +369,14 @@ function Analytics() {
 const PANELS = { builder: Builder, payments: Payments, shipping: Shipping, marketing: Marketing, analytics: Analytics };
 export const PANEL_LIST = [Builder, Payments, Shipping, Marketing, Analytics];
 
+const SAMPLE = {
+  en: "Example screen with sample data.",
+  ar: "شاشة توضيحية ببيانات تجريبية.",
+  es: "Pantalla de ejemplo con datos ficticios.",
+};
+
 export default function Platform() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = t.platform;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -445,7 +451,7 @@ export default function Platform() {
               <span />
               <p>
                 <Icon name="lock" size={11} stroke={2} />
-                admin.mademinds.com/noorandthread
+                admin.mademinds.site/noorandthread
               </p>
             </div>
             <div className="dash__app">
@@ -484,6 +490,7 @@ export default function Platform() {
             </div>
           </div>
         </div>
+        <p className="platform__sample">{SAMPLE[lang] || SAMPLE.en}</p>
       </div>
     </section>
   );

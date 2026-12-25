@@ -1,11 +1,12 @@
 import HomePage from "../components/home/HomePage";
 import { ASSETS } from "../components/home/homeContent";
 import { HEAD_SCRIPT } from "../components/home/homeHead";
+import PlainPrices from "../components/pricing/PlainPrices";
 import { PUBLIC_ROBOTS } from "../lib/siteInfo";
 
-const title = "MadeMinds — CRO-Optimized Online Stores, Built for You";
+const title = "MadeMinds — Online Store & Identity for Pakistani Small Businesses";
 const description =
-  "We design and build online stores that turn visitors into buyers, live in 5–7 working days, with one workspace for orders, stock, couriers and payouts.";
+  "We build your online store for you, live in 5–7 working days, so customers can find you and order with cash on delivery. One setup fee and a small monthly fee.";
 
 export const metadata = {
   metadataBase: new URL("https://www.mademinds.site"),
@@ -32,6 +33,7 @@ export default function Page() {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
       <HomePage />
+      <PlainPrices />
     </>
   );
 }

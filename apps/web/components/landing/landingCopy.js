@@ -14,15 +14,14 @@ export const LANDING_COPY = {
       signIn: "Sign in",
       workspace: "Workspace",
       menu: [
-        { href: "#product", label: "Product", sub: "Workspace" },
-        { href: "#cro", label: "Built to sell", sub: "CRO" },
-        { href: "#how-it-works", label: "How it works", sub: "3 layers" },
-        { href: "#why", label: "Compare", sub: "vs Shopify, Salla & Zid" },
-        { href: "#global", label: "Global reach", sub: "3D globe" },
-        { href: "#integrations", label: "Integrations", sub: "12+ tools" },
-        { href: "#security", label: "Security", sub: "Isolated" },
-        { href: "#pricing", label: "Pricing", sub: "Plans" },
+        { href: "#how-it-works", label: "How it works", sub: "4 steps" },
+        { href: "#demos", label: "Demo stores", sub: "By type of shop" },
+        { href: "#why", label: "Compare", sub: "Page or own store" },
+        { href: "#pricing", label: "Pricing", sub: "Setup + monthly" },
         { href: "#faq", label: "Questions", sub: "FAQ" },
+        { href: "/features", label: "What you get", sub: "For your shop" },
+        { href: "/about", label: "About us", sub: "Who we are" },
+        { href: "/integrations", label: "Integrations", sub: "Payments and couriers" },
       ],
       extraLinks: [
         { href: "/themes", label: "Themes", sub: "Live demos" },
@@ -228,9 +227,8 @@ export const LANDING_COPY = {
       ctaSecondary: "Open workspace",
     },
     footer: {
-      blurb: "We build CRO-optimized online stores and give you one workspace to run them, for one setup fee and a small monthly fee.",
-      details:
-        "MadeMinds CommerceOS unifies custom multilingual storefronts, multi-warehouse inventory ledgers, automated COD risk verification, regional courier booking, and real-time P&L settlements inside one tenant-isolated platform — engineered for fast-growing e-commerce brands across North America, Europe, GCC, and South Asia.",
+      blurb: "We build online stores for shops that are not online yet, for one setup fee and a small monthly fee.",
+      details: "Cash on delivery, JazzCash and Easypaisa. PostEx, TCS, Leopards and Trax. Orders, stock and customers on one screen.",
       credentialsLabel: "Company registrations",
       marketsLabel: "Operating & Selling In",
       markets: [
@@ -264,15 +262,14 @@ export const LANDING_COPY = {
       signIn: "تسجيل الدخول",
       workspace: "لوحة التحكم",
       menu: [
-        { href: "#product", label: "المنتج", sub: "مساحة العمل" },
-        { href: "#cro", label: "مصمم للبيع", sub: "CRO" },
-        { href: "#how-it-works", label: "كيف يعمل", sub: "٣ طبقات" },
-        { href: "#why", label: "المقارنة", sub: "مقابل شوبيفاي وسلة وزد" },
-        { href: "#global", label: "انتشار عالمي", sub: "خريطة ٣D" },
-        { href: "#integrations", label: "التكاملات", sub: "+١٢ أداة" },
-        { href: "#security", label: "الأمان", sub: "معزول بالكامل" },
-        { href: "#pricing", label: "الأسعار", sub: "الباقات" },
+        { href: "#how-it-works", label: "كيف يعمل", sub: "٤ خطوات" },
+        { href: "#demos", label: "متاجر تجريبية", sub: "حسب نوع المتجر" },
+        { href: "#why", label: "المقارنة", sub: "صفحة أم متجر خاص" },
+        { href: "#pricing", label: "الأسعار", sub: "إعداد + شهري" },
         { href: "#faq", label: "الأسئلة", sub: "الشائعة" },
+        { href: "/features", label: "ما تحصل عليه", sub: "لمتجرك" },
+        { href: "/about", label: "من نحن", sub: "عن الفريق" },
+        { href: "/integrations", label: "التكاملات", sub: "الدفع والشحن" },
       ],
       extraLinks: [
         { href: "/themes", label: "القوالب", sub: "عروض مباشرة" },
@@ -475,9 +472,8 @@ export const LANDING_COPY = {
       ctaSecondary: "افتح لوحة التحكم",
     },
     footer: {
-      blurb: "نبني متاجر إلكترونية محسّنة للتحويل (CRO) ونعطيك لوحة واحدة لإدارتها، برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
-      details:
-        "يوحّد MadeMinds CommerceOS واجهات المتاجر متعددة اللغات، إدارة المخزون عبر عدة مستودعات، تأكيد طلبات الدفع عند الاستلام، الربط الآلي مع شركات الشحن، وتسويات الأرباح الفورية في منصة واحدة معزولة بالكامل لخدمة العلامات التجارية في الخليج وأوروبا وأمريكا وجنوب آسيا.",
+      blurb: "نبني متاجر إلكترونية للمحلات التي ليست على الإنترنت بعد، برسوم إعداد مرة واحدة ورسوم شهرية بسيطة.",
+      details: "الدفع عند الاستلام وJazzCash وEasypaisa. الشحن مع PostEx وTCS وLeopards وTrax. الطلبات والمخزون والعملاء في شاشة واحدة.",
       credentialsLabel: "تسجيلات الشركة",
       marketsLabel: "الأسواق التي نعمل ونبيع فيها",
       markets: [
@@ -511,15 +507,14 @@ export const LANDING_COPY = {
       signIn: "Iniciar sesión",
       workspace: "Panel",
       menu: [
-        { href: "#product", label: "Producto", sub: "Espacio de trabajo" },
-        { href: "#cro", label: "Hecha para vender", sub: "CRO" },
-        { href: "#how-it-works", label: "Cómo funciona", sub: "3 capas" },
-        { href: "#why", label: "Comparar", sub: "vs Shopify, Salla y Zid" },
-        { href: "#global", label: "Alcance global", sub: "Globo 3D" },
-        { href: "#integrations", label: "Integraciones", sub: "12+ herramientas" },
-        { href: "#security", label: "Seguridad", sub: "Aislado" },
-        { href: "#pricing", label: "Precios", sub: "Planes" },
+        { href: "#how-it-works", label: "Cómo funciona", sub: "4 pasos" },
+        { href: "#demos", label: "Tiendas demo", sub: "Por tipo de tienda" },
+        { href: "#why", label: "Comparar", sub: "Página o tienda propia" },
+        { href: "#pricing", label: "Precios", sub: "Inicial + mensual" },
         { href: "#faq", label: "Preguntas", sub: "FAQ" },
+        { href: "/features", label: "Qué obtienes", sub: "Para tu tienda" },
+        { href: "/about", label: "Nosotros", sub: "Quiénes somos" },
+        { href: "/integrations", label: "Integraciones", sub: "Pagos y envíos" },
       ],
       extraLinks: [
         { href: "/themes", label: "Temas", sub: "Demos en vivo" },
@@ -722,9 +717,8 @@ export const LANDING_COPY = {
       ctaSecondary: "Abrir panel",
     },
     footer: {
-      blurb: "Creamos tiendas online optimizadas para CRO y te damos un solo panel para gestionarlas, por un pago inicial y una pequeña cuota mensual.",
-      details:
-        "MadeMinds CommerceOS unifica tiendas multilingües, inventario multialmacén, verificación automática contra entrega (COD), reserva directa de couriers y conciliación de ganancias en vivo dentro de una plataforma aislada para marcas en Norteamérica, Europa, el Golfo y Asia del Sur.",
+      blurb: "Construimos tiendas online para negocios que aún no están en internet, por un pago inicial y una pequeña cuota mensual.",
+      details: "Contra reembolso, JazzCash y Easypaisa. PostEx, TCS, Leopards y Trax. Pedidos, stock y clientes en una pantalla.",
       credentialsLabel: "Registros de la empresa",
       marketsLabel: "Operando y Vendiendo En",
       markets: [

@@ -18,9 +18,18 @@ export const SITE_INFO = {
     // WhatsApp number in international format, digits only, e.g. "923001234567".
     // NEXT_PUBLIC_WHATSAPP_NUMBER overrides it without a code change.
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "923713310372",
-    whatsappMessage: "Hi MadeMinds, I'd like to know more about getting my store built.",
-    email: "hello@mademinds.com",
+    whatsappMessage: "Assalam o Alaikum MadeMinds, I want an online store. My business: \nMy city: ",
+    // Mail for mademinds.site is hosted at Zoho. mademinds.com has no mail server, so never publish an address there.
+    email: "support@mademinds.site",
   },
+
+  // Registrations and memberships. One is shown only once its number is filled in, so a visitor can check it.
+  registrations: [
+    { id: "pseb", title: "PSEB Registered", sub: "Pakistan Software Export Board", logo: "/partners/pseb.png", number: "" },
+    { id: "secp", title: "SECP Registered", sub: "Securities & Exchange Commission of Pakistan", logo: "/partners/secp.webp", number: "" },
+    { id: "lcci", title: "LCCI Member", sub: "Lahore Chamber of Commerce & Industry", logo: "/partners/lcci.webp", number: "" },
+    { id: "fcci", title: "FCCI Member", sub: "Faisalabad Chamber of Commerce & Industry", logo: "/partners/fcci.png", number: "" },
+  ],
 
   // The one launch-time claim used across the site.
   launchTime: "5–7 working days",
@@ -52,7 +61,12 @@ export function whatsappLink(message = SITE_INFO.contact.whatsappMessage) {
 
 export function whatsappDisplay() {
   const n = whatsappNumber();
-  return n ? `+${n}` : "";
+  return n ? `+${n}`.replace(/^\+92(\d{3})(\d{7})$/, "+92 $1 $2") : "";
+}
+
+/** The registrations a visitor can check. */
+export function verifiedRegistrations() {
+  return SITE_INFO.registrations.filter((r) => String(r.number || "").trim());
 }
 
 export function teamMembers() {

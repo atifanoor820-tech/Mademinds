@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="10 December 2026"
+      updated="26 December 2026"
       current="/privacy"
       intro={`This policy explains what personal data ${SITE_INFO.brand} ("we") collects when you visit our website, order a store or use the MadeMinds dashboard, and what we do with it.`}
     >
@@ -29,6 +29,12 @@ export default function PrivacyPage() {
           <strong>Usage data:</strong> pages visited, device and browser type, and error logs, used to keep the service working
           and secure.
         </li>
+        {process.env.NEXT_PUBLIC_CLARITY_ID ? (
+          <li>
+            <strong>How our own pages are used:</strong> clicks, scrolling and page recordings on mademinds.site, collected with
+            Microsoft Clarity to improve the site. Text typed into forms is masked. Stores built on MadeMinds are not recorded.
+          </li>
+        ) : null}
         <li>
           <strong>Your preferences:</strong> your chosen language and light/dark mode are saved in your browser&apos;s local
           storage.

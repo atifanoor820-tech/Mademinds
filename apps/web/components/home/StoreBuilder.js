@@ -222,7 +222,7 @@ export default function StoreBuilder({ heroRef }) {
         <aside className="hm-builder__side" aria-hidden="true">
           <div className="hm-builder__brand">
             <Logo />
-            <b>Mademinds</b>
+            <b>MadeMinds</b>
             <PanelLeftClose />
           </div>
           <div className="hm-builder__search">

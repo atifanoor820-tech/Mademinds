@@ -61,6 +61,12 @@ export const THEMES = [
   },
 ];
 
+/*
+ * The demos on MadeMinds' own pages, simplest shops first. Nikey is left out: its pictures and menu carry Nike's swoosh
+ * and product names, so a new name alone would not make it safe to show.
+ */
+export const PUBLIC_THEMES = ["meva", "bustaniya", "holey", "vitrine"].map((id) => THEMES.find((theme) => theme.id === id));
+
 /* `palette` = each theme's own CSS colours (Original). Custom colours override them on the live store. */
 /* Editable colour roles for a store theme (Online store → Themes). */
 export const PALETTE_ROLES = [

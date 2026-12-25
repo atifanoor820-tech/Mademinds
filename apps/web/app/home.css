@@ -213,14 +213,15 @@ html[data-theme="dark"] .hm-mode__sun { opacity: 1; transform: none; }
 .hm-sheet__close { position: absolute; inset-block-start: 1rem; inset-inline-end: 1.4rem; }
 
 /* ---------- Hero ---------- */
-.hm-hero { position: relative; min-height: 96.8rem; overflow: hidden; background: linear-gradient(var(--h-bg) 45%, var(--h-hero-end)); }
+.hm-hero { position: relative; min-height: 100.2rem; overflow: hidden; background: linear-gradient(var(--h-bg) 45%, var(--h-hero-end)); }
 .hm-hero::before { content: ""; position: absolute; inset: auto 0 0; height: 80rem; background: radial-gradient(62rem 30rem at 50% 50rem, var(--h-glow), transparent); }
-.hm-hero__copy { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 49.2rem; padding: calc(var(--bar) + 5rem) 2rem 2.4rem; text-align: center; }
+.hm-hero__copy { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 52.6rem; padding: calc(var(--bar) + 5rem) 2rem 2.4rem; text-align: center; }
 .hm-hero__copy > * { animation: hm-up .8s var(--ease) backwards; }
 .hm-hero__copy > :nth-child(1) { animation-delay: .15s; }
 .hm-hero__copy > :nth-child(2) { animation-delay: .22s; }
 .hm-hero__copy > :nth-child(3) { animation-delay: .29s; }
 .hm-hero__copy > :nth-child(4) { animation-delay: .36s; }
+.hm-hero__copy > :nth-child(5) { animation-delay: .43s; }
 @keyframes hm-up { from { opacity: 0; transform: translateY(2rem); } }
 .hm-badge { display: inline-flex; align-items: center; gap: .9rem; min-height: 3.1rem; padding: .3rem 1.5rem .3rem .4rem !important; border: 1px solid var(--h-line); border-radius: 99px; font-size: max(10.5px, 1.08rem); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
 .hm-badge > span { display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; min-width: 20px; min-height: 20px; border-radius: 50%; background: var(--accent); color: #fff; }
@@ -228,6 +229,9 @@ html[data-theme="dark"] .hm-mode__sun { opacity: 1; transform: none; }
 .hm-hero h1 { margin-top: 2rem; font-size: 6.5rem; line-height: .99; }
 .hm-hero__sub { max-width: max(56rem, 500px); margin-top: 1.9rem !important; color: var(--h-ink-2); font-size: max(15px, 1.42rem); line-height: 1.5; text-wrap: pretty; }
 .hm-hero__actions { display: flex; align-items: center; gap: 2.4rem; margin-top: 2.2rem; }
+.hm-hero__promises { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.4rem; margin-top: 2rem; font-size: max(13px, 1.35rem); font-weight: 500; }
+.hm-hero__promises li { display: flex; align-items: center; gap: .7rem; }
+.hm-hero__promises svg { flex: none; color: var(--accent); }
 .hm-hero__hills { position: absolute; inset-inline-start: 50%; top: calc(100% - 51.2rem); width: max(calc(100% + 4rem), 110rem); aspect-ratio: 21 / 9; margin-inline-start: min(calc(-50% - 2rem), -55rem); pointer-events: none; }
 .hm-hero__hills canvas { display: block; width: 100%; height: 100%; will-change: transform; }
 .hm-hero__hills .hm-hills { inset: 34% 0 0; }
@@ -249,6 +253,14 @@ html[data-theme="dark"] .hm-marquee :is(a, p) { color: #fff; text-shadow: 0 0 1.
 .hm-ring { width: 2rem; height: 2rem; border: .5rem solid currentColor; border-radius: 50%; }
 
 /* The store builder is a scaled picture of the product, so its small text stays in rem. */
+/* The demo store in the hero */
+.hm-heroshop { position: relative; display: block; width: 92rem; max-width: calc(100% - 4rem); height: 46rem; margin: 0 auto; animation: hm-lift .9s var(--ease) .4s backwards; }
+.hm-heroshop__window, .hm-heroshop__phone { display: block; overflow: hidden; background: #f3eee5; box-shadow: var(--panel-shadow); }
+.hm-heroshop__window { height: 100%; border: 1px solid var(--h-line); border-radius: 1.6rem; }
+.hm-heroshop__window img { display: block; width: 100%; height: auto; }
+.hm-heroshop__phone { position: absolute; top: 5rem; right: -5rem; width: 21rem; height: 42rem; border: .7rem solid #20201e; border-radius: 3rem; }
+.hm-heroshop__phone img { display: block; width: 100%; height: auto; }
+
 .hm-builder { position: relative; width: 98rem; height: 46rem; margin: 0 auto; perspective: 160rem; font-size: 1.15rem; line-height: 1.3; animation: hm-lift .9s var(--ease) .4s backwards; }
 @keyframes hm-lift { from { opacity: 0; transform: translateY(8rem); } }
 .hm-builder__panel { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr) 18rem; height: 100%; overflow: hidden; border: 1px solid var(--h-line); border-radius: 1.6rem; background: var(--h-panel); box-shadow: var(--panel-shadow); }
@@ -330,12 +342,6 @@ html[data-theme="dark"] .hm-bar__people .hm-initials { border-color: #2b2b28; }
 .hm-builder__checks small { display: block; color: var(--h-ink-2); font-size: 1rem; }
 
 /* ---------- Credentials ---------- */
-.hm-credentials { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; min-height: 8rem; padding: 1.4rem max(4.4rem, calc((100% - 135.2rem) / 2)); border-block: 1px solid var(--h-line); }
-.hm-credentials > p { flex: none; color: var(--h-ink-2); font-size: var(--tiny); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
-.hm-credentials ul { display: flex; flex-wrap: wrap; gap: 1.4rem 4.6rem; }
-.hm-credentials li { display: flex; align-items: center; gap: 1rem; font-size: var(--small); font-weight: 500; opacity: .6; filter: grayscale(1); transition: opacity .3s, filter .3s; }
-.hm-credentials li:hover { opacity: 1; filter: none; }
-.hm-credentials img { width: auto; height: max(3.6rem, 30px); }
 
 /* ---------- Store types ---------- */
 .hm-themes .hm-split { margin-bottom: 4.8rem; }
@@ -557,7 +563,7 @@ html[data-theme="dark"] .hm-demos { --frame: #2b2b28; --frame-line: rgba(250, 24
 .hm-how { position: relative; overflow: hidden; }
 .hm-how .hm-section { padding-bottom: 17rem; }
 .hm-how h2 { max-width: 80rem; margin-bottom: 6rem; }
-.hm-how__grid { --drawn: 0; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5rem; }
+.hm-how__grid { --drawn: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5rem; }
 .hm-how__line { position: absolute; inset: 0 0 auto; width: 100%; height: 12rem; overflow: visible; fill: none; }
 .hm-how__line--tall { display: none; }
 .hm-how__reveal { stroke: #fff; stroke-width: 40; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--drawn)); }
@@ -759,8 +765,6 @@ html[data-theme="dark"] .hm-plan header span { background: var(--peach); }
 .hm-plan__price bdi { font: 300 6rem/1.1 var(--serif); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .hm-plan__price bdi small { font-size: .5em; }
 .hm-plan__price > span { color: var(--h-ink-2); font-size: max(13px, 1.4rem); }
-.hm-plan__price--ask a { font: 300 max(28px, 3.8rem)/1.2 var(--serif); letter-spacing: -.04em; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: .18em; }
-.hm-plan__price--ask a:hover { color: var(--accent); }
 .hm-plan__setup { color: var(--h-ink-2); font-size: var(--small); }
 .hm-roll { position: relative; display: inline-block; }
 .hm-roll > span:last-child { display: inline-flex; }
@@ -818,9 +822,6 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
 .hm-footer__registrations li { display: flex; align-items: center; gap: 1.1rem; line-height: 1.35; }
 .hm-footer__registrations img { flex: none; width: 3.8rem; height: 3.8rem; min-width: 32px; min-height: 32px; padding: .3rem; border-radius: .8rem; background: #fff; object-fit: contain; }
 .hm-footer__registrations b { display: block; color: var(--h-ink); font-weight: 500; }
-.hm-footer__markets { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
-.hm-footer__markets li { display: flex; align-items: center; gap: .8rem; }
-.hm-footer__markets small { padding: 0 .5rem; border: 1px solid var(--h-line); border-radius: .5rem; font-size: 11px; letter-spacing: .04em; }
 .hm-footer__legal { display: flex; justify-content: space-between; gap: 1rem 5rem; margin-top: 4rem; padding-top: 2.4rem; border-top: 1px solid var(--h-line); color: var(--h-ink-2); font-size: max(12.5px, 1.25rem); }
 .hm-footer__legal p:first-child { flex: none; }
 .hm .hm-wordmark { position: relative; display: flex; justify-content: center; width: max-content; margin: 0 auto -2.4rem; color: rgba(250, 248, 244, .08); font: 300 24rem/1 var(--serif); letter-spacing: -.05em; }
@@ -832,6 +833,33 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
 @keyframes hm-twinkle { 40% { transform: scale(1.55) rotate(24deg); filter: brightness(1.6); } }
 .hm-stickybar { display: none; }
 .hm .mmWhatsAppFab { bottom: 24px; }
+
+/* ---------- The pitch: problem, who does what, guarantee, a plain word about us ---------- */
+.hm-problem__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; }
+.hm-problem__list li { padding-top: 2.4rem; border-top: 2px solid var(--accent); }
+.hm :is(.hm-problem__list, .hm-work__sides, .hm-guarantee) h3 { font-size: max(20px, 2.4rem); letter-spacing: -.02em; }
+.hm-problem__list p { margin-top: 1rem; color: var(--h-ink-2); }
+.hm-work__sides { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.1rem; }
+.hm-work__sides > div { padding: 3.6rem; border: 1px solid var(--h-line); }
+.hm-work__sides > div:first-child { border-color: transparent; background: var(--h-highlight); }
+.hm-work__sides ul { display: grid; gap: 1.4rem; margin-top: 2.4rem; }
+.hm-work__sides li { display: flex; gap: 1.1rem; line-height: 1.4; }
+.hm-work__sides svg { flex: none; margin-top: .2em; color: var(--accent); }
+html[data-theme="dark"] .hm-work__sides svg { color: var(--peach); }
+.hm-cro__note { margin-top: 1.6rem !important; color: var(--h-ink-2); }
+.hm-plan__cost { min-height: 14rem; }
+.hm-plan__monthly { font-size: max(17px, 2rem); font-weight: 500; }
+.hm-plan .hm-plan__setup { margin-top: .8rem; }
+.hm-guarantee { margin-top: 3.6rem; padding: 3.6rem; background: var(--h-bg); border: 1px solid var(--h-line); }
+.hm-guarantee h3 { display: flex; align-items: center; gap: 1.2rem; }
+.hm-guarantee h3 svg { flex: none; color: var(--accent); }
+.hm-guarantee ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 2.4rem; }
+.hm-guarantee li { color: var(--h-ink-2); }
+.hm-guarantee b { display: block; margin-bottom: .4rem; color: var(--h-ink); font-weight: 500; }
+.hm-guarantee > p { margin-top: 2.8rem; color: var(--h-ink-2); font-size: max(13px, 1.4rem); }
+.hm-guarantee > p a { display: inline-block; padding-block: .8rem; color: var(--h-ink); text-decoration: underline; text-underline-offset: .3em; }
+.hm-honest { display: grid; grid-template-columns: 1fr minmax(0, 60rem); align-items: start; gap: 3rem 6rem; }
+.hm-honest .hm-btn { margin-top: 2.8rem; }
 
 /* ---------- Small laptops: the menu needs all the room it can get ---------- */
 @media (min-width: 901px) and (max-width: 1160px) {
@@ -845,12 +873,15 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm .hm-burger { display: grid; }
   .hm-section { padding-inline: 3rem; }
   .hm-split { grid-template-columns: 1fr; gap: 2rem; }
+  .hm-problem__list, .hm-work__sides, .hm-guarantee ul, .hm-honest { grid-template-columns: minmax(0, 1fr); }
+  .hm-problem__list, .hm-guarantee ul { gap: 2.4rem; }
   .hm-hero__hills { top: auto; bottom: -10.5rem; }
+  .hm-heroshop { width: 68rem; height: 40rem; }
+  .hm-heroshop__phone { right: -1rem; }
   .hm-builder { width: 74rem; }
   .hm-builder__panel { grid-template-columns: 15rem minmax(0, 1fr); }
   .hm-builder__checks { display: none; }
   .hm-bar__people, .hm-bar > i { display: none; }
-  .hm-credentials ul { display: grid; grid-template-columns: auto auto; gap: 1.6rem 3rem; }
   .hm-cards { grid-template-columns: 1fr; }
   .hm-demo__tabs { margin-inline: -3rem; padding: .6rem 3rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 3rem; scrollbar-width: none; }
   .hm-demo__tabs button { scroll-snap-align: start; }
@@ -932,6 +963,11 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-hero__sub { max-width: 100%; }
   .hm-hero__actions { flex-direction: column; gap: .8rem; width: 100%; }
   .hm .hm-hero__actions > * { justify-content: center; width: 100%; min-height: 48px; font-size: 15px; }
+  .hm-hero__promises { flex-direction: column; align-items: flex-start; gap: .8rem; text-align: start; }
+  .hm-work__sides > div, .hm-guarantee { padding: 2.4rem; }
+  .hm-heroshop { display: flex; justify-content: center; width: 100%; max-width: none; height: 52rem; margin-bottom: 5rem; }
+  .hm-heroshop__window { display: none; }
+  .hm-heroshop__phone { position: relative; top: 0; right: 0; width: 30rem; height: 100%; }
   .hm-builder { width: 42rem; height: 52rem; margin: 0 2rem 9rem; font-size: max(11px, 1.4rem); }
   .hm-builder__panel { grid-template-columns: minmax(0, 1fr); }
   .hm-builder__side, .hm-builder__tips, .hm-tools--zoom, .hm-bar b, .hm-bar > svg { display: none; }
@@ -951,9 +987,6 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm-hero__hills { bottom: -4rem; }
   .hm-marquee { bottom: 2.4rem; gap: 1.6rem; padding-inline-start: 2rem; }
   .hm-marquee li { margin-inline-end: 4rem; }
-  .hm-credentials { flex-direction: column; align-items: flex-start; padding: 2.4rem 2rem; }
-  .hm-credentials ul { display: grid; grid-template-columns: auto auto; gap: 1.6rem 2rem; }
-  .hm-credentials li { line-height: 1.25; }
   .hm-header { padding-inline: 1.2rem; }
   .hm-brand { gap: .6rem; font-size: 16px; }
   .hm-header__side { gap: .6rem; }
@@ -1047,7 +1080,7 @@ html[data-theme="dark"] .hm-footer { border-top: 1px solid var(--h-line); }
   .hm .mmWhatsAppFab { display: none; }
   .hm-stickybar { position: fixed; z-index: 25; inset: auto 0 0; display: flex; gap: 1rem; padding: 1rem 1.6rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--h-line); background: var(--h-bg); transform: translateY(110%); transition: transform .35s var(--ease); }
   .hm-stickybar[data-show] { transform: none; }
-  .hm .hm-stickybar .hm-btn { flex: 1; min-height: 48px; font-size: 15px; }
+  .hm .hm-stickybar .hm-btn { flex: 1 0 auto; min-height: 48px; padding-inline: 1rem; font-size: clamp(12.5px, 3.7vw, 15px); white-space: nowrap; }
   .hm-stickybar > a:last-child:not(.hm-btn) { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--h-line); border-radius: 50%; }
 }
 

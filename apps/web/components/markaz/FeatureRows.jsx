@@ -5,7 +5,7 @@ import Icon from "./Icon";
 import { PANEL_LIST } from "./Platform";
 import { useLang } from "@/i18n";
 
-const URLS = ["admin.mademinds.com/themes", "admin.mademinds.com/payments", "admin.mademinds.com/orders", "admin.mademinds.com/marketing", "admin.mademinds.com/analytics"];
+const URLS = ["admin.mademinds.site/themes", "admin.mademinds.site/payments", "admin.mademinds.site/orders", "admin.mademinds.site/marketing", "admin.mademinds.site/analytics"];
 
 /* Zid-style alternating feature rows: big title + line on one side, app UI on a brand panel on the other. */
 export default function FeatureRows() {

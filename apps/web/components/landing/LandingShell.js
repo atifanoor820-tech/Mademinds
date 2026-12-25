@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import "../../app/landing-stage.css";
+import { startSiteEvents } from "../../lib/siteEvents";
 import { LANDING_COPY } from "./landingCopy";
 import { FloatingThemeControls, LandingFooter, LandingHeader } from "./LandingSections";
 
@@ -17,6 +18,8 @@ export default function LandingShell({ children, className = "" }) {
   const [lang, setLang] = useState("en");
   // Save preferences only after the saved ones were read, so mount never overwrites them.
   const [prefsLoaded, setPrefsLoaded] = useState(false);
+
+  useEffect(startSiteEvents, []);
 
   useEffect(() => {
     try {

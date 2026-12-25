@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Wallet } from "lucide-react";
 import { pricingCopy } from "../pricing/pricingCopy";
-import { ASSETS, CONTENT, fill } from "./homeContent";
+import { usePricing } from "../../lib/usePricing";
+import { ASSETS, fill } from "./homeContent";
 import { GrassImage } from "./Grass";
 import { Tag } from "./Brand";
+import { Guarantee } from "./Pitch";
 import { pointerShift } from "./hooks";
 
 const PLANS = ["launch", "growth", "scale"];
-const priceOf = (id, yearly) => String(CONTENT[`PRICE_${id.toUpperCase()}_${yearly ? "YEARLY" : "MONTHLY"}`] || "").trim();
 /** The existing plan limits: 300 orders on Launch, 1,500 on Growth, no limit on Scale. */
 const planFor = (orders) => (orders <= 300 ? "launch" : orders <= 1500 ? "growth" : "scale");
 
@@ -39,6 +40,7 @@ function Roll({ value }) {
 export default function PricingPlans({ t, lang }) {
   const p = t.pricing;
   const plans = pricingCopy(lang);
+  const { quote, failed } = usePricing();
   const [yearly, setYearly] = useState(false);
   const [orders, setOrders] = useState(600);
   const fits = planFor(orders);
@@ -60,7 +62,7 @@ export default function PricingPlans({ t, lang }) {
               <span>{p.monthly}</span>
               <span>{p.yearly}</span>
             </button>
-            <p>{CONTENT.YEARLY_NOTE || plans.yearlyBadge}</p>
+            <p>{plans.yearlyBadge}</p>
           </div>
           <div className="hm-orders">
             <label htmlFor="hm-orders">{p.question}</label>
@@ -84,7 +86,7 @@ export default function PricingPlans({ t, lang }) {
         <div className="hm-plans">
           {PLANS.map((id, i) => {
             const plan = plans.plans[id];
-            const price = priceOf(id, yearly);
+            const price = quote?.plans[id];
             return (
               <div key={id} className="hm-plans__slot rise" data-plan={id} style={{ "--d": i }}>
                 <article className="hm-plan" data-fits={fits === id || undefined}>
@@ -93,21 +95,28 @@ export default function PricingPlans({ t, lang }) {
                     {id === "growth" ? <span>{plans.recommended}</span> : null}
                   </header>
                   <p className="hm-plan__for">{plan.desc}</p>
-                  {price ? (
-                    <p className="hm-plan__price">
-                      <bdi>
-                        <small>{CONTENT.CURRENCY_LABEL}</small> <Roll value={price} />
-                      </bdi>
-                      <span>{p.perMonth}</span>
-                    </p>
+                  {failed ? (
+                    <p className="hm-plan__setup">{plans.failed}</p>
                   ) : (
-                    <p className="hm-plan__price hm-plan__price--ask">
-                      <a href={CONTENT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={`${p.ask}: ${plan.name}`}>
-                        {p.ask}
-                      </a>
-                    </p>
+                    <div className="hm-plan__cost" aria-busy={!price}>
+                      <p className="hm-plan__price">
+                        {price ? (
+                          <>
+                            <bdi><Roll value={yearly ? price.annual : price.setup} /></bdi>
+                            <span>{yearly ? plans.bundle : plans.setup}</span>
+                          </>
+                        ) : null}
+                      </p>
+                      {price ? (
+                        <>
+                          <p className="hm-plan__monthly">{fill(yearly ? plans.save : plans.plusMonthly, { price: yearly ? price.saving : price.monthly })}</p>
+                          <p className="hm-plan__setup">
+                            {plans.start}: <bdi>{yearly ? price.annualStart : price.monthlyStart}</bdi>. {plans.launch}: <bdi>{yearly ? price.annualLaunch : price.monthlyLaunch}</bdi>
+                          </p>
+                        </>
+                      ) : null}
+                    </div>
                   )}
-                  {CONTENT.SETUP_FEE ? <p className="hm-plan__setup">{fill(p.setup, { fee: CONTENT.SETUP_FEE })}</p> : null}
                   <ul>
                     {plan.features.map((feature) => (
                       <li key={feature}>
@@ -124,6 +133,7 @@ export default function PricingPlans({ t, lang }) {
             );
           })}
         </div>
+        <Guarantee lang={lang} />
         <div className="hm-center">
           <Link href="/pricing" className="hm-textlink">
             {plans.seeAll}

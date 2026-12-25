@@ -119,6 +119,7 @@
 .mm-pd__pair {
   display: grid;
   gap: 20px;
+  margin-top: 48px;
 }
 
 .mm-pd__panel {
@@ -260,3 +261,8 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Every limit of every plan, folded away under the guarantee, add-ons and what is included. */
+.mm-pd .mm-pd__first { margin-top: 0; }
+.mm-pd__all { margin-top: 56px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.mm-pd__all summary { min-height: 44px; padding-block: 20px; font-size: 20px; font-weight: 600; cursor: pointer; }

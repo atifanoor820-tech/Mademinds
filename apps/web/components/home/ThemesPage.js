@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Play } from "lucide-react";
-import { CATEGORIES, THEMES } from "../landing/themesData";
+import { Check, Play } from "lucide-react";
+import { whatsappLink } from "../../lib/siteInfo";
+import { CATEGORIES, PUBLIC_THEMES as THEMES } from "../landing/themesData";
 import ThemeLiveDemo from "../landing/ThemeLiveDemo";
 import { ASSETS, CONTENT, fill } from "./homeContent";
+import { PITCH } from "./pitchCopy";
 import { THEMES_COPY } from "./themesCopy";
 import { GrassImage } from "./Grass";
 import { Lines, WhatsAppIcon } from "./Brand";
@@ -36,7 +38,7 @@ function StoreVideo({ id }) {
   return <video ref={ref} poster={`/home/demos/${id}-poster.webp`} muted loop playsInline preload="none" />;
 }
 
-function ThemeRow({ theme, c, hidden, onOpen }) {
+function ThemeRow({ theme, c, like, hidden, onOpen }) {
   const words = c.stores[theme.id];
   return (
     <article className="hm-theme rise" hidden={hidden} {...pointerShift}>
@@ -88,17 +90,17 @@ function ThemeRow({ theme, c, hidden, onOpen }) {
             <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
             {c.live}
           </button>
-          <Link href="/start" className="hm-btn hm-btn--line">
-            {c.use}
-            <ArrowRight size={15} className="hm-flip" aria-hidden="true" />
-          </Link>
+          <a href={whatsappLink(fill(like.message, { name: theme.name }))} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--line">
+            <WhatsAppIcon />
+            {like.cta}
+          </a>
         </div>
       </div>
     </article>
   );
 }
 
-function Themes({ t, c }) {
+function Themes({ t, c, like }) {
   const [category, setCategory] = useState("all");
   const [open, setOpen] = useState(null);
   const active = THEMES.find((theme) => theme.id === open);
@@ -133,7 +135,7 @@ function Themes({ t, c }) {
         <h1 id="themes-title"><Lines lines={c.title} /></h1>
         <p className="hm-tphero__sub">{c.sub}</p>
         <div className="hm-demo__tabs" role="group" aria-label={c.filter}>
-          {CATEGORIES.map(({ key }) => (
+          {CATEGORIES.filter(({ key }) => key === "all" || THEMES.some((theme) => theme.category === key)).map(({ key }) => (
             <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>
               {c.categories[key]}
               <small>{key === "all" ? THEMES.length : THEMES.filter((theme) => theme.category === key).length}</small>
@@ -145,7 +147,7 @@ function Themes({ t, c }) {
 
       <div className="hm-section hm-demos hm-themelist">
         {THEMES.map((theme) => (
-          <ThemeRow key={theme.id} theme={theme} c={c} hidden={category !== "all" && theme.category !== category} onOpen={setOpen} />
+          <ThemeRow key={theme.id} theme={theme} c={c} like={like} hidden={category !== "all" && theme.category !== category} onOpen={setOpen} />
         ))}
       </div>
 
@@ -180,5 +182,5 @@ function Themes({ t, c }) {
 }
 
 export default function ThemesPage() {
-  return <PageShell home="/">{({ t, lang }) => <Themes t={t} c={THEMES_COPY[lang]} />}</PageShell>;
+  return <PageShell home="/">{({ t, lang }) => <Themes t={t} c={THEMES_COPY[lang]} like={PITCH[lang].like} />}</PageShell>;
 }

@@ -37,13 +37,12 @@ import {
   Zap,
 } from "lucide-react";
 import Flag from "../markaz/Flag";
-import { CountryFlag } from "../markaz/BrandIcon";
 import { LANDING_COPY, LANDING_LANGUAGES } from "./landingCopy";
 import { THEMES, CAT_LABEL } from "./themesData";
 import WhatsAppButton from "../WhatsAppButton";
 import RegionalPlans from "../pricing/RegionalPlans";
 import { pricingCopy } from "../pricing/pricingCopy";
-import { SITE_INFO, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
+import { SITE_INFO, verifiedRegistrations, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
 
 // ============================================================================
 // Shared Visual Helpers (Real MadeMinds Logo, Scroll Reveal, 3D Tilt Card)
@@ -1033,48 +1032,10 @@ export function SplitFaqSection({ copy = LANDING_COPY.en }) {
 // Footer with Monumental Fading Brand Wordmark
 // ============================================================================
 
-const FOOTER_CREDENTIALS = [
-  {
-    id: "pseb",
-    title: "PSEB Registered",
-    subtitle: "Pakistan Software Export Board",
-    tag: "Registered IT Export Co.",
-    logo: "/partners/pseb.png",
-  },
-  {
-    id: "secp",
-    title: "SECP Registered",
-    subtitle: "Securities & Exchange Commission of Pakistan",
-    tag: "Incorporated PVT LTD",
-    logo: "/partners/secp.webp",
-  },
-  {
-    id: "lcci",
-    title: "LCCI Member",
-    subtitle: "Lahore Chamber of Commerce & Industry",
-    tag: "Chamber Member",
-    logo: "/partners/lcci.webp",
-  },
-  {
-    id: "fcci",
-    title: "FCCI Member",
-    subtitle: "Faisalabad Chamber of Commerce & Industry",
-    tag: "Chamber Member",
-    logo: "/partners/fcci.png",
-  },
-];
-
 export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBase = "" }) {
   const f = copy.footer;
-  const markets = f.markets || [
-    { code: "US", name: "United States" },
-    { code: "PK", name: "Pakistan" },
-    { code: "GB", name: "United Kingdom" },
-    { code: "AE", name: "UAE" },
-    { code: "SA", name: "Saudi Arabia" },
-    { code: "CA", name: "Canada" },
-    { code: "AU", name: "Australia" },
-  ];
+  const credentials = verifiedRegistrations();
+  const label = (href) => copy.header.menu.find((item) => item.href === href)?.label;
 
   return (
     <div className="mm-footer-sheet">
@@ -1082,8 +1043,9 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
         <div className="mm-container">
           <div className="mm-footer-top">
             <div>
-              <span className="mm-brand-mark">
-                <MadeMindsLogo light={theme === "dark"} height={24} />
+              <span className="mm-brand-mark" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 18, fontWeight: 500 }}>
+                <BrandMark size={24} />
+                MadeMinds
               </span>
               <p className="mm-footer-blurb">{f.blurb}</p>
               {f.details ? <p className="mm-footer-details">{f.details}</p> : null}
@@ -1093,11 +1055,9 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
               <div>
                 <p className="mm-footer-col-title">{f.cols.product}</p>
                 <ul className="mm-footer-col-list">
-                  <li><a href={`${anchorBase}#product`}>{copy.header.menu[0].label}</a></li>
-                  <li><a href={`${anchorBase}#how-it-works`}>{copy.header.menu[1].label}</a></li>
-                  <li><a href={`${anchorBase}#why`}>{copy.header.menu[2].label}</a></li>
-                  <li><a href={`${anchorBase}#pricing`}>{copy.header.menu[6].label}</a></li>
-                  <li><a href={`${anchorBase}#faq`}>{copy.header.menu[7].label}</a></li>
+                  {["#how-it-works", "#demos", "#why", "#pricing", "#faq"].map((href) => (
+                    <li key={href}><a href={anchorBase + href}>{label(href)}</a></li>
+                  ))}
                 </ul>
               </div>
               <div>
@@ -1114,7 +1074,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                 <ul className="mm-footer-col-list">
                   <li><Link href="/docs">{copy.header.extraLinks[1].label}</Link></li>
                   <li><AppLink href="/developer-docs">Storefront SDK</AppLink></li>
-                  <li><Link href="/integrations">{copy.header.menu[4].label}</Link></li>
+                  <li><Link href="/integrations">{label("/integrations")}</Link></li>
                   <li><AppLink href="/login">{copy.header.signIn}</AppLink></li>
                 </ul>
               </div>
@@ -1122,8 +1082,6 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                 <p className="mm-footer-col-title">{f.cols.company}</p>
                 <ul className="mm-footer-col-list">
                   <li><Link href="/about">About</Link></li>
-                  <li><a href={`${anchorBase}#global`}>{copy.header.menu[3].label}</a></li>
-                  <li><a href={`${anchorBase}#security`}>{copy.header.menu[5].label}</a></li>
                 </ul>
               </div>
               <div>
@@ -1160,46 +1118,28 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
             </ul>
           </div>
 
-          {/* Company registrations (PSEB, SECP, LCCI, FCCI) */}
-          <div className="mm-footer-trust-wrap">
-            <p className="mm-footer-section-kicker">{f.credentialsLabel || "Company registrations"}</p>
-            <div className="mm-footer-trust-grid">
-              {FOOTER_CREDENTIALS.map((cred) => (
-                <div key={cred.id} className="mm-footer-badge-card">
-                  <span className="mm-footer-badge-icon">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={cred.logo}
-                      alt={`${cred.subtitle} logo`}
-                      width={34}
-                      height={34}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-                  <div className="mm-footer-badge-text">
-                    <div className="mm-footer-badge-title">
-                      <strong>{cred.title}</strong>
+          {/* Company registrations, once their numbers are filled in (lib/siteInfo.js) */}
+          {credentials.length ? (
+            <div className="mm-footer-trust-wrap">
+              <p className="mm-footer-section-kicker">{f.credentialsLabel || "Company registrations"}</p>
+              <div className="mm-footer-trust-grid">
+                {credentials.map((cred) => (
+                  <div key={cred.id} className="mm-footer-badge-card">
+                    <span className="mm-footer-badge-icon">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={cred.logo} alt={`${cred.sub} logo`} width={34} height={34} loading="lazy" decoding="async" />
+                    </span>
+                    <div className="mm-footer-badge-text">
+                      <div className="mm-footer-badge-title">
+                        <strong>{cred.title}</strong>
+                      </div>
+                      <span>{cred.number}</span>
                     </div>
-                    <span>{cred.subtitle}</span>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-
-          {/* Real Country Flags Market Bar */}
-          <div className="mm-footer-markets">
-            <p className="mm-footer-section-kicker">{f.marketsLabel || "Operating & Selling In"}</p>
-            <ul className="mm-footer-flags-list">
-              {markets.map((m) => (
-                <li key={m.code} className="mm-footer-flag-pill">
-                  <CountryFlag cc={m.code} height={15} className="mm-footer-flag-img" />
-                  <span>{m.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ) : null}
 
           <div className="mm-footer-bottom">
             <p className="mm-footer-copy">{f.rights}</p>

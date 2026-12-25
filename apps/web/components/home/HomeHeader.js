@@ -8,9 +8,7 @@ import { LANDING_LANGUAGES } from "../landing/landingCopy";
 import { Logo } from "./Brand";
 
 const NAV = [
-  ["product", "#product"],
   ["how", "#how-it-works"],
-  ["themes", "#themes"],
   ["demos", "#demos"],
   ["compare", "#why"],
   ["pricing", "#pricing"],
@@ -44,7 +42,7 @@ export default function HomeHeader({ theme, toggleTheme, lang, setLang, t, base,
   const Brand = home ? Link : "a";
 
   const more = [
-    ...base.header.menu.filter((m) => ["#global", "#integrations", "#security"].includes(m.href)),
+    ...base.header.menu.filter((m) => m.href.startsWith("/")),
     ...base.header.extraLinks,
   ];
 
@@ -128,9 +126,9 @@ export default function HomeHeader({ theme, toggleTheme, lang, setLang, t, base,
   return (
     <>
       <header className="hm-header" data-scrolled={scrolled || undefined} data-over-anchor={overAnchor || undefined}>
-        <Brand href={home || "#stage"} className="hm-brand" aria-label="Mademinds home">
+        <Brand href={home || "#stage"} className="hm-brand" aria-label="MadeMinds home">
           <Logo />
-          <span>Mademinds</span>
+          <span>MadeMinds</span>
         </Brand>
 
         <nav className="hm-nav" aria-label="Main">

@@ -35,7 +35,7 @@ const pages = {
       pricing: { eyebrow: "Pricing", title: "One setup fee. One small monthly fee.", lead: "We build your store and keep it running. Pick a plan and see the price in your own currency." },
       stores: { eyebrow: "Stores", title: "Stores selling on MadeMinds.", lead: "Fashion labels, electronics shops, makers and digital creators across seven markets." },
       how: { eyebrow: "How it works", title: "You tell us. We build it. You sell.", lead: "No builders to learn and no plugins to stitch together. Here's how your store goes live." },
-      integrations: { eyebrow: "Integrations", title: "Connected to the services your customers trust.", lead: "Local payment methods, regional couriers and every major sales channel." },
+      integrations: { eyebrow: "Integrations", title: "Connected to the services your customers trust.", lead: "Cash on delivery, JazzCash, Easypaisa and the couriers you already use." },
       about: {
         eyebrow: "About us",
         title: "We build online stores, so you can build your business.",
@@ -43,7 +43,7 @@ const pages = {
         storyTitle: "Our story",
         story: [
           "Most platforms hand sellers a set of tools and a monthly bill. Many never finish setting up — the themes, apps, payments and shipping rules are a job in themselves.",
-          "So we turned it around. You tell us about your business, our team builds the whole store, and then we keep it running. Today we work with sellers across the USA, UK, Gulf, Pakistan, Canada and Australia.",
+          "So we turned it around. You tell us about your business, our team builds the whole store, and then we keep it running.",
         ],
         valuesTitle: "What we believe",
         values: [
@@ -115,7 +115,7 @@ const pages = {
       pricing: { eyebrow: "Precios", title: "Un pago inicial. Una pequeña cuota mensual.", lead: "Construimos tu tienda y la mantenemos en marcha. Elige un plan y mira el precio en tu moneda." },
       stores: { eyebrow: "Tiendas", title: "Tiendas que venden con MadeMinds.", lead: "Marcas de moda, tiendas de electrónica, artesanos y creadores digitales en siete mercados." },
       how: { eyebrow: "Cómo funciona", title: "Tú nos cuentas. Nosotros la construimos. Tú vendes.", lead: "Sin editores que aprender ni plugins que combinar. Así se publica tu tienda." },
-      integrations: { eyebrow: "Integraciones", title: "Conectada a los servicios en los que confían tus clientes.", lead: "Métodos de pago locales, mensajerías regionales y los principales canales de venta." },
+      integrations: { eyebrow: "Integraciones", title: "Conectada a los servicios en los que confían tus clientes.", lead: "Contra reembolso, JazzCash, Easypaisa y las mensajerías que ya usas." },
       about: {
         eyebrow: "Sobre nosotros",
         title: "Construimos tiendas online para que tú construyas tu negocio.",
@@ -123,7 +123,7 @@ const pages = {
         storyTitle: "Nuestra historia",
         story: [
           "La mayoría de plataformas entregan herramientas y una factura mensual. Muchos vendedores nunca terminan de configurar — temas, apps, pagos y envíos son un trabajo en sí.",
-          "Así que le dimos la vuelta. Nos cuentas tu negocio, nuestro equipo construye la tienda y la mantiene en marcha. Hoy trabajamos con vendedores en EE. UU., Reino Unido, el Golfo, Pakistán, Canadá y Australia.",
+          "Así que le dimos la vuelta. Nos cuentas tu negocio, nuestro equipo construye la tienda y la mantiene en marcha.",
         ],
         valuesTitle: "En qué creemos",
         values: [
@@ -195,7 +195,7 @@ const pages = {
       pricing: { eyebrow: "الأسعار", title: "رسوم إعداد مرة واحدة، ثم رسوم شهرية بسيطة.", lead: "نبني متجرك ونبقيه يعمل. اختر باقة وشاهد السعر بعملتك." },
       stores: { eyebrow: "المتاجر", title: "متاجر تبيع على MadeMinds.", lead: "علامات أزياء ومتاجر إلكترونيات وحرفيون وصنّاع محتوى رقمي في سبعة أسواق." },
       how: { eyebrow: "كيف يعمل", title: "أخبرنا. نحن نبني. وأنت تبيع.", lead: "لا أدوات بناء تتعلمها ولا إضافات تجمعها. هكذا يُطلق متجرك." },
-      integrations: { eyebrow: "التكاملات", title: "مربوط بالخدمات التي يثق بها عملاؤك.", lead: "طرق دفع محلية وشركات شحن إقليمية وكل قنوات البيع الرئيسية." },
+      integrations: { eyebrow: "التكاملات", title: "مربوط بالخدمات التي يثق بها عملاؤك.", lead: "الدفع عند الاستلام وJazzCash وEasypaisa وشركات الشحن التي تتعامل معها." },
       about: {
         eyebrow: "من نحن",
         title: "نبني المتاجر الإلكترونية، لتبني أنت أعمالك.",
@@ -203,7 +203,7 @@ const pages = {
         storyTitle: "قصتنا",
         story: [
           "معظم المنصات تعطي البائع أدوات وفاتورة شهرية. كثيرون لا يكملون الإعداد أبدًا — فالقوالب والتطبيقات والدفع والشحن عمل بحد ذاته.",
-          "فعكسنا المعادلة. تخبرنا عن نشاطك، ويبني فريقنا المتجر كاملًا ثم يبقيه يعمل. نعمل اليوم مع بائعين في أمريكا وبريطانيا والخليج وباكستان وكندا وأستراليا.",
+          "فعكسنا المعادلة. تخبرنا عن نشاطك، ويبني فريقنا المتجر كاملًا ثم يبقيه يعمل.",
         ],
         valuesTitle: "ما نؤمن به",
         values: [
@@ -283,7 +283,7 @@ const pages = {
         storyTitle: "ہماری کہانی",
         story: [
           "زیادہ تر پلیٹ فارم بیچنے والوں کو ٹولز اور ماہانہ بل تھما دیتے ہیں۔ بہت سے لوگ سیٹ اپ کبھی مکمل ہی نہیں کر پاتے — تھیمز، ایپس، ادائیگیاں اور شپنگ اپنے آپ میں ایک کام ہے۔",
-          "اس لیے ہم نے اسے الٹ دیا۔ آپ ہمیں اپنے کاروبار کا بتائیں، ہماری ٹیم پورا اسٹور بناتی ہے اور اسے چلاتی رہتی ہے۔ آج ہم امریکہ، برطانیہ، خلیج، پاکستان، کینیڈا اور آسٹریلیا کے بیچنے والوں کے ساتھ کام کرتے ہیں۔",
+          "اس لیے ہم نے اسے الٹ دیا۔ آپ ہمیں اپنے کاروبار کا بتائیں، ہماری ٹیم پورا اسٹور بناتی ہے اور اسے چلاتی رہتی ہے۔",
         ],
         valuesTitle: "ہم کس بات پر یقین رکھتے ہیں",
         values: [
@@ -363,7 +363,7 @@ const pages = {
         storyTitle: "हमारी कहानी",
         story: [
           "ज़्यादातर प्लेटफ़ॉर्म सेलर्स को टूल और मासिक बिल थमा देते हैं। कई लोग सेटअप कभी पूरा ही नहीं कर पाते — थीम, ऐप्स, पेमेंट और शिपिंग अपने आप में एक काम है।",
-          "इसलिए हमने इसे उलट दिया। आप हमें अपने बिज़नेस के बारे में बताएँ, हमारी टीम पूरा स्टोर बनाती है और उसे चलाती रहती है। आज हम अमेरिका, UK, खाड़ी, पाकिस्तान, कनाडा और ऑस्ट्रेलिया के सेलर्स के साथ काम करते हैं।",
+          "इसलिए हमने इसे उलट दिया। आप हमें अपने बिज़नेस के बारे में बताएँ, हमारी टीम पूरा स्टोर बनाती है और उसे चलाती रहती है।",
         ],
         valuesTitle: "हम किस पर यक़ीन रखते हैं",
         values: [

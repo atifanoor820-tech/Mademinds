@@ -3,11 +3,12 @@
 import Link from "next/link";
 import Icon from "./Icon";
 import { useLang } from "@/i18n";
+import { PITCH } from "../home/pitchCopy";
 
 /* Header for inner pages: breadcrumb, label, title, lead and CTAs. */
 export default function PageHero({ page, cta = true }) {
-  const { t } = useLang();
-  const p = t.pages[page];
+  const { t, lang } = useLang();
+  const p = { ...t.pages[page], ...(PITCH[lang] || PITCH.en).heads[page] };
   return (
     <section className="phero">
       <div className="hero__wash" aria-hidden="true" />
@@ -22,7 +23,7 @@ export default function PageHero({ page, cta = true }) {
         {cta && (
           <div className="phero__ctas">
             <Link href="/start" className="btn btn--primary btn--lg">
-              {t.hero.ctaPrimary}
+              {(PITCH[lang] || PITCH.en).start.submit}
             </Link>
             {page !== "themes" && (
               <Link href="/themes" className="btn btn--ghost btn--lg">

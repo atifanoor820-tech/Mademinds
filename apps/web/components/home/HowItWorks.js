@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { ASSETS } from "./homeContent";
+import { PITCH } from "./pitchCopy";
 import { GrassImage } from "./Grass";
 import { clamp, pointerShift, prefersReducedMotion } from "./hooks";
 
 const WAVE = "M0 60C120 60 130 20 220 20S360 100 500 100S640 20 760 20S900 96 1040 96S1200 60 1300 60";
 const DROP = "M20 0C20 130 60 140 60 250S20 380 20 500S60 640 60 750S20 880 20 1000";
 
-export default function HowItWorks({ t, base }) {
+export default function HowItWorks({ lang }) {
+  const c = PITCH[lang].steps;
   const gridRef = useRef(null);
 
   // The connector draws itself as the section scrolls by; each number rises when the line gets to it.
@@ -17,7 +19,7 @@ export default function HowItWorks({ t, base }) {
     const cols = [...grid.querySelectorAll("li")];
     const set = (drawn) => {
       grid.style.setProperty("--drawn", drawn.toFixed(4));
-      cols.forEach((col, i) => drawn > (i + 0.12) / 3 && col.setAttribute("data-on", ""));
+      cols.forEach((col, i) => drawn > (i + 0.12) / cols.length && col.setAttribute("data-on", ""));
     };
     if (prefersReducedMotion()) {
       set(1);
@@ -52,7 +54,7 @@ export default function HowItWorks({ t, base }) {
   return (
     <section id="how-it-works" className="hm-how" aria-labelledby="how-title" {...pointerShift}>
       <div className="hm-section">
-        <h2 id="how-title" className="rise">{t.layers.title}</h2>
+        <h2 id="how-title" className="rise">{c.title}</h2>
         <ol ref={gridRef} className="hm-how__grid">
           {[["wide", "0 0 1300 120", WAVE], ["tall", "0 0 80 1000", DROP]].map(([name, box, d]) => (
             <svg key={name} className={`hm-how__line hm-how__line--${name}`} viewBox={box} preserveAspectRatio="none" aria-hidden="true">
@@ -62,13 +64,11 @@ export default function HowItWorks({ t, base }) {
               <path d={d} mask={`url(#hm-how-${name})`} className="hm-how__dash" vectorEffect="non-scaling-stroke" />
             </svg>
           ))}
-          {base.layers.items.map((item, i) => (
-            <li key={item.num}>
+          {c.items.map((item, i) => (
+            <li key={item.name}>
               <span className="hm-how__num" aria-hidden="true">0{i + 1}</span>
-              <h3>{t.layers.names[i]}</h3>
-              <p>
-                <strong>{item.title}.</strong> {item.body}
-              </p>
+              <h3>{item.name}</h3>
+              <p>{item.body}</p>
             </li>
           ))}
         </ol>

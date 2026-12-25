@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Play } from "lucide-react";
+import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS, CONTENT, DEMOS, fill } from "./homeContent";
+import { PITCH } from "./pitchCopy";
 import { GrassImage } from "./Grass";
 import { Lines, Tag, WhatsAppIcon } from "./Brand";
 import { clamp, isTouch, pointerShift, useFrameLoop, useReducedMotion, useSeen } from "./hooks";
@@ -117,7 +119,7 @@ function TransformPanel({ d, open }) {
       input.current.focus();
       return;
     }
-    const message = `Hi Mademinds, please transform my store into a Mademinds theme. Store: ${store}. Platform: ${platform}.`;
+    const message = `Hi MadeMinds, please rebuild my store on a MadeMinds theme. Store: ${store}. Platform: ${platform}.`;
     window.open(`${CONTENT.WHATSAPP_URL.split("?")[0]}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   };
 
@@ -160,7 +162,8 @@ function TransformPanel({ d, open }) {
   );
 }
 
-export default function StoreDemos({ t }) {
+export default function StoreDemos({ t, lang }) {
+  const like = PITCH[lang].like;
   const d = t.demos;
   const stage = useRef(null);
   const tabs = useRef([]);
@@ -304,7 +307,7 @@ export default function StoreDemos({ t }) {
               event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
           >
-            {item.name}
+            {d.stores[item.id].type}
           </button>
         ))}
       </div>
@@ -345,8 +348,8 @@ export default function StoreDemos({ t }) {
             </div>
           </div>
           <div key={demo.id} className="hm-demo__label">
-            <h3>{demo.name}</h3>
-            <p>{words.type}</p>
+            <h3>{words.type}</h3>
+            <p>{demo.domain}</p>
             <ul>
               {words.points.map((point) => (
                 <li key={point}>
@@ -384,8 +387,12 @@ export default function StoreDemos({ t }) {
             {d.open} <span aria-hidden="true">↗</span>
           </a>
         ) : null}
+        <a href={whatsappLink(fill(like.message, { name: demo.name }))} target="_blank" rel="noopener noreferrer" className="hm-btn">
+          <WhatsAppIcon />
+          {like.cta}
+        </a>
         {CONTENT.WHATSAPP_URL ? (
-          <button type="button" className="hm-btn" aria-expanded={panel} aria-controls="demo-transform" onClick={() => setPanel((v) => !v)}>
+          <button type="button" className="hm-textlink" aria-expanded={panel} aria-controls="demo-transform" onClick={() => setPanel((v) => !v)}>
             {d.transform}
           </button>
         ) : null}

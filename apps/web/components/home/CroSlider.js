@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Banknote, Check, ChevronLeft, ChevronRight, Gauge, RotateCcw, ShieldCheck } from "lucide-react";
+import { Banknote, Check, ChevronLeft, ChevronRight, RotateCcw, ShieldCheck } from "lucide-react";
 import { ASSETS, CONTENT, fill } from "./homeContent";
-import { Lines, Tag, WhatsAppIcon } from "./Brand";
+import { PITCH } from "./pitchCopy";
+import { Lines, WhatsAppIcon } from "./Brand";
 import { clamp, useReducedMotion, useSeen } from "./hooks";
 
 // Where each marker sits on the slider, in %: [x, y] on wide screens, [x, y] on phones.
@@ -207,15 +208,15 @@ function Stat({ value, label }) {
   );
 }
 
-export default function CroSlider({ t }) {
+export default function CroSlider({ t, lang }) {
   const stats = [CONTENT.STAT_1, CONTENT.STAT_2, CONTENT.STAT_3].filter((s) => s?.value);
   return (
     <section id="cro" className="hm-cro" aria-labelledby="cro-title">
       <div className="hm-section">
-        <Tag icon={Gauge}>CRO</Tag>
         <h2 id="cro-title" className="rise">
           <Lines lines={t.cro.title} />
         </h2>
+        <p className="hm-cro__note rise">{PITCH[lang].croNote}</p>
         <BeforeAfter c={t.cro} />
         <ul className="hm-cro__points rise">
           {t.cro.points.map((point) => (

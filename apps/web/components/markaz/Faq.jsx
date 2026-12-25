@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Icon from "./Icon";
 import { useLang } from "@/i18n";
+import { SITE_INFO } from "@/lib/siteInfo";
+import { PITCH } from "../home/pitchCopy";
 
 export default function Faq() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const f0 = t.faq;
   const [open, setOpen] = useState(0);
 
@@ -15,25 +17,24 @@ export default function Faq() {
         <div className="section__head" data-reveal>
           <p className="eyebrow">{f0.eyebrow}</p>
           <h2>{f0.title}</h2>
-          <p className="lead">{f0.lead}</p>
         </div>
       </div>
       <div className="container faq">
         <div className="faq__intro" data-reveal="left">
-          <a href="mailto:hello@mademinds.com" className="help-card">
+          <a href={`mailto:${SITE_INFO.contact.email}`} className="help-card">
             <span className="help-card__icon">
               <Icon name="mail" />
             </span>
             <span>
               <strong>{f0.help}</strong>
-              <em>hello@mademinds.com</em>
+              <em>{SITE_INFO.contact.email}</em>
             </span>
             <Icon name="arrowRight" size={18} />
           </a>
         </div>
 
         <div className="accordion">
-          {f0.items.map((f, i) => {
+          {(PITCH[lang] || PITCH.en).faq.map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={i} className={`acc ${isOpen ? "is-open" : ""}`} data-reveal style={{ "--i": i }}>

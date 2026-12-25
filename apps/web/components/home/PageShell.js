@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../../app/home.css";
 import { LANDING_COPY } from "../landing/landingCopy";
+import { startSiteEvents } from "../../lib/siteEvents";
 import WhatsAppButton from "../WhatsAppButton";
 import { HOME_COPY } from "./homeContent";
 import { FONTS_URL, THEME_CHOSEN, THEME_KEY } from "./homeHead";
@@ -74,6 +75,7 @@ export default function PageShell({ home = "", children }) {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
+  useEffect(startSiteEvents, []);
   useRise(pageRef);
 
   // Coming from another page to a part of this one (/#pricing), the sections are not in place yet when Next.js looks for it.
@@ -92,7 +94,7 @@ export default function PageShell({ home = "", children }) {
       <HomeHeader theme={theme} toggleTheme={toggleTheme} lang={lang} setLang={chooseLang} t={t} base={base} home={home} />
       <main id="main-content">{children({ t, base, lang })}</main>
       <HomeFooter t={t} base={base} home={home} />
-      <StickyBar t={t} />
+      <StickyBar lang={lang} home={home} />
       <WhatsAppButton />
     </div>
   );

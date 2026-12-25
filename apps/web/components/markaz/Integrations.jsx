@@ -1,71 +1,40 @@
 "use client";
 
-import {
-  siVisa,
-  siMastercard,
-  siApplepay,
-  siGooglepay,
-  siPaypal,
-  siAfterpay,
-  siDhl,
-  siFedex,
-  siUps,
-  siInstagram,
-  siFacebook,
-  siTiktok,
-  siWhatsapp,
-  siSnapchat,
-  siMailchimp,
-  siGoogleanalytics,
-} from "simple-icons";
+import { siFacebook, siGoogleanalytics, siInstagram, siStripe, siTiktok, siWhatsapp } from "simple-icons";
 import Icon from "./Icon";
-import BrandIcon, { CountryFlag } from "./BrandIcon";
+import BrandIcon from "./BrandIcon";
 import { useLang } from "@/i18n";
 
-/* name, logo source, region (where the service is local) */
+/* Only what a store can really connect to: apps/api/src/modules/payments/gateway-adapters.ts and modules/couriers/adapters. */
 const GROUPS = [
   {
     icon: "card",
     items: [
-      { name: "Visa", icon: siVisa },
-      { name: "Mastercard", icon: siMastercard },
-      { name: "Apple Pay", icon: siApplepay },
-      { name: "Google Pay", icon: siGooglepay },
-      { name: "PayPal", icon: siPaypal },
-      { name: "mada", text: "mada", color: "#6d8065", cc: "SA" },
-      { name: "stc bank (STC Pay)", site: "stcbank.com.sa", cc: "SA" },
+      { name: "Cash on delivery", text: "COD", color: "#C4511F" },
       { name: "JazzCash", site: "jazzcash.com.pk", cc: "PK" },
       { name: "Easypaisa", site: "easypaisa.com.pk", via: "d", cc: "PK" },
-      { name: "Tabby", site: "tabby.ai", cc: "AE" },
-      { name: "Tamara", site: "tamara.co", cc: "SA" },
-      { name: "Afterpay", icon: siAfterpay, cc: "AU" },
+      { name: "Safepay", site: "getsafepay.com", cc: "PK" },
+      { name: "PayFast", site: "gopayfast.com", cc: "PK" },
+      { name: "Stripe", icon: siStripe },
     ],
   },
   {
     icon: "truck",
     items: [
-      { name: "Aramex", site: "aramex.com", via: "d", cc: "AE" },
-      { name: "SMSA Express", site: "smsaexpress.com", cc: "SA" },
-      { name: "DHL Express", icon: siDhl },
-      { name: "FedEx", icon: siFedex },
-      { name: "UPS", icon: siUps },
+      { name: "PostEx", site: "postex.pk", cc: "PK" },
       { name: "TCS", text: "TCS", color: "#D2232A", cc: "PK" },
       { name: "Leopards Courier", site: "leopardscourier.com", cc: "PK" },
-      { name: "Royal Mail", site: "royalmail.com", cc: "GB" },
-      { name: "Canada Post", site: "canadapost-postescanada.ca", cc: "CA" },
-      { name: "Australia Post", site: "auspost.com.au", cc: "AU" },
+      { name: "Trax", site: "trax.pk", cc: "PK" },
     ],
   },
   {
     icon: "megaphone",
     items: [
-      { name: "Instagram Shopping", icon: siInstagram },
-      { name: "Facebook Shops", icon: siFacebook },
+      { name: "WhatsApp", icon: siWhatsapp },
+      { name: "Instagram", icon: siInstagram },
+      { name: "Facebook", icon: siFacebook },
+      { name: "TikTok", icon: siTiktok },
       { name: "Google Shopping", site: "shopping.google.com" },
-      { name: "TikTok Shop", icon: siTiktok },
-      { name: "WhatsApp Business", icon: siWhatsapp },
-      { name: "Snapchat Ads", icon: siSnapchat },
-      { name: "Mailchimp", icon: siMailchimp },
       { name: "Google Analytics", icon: siGoogleanalytics },
     ],
   },
@@ -100,7 +69,6 @@ export default function Integrations() {
                   <li key={x.name} dir="ltr">
                     <BrandIcon icon={x.icon} site={x.site} via={x.via} text={x.text} color={x.color} label={x.name} />
                     <span className="ilist__name">{x.name}</span>
-                    {x.cc && <CountryFlag cc={x.cc} height={13} className="ilist__flag" />}
                   </li>
                 ))}
               </ul>
@@ -108,16 +76,6 @@ export default function Integrations() {
           ))}
         </div>
 
-        <div className="ifoot" data-reveal>
-          <p>
-            <Icon name="layout" size={18} />
-            {it.apps}
-          </p>
-          <a href="/integrations" className="btn btn--primary">
-            {it.browse}
-            <Icon name="arrowRight" size={16} />
-          </a>
-        </div>
         <p className="legal-note">{it.note}</p>
       </div>
     </section>
