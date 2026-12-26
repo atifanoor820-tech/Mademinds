@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import AppLink from "@/components/shared/AppLink";
 import { siSalla, siShopify } from "simple-icons";
 import {
@@ -40,6 +41,9 @@ import Flag from "../markaz/Flag";
 import { LANDING_COPY, LANDING_LANGUAGES } from "./landingCopy";
 import { THEMES, CAT_LABEL } from "./themesData";
 import WhatsAppButton from "../WhatsAppButton";
+import { WhatsAppIcon } from "../home/Brand";
+import { PITCH } from "../home/pitchCopy";
+import { HeaderCountry } from "../pricing/CountrySelect";
 import RegionalPlans from "../pricing/RegionalPlans";
 import { pricingCopy } from "../pricing/pricingCopy";
 import { SITE_INFO, verifiedRegistrations, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
@@ -140,7 +144,13 @@ function TiltSurface({ children, className = "" }) {
 // Floating Pill Header with Flag Language Switcher & Slide-Down Menu
 // ============================================================================
 
-export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LANDING_COPY.en, anchorBase = "" }) {
+const THEME_LABELS = {
+  en: { dark: "Dark mode", light: "Light mode" },
+  es: { dark: "Modo oscuro", light: "Modo claro" },
+  ar: { dark: "الوضع الداكن", light: "الوضع الفاتح" },
+};
+
+export function LandingHeader({ theme = "dark", setTheme, lang = "en", setLang, copy = LANDING_COPY.en, anchorBase = "" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -202,6 +212,9 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
           </a>
 
           <div className="mm-header__actions">
+            <div className="mm-pill mm-pill--country">
+              <HeaderCountry lang={lang} />
+            </div>
             {/* Flag Language Switcher Pill */}
             <div ref={langWrapRef} className="mm-lang-wrap">
               <button
@@ -256,7 +269,6 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 
             <Link href="/start" className="mm-pill mm-pill--cta">
               {h.launch}
-              <span className="mm-cta-extra" style={{ marginInlineStart: 4 }}>{h.store}</span>
             </Link>
 
             <button
@@ -301,12 +313,14 @@ export function LandingHeader({ theme = "dark", lang = "en", setLang, copy = LAN
 
         <div className="mm-menu-divider" />
         <div className="mm-menu-footer-actions">
-          <AppLink href="/login" className="mm-menu-btn mm-menu-btn--ghost" onClick={() => setMenuOpen(false)}>
+          <AppLink href="/login" className="mm-menu-btn mm-menu-btn--primary" onClick={() => setMenuOpen(false)}>
             {h.signIn}
           </AppLink>
-          <AppLink href="/workspace" className="mm-menu-btn mm-menu-btn--primary" onClick={() => setMenuOpen(false)}>
-            {h.workspace}
-          </AppLink>
+          {/* Phones only: wider screens have the floating button. */}
+          <button type="button" className="mm-menu-btn mm-menu-btn--ghost mm-menu-btn--theme" onClick={() => setTheme?.(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+            {(THEME_LABELS[lang] || THEME_LABELS.en)[theme === "dark" ? "light" : "dark"]}
+          </button>
         </div>
       </aside>
     </>
@@ -1063,7 +1077,6 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
               <div>
                 <p className="mm-footer-col-title">{f.cols.platform}</p>
                 <ul className="mm-footer-col-list">
-                  <li><AppLink href="/workspace">{copy.header.workspace}</AppLink></li>
                   <li><Link href="/themes">{copy.header.extraLinks[0].label}</Link></li>
                   <li><Link href="/features">Features</Link></li>
                   <li><Link href="/start">{copy.header.launch}</Link></li>
@@ -1165,10 +1178,23 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
 // ============================================================================
 
 // MadMinds is the only colour theme, so the controls only switch light / dark.
-export function FloatingThemeControls({ theme, setTheme }) {
+// On phones they would cover the text, so there the switch is in the menu and WhatsApp is in a bar at the bottom.
+export function FloatingThemeControls({ theme, setTheme, lang = "en" }) {
+  const c = (PITCH[lang] || PITCH.en).sticky;
+  // The form on /start already ends in WhatsApp, and a bar would sit on top of the keyboard.
+  const bar = usePathname() !== "/start" && whatsappLink();
   return (
     <>
       <WhatsAppButton />
+      {bar ? (
+        <div className="mm-phonebar">
+          <a href={bar} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            {c.whatsapp}
+          </a>
+          <Link href="/start">{c.start}</Link>
+        </div>
+      ) : null}
       <div className="mm-floating-tools">
         <button
           type="button"

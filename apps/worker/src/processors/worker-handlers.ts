@@ -762,12 +762,12 @@ function buildNotificationEmail(
   if (explicitTemplate === "password_reset" || jobName === "password-reset-email") {
     const name = String(data.name || "there");
     const resetUrl = String(data.resetUrl || "");
-    const subject = String(data.subject || "CommerceOS — Password Reset Request");
+    const subject = String(data.subject || "Reset your MadeMinds password");
     const text = String(
       data.text ||
-        `Hello ${name}, open this link within 30 minutes to reset your CommerceOS password: ${resetUrl}`,
+        `Hello ${name}, open this link within 30 minutes to reset your MadeMinds password: ${resetUrl}`,
     );
-    const html = `<p>Hello ${escapeHtml(name)},</p><p>Click the link below within 30 minutes to reset your CommerceOS password:</p><p><a href="${escapeHtml(resetUrl)}">${escapeHtml(resetUrl)}</a></p>`;
+    const html = `<p>Hello ${escapeHtml(name)},</p><p>Click the link below within 30 minutes to reset your MadeMinds password:</p><p><a href="${escapeHtml(resetUrl)}">${escapeHtml(resetUrl)}</a></p>`;
     return { template: "password_reset", subject, text, html };
   }
 

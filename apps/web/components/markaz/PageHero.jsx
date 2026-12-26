@@ -23,7 +23,7 @@ export default function PageHero({ page, cta = true }) {
         {cta && (
           <div className="phero__ctas">
             <Link href="/start" className="btn btn--primary btn--lg">
-              {(PITCH[lang] || PITCH.en).start.submit}
+              {(PITCH[lang] || PITCH.en).sticky.start}
             </Link>
             {page !== "themes" && (
               <Link href="/themes" className="btn btn--ghost btn--lg">

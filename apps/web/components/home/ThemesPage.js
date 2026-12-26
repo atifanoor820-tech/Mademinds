@@ -71,7 +71,10 @@ function ThemeRow({ theme, c, like, hidden, onOpen }) {
         </button>
       </div>
       <div className="hm-theme__text">
-        <p className="hm-theme__kind">{c.categories[theme.category]}</p>
+        <p className="hm-theme__kind">
+          {c.categories[theme.category]}
+          {theme.premium ? <b>{c.premium}</b> : null}
+        </p>
         <h2>{theme.name}</h2>
         <p>{words.text}</p>
         <ul>

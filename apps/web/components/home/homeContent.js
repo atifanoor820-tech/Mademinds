@@ -45,7 +45,7 @@ export const CONTENT = {
  * typical store page, no scrollVideo = the screenshot scrolls, no liveUrl = no "Open live demo" button.
  * The type and the three points shown beside a store are in HOME_COPY, under demos.stores.<id>.
  */
-export const DEMOS = ["meva", "bustaniya", "holey"].map((id) => {
+export const DEMOS = ["meva", "bustaniya", "holey", "vitrine"].map((id) => {
   const theme = THEMES.find((item) => item.id === id);
   return {
     id,
@@ -69,7 +69,8 @@ export const HOME_COPY = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
-    cta: "Get my store built",
+    // Every link to /start says this. The same words are in pitchCopy.js, sticky.start.
+    cta: "Get a demo call",
     askWhatsapp: "Chat on WhatsApp",
     liveDemos: "Demo stores",
     demos: {
@@ -110,6 +111,10 @@ export const HOME_COPY = {
             "Cash on delivery checkout"
           ]
         },
+        vitrine: {
+          type: "3D store (premium)",
+          points: ["Walk around a 3D shop","Drag to look, tap to buy","For brands that want something special"]
+        },
         holey: {
           type: "Food & grocery",
           points: [
@@ -131,20 +136,20 @@ export const HOME_COPY = {
       slider: "Compare a plain product page with one built to sell",
       showing: "Showing {n}% of the after design",
       markers: ["Big gallery, first thing seen", "Price and variants near the top", "Trust badges under the price", "Buy button always on screen", "One-page checkout", "WhatsApp chat one tap away"],
-      points: ["Fast pages on mobile data", "Sticky add to cart", "Trust badges where people decide", "COD confirm on WhatsApp", "One-page checkout", "We keep testing and improving every month"],
+      tap: "Tap a number to see what it does.",
+      why: ["Customers look at the photo first, so it gets the most room.","No scrolling to find the price or the sizes.","Cash on delivery, returns and secure checkout, right where people decide.","The button stays in reach, however far they scroll.","Name, phone and city on one short page.","A question gets an answer before the customer leaves."],
     },
     pricing: {
       tag: "Pricing",
       title: "One setup fee. One small monthly fee.",
       lead: "50% of the setup fee to start, the rest at launch. We take no percentage of your sales. Taxes excluded.",
       monthly: "Monthly",
-      yearly: "Yearly",
-      billing: "Pay yearly",
+      yearly: "Annual",
+      billing: "Pay annually",
       question: "How many orders a month?",
       orders: "{n} orders a month",
       fits: "{plan} fits",
       perMonth: "/ month",
-      ctas: { launch: "Start with Launch", growth: "Start with Growth", scale: "Talk to us about Scale" },
     },
     faq: {
       unsure: "Still unsure?",
@@ -161,7 +166,8 @@ export const HOME_COPY = {
     openMenu: "افتح القائمة",
     closeMenu: "أغلق القائمة",
     language: "اللغة",
-    cta: "ابنوا متجري",
+    // Every link to /start says this. The same words are in pitchCopy.js, sticky.start.
+    cta: "اطلب مكالمة عرض",
     askWhatsapp: "تواصل عبر واتساب",
     liveDemos: "متاجر تجريبية",
     demos: {
@@ -202,6 +208,10 @@ export const HOME_COPY = {
             "الدفع عند الاستلام"
           ]
         },
+        vitrine: {
+          type: "متجر ثلاثي الأبعاد (مميز)",
+          points: ["تجوّل داخل متجر ثلاثي الأبعاد","اسحب للمشاهدة واضغط للشراء","للعلامات التي تريد شيئًا خاصًا"]
+        },
         holey: {
           type: "أطعمة وبقالة",
           points: [
@@ -223,7 +233,8 @@ export const HOME_COPY = {
       slider: "قارن صفحة منتج عادية بصفحة مصممة للبيع",
       showing: "يظهر {n}% من التصميم بعد التحسين",
       markers: ["معرض كبير أول ما يُرى", "السعر والخيارات في الأعلى", "شارات الثقة تحت السعر", "زر الشراء ظاهر دائمًا", "دفع في صفحة واحدة", "واتساب على بُعد نقرة"],
-      points: ["صفحات سريعة على بيانات الجوال", "زر سلة ثابت", "شارات ثقة حيث يُتخذ القرار", "تأكيد الدفع عند الاستلام عبر واتساب", "دفع في صفحة واحدة", "نختبر ونحسّن كل شهر"],
+      tap: "اضغط رقمًا لترى فائدته.",
+      why: ["ينظر العميل إلى الصورة أولًا، لذلك نعطيها أكبر مساحة.","لا حاجة إلى التمرير لمعرفة السعر أو المقاسات.","الدفع عند الاستلام والإرجاع والدفع الآمن، حيث يقرر العميل.","يبقى الزر قريبًا مهما نزل العميل في الصفحة.","الاسم والهاتف والمدينة في صفحة قصيرة واحدة.","يحصل العميل على جواب قبل أن يغادر."],
     },
     pricing: {
       tag: "الأسعار",
@@ -236,7 +247,6 @@ export const HOME_COPY = {
       orders: "{n} طلب شهريًا",
       fits: "تناسبك {plan}",
       perMonth: "/ شهريًا",
-      ctas: { launch: "ابدأ مع Launch", growth: "ابدأ مع Growth", scale: "تحدث معنا عن Scale" },
     },
     faq: {
       unsure: "ما زلت مترددًا؟",
@@ -253,7 +263,8 @@ export const HOME_COPY = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     language: "Idioma",
-    cta: "Quiero mi tienda",
+    // Every link to /start says this. The same words are in pitchCopy.js, sticky.start.
+    cta: "Pedir una demo",
     askWhatsapp: "Escríbenos por WhatsApp",
     liveDemos: "Tiendas demo",
     demos: {
@@ -294,6 +305,10 @@ export const HOME_COPY = {
             "Pago contra reembolso"
           ]
         },
+        vitrine: {
+          type: "Tienda 3D (premium)",
+          points: ["Pasea por una tienda 3D","Arrastra para mirar, toca para comprar","Para marcas que buscan algo especial"]
+        },
         holey: {
           type: "Comida y supermercado",
           points: [
@@ -315,7 +330,8 @@ export const HOME_COPY = {
       slider: "Compara una página normal con una hecha para vender",
       showing: "Se muestra el {n}% del diseño final",
       markers: ["Galería grande, lo primero que se ve", "Precio y variantes arriba", "Sellos de confianza bajo el precio", "Botón de compra siempre visible", "Pago en una página", "WhatsApp a un toque"],
-      points: ["Páginas rápidas con datos móviles", "Botón de compra fijo", "Confianza donde se decide", "Confirmación COD por WhatsApp", "Pago en una sola página", "Probamos y mejoramos cada mes"],
+      tap: "Toca un número para ver qué hace.",
+      why: ["El cliente mira primero la foto, así que ocupa más espacio.","El precio y las tallas se ven sin bajar.","Contra reembolso, devoluciones y pago seguro, justo donde se decide.","El botón sigue a mano por mucho que bajen.","Nombre, teléfono y ciudad en una sola página corta.","La duda se resuelve antes de que el cliente se vaya."],
     },
     pricing: {
       tag: "Precios",
@@ -328,7 +344,6 @@ export const HOME_COPY = {
       orders: "{n} pedidos al mes",
       fits: "Te va bien {plan}",
       perMonth: "/ mes",
-      ctas: { launch: "Empezar con Launch", growth: "Empezar con Growth", scale: "Hablemos de Scale" },
     },
     faq: {
       unsure: "¿Aún con dudas?",

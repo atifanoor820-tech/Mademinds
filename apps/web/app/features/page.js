@@ -1,5 +1,6 @@
 import { PUBLIC_ROBOTS } from "@/lib/siteInfo";
 import MarkazMarketingLayout from "@/components/markaz/MarkazMarketingLayout";
+import ClosingCta from "@/components/markaz/ClosingCta";
 import PageHero from "@/components/markaz/PageHero";
 import Platform from "@/components/markaz/Platform";
 import Integrations from "@/components/markaz/Integrations";
@@ -15,6 +16,7 @@ export default function PlatformPage() {
       <Benefits />
       <Platform />
       <Integrations />
+      <ClosingCta />
     </>
     </MarkazMarketingLayout>
   );

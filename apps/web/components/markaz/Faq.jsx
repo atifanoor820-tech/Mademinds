@@ -1,16 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import Icon from "./Icon";
 import { useLang } from "@/i18n";
 import { SITE_INFO } from "@/lib/siteInfo";
+import FaqList from "../shared/FaqList";
 import { PITCH } from "../home/pitchCopy";
 
+/** All the questions. The home page shows the first few and links here. */
 export default function Faq() {
   const { t, lang } = useLang();
   const f0 = t.faq;
-  const [open, setOpen] = useState(0);
-
   return (
     <section className="section section--tint" id="faq">
       <div className="container">
@@ -32,34 +31,7 @@ export default function Faq() {
             <Icon name="arrowRight" size={18} />
           </a>
         </div>
-
-        <div className="accordion">
-          {(PITCH[lang] || PITCH.en).faq.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <div key={i} className={`acc ${isOpen ? "is-open" : ""}`} data-reveal style={{ "--i": i }}>
-                <h3>
-                  <button
-                    id={`faq-q-${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-a-${i}`}
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                  >
-                    <span>{f.q}</span>
-                    <span className="acc__icon">
-                      <Icon name="plus" size={18} />
-                    </span>
-                  </button>
-                </h3>
-                <div className="acc__panel" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
-                  <div className="acc__inner">
-                    <p>{f.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <FaqList id="faq" items={(PITCH[lang] || PITCH.en).faq} />
       </div>
     </section>
   );

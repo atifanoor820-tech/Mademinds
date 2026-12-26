@@ -10,6 +10,9 @@ const LEGAL_LINKS = [
   { href: "/refund-policy", label: "Refund policy" },
 ];
 
+/** The three legal pages describe the same service, so they are reviewed and dated together. */
+export const LEGAL_UPDATED = "26 December 2026";
+
 /** How to reach us, used at the end of every legal page. */
 export function ContactLines() {
   const wa = whatsappLink();
@@ -47,7 +50,8 @@ export default function LegalPage({ title, updated, intro, current, children }) 
         </nav>
         <h1>{title}</h1>
         <p className="mm-legal__meta">
-          Last updated {updated} · {SITE_INFO.brand}
+          Last updated {updated} · {SITE_INFO.brand}, {SITE_INFO.company.country}
+          {SITE_INFO.company.registrationNo ? ` · Registration no. ${SITE_INFO.company.registrationNo}` : ""}
         </p>
         {intro ? <p className="mm-legal__intro">{intro}</p> : null}
         {children}
@@ -76,8 +80,8 @@ export default function LegalPage({ title, updated, intro, current, children }) 
         .mm-legal p, .mm-legal li { color: color-mix(in srgb, var(--mm-fg) 82%, transparent); }
         .mm-legal ul { padding-left: 20px; }
         .mm-legal li { margin: 6px 0; }
-        .mm-legal a { color: var(--mm-accent); text-underline-offset: 3px; }
-        .mm-legal__meta { font-size: 14px; opacity: 0.7; margin: 0 0 24px; }
+        .mm-legal a { color: var(--mm-accent-ink); text-underline-offset: 3px; }
+        .mm-legal__meta { font-size: 14px; color: var(--mm-muted-fg); margin: 0 0 24px; }
         .mm-legal__intro { font-size: 18px; }
         .mm-legal__box {
           margin: 24px 0;

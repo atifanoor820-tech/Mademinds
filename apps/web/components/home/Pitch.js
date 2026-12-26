@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Handshake, SearchX, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Check, Handshake, KeyRound, MonitorPlay, SearchX, ShieldCheck } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
 import { Lines, Tag } from "./Brand";
 import { PITCH } from "./pitchCopy";
@@ -59,6 +59,8 @@ export function WhoDoesWhat({ lang }) {
   );
 }
 
+const PROMISE_ICONS = [MonitorPlay, CalendarCheck, KeyRound];
+
 /** The guarantee, right under the prices. The same terms as /pricing and /refund-policy. */
 export function Guarantee({ lang }) {
   const c = PITCH[lang].guarantee;
@@ -69,12 +71,16 @@ export function Guarantee({ lang }) {
         {c.title}
       </h3>
       <ul>
-        {c.items.map((item) => (
-          <li key={item.title}>
-            <b>{item.title}</b>
-            {item.body}
-          </li>
-        ))}
+        {c.items.map((item, i) => {
+          const Mark = PROMISE_ICONS[i];
+          return (
+            <li key={item.title}>
+              <Mark size={24} strokeWidth={1.8} aria-hidden="true" />
+              <b>{item.title}</b>
+              {item.body}
+            </li>
+          );
+        })}
       </ul>
       <p>
         {c.small} <Link href="/refund-policy">{c.link}</Link>
@@ -91,6 +97,7 @@ export function Honest({ lang, cta }) {
       <h2 id="honest-title" className="rise">{c.title}</h2>
       <div className="rise">
         <p>{c.body}</p>
+        <p className="hm-honest__regions">{c.regions}</p>
         <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--line">{cta}</a>
       </div>
     </section>

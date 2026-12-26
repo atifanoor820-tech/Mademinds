@@ -112,25 +112,25 @@ function Payments() {
           <h4>Payments</h4>
         </div>
         <div className="dp__actions">
-          <span className="dp__btn">Payout settings</span>
+          <span className="dp__btn">Add method</span>
         </div>
       </div>
       <div className="pay__cards">
         <div className="kpi">
-          <p>Available balance</p>
+          <p>Received this week</p>
           <strong>Rs 148,250</strong>
-          <span className="kpi__note">From 3 payment methods</span>
+          <span className="kpi__note">Paid straight to your own accounts</span>
         </div>
         <div className="kpi">
-          <p>Next payout</p>
+          <p>COD with couriers</p>
           <strong>Rs 39,200</strong>
-          <span className="kpi__note">Dec 2 · Meezan Bank ••42</span>
+          <span className="kpi__note">14 parcels on the way</span>
         </div>
       </div>
       <div className="card">
         <div className="card__head">
           <b>Payment methods</b>
-          <span>5 active</span>
+          <span>4 active</span>
         </div>
         <ul className="pay__list">
           {methods.map(([n, d, on]) => (

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import AppLink from "@/components/shared/AppLink";
 import { LANDING_LANGUAGES } from "../landing/landingCopy";
+import { HeaderCountry } from "../pricing/CountrySelect";
 import { Logo } from "./Brand";
 
 const NAV = [
@@ -156,9 +157,6 @@ export default function HomeHeader({ theme, toggleTheme, lang, setLang, t, base,
                     </Item>
                   );
                 })}
-                <AppLink href="/workspace">
-                  {base.header.workspace}
-                </AppLink>
                 <Languages lang={lang} setLang={setLang} label={t.language} />
               </div>
             ) : null}
@@ -166,6 +164,7 @@ export default function HomeHeader({ theme, toggleTheme, lang, setLang, t, base,
         </nav>
 
         <div className="hm-header__side">
+          <HeaderCountry lang={lang} />
           {themeButton}
           <AppLink href="/login" className="hm-btn hm-btn--line hm-signin">
             {base.header.signIn}
@@ -203,9 +202,6 @@ export default function HomeHeader({ theme, toggleTheme, lang, setLang, t, base,
             })}
             <AppLink href="/login" className="is-small">
               {base.header.signIn}
-            </AppLink>
-            <AppLink href="/workspace" className="is-small">
-              {base.header.workspace}
             </AppLink>
           </nav>
           <Languages lang={lang} setLang={setLang} label={t.language} />

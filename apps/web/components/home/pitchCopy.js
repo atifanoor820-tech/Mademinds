@@ -39,6 +39,8 @@ export const PITCH = {
       submit: "Get my free demo call",
       micro: "Opens WhatsApp with your details filled in. Reply within a few hours. No payment now.",
       required: "Please fill in the highlighted fields.",
+      wrong: { name: "Please write your name.", phone: "Please check the number: 10 to 15 digits, for example 0300 1234567 or +971 50 123 4567.", sells: "Tell us what you sell, so we can show the right demo." },
+      ok: "Looks good",
       doneTitle: "One last step: press send in WhatsApp",
       doneBody: "Your details are in the message. We only receive them once you send it.",
       again: "Open WhatsApp again",
@@ -74,13 +76,15 @@ export const PITCH = {
         { title: "Orders get lost in chat", body: "Price, size, address and COD are all typed by hand. Messages get missed, and old customers are forgotten." },
       ],
     },
+    // The days are the 5–7 working days of SITE_INFO.launchTime.
     steps: {
-      title: "From a shop nobody finds to customers who come back",
+      title: "From first call to a live store in 5–7 working days",
+      note: "Working days, counted from the day we have your content. You can try the demo admin free for 7 days first; the count starts after that.",
       items: [
-        { name: "Get your identity", body: "Your own store on your own domain, with your name, products, prices and policy in one place." },
-        { name: "Customers see you", body: "One link for Instagram, Facebook, WhatsApp and Google. People can look around and trust what they see." },
-        { name: "Orders come in", body: "Cash on delivery, JazzCash or Easypaisa. Every order on one screen, with COD check, courier label and payment records." },
-        { name: "Customers return", body: "Every customer is saved with their order history, so you can message them again when something new arrives." },
+        { day: "Day 1", name: "We talk", body: "A demo call with a store for your kind of shop. You choose a plan and send photos, names and prices." },
+        { day: "Days 2–5", name: "We build", body: "We design your store, upload your first products and set up payments, WhatsApp orders and delivery." },
+        { day: "Days 5–7", name: "You go live", body: "You check the store and approve it. We connect your domain and open it to customers." },
+        { day: "Every month", name: "We look after it", body: "Hosting, help on WhatsApp and small changes. Your customers are saved, so you can message them again." },
       ],
     },
     work: {
@@ -92,8 +96,7 @@ export const PITCH = {
         "Design and build your store",
         "Upload your first products (30 to 300, by plan)",
         "Set up COD, WhatsApp orders and your courier",
-        "Connect your domain, registered in your name",
-        "Train you on the orders screen, with a recording to keep",
+        "Connect your domain and train you on the orders screen",
         "Keep it running, with small changes every month",
       ],
       you: "What you do",
@@ -126,9 +129,12 @@ export const PITCH = {
       link: "Read the refund policy",
     },
     honest: {
-      title: "Built in Pakistan, for Pakistani businesses",
-      body: "We are an early-stage team, so we won't show you made-up numbers or reviews. The stores on this site are demos we built, and they are labelled that way. Open one, click around, and judge our work for yourself.",
+      title: "Built in Pakistan, for sellers here and abroad",
+      body: "We are an early-stage team in Pakistan, so we won't show you made-up numbers or reviews. The stores on this site are demos we built, and they are labelled that way. Open one, click around, and judge our work for yourself.",
+      // The markets of PLAN_REGIONS (packages/shared/src/plan-prices.ts)
+      regions: "Local prices for Pakistan, India, the Gulf, Europe, the UK, the USA, Canada and Australia. Everywhere else in US dollars.",
     },
+    faqAll: "See all questions",
     faq: [
       { q: "Will my sales go up? Do you guarantee it?", a: "No, and be careful with anyone who does. Sales also depend on your product, price and how many people see it. What we do is give you a proper place to be found and ordered from, show you where visitors leave, and keep improving it." },
       { q: "Why is there a monthly fee as well?", a: "The setup fee pays for building your store. The monthly fee covers hosting, security, backups, support on WhatsApp and small changes, so the store doesn't get left behind after launch. We take no percentage of your sales." },
@@ -174,6 +180,8 @@ export const PITCH = {
       submit: "احصل على مكالمة عرض مجانية",
       micro: "يفتح واتساب مع بياناتك جاهزة. نرد خلال ساعات قليلة. لا دفع الآن.",
       required: "يرجى تعبئة الحقول المظللة.",
+      wrong: { name: "اكتب اسمك من فضلك.", phone: "تحقق من الرقم: من 10 إلى 15 رقمًا، مثل 0300 1234567 أو ‎+971 50 123 4567.", sells: "أخبرنا ماذا تبيع لنعرض لك المتجر المناسب." },
+      ok: "صحيح",
       doneTitle: "خطوة أخيرة: اضغط إرسال في واتساب",
       doneBody: "بياناتك موجودة في الرسالة، ولا تصلنا إلا بعد إرسالها.",
       again: "افتح واتساب مرة أخرى",
@@ -209,13 +217,15 @@ export const PITCH = {
         { title: "الطلبات تضيع في المحادثات", body: "السعر والمقاس والعنوان والدفع تُكتب يدويًا، فتضيع رسائل ويُنسى العملاء السابقون." },
       ],
     },
+    // The days are the 5–7 working days of SITE_INFO.launchTime.
     steps: {
-      title: "من متجر لا يجده أحد إلى عملاء يعودون إليك",
+      title: "من أول مكالمة إلى متجر مباشر خلال 5–7 أيام عمل",
+      note: "أيام عمل تُحسب من يوم استلام المحتوى. يمكنك أولًا تجربة اللوحة التجريبية مجانًا لمدة 7 أيام، ويبدأ العد بعدها.",
       items: [
-        { name: "ابنِ هويتك", body: "متجرك الخاص على نطاقك، باسمك ومنتجاتك وأسعارك وسياستك في مكان واحد." },
-        { name: "يراك العملاء", body: "رابط واحد لإنستغرام وفيسبوك وواتساب وGoogle، يتصفحه الناس ويثقون بما يرون." },
-        { name: "يطلبون منك", body: "الدفع عند الاستلام أو JazzCash أو Easypaisa، وكل الطلبات وملصقات الشحن والحسابات في شاشة واحدة." },
-        { name: "يشترون مجددًا", body: "يُحفظ كل عميل مع سجل طلباته، فتراسله عندما يصلك جديد." },
+        { day: "اليوم 1", name: "نتحدث", body: "مكالمة عرض مع متجر لنوع نشاطك. تختار الباقة وترسل الصور والأسماء والأسعار." },
+        { day: "الأيام 2–5", name: "نبني", body: "نصمم متجرك ونرفع منتجاتك الأولى ونُعدّ الدفع وطلبات واتساب والتوصيل." },
+        { day: "الأيام 5–7", name: "تنطلق", body: "تراجع المتجر وتوافق عليه، ثم نربط نطاقك ونفتحه للعملاء." },
+        { day: "كل شهر", name: "نعتني به", body: "استضافة ومساعدة على واتساب وتعديلات صغيرة. عملاؤك محفوظون لتراسلهم من جديد." },
       ],
     },
     work: {
@@ -223,7 +233,7 @@ export const PITCH = {
       title: "نحن ننجز العمل، وأنت تدير متجرك.",
       lead: "لا برامج عليك تعلمها قبل البدء. أرسل لنا ما لديك ونتولى الباقي.",
       us: "ما نفعله لك",
-      usItems: ["تصميم متجرك وبناؤه", "رفع منتجاتك الأولى (من 30 إلى 300 حسب الباقة)", "إعداد الدفع عند الاستلام وطلبات واتساب وشركة الشحن", "ربط نطاقك المسجّل باسمك", "تدريبك على شاشة الطلبات مع تسجيل تحتفظ به", "إبقاء المتجر يعمل مع تعديلات صغيرة كل شهر"],
+      usItems: ["تصميم متجرك وبناؤه", "رفع منتجاتك الأولى (من 30 إلى 300 حسب الباقة)", "إعداد الدفع عند الاستلام وطلبات واتساب وشركة الشحن", "ربط نطاقك وتدريبك على شاشة الطلبات", "إبقاء المتجر يعمل مع تعديلات صغيرة كل شهر"],
       you: "ما تفعله أنت",
       youItems: ["إرسال صور المنتجات وأسمائها وأسعارها", "إخبارنا بقواعد التوصيل والاستبدال", "مراجعة المتجر والموافقة عليه", "تجهيز الطلبات وإرسالها"],
     },
@@ -254,9 +264,12 @@ export const PITCH = {
       link: "اقرأ سياسة الاسترداد",
     },
     honest: {
-      title: "صُنع في باكستان، للأعمال الباكستانية",
-      body: "نحن فريق في بدايته، لذلك لن نعرض أرقامًا أو تقييمات مختلقة. المتاجر في هذا الموقع عروض تجريبية بنيناها ومكتوب عليها ذلك. افتح أحدها واحكم على عملنا بنفسك.",
+      title: "صُنع في باكستان، لبائعين هنا وفي الخارج",
+      body: "نحن فريق في بدايته في باكستان، لذلك لن نعرض أرقامًا أو تقييمات مختلقة. المتاجر في هذا الموقع عروض تجريبية بنيناها ومكتوب عليها ذلك. افتح أحدها واحكم على عملنا بنفسك.",
+      // The markets of PLAN_REGIONS (packages/shared/src/plan-prices.ts)
+      regions: "أسعار محلية لباكستان والهند والخليج وأوروبا وبريطانيا والولايات المتحدة وكندا وأستراليا، وبالدولار الأمريكي لباقي الدول.",
     },
+    faqAll: "كل الأسئلة",
     faq: [
       { q: "هل تضمنون زيادة المبيعات؟", a: "لا، واحذر ممن يضمنها. المبيعات تعتمد أيضًا على منتجك وسعرك وعدد من يراه. ما نقدمه هو مكان مناسب يجدك فيه الناس ويطلبون منه، ونوضح لك أين يغادر الزوار ونواصل التحسين." },
       { q: "لماذا توجد رسوم شهرية أيضًا؟", a: "رسوم الإعداد مقابل بناء المتجر. أما الشهرية فتغطي الاستضافة والأمان والنسخ الاحتياطي والدعم على واتساب والتعديلات الصغيرة. لا نأخذ أي نسبة من مبيعاتك." },
@@ -302,6 +315,8 @@ export const PITCH = {
       submit: "Pedir mi demo gratis",
       micro: "Abre WhatsApp con tus datos ya escritos. Respondemos en unas horas. Sin pagar ahora.",
       required: "Completa los campos marcados.",
+      wrong: { name: "Escribe tu nombre.", phone: "Revisa el número: de 10 a 15 cifras, por ejemplo 0300 1234567 o +971 50 123 4567.", sells: "Dinos qué vendes para enseñarte la demo adecuada." },
+      ok: "Correcto",
       doneTitle: "Último paso: pulsa enviar en WhatsApp",
       doneBody: "Tus datos están en el mensaje. Solo los recibimos cuando lo envías.",
       again: "Abrir WhatsApp otra vez",
@@ -337,13 +352,15 @@ export const PITCH = {
         { title: "Los pedidos se pierden en el chat", body: "Precio, talla, dirección y pago se escriben a mano. Se pierden mensajes y se olvida a los clientes." },
       ],
     },
+    // The days are the 5–7 working days of SITE_INFO.launchTime.
     steps: {
-      title: "De una tienda que nadie encuentra a clientes que vuelven",
+      title: "De la primera llamada a tu tienda en línea en 5–7 días laborables",
+      note: "Días laborables desde que tenemos tu contenido. Antes puedes probar el panel de demo gratis 7 días; la cuenta empieza después.",
       items: [
-        { name: "Crea tu identidad", body: "Tu propia tienda en tu dominio, con tu nombre, productos, precios y condiciones en un solo sitio." },
-        { name: "Te ven", body: "Un enlace para Instagram, Facebook, WhatsApp y Google, donde la gente mira y confía en lo que ve." },
-        { name: "Te compran", body: "Contra reembolso, JazzCash o Easypaisa, con pedidos, etiquetas de envío y cuentas en una pantalla." },
-        { name: "Vuelven", body: "Cada cliente queda guardado con su historial, para escribirle cuando llegue algo nuevo." },
+        { day: "Día 1", name: "Hablamos", body: "Una llamada con una demo para tu tipo de tienda. Eliges plan y envías fotos, nombres y precios." },
+        { day: "Días 2–5", name: "Construimos", body: "Diseñamos tu tienda, subimos tus primeros productos y preparamos pagos, pedidos por WhatsApp y envíos." },
+        { day: "Días 5–7", name: "Sales en línea", body: "Revisas la tienda y la apruebas. Conectamos tu dominio y la abrimos a tus clientes." },
+        { day: "Cada mes", name: "La cuidamos", body: "Alojamiento, ayuda por WhatsApp y pequeños cambios. Tus clientes quedan guardados para escribirles otra vez." },
       ],
     },
     work: {
@@ -351,7 +368,7 @@ export const PITCH = {
       title: "Nosotros hacemos el trabajo. Tú llevas tu tienda.",
       lead: "No hay ningún programa que aprender antes de empezar. Envíanos lo que tengas y seguimos nosotros.",
       us: "Lo que hacemos por ti",
-      usItems: ["Diseñar y construir tu tienda", "Subir tus primeros productos (de 30 a 300, según el plan)", "Configurar contra reembolso, pedidos por WhatsApp y tu mensajería", "Conectar tu dominio, registrado a tu nombre", "Enseñarte la pantalla de pedidos, con grabación", "Mantenerla en marcha, con pequeños cambios cada mes"],
+      usItems: ["Diseñar y construir tu tienda", "Subir tus primeros productos (de 30 a 300, según el plan)", "Configurar contra reembolso, pedidos por WhatsApp y tu mensajería", "Conectar tu dominio y enseñarte la pantalla de pedidos", "Mantenerla en marcha, con pequeños cambios cada mes"],
       you: "Lo que haces tú",
       youItems: ["Enviar fotos, nombres y precios", "Contarnos tus reglas de envío y cambios", "Revisar la tienda y aprobarla", "Preparar y enviar tus pedidos"],
     },
@@ -382,9 +399,12 @@ export const PITCH = {
       link: "Leer la política de reembolso",
     },
     honest: {
-      title: "Hecho en Pakistán, para negocios pakistaníes",
-      body: "Somos un equipo que empieza, así que no verás cifras ni reseñas inventadas. Las tiendas de esta web son demos hechas por nosotros y así están marcadas. Abre una y juzga nuestro trabajo.",
+      title: "Hecho en Pakistán, para vendedores de aquí y de fuera",
+      body: "Somos un equipo que empieza, en Pakistán, así que no verás cifras ni reseñas inventadas. Las tiendas de esta web son demos hechas por nosotros y así están marcadas. Abre una y juzga nuestro trabajo.",
+      // The markets of PLAN_REGIONS (packages/shared/src/plan-prices.ts)
+      regions: "Precios locales para Pakistán, India, el Golfo, Europa, Reino Unido, EE. UU., Canadá y Australia. En el resto, en dólares.",
     },
+    faqAll: "Ver todas las preguntas",
     faq: [
       { q: "¿Garantizáis que venderé más?", a: "No, y desconfía de quien lo haga. Las ventas dependen también de tu producto, tu precio y cuánta gente lo ve. Te damos un lugar donde encontrarte y pedirte, te mostramos dónde se van las visitas y seguimos mejorándolo." },
       { q: "¿Por qué hay también una cuota mensual?", a: "El pago inicial cubre la construcción. La cuota cubre alojamiento, seguridad, copias, soporte por WhatsApp y pequeños cambios. No cobramos ningún porcentaje de tus ventas." },

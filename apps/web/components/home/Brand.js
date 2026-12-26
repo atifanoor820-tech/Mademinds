@@ -10,7 +10,7 @@ export function Logo({ className = "" }) {
   return (
     <svg viewBox="0 0 32 32" className={`hm-logo ${className}`} aria-hidden="true">
       <circle cx="16" cy="16" r="16" fill="#C4511F" />
-      <text x="15" y="22" textAnchor="middle" fontFamily="Geist, sans-serif" fontWeight="600" fontSize="18" fill="#fff">m</text>
+      <text x="15" y="22" textAnchor="middle" fontFamily="Manrope, sans-serif" fontWeight="600" fontSize="18" fill="#fff">m</text>
       <path d="M25 3l1.2 3.3L29.5 7.5l-3.3 1.2L25 12l-1.2-3.3L20.5 7.5l3.3-1.2z" fill="#fff" />
     </svg>
   );

@@ -4,6 +4,7 @@ import { siFacebook, siGoogleanalytics, siInstagram, siStripe, siTiktok, siWhats
 import Icon from "./Icon";
 import BrandIcon from "./BrandIcon";
 import { useLang } from "@/i18n";
+import { usePricing } from "@/lib/usePricing";
 
 /* Only what a store can really connect to: apps/api/src/modules/payments/gateway-adapters.ts and modules/couriers/adapters. */
 const GROUPS = [
@@ -15,7 +16,7 @@ const GROUPS = [
       { name: "Easypaisa", site: "easypaisa.com.pk", via: "d", cc: "PK" },
       { name: "Safepay", site: "getsafepay.com", cc: "PK" },
       { name: "PayFast", site: "gopayfast.com", cc: "PK" },
-      { name: "Stripe", icon: siStripe },
+      { name: "Stripe", icon: siStripe, cc: "abroad" },
     ],
   },
   {
@@ -40,8 +41,19 @@ const GROUPS = [
   },
 ];
 
+const REGION = {
+  en: { PK: "Pakistan", all: "All countries", abroad: "Outside Pakistan" },
+  ar: { PK: "باكستان", all: "كل الدول", abroad: "خارج باكستان" },
+  es: { PK: "Pakistán", all: "Todos los países", abroad: "Fuera de Pakistán" },
+};
+
 export default function Integrations() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { quote } = usePricing();
+  const region = REGION[lang] || REGION.en;
+  // Visitors from other countries see what works for them first.
+  const abroad = Boolean(quote?.country) && !quote.localPayments;
+  const order = (items) => (abroad ? [...items].sort((a, b) => Number(a.cc === "PK") - Number(b.cc === "PK")) : items);
   const it = t.integrations;
   return (
     <section className="section section--tint integrations" id="integrations">
@@ -65,10 +77,11 @@ export default function Integrations() {
                 <span className="igroup__count">{g.items.length}</span>
               </div>
               <ul className="ilist">
-                {g.items.map((x) => (
+                {order(g.items).map((x) => (
                   <li key={x.name} dir="ltr">
                     <BrandIcon icon={x.icon} site={x.site} via={x.via} text={x.text} color={x.color} label={x.name} />
                     <span className="ilist__name">{x.name}</span>
+                    <span className="ilist__region" dir="auto">{region[x.cc] || region.all}</span>
                   </li>
                 ))}
               </ul>

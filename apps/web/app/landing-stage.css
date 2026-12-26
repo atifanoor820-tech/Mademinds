@@ -21,7 +21,7 @@ body:has(.mm-landing[data-theme="light"]) {
    Soft Peach #F4D9CA, Muted Sage #A9B8A2, Pure White #FFFFFF */
 .mm-landing {
   --mm-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mm-font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --mm-font-display: "Manrope", "Inter", system-ui, sans-serif;
   --mm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Light surface defaults */
@@ -3581,4 +3581,73 @@ body:has(.mm-landing[data-theme="light"]) {
   font-size: 11px;
   font-weight: 600;
   color: var(--mm-fg);
+}
+
+/* Phones: a bar at the bottom instead of buttons floating over the text. The chat button sits above it (lib/chatWidget.js). */
+.mm-phonebar,
+.mm-menu-btn--theme { display: none; }
+
+@media (max-width: 560px) {
+  .mm-landing .mmWhatsAppFab,
+  .mm-floating-tools { display: none; }
+  .mm-menu-btn--theme { display: inline-flex; grid-column: 1 / -1; gap: 8px; border: 0; cursor: pointer; }
+  .mm-phonebar {
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--mm-border);
+    background: var(--mm-bg);
+  }
+  .mm-landing .mm-phonebar a {
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding-inline: 10px;
+    border: 1px solid var(--mm-border);
+    border-radius: 999px;
+    color: var(--mm-fg);
+    font-size: clamp(12.5px, 3.7vw, 15px);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .mm-landing .mm-phonebar a:first-child { border-color: transparent; background: #c4511f; color: #fff; }
+  /* The end of the footer stays readable above the bar. */
+  .mm-landing:has(.mm-phonebar) { padding-bottom: calc(69px + env(safe-area-inset-bottom)); }
+}
+
+/* Fingers need 44px. */
+@media (pointer: coarse) {
+  .mm-menu-link { min-height: 44px; }
+  .mm-menu-btn,
+  .mm-tool-btn { min-height: 44px; }
+  .mm-tool-btn { width: 44px; }
+  .mm-switch::before { content: ""; position: absolute; inset: -10px -4px; }
+  .mm-footer-col-list { gap: 0; margin-top: 8px; }
+  .mm-footer-col-list a,
+  .mm-footer-contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mm-footer-contact-list { row-gap: 0; }
+  .mm-lang-option { min-height: 44px; }
+  .mm-landing .phero__crumbs a,
+  .mm-landing .mm-legal__nav a,
+  .mm-landing .mm-benefits__demo,
+  .mm-landing .sform-side__chat a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mm-landing .cosDocsMobileToggle { min-width: 44px; min-height: 44px; }
+}
+
+/* Headings in Manrope, text in Inter. */
+.mm-landing :is(h1, h2, h3) { font-family: var(--mm-font-display); }
+.mm-landing[dir="rtl"] :is(h1, h2, h3) { font-family: "Noto Sans Arabic", var(--mm-font-display); }
+
+/* The currency picker brings its own size and, on this header, takes the pill's border and background. */
+.mm-pill--country { padding: 0; }
+.mm-pill--country .mm-pick { height: 100%; border: 0; }
+@media (max-width: 560px) {
+  /* The bar at the bottom leads to the same page. */
+  .mm-header .mm-pill--cta { display: none; }
 }

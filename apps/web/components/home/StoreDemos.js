@@ -156,6 +156,7 @@ function TransformPanel({ d, open }) {
             {d.send}
           </button>
           <p id="demo-link-error" role="alert">{wrong ? d.badLink : ""}</p>
+          <p className="hm-demo__note">{d.note}</p>
         </form>
       </div>
     </div>
@@ -398,7 +399,6 @@ export default function StoreDemos({ t, lang }) {
         ) : null}
       </div>
       {CONTENT.WHATSAPP_URL ? <TransformPanel d={d} open={panel} /> : null}
-      <p className="hm-demo__note">{d.note}</p>
     </section>
   );
 }

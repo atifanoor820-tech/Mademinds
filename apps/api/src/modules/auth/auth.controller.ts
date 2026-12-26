@@ -745,14 +745,14 @@ export class AuthController {
         expiresAt,
       });
 
-      const resetUrl = `${env.APP_BASE_URL.replace(/\/$/, "")}/?resetToken=${encodeURIComponent(resetToken)}`;
+      const resetUrl = `${env.APP_BASE_URL.replace(/\/$/, "")}/login?resetToken=${encodeURIComponent(resetToken)}`;
       await this.queues.safeEnqueue(this.queues.notifications, "password-reset-email", {
         template: "password_reset",
         to: user.email,
         name: user.name,
         resetUrl,
-        subject: "CommerceOS — Password Reset Request",
-        text: `Hello ${user.name}, open this link within 30 minutes to reset your CommerceOS password: ${resetUrl}`,
+        subject: "Reset your MadeMinds password",
+        text: `Hello ${user.name}, open this link within 30 minutes to choose a new MadeMinds password: ${resetUrl}`,
       });
     });
 

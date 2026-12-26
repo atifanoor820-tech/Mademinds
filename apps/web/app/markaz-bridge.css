@@ -12,7 +12,7 @@
   --white: var(--mm-card);
   --ink: var(--mm-fg);
   --ink-72: color-mix(in srgb, var(--mm-fg) 74%, transparent);
-  --ink-55: color-mix(in srgb, var(--mm-fg) 58%, transparent);
+  --ink-55: color-mix(in srgb, var(--mm-fg) 74%, transparent);
   --line: var(--mm-border);
   --line-strong: color-mix(in srgb, var(--mm-fg) 22%, transparent);
   --brand: var(--mm-accent);
@@ -35,7 +35,7 @@
   --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.3), 0 20px 44px -18px rgba(0, 0, 0, 0.65);
   --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.3), 0 32px 64px -24px rgba(0, 0, 0, 0.75);
 
-  --font-d: var(--mm-font-sans);
+  --font-d: var(--mm-font-display);
   --font-b: var(--mm-font-sans);
 
   background: var(--mm-bg);
@@ -111,12 +111,9 @@ html[data-dash-theme="light"] body:has(.mz-bridge) {
 }
 
 .mz-bridge .phero__title {
-  background-image: linear-gradient(to right, var(--stage-ink) 35%, var(--stage-tint));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-family: var(--mm-font-sans);
-  font-weight: 400;
+  color: var(--stage-ink);
+  font-family: var(--mm-font-display);
+  font-weight: 500;
   letter-spacing: -0.036em;
 }
 
@@ -155,6 +152,10 @@ html[data-dash-theme="light"] body:has(.mz-bridge) {
   color: var(--mm-fg);
 }
 
+.mz-bridge .help-card em {
+  color: var(--mm-muted-fg);
+}
+
 .mz-bridge .phero {
   background: transparent;
 }
@@ -187,4 +188,118 @@ html[data-dash-theme="light"] body:has(.mz-bridge) {
 .mz-bridge .vs__table th.vs__us {
   box-shadow: inset 1px 0 0 color-mix(in srgb, var(--mm-accent) 45%, transparent),
     inset -1px 0 0 color-mix(in srgb, var(--mm-accent) 45%, transparent);
+}
+
+/* The last block of an inner page */
+.mm-closing {
+  padding: 88px 0;
+  background: #c4511f;
+  color: #fff;
+  text-align: center;
+}
+
+.mm-closing h2 {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.12;
+}
+
+.mm-closing p {
+  max-width: 600px;
+  margin: 18px auto 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.mm-closing div div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.mm-closing a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid #fff;
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mm-closing a.mm-closing__main {
+  background: #fff;
+  color: #20201e;
+}
+
+.mm-closing a:hover {
+  border-color: #20201e;
+  background: #20201e;
+  color: #fff;
+}
+
+.mm-closing a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.mm-about__country {
+  margin-top: 32px;
+}
+
+.mz-bridge .ilist__region {
+  color: var(--mm-muted-fg);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Start form: each field says what is wrong with it, or that it is fine */
+.mz-bridge .sform__field > label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mm-fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mz-bridge .sform__field > label em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mm-muted-fg);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.mz-bridge .sform__field .sform__error {
+  margin: 0;
+}
+
+[data-theme="dark"].mz-bridge .sform__error {
+  color: #ffb4a8;
+}
+
+/* Small orange text on ivory or peach needs the darker orange. */
+.mz-bridge :is(.eyebrow, .phero__crumbs span) {
+  color: var(--mm-accent-ink);
+}
+
+[data-theme="light"].mz-bridge .sform__error {
+  color: #9b2424;
+}
+
+/* Brand names drawn as text keep their own colours, so their tile stays white. */
+[data-theme="dark"].mz-bridge .bicon--text {
+  background: #fff;
 }

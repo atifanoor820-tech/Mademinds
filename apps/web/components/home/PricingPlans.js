@@ -4,6 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Wallet } from "lucide-react";
 import { pricingCopy } from "../pricing/pricingCopy";
+import CountrySelect from "../pricing/CountrySelect";
+import PaySteps from "../pricing/PaySteps";
+import { Amount } from "../pricing/RegionalPlans";
 import { usePricing } from "../../lib/usePricing";
 import { ASSETS, fill } from "./homeContent";
 import { GrassImage } from "./Grass";
@@ -29,7 +32,7 @@ function Roll({ value }) {
               </span>
             </span>
           ) : (
-            <span key={value.length - i}>{char}</span>
+            <span key={value.length - i}>{/\s/.test(char) ? "\u00a0" : char}</span>
           )
         )}
       </span>
@@ -56,6 +59,7 @@ export default function PricingPlans({ t, lang }) {
           <p>{p.lead}</p>
         </div>
 
+        <CountrySelect lang={lang} className="hm-pricing__market rise" />
         <div className="hm-pricing__controls rise">
           <div className="hm-billing">
             <button type="button" role="switch" aria-checked={yearly} aria-label={p.billing} onClick={() => setYearly((v) => !v)}>
@@ -109,10 +113,15 @@ export default function PricingPlans({ t, lang }) {
                       </p>
                       {price ? (
                         <>
-                          <p className="hm-plan__monthly">{fill(yearly ? plans.save : plans.plusMonthly, { price: yearly ? price.saving : price.monthly })}</p>
-                          <p className="hm-plan__setup">
-                            {plans.start}: <bdi>{yearly ? price.annualStart : price.monthlyStart}</bdi>. {plans.launch}: <bdi>{yearly ? price.annualLaunch : price.monthlyLaunch}</bdi>
-                          </p>
+                          {yearly ? (
+                            <p className="hm-plan__monthly">{fill(plans.save, { price: price.saving })}</p>
+                          ) : (
+                            <p className="hm-plan__price hm-plan__price--plus">
+                              <bdi>+ <Roll value={price.monthly} /></bdi>
+                              <span>{plans.perMonth}</span>
+                            </p>
+                          )}
+                          <PaySteps price={price} yearly={yearly} copy={plans} Amount={Amount} />
                         </>
                       ) : null}
                     </div>
@@ -126,13 +135,15 @@ export default function PricingPlans({ t, lang }) {
                     ))}
                   </ul>
                   <Link href={`/start?plan=${id}`} className={`hm-btn ${id === "growth" ? "" : "hm-btn--line"}`}>
-                    {p.ctas[id]}
+                    {fill(plans.cta, { plan: plan.name })}
                   </Link>
+                  <p className="hm-plan__micro">{yearly ? plans.microYear : plans.micro}</p>
                 </article>
               </div>
             );
           })}
         </div>
+        <p className="hm-plans__tax">{plans.tax}</p>
         <Guarantee lang={lang} />
         <div className="hm-center">
           <Link href="/pricing" className="hm-textlink">

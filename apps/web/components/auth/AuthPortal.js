@@ -2,27 +2,22 @@
 
 import "../../app/auth.css";
 import { useEffect, useState } from "react";
+import { loadFonts } from "../home/homeHead";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import AuthGlobe from "./AuthGlobe";
+import { PLAN_REGIONS, planRegionForCountry } from "@commerce-os/shared";
+import { COUNTRY_CODES, sortedCountries } from "../../lib/countries";
+import { usePricing } from "../../lib/usePricing";
 import { apiFetch, extractApiError, setActiveTenantHeaders } from "../../lib/apiClient";
 import { useTenant } from "../../lib/tenantContext";
 
 const CURRENCIES = ["PKR", "USD", "AED", "GBP", "EUR", "SAR", "CAD", "AUD", "INR"];
-const COUNTRIES = [
-  { code: "PK", label: "Pakistan (PK)" },
-  { code: "US", label: "United States (US)" },
-  { code: "AE", label: "United Arab Emirates (AE)" },
-  { code: "GB", label: "United Kingdom (GB)" },
-  { code: "SA", label: "Saudi Arabia (SA)" },
-  { code: "CA", label: "Canada (CA)" },
-  { code: "AU", label: "Australia (AU)" },
-  { code: "DE", label: "Germany (DE)" },
-];
+const currencyFor = (country) => PLAN_REGIONS[planRegionForCountry(country)].currency;
 
 const SIGNUP_STEPS = [
   { title: "Your account", desc: "Name, email and password", pct: 50 },
-  { title: "Store details", desc: "Brand, currency and country", pct: 100 },
+  { title: "Your business", desc: "Name, country and currency", pct: 100 },
 ];
 
 function BrandMark() {
@@ -46,8 +41,14 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
   const [name, setName] = useState("");
   const [workspaceName, setWorkspaceName] = useState("");
   const [storeName, setStoreName] = useState("");
-  const [currencyCode, setCurrencyCode] = useState("PKR");
-  const [countryCode, setCountryCode] = useState("PK");
+  // The country decides which plan prices the workspace is billed at, so it starts as the one whose prices the visitor
+  // saw on the website and is never guessed: when we don't know it, it stays empty until they choose.
+  const { quote } = usePricing();
+  const [pickedCountry, setCountryCode] = useState("");
+  const [pickedCurrency, setCurrencyCode] = useState("");
+  const seenCountry = COUNTRY_CODES.includes(quote?.country) ? quote.country : "";
+  const countryCode = pickedCountry || seenCountry;
+  const currencyCode = pickedCurrency || currencyFor(countryCode);
   const [timezone, setTimezone] = useState("UTC");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -58,12 +59,16 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
   const [challengeToken, setChallengeToken] = useState("");
   const [totpCode, setTotpCode] = useState("");
   const [resetToken, setResetToken] = useState("");
+  // The link in the email brings the code along, so nobody has to paste it.
+  const [codeFromLink, setCodeFromLink] = useState(false);
   const [newPassword, setNewPassword] = useState("");
 
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(loadFonts, []);
 
   useEffect(() => {
     setMode(initialMode);
@@ -76,7 +81,10 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
     const token = params.get("resetToken");
     if (token) {
       setResetToken(token);
+      setCodeFromLink(true);
       setMode("reset");
+      // The code opens the account: keep it out of the address bar, history and analytics.
+      window.history.replaceState({}, "", window.location.pathname);
     }
   }, []);
 
@@ -131,7 +139,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(extractApiError(data, "Unable to create workspace."));
+          throw new Error(extractApiError(data, "We could not add this business. Please try again."));
         }
         window.location.href = "/workspace";
         return;
@@ -183,7 +191,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(extractApiError(data, "Password reset failed. Request a fresh link."));
+          throw new Error(extractApiError(data, "This link no longer works. Please ask for a new one."));
         }
         setNotice(data.message || "Password updated. You can now sign in.");
         setNewPassword("");
@@ -221,7 +229,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
           extractApiError(
             data,
             mode === "register"
-              ? "Could not create your workspace. Check the fields below."
+              ? "We could not create your account. Please check the fields."
               : "Invalid email or password.",
           ),
         );
@@ -276,7 +284,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
 
         {stepFlow ? (
           <div className="cosAuthAsideBody">
-            <h1 className="cosAuthAsideTitle">Create your store</h1>
+            <p className="cosAuthAsideTitle">Create your account</p>
             <p className="cosAuthProgressText">{progress}% complete</p>
             <div className="cosAuthProgressBar" aria-hidden="true">
               <span style={{ width: `${progress}%` }} />
@@ -300,11 +308,11 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
           </div>
         ) : (
           <div className="cosAuthAsideBody">
-            <h1 className="cosAuthAsideTitle">{isSignup ? "Add a workspace" : "Welcome back"}</h1>
+            <p className="cosAuthAsideTitle">{isSignup ? "Add another business" : "Welcome back"}</p>
             <p className="cosAuthAsideDesc">
               {isSignup
-                ? "Launch another brand with its own store, team and finances."
-                : "Orders, inventory, couriers and payouts — all in one place."}
+                ? "A second business with its own store, team and accounts."
+                : "Your orders, products, customers and deliveries on one screen."}
             </p>
           </div>
         )}
@@ -314,7 +322,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
             <AuthGlobe />
           </div>
           <p className="cosAuthGlobalLine">
-            <span className="cosAuthLiveDot" aria-hidden="true" /> Your store is globally accessible
+            <span className="cosAuthLiveDot" aria-hidden="true" /> Open your store from any device
           </p>
           <Link href="/" className="cosAuthAsideBack">
             <ArrowLeft size={15} /> Back to website
@@ -337,8 +345,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
         <div className="cosAuthFormBox">
           {tenant?.apiOffline && (
             <div className="cosAuthError" style={{ marginBottom: 18 }}>
-              Backend API is currently unreachable on port 4000. Start the API server to sign in or
-              create a workspace.
+              We can&apos;t reach our servers right now. Please try again in a few minutes.
             </div>
           )}
 
@@ -350,14 +357,14 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                 Signed in as {tenant.user?.name || tenant.user?.email}
               </div>
               <p style={{ margin: 0, fontSize: 13.5, color: "var(--muted)" }}>
-                Active workspace: <b style={{ color: "var(--ink)" }}>{tenant.activeWorkspace?.name || "Workspace"}</b> ({tenant.user?.email})
+                Business: <b style={{ color: "var(--ink)" }}>{tenant.activeWorkspace?.name || "Workspace"}</b> ({tenant.user?.email})
               </p>
               <Link href="/workspace" className="cosAuthSubmit" style={{ textDecoration: "none" }}>
-                Continue to Workspace <ArrowRight size={15} />
+                Open my store <ArrowRight size={15} />
               </Link>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <Link href="/signup" className="cosAuthBtnOutline">
-                  New Workspace
+                  Add a business
                 </Link>
                 <button
                   type="button"
@@ -374,13 +381,13 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
               {stepFlow && (
                 <span className="cosAuthStepTag">Step {signupStep + 1} of {SIGNUP_STEPS.length}</span>
               )}
-              <h2 className="cosAuthHeading">
+              <h1 className="cosAuthHeading">
                 {mode === "register"
                   ? isAuthed
-                    ? "Create another workspace"
+                    ? "Add another business"
                     : signupStep === 0
-                      ? "Let’s get started"
-                      : "Tell us about your store"
+                      ? "Create your account"
+                      : "Tell us about your business"
                   : mode === "mfa"
                     ? "Two-factor verification"
                     : mode === "forgot"
@@ -388,21 +395,21 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                       : mode === "reset"
                         ? "Choose a new password"
                         : "Sign in to MadeMinds"}
-              </h2>
+              </h1>
               <p className="cosAuthSubheading">
                 {mode === "register"
                   ? isAuthed
-                    ? `Signed in as ${tenant.user?.email} — add a new brand workspace and open it immediately.`
+                    ? `Signed in as ${tenant.user?.email} — add a business and open it right away.`
                     : signupStep === 0
-                      ? "Create your account — it takes less than a minute."
-                      : "Your brand and store basics. You can change these later in Settings."
+                      ? "The login you will use to run your store."
+                      : "You can change the names later in Settings."
                   : mode === "mfa"
                     ? "Enter the 6-digit code from your authenticator app or a recovery code."
                     : mode === "forgot"
-                      ? "Enter your account email and we will send password reset instructions."
+                      ? "Enter your email. We send you a link to choose a new password; it works for 30 minutes."
                       : mode === "reset"
-                        ? "Enter your reset token and choose a strong new password."
-                        : "Enter your work email and password to open your workspace."}
+                        ? "Choose a new password with at least 10 characters."
+                        : "Enter your email and password to open your store."}
               </p>
 
               <form className="cosAuthForm" onSubmit={handleSubmit}>
@@ -411,7 +418,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
 
                     <div className="cosAuthGrid2">
                       <label className="cosAuthLabel">
-                        Workspace / brand name
+                        Business name
                         <input
                           autoFocus
                           className="cosAuthInput"
@@ -425,11 +432,11 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                       </label>
 
                       <label className="cosAuthLabel">
-                        Primary store (optional)
+                        Store name, if different (optional)
                         <input
                           className="cosAuthInput"
                           type="text"
-                          placeholder="Flagship Store"
+                          placeholder="e.g. Northstar Online"
                           value={storeName}
                           onChange={(e) => setStoreName(e.target.value)}
                         />
@@ -438,7 +445,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
 
                     <div className="cosAuthGrid2">
                       <label className="cosAuthLabel">
-                        Base currency
+                        Currency you sell in
                         <select
                           className="cosAuthSelect"
                           value={currencyCode}
@@ -455,10 +462,12 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                         <select
                           className="cosAuthSelect"
                           value={countryCode}
+                          required
                           onChange={(e) => setCountryCode(e.target.value)}
                         >
-                          {COUNTRIES.map((c) => (
-                            <option key={c.code} value={c.code}>{c.label}</option>
+                          <option value="" disabled>Choose your country</option>
+                          {sortedCountries().map((c) => (
+                            <option key={c.code} value={c.code}>{c.name}</option>
                           ))}
                         </select>
                       </label>
@@ -500,7 +509,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                       </>
                     )}
                     <label className="cosAuthLabel">
-                      Work email
+                      Email
                       <input
                         autoFocus={mode === "login"}
                         className="cosAuthInput"
@@ -513,9 +522,9 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                       />
                     </label>
 
-                    <label className="cosAuthLabel">
+                    <div className="cosAuthLabel">
                       <div className="cosAuthLabelRow">
-                        <span>Password</span>
+                        <label htmlFor="auth-password">Password</label>
                         {mode === "login" && (
                           <button
                             type="button"
@@ -532,6 +541,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                       </div>
                       <div className="cosAuthInputWrap">
                         <input
+                          id="auth-password"
                           className="cosAuthInput cosAuthInputWithBtn"
                           type={showPassword ? "text" : "password"}
                           required
@@ -569,7 +579,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                           </div>
                         </>
                       )}
-                    </label>
+                    </div>
                   </>
                 )}
 
@@ -591,7 +601,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
 
                 {mode === "forgot" && (
                   <label className="cosAuthLabel">
-                    Work email
+                    Email
                     <input
                       autoFocus
                       className="cosAuthInput"
@@ -607,22 +617,25 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
 
                 {mode === "reset" && (
                   <>
-                    <label className="cosAuthLabel">
-                      Reset token
-                      <input
-                        className="cosAuthInput"
-                        type="text"
-                        required
-                        placeholder="Paste reset token"
-                        value={resetToken}
-                        onChange={(e) => setResetToken(e.target.value)}
-                      />
-                    </label>
-                    <label className="cosAuthLabel">
-                      New password (min 10 characters)
+                    {codeFromLink ? null : (
+                      <label className="cosAuthLabel">
+                        Code from the email
+                        <input
+                          className="cosAuthInput"
+                          type="text"
+                          required
+                          value={resetToken}
+                          onChange={(e) => setResetToken(e.target.value)}
+                        />
+                      </label>
+                    )}
+                    <div className="cosAuthLabel">
+                      <label htmlFor="auth-new-password">New password (at least 10 characters)</label>
                       <div className="cosAuthInputWrap">
                         <input
                           autoFocus
+                          id="auth-new-password"
+                          autoComplete="new-password"
                           className="cosAuthInput cosAuthInputWithBtn"
                           type={showPassword ? "text" : "password"}
                           required
@@ -640,12 +653,12 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                           {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                         </button>
                       </div>
-                    </label>
+                    </div>
                   </>
                 )}
 
-                {notice && <div className="cosAuthNotice">{notice}</div>}
-                {error && <div className="cosAuthError">{error}</div>}
+                {notice && <div className="cosAuthNotice" role="status">{notice}</div>}
+                {error && <div className="cosAuthError" role="alert">{error}</div>}
 
                 <button type="submit" className="cosAuthSubmit" disabled={loading}>
                   {loading
@@ -653,11 +666,11 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                     : mode === "register"
                       ? stepFlow && signupStep === 0
                         ? "Continue"
-                        : "Create workspace & enter"
+                        : isAuthed ? "Add business" : "Create my account"
                       : mode === "mfa"
                         ? "Verify & sign in"
                         : mode === "forgot"
-                          ? "Send reset instructions"
+                          ? "Email me the link"
                           : mode === "reset"
                             ? "Update password"
                             : "Sign in"}
@@ -697,7 +710,13 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
               <div className="cosAuthFooterLine">
                 {mode === "login" ? (
                   <>
-                    New to MadeMinds?{" "}
+                    <p>
+                      No store yet?{" "}
+                      <Link href="/start" className="cosAuthLinkBtn">
+                        Get a demo call
+                      </Link>
+                    </p>
+                    Need a login for your store?{" "}
                     {stayOnRoute ? (
                       <button
                         type="button"
@@ -708,17 +727,23 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                           setNotice("");
                         }}
                       >
-                        Create a workspace
+                        Create an account
                       </button>
                     ) : (
                       <Link href="/signup" className="cosAuthLinkBtn">
-                        Create a workspace
+                        Create an account
                       </Link>
                     )}
                   </>
                 ) : mode === "register" && !isAuthed ? (
                   <>
-                    Already have a workspace?{" "}
+                    <p>
+                      Want us to build your store?{" "}
+                      <Link href="/start" className="cosAuthLinkBtn">
+                        Get a demo call
+                      </Link>
+                    </p>
+                    Already have an account?{" "}
                     {stayOnRoute ? (
                       <button
                         type="button"
@@ -739,7 +764,7 @@ export default function AuthPortal({ initialMode = "login", stayOnRoute = false 
                   </>
                 ) : mode === "register" && isAuthed ? (
                   <Link href="/workspace" className="cosAuthLinkBtn">
-                    ← Return to active workspace ({tenant.activeWorkspace?.name})
+                    ← Back ({tenant.activeWorkspace?.name})
                   </Link>
                 ) : null}
               </div>

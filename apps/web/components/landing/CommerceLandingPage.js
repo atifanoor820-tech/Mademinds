@@ -82,7 +82,7 @@ export default function CommerceLandingPage() {
 
   return (
     <div className="mm-landing" data-theme={theme} data-accent={accent} lang={lang} dir={copy.dir}>
-      <LandingHeader theme={theme} lang={lang} setLang={setLang} copy={copy} />
+      <LandingHeader theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} copy={copy} />
 
       <main id="main-content">
         {/* Section 1: 220svh Scroll-Driven 3D Opening Laptop Hero Stage (Overview) */}
@@ -154,7 +154,7 @@ export default function CommerceLandingPage() {
 
       <LandingFooter theme={theme} copy={copy} />
 
-      <FloatingThemeControls theme={theme} setTheme={setTheme} />
+      <FloatingThemeControls theme={theme} setTheme={setTheme} lang={lang} />
     </div>
   );
 }

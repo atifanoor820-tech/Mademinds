@@ -9,8 +9,15 @@ import { whatsappLink } from "@/lib/siteInfo";
 import { PITCH } from "../home/pitchCopy";
 import { fill, pricingCopy } from "../pricing/pricingCopy";
 import { Amount } from "../pricing/RegionalPlans";
+import { CountryField } from "../pricing/CountrySelect";
+import { countryName } from "@/lib/countries";
 
 const PLANS = ["launch", "growth", "scale"];
+const VALID = {
+  name: (v) => v.trim().length > 1,
+  phone: (v) => /^[+\d\s().-]+$/.test(v.trim()) && /^\d{10,15}$/.test(v.replace(/\D/g, "")),
+  sells: (v) => v.trim().length > 1,
+};
 
 /*
  * Three questions, then WhatsApp opens with the answers written out. There is no inquiry endpoint in the API, so the
@@ -39,6 +46,7 @@ export default function StartForm() {
       "Hello MadeMinds, I want a free demo call.",
       `Name: ${form.name.trim()}`,
       `WhatsApp: ${form.phone.trim()}`,
+      ...(quote?.country ? [`Country: ${countryName(quote.country)}`] : []),
       `I sell: ${form.sells.trim()}`,
       `Plan: ${plan ? pricing.plans[plan].name : "not sure yet"}`,
     ].join("\n")
@@ -55,11 +63,7 @@ export default function StartForm() {
 
   const submit = (event) => {
     event.preventDefault();
-    const wrong = {
-      name: !form.name.trim(),
-      phone: form.phone.replace(/\D/g, "").length < 9,
-      sells: !form.sells.trim(),
-    };
+    const wrong = Object.fromEntries(Object.keys(VALID).map((key) => [key, !VALID[key](form[key])]));
     setErrors(wrong);
     const first = Object.keys(wrong).find((key) => wrong[key]);
     if (first) {
@@ -72,10 +76,29 @@ export default function StartForm() {
   };
 
   const field = (key, label, props) => (
-    <label className={`sform__field ${errors[key] ? "is-error" : ""}`}>
-      <span>{label}</span>
-      <input name={key} value={form[key]} onChange={set(key)} aria-invalid={errors[key] || undefined} {...props} />
-    </label>
+    <div className={`sform__field ${errors[key] ? "is-error" : ""}`}>
+      <label htmlFor={`start-${key}`}>
+        {label}
+        {VALID[key](form[key]) ? (
+          <em>
+            <Icon name="check" size={14} stroke={2.4} /> {s.ok}
+          </em>
+        ) : null}
+      </label>
+      <input
+        id={`start-${key}`}
+        name={key}
+        value={form[key]}
+        onChange={set(key)}
+        // Only what was typed is checked on leaving a field; empty ones wait for the button.
+        onBlur={() => form[key].trim() && setErrors((x) => ({ ...x, [key]: !VALID[key](form[key]) }))}
+        required
+        aria-invalid={errors[key] || undefined}
+        aria-describedby={errors[key] ? `start-${key}-error` : undefined}
+        {...props}
+      />
+      {errors[key] ? <p id={`start-${key}-error`} className="sform__error">{s.wrong[key]}</p> : null}
+    </div>
   );
 
   return (
@@ -95,7 +118,11 @@ export default function StartForm() {
           ) : (
             <form className="sform" onSubmit={submit} noValidate>
               {field("name", s.name, { autoComplete: "name" })}
-              {field("phone", s.phone, { type: "tel", dir: "ltr", autoComplete: "tel", placeholder: "0300 1234567" })}
+              {field("phone", s.phone, { type: "tel", inputMode: "tel", dir: "ltr", autoComplete: "tel", placeholder: quote && !quote.localPayments ? "+971 50 123 4567" : "0300 1234567" })}
+              <label className="sform__field">
+                <span>{pricing.country}</span>
+                <CountryField lang={lang} />
+              </label>
               {field("sells", s.sells, { placeholder: s.sellsPh })}
               <fieldset className="sform__plans">
                 <legend>{s.plan}</legend>

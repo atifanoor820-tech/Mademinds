@@ -5,8 +5,11 @@
  */
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "";
 
-export function siteEvent(name) {
-  if (CLARITY_ID && typeof window !== "undefined") window.clarity?.("event", name);
+/** `tags` can be used as filters in Clarity: { plan: "growth" }. */
+export function siteEvent(name, tags = {}) {
+  if (!CLARITY_ID || typeof window === "undefined") return;
+  for (const [key, value] of Object.entries(tags)) window.clarity?.("set", key, value);
+  window.clarity?.("event", name);
 }
 
 function onClick(event) {
@@ -14,8 +17,11 @@ function onClick(event) {
   if (!link) return;
   const url = new URL(link.href, window.location.href);
   if (url.hostname === "wa.me") siteEvent("whatsapp_click");
-  else if (url.origin === window.location.origin && url.pathname === "/start") siteEvent("cta_click");
-  else if (url.origin === window.location.origin && url.searchParams.has("demo")) siteEvent("demo_open");
+  else if (url.origin === window.location.origin && url.pathname === "/start") {
+    const plan = url.searchParams.get("plan");
+    if (plan) siteEvent("plan_click", { plan });
+    else siteEvent("cta_click");
+  } else if (url.origin === window.location.origin && url.searchParams.has("demo")) siteEvent("demo_open");
 }
 
 /** Called by the marketing page shells. Returns the clean-up. */

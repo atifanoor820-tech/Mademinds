@@ -13,7 +13,7 @@ import { Lines, WhatsAppIcon } from "./Brand";
 const LIVE_THEMES = [
   { id: "meva", name: "Meva", glyph: <Nut strokeWidth={2.2} /> },
   { id: "bustaniya", name: "Bustaniya", glyph: <Leaf strokeWidth={2.2} /> },
-  { id: "holey", name: "Holey", glyph: <i className="hm-ring" /> },
+  { id: "holey", name: "Bakery Box", glyph: <i className="hm-ring" /> },
 ];
 
 function Marquee({ caption }) {

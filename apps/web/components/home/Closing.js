@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Mail, Plus } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import AppLink from "@/components/shared/AppLink";
+import FaqList from "@/components/shared/FaqList";
 import { SITE_INFO, verifiedRegistrations, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
 import { ASSETS, CONTENT } from "./homeContent";
 import { PITCH } from "./pitchCopy";
@@ -33,29 +34,20 @@ export function Reviews({ base }) {
   );
 }
 
+/** The four questions that decide most often. The rest are on /pricing. */
 export function Faq({ t, base, lang }) {
-  const [open, setOpen] = useState(0);
-  const items = PITCH[lang].faq;
+  const { faq, faqAll } = PITCH[lang];
+  const items = [0, 1, 3, 4].map((i) => faq[i]);
   return (
     <section id="faq" className="hm-section hm-faq" aria-labelledby="faq-title">
       <h2 id="faq-title" className="rise">{base.faq.title}</h2>
       <div className="hm-faq__grid">
-        <div className="hm-faq__list">
-          {items.map((item, i) => (
-            <div key={item.q} className="hm-faq__item" data-open={open === i || undefined}>
-              <h3>
-                <button type="button" id={`hm-q-${i}`} aria-expanded={open === i} aria-controls={`hm-a-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
-                  {item.q}
-                  <Plus size={20} strokeWidth={1.6} aria-hidden="true" />
-                </button>
-              </h3>
-              <div id={`hm-a-${i}`} role="region" aria-labelledby={`hm-q-${i}`} className="hm-faq__answer">
-                <div>
-                  <p>{item.a}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div>
+          <FaqList id="home" items={items} />
+          <Link href="/pricing#faq" className="hm-textlink">
+            {faqAll}
+            <ArrowRight size={15} className="hm-flip" aria-hidden="true" />
+          </Link>
         </div>
         {CONTENT.WHATSAPP_URL ? (
           <aside className="hm-faq__help">
@@ -102,7 +94,7 @@ export function HomeFooter({ t, base, home = "" }) {
 
   const groups = [
     [f.cols.product, [["#how-it-works", t.nav.how], ["#demos", t.nav.demos], ["#why", t.nav.compare], ["#pricing", t.nav.pricing], ["#faq", t.nav.faq]]],
-    [f.cols.platform, [["/workspace", base.header.workspace, true], ["/themes", t.nav.themes], ["/features", l.features], ["/start", base.header.launch]]],
+    [f.cols.platform, [["/themes", t.nav.themes], ["/features", l.features], ["/start", t.cta]]],
     [f.cols.developers, [["/docs", base.header.extraLinks[1].label], ["/developer-docs", l.sdk, true], ["/integrations", base.header.menu.find((m) => m.href === "/integrations").label], ["/login", base.header.signIn, true]]],
     [f.cols.company, [["/about", l.about]]],
     [l.legal, [["/terms", l.terms], ["/privacy", l.privacy], ["/refund-policy", l.refund]]],

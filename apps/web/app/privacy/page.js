@@ -1,4 +1,4 @@
-import LegalPage, { ContactLines } from "../../components/legal/LegalPage";
+import LegalPage, { ContactLines, LEGAL_UPDATED } from "../../components/legal/LegalPage";
 import { PUBLIC_ROBOTS, SITE_INFO } from "../../lib/siteInfo";
 
 export const metadata = {
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="26 December 2026"
+      updated={LEGAL_UPDATED}
       current="/privacy"
       intro={`This policy explains what personal data ${SITE_INFO.brand} ("we") collects when you visit our website, order a store or use the MadeMinds dashboard, and what we do with it.`}
     >
@@ -40,8 +40,8 @@ export default function PrivacyPage() {
           </li>
         ) : null}
         <li>
-          <strong>Your preferences:</strong> your chosen language and light/dark mode are saved in your browser&apos;s local
-          storage.
+          <strong>Your preferences:</strong> your chosen language and light/dark mode are saved in your browser. If you pick a
+          country for prices, a cookie remembers it for one year. It is not used to track you.
         </li>
       </ul>
 

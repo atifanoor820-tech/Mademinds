@@ -1,5 +1,6 @@
 import { PUBLIC_ROBOTS } from "@/lib/siteInfo";
 import MarkazMarketingLayout from "@/components/markaz/MarkazMarketingLayout";
+import ClosingCta from "@/components/markaz/ClosingCta";
 import PageHero from "@/components/markaz/PageHero";
 import About from "@/components/markaz/About";
 import Team from "@/components/markaz/Team";
@@ -13,6 +14,7 @@ export default function AboutPage() {
       <PageHero page="about" cta={false} />
       <About />
       <Team />
+      <ClosingCta />
     </>
     </MarkazMarketingLayout>
   );

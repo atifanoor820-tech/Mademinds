@@ -27,10 +27,12 @@ export default function MarkazMarketingLayout({ children }) {
   const pathname = usePathname();
   return (
     <LandingShell className="mz-bridge">
-      <LangProvider>
-        <div key={pathname}>{children}</div>
-        <RevealObserver routeKey={pathname} />
-      </LangProvider>
+      {({ lang }) => (
+        <LangProvider lang={lang}>
+          <div key={pathname}>{children}</div>
+          <RevealObserver routeKey={pathname} />
+        </LangProvider>
+      )}
     </LandingShell>
   );
 }

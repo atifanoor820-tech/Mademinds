@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LegalPage, { ContactLines } from "../../components/legal/LegalPage";
+import LegalPage, { ContactLines, LEGAL_UPDATED } from "../../components/legal/LegalPage";
 import { PUBLIC_ROBOTS, SITE_INFO } from "../../lib/siteInfo";
 
 const DAYS = SITE_INFO.tryDays;
@@ -14,7 +14,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalPage
       title="Refund and cancellation policy"
-      updated="20 December 2026"
+      updated={LEGAL_UPDATED}
       current="/refund-policy"
       intro="What you can cancel, what we refund and what we don't, so there are no surprises after you pay."
     >

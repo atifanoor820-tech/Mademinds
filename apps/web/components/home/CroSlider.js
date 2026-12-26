@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Banknote, Check, ChevronLeft, ChevronRight, RotateCcw, ShieldCheck } from "lucide-react";
+import { Banknote, ChevronLeft, ChevronRight, RotateCcw, ShieldCheck } from "lucide-react";
 import { ASSETS, CONTENT, fill } from "./homeContent";
 import { PITCH } from "./pitchCopy";
 import { Lines, WhatsAppIcon } from "./Brand";
@@ -105,6 +105,7 @@ function BeforeAfter({ c }) {
   const box = useRef(null);
   // How far from the left the handle stands, in %. Everything right of it shows the "after" page.
   const [at, setAt] = useState(52);
+  const [picked, setPicked] = useState(-1);
   const after = Math.round(100 - at);
   // A phone has room for one page at a time, so it starts with more of the new one showing.
   useEffect(() => {
@@ -117,6 +118,7 @@ function BeforeAfter({ c }) {
   };
 
   return (
+    <>
     <div
       ref={box}
       className="hm-ba rise"
@@ -135,9 +137,15 @@ function BeforeAfter({ c }) {
       <span className="hm-ba__label">{c.before}</span>
       <span className="hm-ba__label hm-ba__label--after">{c.after}</span>
       {MARKERS.map((marker, i) => (
-        <p
+        <button
+          type="button"
           key={i}
           className="hm-ba__marker"
+          aria-label={`${i + 1}. ${c.markers[i]}`}
+          aria-pressed={picked === i}
+          // The slider would take the press for a drag.
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={() => setPicked(picked === i ? -1 : i)}
           data-side={marker.wide[0] > 70 ? "left" : undefined}
           data-phone={marker.phone ? undefined : "none"}
           data-on={at <= marker.wide[0] || undefined}
@@ -146,7 +154,7 @@ function BeforeAfter({ c }) {
         >
           <b>{i + 1}</b>
           <span>{c.markers[i]}</span>
-        </p>
+        </button>
       ))}
       <button
         type="button"
@@ -170,6 +178,10 @@ function BeforeAfter({ c }) {
         </span>
       </button>
     </div>
+    <p className="hm-ba__why" role="status">
+      {picked < 0 ? c.tap : <><b>{picked + 1}. {c.markers[picked]}.</b> {c.why[picked]}</>}
+    </p>
+    </>
   );
 }
 
@@ -218,14 +230,6 @@ export default function CroSlider({ t, lang }) {
         </h2>
         <p className="hm-cro__note rise">{PITCH[lang].croNote}</p>
         <BeforeAfter c={t.cro} />
-        <ul className="hm-cro__points rise">
-          {t.cro.points.map((point) => (
-            <li key={point}>
-              <span><Check size={14} strokeWidth={2.6} aria-hidden="true" /></span>
-              {point}
-            </li>
-          ))}
-        </ul>
         {stats.length ? (
           <ul className="hm-cro__stats">
             {stats.map((s) => <Stat key={s.label} {...s} />)}

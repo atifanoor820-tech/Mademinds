@@ -9,8 +9,7 @@ export const LANDING_COPY = {
     dir: "ltr",
     header: {
       tagline: "MadeMinds",
-      launch: "Launch",
-      store: "store",
+      launch: "Get a demo call",
       signIn: "Sign in",
       workspace: "Workspace",
       menu: [
@@ -257,8 +256,7 @@ export const LANDING_COPY = {
     dir: "rtl",
     header: {
       tagline: "MadeMinds",
-      launch: "أطلق",
-      store: "متجرك",
+      launch: "اطلب مكالمة عرض",
       signIn: "تسجيل الدخول",
       workspace: "لوحة التحكم",
       menu: [
@@ -502,8 +500,7 @@ export const LANDING_COPY = {
     dir: "ltr",
     header: {
       tagline: "MadeMinds",
-      launch: "Lanzar",
-      store: "tienda",
+      launch: "Pedir una demo",
       signIn: "Iniciar sesión",
       workspace: "Panel",
       menu: [

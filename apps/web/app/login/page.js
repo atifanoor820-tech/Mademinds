@@ -3,7 +3,7 @@ import AuthPortal from "../../components/auth/AuthPortal";
 
 export const metadata = {
   title: "Sign In",
-  description: "Sign in to your MadeMinds workspace.",
+  description: "Sign in to run your MadeMinds store.",
 };
 
 export default function LoginPage() {

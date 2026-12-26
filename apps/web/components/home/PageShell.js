@@ -7,7 +7,7 @@ import { startChatWidget } from "../../lib/chatWidget";
 import { startSiteEvents } from "../../lib/siteEvents";
 import WhatsAppButton from "../WhatsAppButton";
 import { HOME_COPY } from "./homeContent";
-import { FONTS_URL, THEME_CHOSEN, THEME_KEY } from "./homeHead";
+import { loadFonts, THEME_CHOSEN, THEME_KEY } from "./homeHead";
 import { useRise } from "./hooks";
 import HomeHeader from "./HomeHeader";
 import { HomeFooter, StickyBar } from "./Closing";
@@ -52,9 +52,7 @@ export default function PageShell({ home = "", children }) {
     if (!stored(THEME_KEY)) store(THEME_KEY, first);
     const savedLang = stored("mm-lang");
     if (HOME_COPY[savedLang]) setLang(savedLang);
-    if (!document.querySelector(`link[rel="stylesheet"][href="${FONTS_URL}"]`)) {
-      document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: FONTS_URL }));
-    }
+    loadFonts();
     return () => root.removeAttribute("data-theme");
   }, []);
 

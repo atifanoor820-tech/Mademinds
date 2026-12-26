@@ -1,0 +1,99 @@
+/* Pieces used by both designs of the public site: country picker and payment steps. Colours come from the page around them. */
+
+/* A real <select> lies invisibly over the text, so phones open their own list and the keyboard works. */
+.mm-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.mm-pick svg {
+  flex: none;
+}
+
+.mm-pick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; /* smaller makes iPhones zoom in */
+  cursor: pointer;
+}
+
+.mm-pick option {
+  background: #fff;
+  color: #20201e;
+}
+
+.mm-pick:has(select:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* "Showing prices for Pakistan (PKR) — Change" */
+.mm-pick--notice {
+  max-width: 100%;
+  padding: 6px 18px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 24px;
+}
+
+.mm-pick--notice b {
+  font-weight: 600;
+}
+
+.mm-pick--notice u {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* The currency in the header */
+.mm-pick--header {
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  padding-inline: 11px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* What is paid when */
+.mm-paysteps {
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.mm-paysteps > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.mm-paysteps small {
+  display: block;
+  font-size: 13px;
+  opacity: .78;
+}
+
+.mm-paysteps dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

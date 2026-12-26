@@ -63,8 +63,10 @@ const STORAGE_KEY = "mm-lang";
 
 const LangContext = createContext({ lang: "en", t: DICTS.en, dir: "ltr", setLang: () => {} });
 
-export function LangProvider({ children }) {
-  const [lang, setLangState] = useState("en");
+/** `lang`: the language chosen in the page's own header, when it has one. */
+export function LangProvider({ lang: given, children }) {
+  const [own, setLangState] = useState("en");
+  const lang = DICTS[given] ? given : own;
 
   useEffect(() => {
     let saved = null;

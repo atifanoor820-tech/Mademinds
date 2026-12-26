@@ -5,24 +5,6 @@
   font-size: 15px;
 }
 
-.mm-plans__market {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  min-height: 24px;
-  margin: 0;
-  margin-inline-start: auto;
-  font-size: 14px;
-  color: var(--mm-muted-fg);
-}
-
-.mm-plans__market a {
-  color: var(--mm-fg);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .mm-plans .mm-price-amount {
   flex-wrap: wrap;
 }
@@ -36,30 +18,6 @@
   margin: 10px 0 0;
   font-size: 17px;
   color: var(--mm-fg);
-}
-
-.mm-price-steps {
-  margin: 20px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--mm-fg) 7%, transparent);
-  display: grid;
-  gap: 8px;
-  font-size: 14px;
-}
-
-.mm-price-steps > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.mm-price-steps dt {
-  color: var(--mm-muted-fg);
-}
-
-.mm-price-steps dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 .mm-plans .mm-price-list li {
@@ -144,51 +102,6 @@
   gap: 10px;
 }
 
-.mm-pd__scroll {
-  overflow-x: auto;
-  border-radius: 24px;
-  border: 1px solid var(--mm-border);
-  background: var(--mm-card);
-}
-
-.mm-pd__table {
-  width: 100%;
-  min-width: 720px;
-  border-collapse: collapse;
-  font-size: 14.5px;
-  line-height: 1.45;
-  text-align: left;
-}
-
-.mm-pd__table th,
-.mm-pd__table td {
-  width: 25%;
-  padding: 13px 20px;
-  border-top: 1px solid var(--mm-border);
-  vertical-align: top;
-  font-weight: 400;
-}
-
-.mm-pd__table thead th {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.mm-pd__table thead th,
-.mm-pd__table thead td {
-  border-top: 0;
-}
-
-.mm-pd__table tbody th {
-  color: var(--mm-muted-fg);
-}
-
-.mm-pd__table .mm-pd__group th {
-  padding-top: 26px;
-  font-weight: 600;
-  color: var(--mm-fg);
-}
-
 .mm-pd__note,
 .mm-pd__lead {
   max-width: 75ch;
@@ -256,13 +169,209 @@
 
 @media (min-width: 860px) {
   .mm-pd__pair,
-  .mm-pd__addons,
-  .mm-pd__terms {
+  .mm-pd__addons {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-/* Every limit of every plan, folded away under the guarantee, add-ons and what is included. */
 .mm-pd .mm-pd__first { margin-top: 0; }
-.mm-pd__all { margin-top: 56px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-.mm-pd__all summary { min-height: 44px; padding-block: 20px; font-size: 20px; font-weight: 600; cursor: pointer; }
+
+.mm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mm-plans .mm-billing-row {
+  margin-top: 20px;
+}
+
+/* Monthly / Annual */
+.mm-seg {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--mm-fg) 22%, transparent);
+  border-radius: 99px;
+}
+
+.mm-seg button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--mm-fg);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mm-seg button[aria-pressed="true"] {
+  background: #c4511f;
+  color: #fff;
+  font-weight: 600;
+}
+
+.mm-plans .mm-save-pill,
+.mm-price-head .mm-save-pill {
+  color: var(--mm-fg);
+  font-weight: 600;
+}
+
+.mm-plans .mm-price-val {
+  font-family: var(--mm-font-display);
+  font-size: clamp(28px, 2.7vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.mm-price-amount--plus {
+  margin-top: 4px;
+}
+
+.mm-price-second {
+  font-weight: 600;
+}
+
+.mm-price-micro {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--mm-muted-fg);
+}
+
+/* Guarantee strip */
+.mm-pd__terms {
+  gap: 20px 32px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--mm-accent-soft);
+}
+
+.mm-pd__terms dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mm-pd__terms dt svg {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--mm-fg);
+}
+
+.mm-pd__terms dd {
+  margin-top: 4px;
+  color: var(--mm-fg);
+}
+
+.mm-pd__price {
+  flex: none;
+  text-align: end;
+}
+
+.mm-pd__price em {
+  display: block;
+}
+
+/* Comparison */
+.mm-cmp details {
+  border-top: 1px solid color-mix(in srgb, var(--mm-fg) 16%, transparent);
+}
+
+.mm-cmp details:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--mm-fg) 16%, transparent);
+}
+
+.mm-cmp summary {
+  min-height: 60px;
+  padding: 16px 4px;
+  cursor: pointer;
+}
+
+.mm-cmp summary h3 {
+  display: inline;
+  margin: 0 0 0 6px;
+}
+
+.mm-cmp table {
+  width: 100%;
+  margin-bottom: 28px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.mm-cmp :is(th, td) {
+  padding: 13px 18px;
+  border-top: 1px solid var(--mm-border);
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.mm-cmp thead :is(th, td) {
+  border-top: 0;
+  font-weight: 600;
+}
+
+.mm-cmp thead small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mm-cmp .is-growth {
+  background: var(--mm-accent-soft);
+}
+
+.mm-cmp td.is-growth {
+  font-weight: 500;
+}
+
+.mm-cmp tbody th {
+  padding-left: 4px;
+}
+
+.mm-cmp td svg {
+  display: inline-block;
+  margin: 0 2px 0 0;
+  vertical-align: -2px;
+}
+
+.mm-cmp .mm-cmp__no {
+  color: var(--mm-muted-fg);
+}
+
+.mm-landing :is(.mm-seg button, .mm-cmp summary, .mm-price-cta):focus-visible {
+  outline: 2px solid var(--mm-fg);
+  outline-offset: 3px;
+}
+
+/* Phones: each line of the comparison is a card with the three plans side by side, and the plan names stay in view. */
+@media (max-width: 720px) {
+  .mm-cmp table,
+  .mm-cmp :is(thead, tbody) { display: block; font-size: 13.5px; }
+  .mm-cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; }
+  .mm-cmp :is(th, td) { padding: 8px; border: 0; overflow-wrap: break-word; }
+  .mm-cmp tbody tr { margin-top: 10px; padding: 4px; border: 1px solid var(--mm-border); border-radius: 14px; background: var(--mm-card); }
+  .mm-cmp tbody th { grid-column: 1 / -1; font-weight: 600; }
+  .mm-cmp td.is-growth { border-radius: 10px; }
+  .mm-cmp thead { position: sticky; top: 72px; z-index: 1; padding: 0 5px; background: var(--mm-bg); }
+  .mm-cmp thead td { display: none; }
+  .mm-cmp thead small { font-size: 11px; letter-spacing: -.02em; overflow-wrap: normal; }
+  .mm-cmp thead th.is-growth { border-radius: 10px; }
+  .mm-pd__terms, .mm-pd__panel { padding: 22px; }
+  .mm-plans .mm-price-card { padding: 24px; }
+}
+
+@media (min-width: 640px) {
+  .mm-pd__terms { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .mm-pd__terms { grid-template-columns: repeat(3, 1fr); }
+}

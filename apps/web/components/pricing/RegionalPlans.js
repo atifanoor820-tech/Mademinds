@@ -2,22 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Globe } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import "../../app/pricing.css";
 import { usePricing } from "../../lib/usePricing";
-import { whatsappLink } from "../../lib/siteInfo";
+import CountrySelect from "./CountrySelect";
+import PaySteps from "./PaySteps";
 import { fill, pricingCopy } from "./pricingCopy";
 
 const PLAN_IDS = ["launch", "growth", "scale"];
-
-function countryName(code, lang) {
-  if (!code) return "";
-  try {
-    return new Intl.DisplayNames([lang], { type: "region" }).of(code);
-  } catch {
-    return "";
-  }
-}
 
 /** An amount, or a placeholder bar of similar width until the visitor's prices arrive. */
 export function Amount({ value, className = "" }) {
@@ -30,31 +22,17 @@ export default function RegionalPlans({ lang = "en" }) {
   const [yearly, setYearly] = useState(false);
   const { quote, failed } = usePricing();
   const c = pricingCopy(lang);
-  const country = quote ? countryName(quote.country, lang) : "";
 
   return (
     <div className="mm-plans">
+      <h2 className="mm-sr">{c.plansTitle}</h2>
+      <CountrySelect lang={lang} />
       <div className="mm-billing-row">
-        <button type="button" role="switch" aria-checked={yearly} aria-label={c.yearly} className="mm-switch" onClick={() => setYearly((v) => !v)}>
-          <span className="mm-switch__thumb" />
-        </button>
-        <span>{c.yearly}</span>
+        <div className="mm-seg" role="group" aria-label={c.billing}>
+          <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{c.monthly}</button>
+          <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>{c.yearly}</button>
+        </div>
         <span className="mm-save-pill">{c.yearlyBadge}</span>
-        <p className="mm-plans__market" role="status">
-          {quote ? (
-            <>
-              <Globe size={15} aria-hidden="true" />
-              <span>{fill(country ? c.pricesFor : c.pricesIn, { country, currency: quote.currency })}</span>
-              {whatsappLink() ? (
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                  {c.wrongCountry}
-                </a>
-              ) : null}
-            </>
-          ) : failed ? (
-            <span>{c.failed}</span>
-          ) : null}
-        </p>
       </div>
 
       <div className="mm-pricing-grid">
@@ -62,9 +40,6 @@ export default function RegionalPlans({ lang = "en" }) {
           const plan = c.plans[id];
           const price = quote?.plans[id];
           const featured = id === "growth";
-          const steps = yearly
-            ? [[c.start, price?.annualStart], [c.launch, price?.annualLaunch], [c.nextYear, c.included]]
-            : [[c.start, price?.monthlyStart], [c.launch, price?.monthlyLaunch], [c.after, price?.monthly]];
           return (
             <article key={id} className={`mm-price-card ${featured ? "is-featured" : ""}`}>
               {featured ? <span aria-hidden="true" className="mm-card-hairline" /> : null}
@@ -80,19 +55,15 @@ export default function RegionalPlans({ lang = "en" }) {
                     <Amount className="mm-price-val" value={yearly ? price?.annual : price?.setup} />
                     <span className="mm-price-unit">{yearly ? c.bundle : c.setup}</span>
                   </div>
-                  <p className="mm-price-second">
-                    {price ? fill(yearly ? c.save : c.plusMonthly, { price: yearly ? price.saving : price.monthly }) : <Amount />}
-                  </p>
-                  <dl className="mm-price-steps">
-                    {steps.map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>
-                          <Amount value={value} />
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  {yearly ? (
+                    <p className="mm-price-second">{price ? fill(c.save, { price: price.saving }) : <Amount />}</p>
+                  ) : (
+                    <div className="mm-price-amount mm-price-amount--plus">
+                      <Amount className="mm-price-val" value={price && `+ ${price.monthly}`} />
+                      <span className="mm-price-unit">{c.perMonth}</span>
+                    </div>
+                  )}
+                  <PaySteps price={price} yearly={yearly} copy={c} Amount={Amount} />
                 </div>
               )}
 
@@ -100,6 +71,7 @@ export default function RegionalPlans({ lang = "en" }) {
                 {fill(c.cta, { plan: plan.name })}
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
+              <p className="mm-price-micro">{yearly ? c.microYear : c.micro}</p>
 
               <ul className="mm-price-list">
                 {plan.features.map((feature) => (

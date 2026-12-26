@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LegalPage, { ContactLines } from "../../components/legal/LegalPage";
+import LegalPage, { ContactLines, LEGAL_UPDATED } from "../../components/legal/LegalPage";
 import { PUBLIC_ROBOTS, SITE_INFO } from "../../lib/siteInfo";
 
 export const metadata = {
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of service"
-      updated="20 December 2026"
+      updated={LEGAL_UPDATED}
       current="/terms"
       intro={`These terms are an agreement between you and ${SITE_INFO.brand} ("we", "us"). By creating an account, ordering a store or using the MadeMinds dashboard, you agree to them.`}
     >
@@ -40,6 +40,10 @@ export default function TermsPage() {
         <li>
           <strong>Paying monthly:</strong> 50% of the setup fee is due to start. The other 50% and your first month are due at
           launch. After that the monthly fee is paid in advance each month.
+        </li>
+        <li>
+          <strong>How to pay:</strong> in Pakistan by bank transfer, JazzCash or Easypaisa. In other countries by Payoneer
+          invoice, with a card or bank transfer.
         </li>
         <li>
           <strong>Annual bundle:</strong> setup and 12 months together, paid 50% to start and 50% at launch.

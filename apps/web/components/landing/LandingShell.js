@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import "../../app/landing-stage.css";
+import { loadFonts } from "../home/homeHead";
 import { startChatWidget } from "../../lib/chatWidget";
 import { startSiteEvents } from "../../lib/siteEvents";
 import { LANDING_COPY } from "./landingCopy";
@@ -22,6 +23,7 @@ export default function LandingShell({ children, className = "" }) {
 
   useEffect(startSiteEvents, []);
   useEffect(startChatWidget, []);
+  useEffect(loadFonts, []);
 
   useEffect(() => {
     try {
@@ -62,12 +64,12 @@ export default function LandingShell({ children, className = "" }) {
 
   return (
     <div className={`mm-landing mm-inner ${className}`} data-theme={theme} data-accent={accent} lang={lang} dir={copy.dir}>
-      <LandingHeader theme={theme} lang={lang} setLang={setLang} copy={copy} anchorBase="/" />
+      <LandingHeader theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} copy={copy} anchorBase="/" />
       <main id="main-content">
         {typeof children === "function" ? children({ theme, accent, lang, copy }) : children}
       </main>
       <LandingFooter theme={theme} copy={copy} anchorBase="/" />
-      <FloatingThemeControls theme={theme} setTheme={setTheme} />
+      <FloatingThemeControls theme={theme} setTheme={setTheme} lang={lang} />
     </div>
   );
 }

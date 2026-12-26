@@ -1,0 +1,78 @@
+/* The FAQ on both designs of the public site (components/shared/FaqList.js). Colours come from the page around it. */
+.mm-faqlist > div {
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mm-faqlist > div:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mm-faqlist h3 {
+  margin: 0;
+}
+
+.mm-faqlist h3 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 60px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mm-faqlist h3 button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mm-faqlist h3 svg {
+  flex: none;
+  transition: transform .3s;
+}
+
+.mm-faqlist [aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+.mm-faqlist__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .3s, visibility .3s;
+}
+
+.mm-faqlist [data-open] .mm-faqlist__answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.mm-faqlist__answer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mm-faqlist__answer p {
+  max-width: 720px;
+  margin: 0;
+  padding-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-faqlist :is(svg, .mm-faqlist__answer) {
+    transition: none;
+  }
+}

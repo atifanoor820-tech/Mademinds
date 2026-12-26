@@ -55,6 +55,7 @@ export default function HowItWorks({ lang }) {
     <section id="how-it-works" className="hm-how" aria-labelledby="how-title" {...pointerShift}>
       <div className="hm-section">
         <h2 id="how-title" className="rise">{c.title}</h2>
+        <p className="hm-how__note rise">{c.note}</p>
         <ol ref={gridRef} className="hm-how__grid">
           {[["wide", "0 0 1300 120", WAVE], ["tall", "0 0 80 1000", DROP]].map(([name, box, d]) => (
             <svg key={name} className={`hm-how__line hm-how__line--${name}`} viewBox={box} preserveAspectRatio="none" aria-hidden="true">
@@ -64,10 +65,12 @@ export default function HowItWorks({ lang }) {
               <path d={d} mask={`url(#hm-how-${name})`} className="hm-how__dash" vectorEffect="non-scaling-stroke" />
             </svg>
           ))}
-          {c.items.map((item, i) => (
+          {c.items.map((item) => (
             <li key={item.name}>
-              <span className="hm-how__num" aria-hidden="true">0{i + 1}</span>
-              <h3>{item.name}</h3>
+              <h3>
+                <span className="hm-how__num">{item.day}</span>
+                {item.name}
+              </h3>
               <p>{item.body}</p>
             </li>
           ))}
