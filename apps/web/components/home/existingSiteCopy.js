@@ -314,7 +314,7 @@ export const EXISTING = {
 
   agent: {
     title: "The easy way: let your agent do it",
-    text: "Open your website's folder in Claude Code, Codex, Gemini or Cursor and paste this message with your key. It does the steps below for you, shows you a plan first and leaves your design alone. The one thing it adds is a small “Powered by MadeMinds” line in your footer.",
+    text: "Open your website's folder in Claude Code, Codex, Gemini or Cursor and paste this message with your key. It does the steps below for you, shows you a plan first and leaves your design alone. If your website has no products page, product page, cart, checkout or order tracking yet, it adds them in your own design. It also adds a small “Powered by MadeMinds” line to your footer.",
     message: `Read ${API}/SKILL.md and follow it to connect this website to my MadeMinds store.\n\nStorefront key: ${KEY}\nTask: Connect my existing website, keep its design`,
     note: "In your dashboard, Settings → Connect Your Website has this message with your own key already in it.",
   },

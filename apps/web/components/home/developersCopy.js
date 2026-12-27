@@ -77,7 +77,7 @@ export const DEVELOPERS = {
 
   existing: {
     title: "What changes on an existing website",
-    text: "Connecting changes where the data comes from, not how the website looks. These are the rules in the guide your agent follows.",
+    text: "Connecting changes where the data comes from, not how the website looks. If you only have a landing page, the missing shop pages are added in the same design: products, product page, cart, checkout, thank-you page and order tracking. These are the rules in the guide your agent follows.",
     guide: "See the steps with code",
     live: {
       name: "Becomes live",

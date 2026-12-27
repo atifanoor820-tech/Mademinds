@@ -52,7 +52,7 @@ export const AI_TOOLS = [
 
 export const BUILD_GOALS = [
   { id: "new", label: "New online store", hint: "A complete store, from home page to checkout" },
-  { id: "existing", label: "My existing website", hint: "Your design stays the same, only the data becomes live" },
+  { id: "existing", label: "My existing website", hint: "Your design stays, products become live and missing shop pages are added" },
   { id: "landing", label: "One-product page", hint: "A landing page with an order form" },
 ];
 
@@ -166,20 +166,39 @@ const API_REFERENCE = `### Responses
 9. \`description\` and page \`bodyHtml\` can contain HTML: sanitize it before rendering.
 10. Photos can be \`null\`: show a neutral placeholder. A photo path that starts with \`/\` belongs to the API address, so put \`NEXT_PUBLIC_COMMERCE_API_URL\` in front of it.`;
 
+/** Many coded websites are only a landing page. These pages make it a shop, whether or not the merchant asked for them. */
+const MISSING_PAGES = `### Missing shop pages
+Often the website is only a landing page. Add each of these that isn't there yet. If a page exists, connect it and don't build a second one.
+1. **All products**: a grid that uses the website's own product card, with search, sorting and paging when there are many products. Category and collection links open it with only their products.
+2. **Product page**: photos, name, price and sale price, size and colour choice, live stock, quantity, "Add to cart", description, reviews if there are any.
+3. **Cart**: change quantity, remove an item, coupon code, totals from \`previewCart()\`. Keep only variant ids and quantities in the browser, so the cart is still there after a reload.
+4. **Checkout**: name, phone, email, city, address, delivery options from \`shippingRates()\`, payment methods from the store, order summary, "Place order" with \`checkout()\`.
+5. **Thank-you page**: the order number and a link to its tracking page.
+6. **Order tracking**: a field for the order number, then status and courier timeline from \`trackOrder()\`. The link from the thank-you page opens the order directly.
+
+How to build and link them:
+- They must look like part of the same website: same header, footer, fonts, colours, buttons, spacing and corners. Reuse its components; where one is missing (a form field, for example), derive it from what is there. No new UI library.
+- Use the framework's own way to add pages. On plain HTML add files such as \`products.html\`, \`product.html?slug=...\`, \`cart.html\`, \`checkout.html\`, \`thank-you.html\` and \`track.html\`; on WordPress or PHP use its templates.
+- Product cards link to their product page. Buttons that already say "Add to cart" or "Buy now" must do that. A product with sizes or colours opens its product page first, so the customer can choose.
+- Links and buttons that lead nowhere now ("Shop now", "View all", a category tile, a cart icon) go to the right new page. Their look and text stay.
+- Add one cart link with the number of items to the header and one "Track order" link to the footer, in the style of the links next to them, if there are none.
+- If the website sells one product with its own order form, that form is the checkout: connect it, and add only the thank-you page and order tracking.
+- Customer accounts, wishlist and blog are not part of this. Ask me before you add them.`;
+
 /** For websites that already have a design: connecting the API swaps the data, never the look. */
 const DESIGN_RULES = `### Design rules
 The design is finished. Connecting the API must only change where the data comes from.
-1. Don't change layout, section order, colours, fonts, spacing, animations, class names, stylesheets, navigation or routes. Don't restyle, "improve" or rebuild anything, and don't add a UI or CSS library.
+1. Don't change layout, section order, colours, fonts, spacing, animations, class names, stylesheets, navigation or existing routes (links to new shop pages are the only addition). Don't restyle, "improve" or rebuild anything, and don't add a UI or CSS library.
 2. **Live data** (from the API): product cards and product pages with their photos, names, prices, sale prices, sizes, colours, stock, ratings and reviews, plus the products listed on a category, collection or search page, cart, delivery, checkout and order tracking.
-3. **Stays hard-coded** (leave it exactly as it is): logo, menu, hero and banner text and photos, category and collection sections with their names, photos and order, slogans, about, features, FAQ, brand story, policies, contact details, footer (except the added "Powered by MadeMinds" line) and every other section that isn't store data. Don't replace these with \`store\`, \`branding\` or \`pages\` values, even though the API returns them. Exception: a delivery fee, free-delivery limit, discount or payment method written in such a text must match the API. List any that don't and ask me.
+3. **Stays hard-coded** (leave it exactly as it is): logo, menu, hero and banner text and photos, category and collection sections with their names, photos and order, slogans, about, features, FAQ, brand story, policies, contact details, footer and every other section that isn't store data. The only additions are the "Powered by MadeMinds" line and the links to new shop pages. Don't replace these with \`store\`, \`branding\` or \`pages\` values, even though the API returns them. Exception: a delivery fee, free-delivery limit, discount or payment method written in such a text must match the API. List any that don't and ask me.
    - On the home or landing page only the product cards change. A hero, banner or category photo stays, even when it shows a product. What counts as a product card: one product with its own name, price or buy button.
-   - A category tile keeps its link. If the page it opens lists products, load the products of the matching category or collection there. If the store has no match, don't change the tile: list it and ask me.
+   - A category tile keeps its link; one that leads nowhere opens the products page with that category. If the page it opens lists products, load the products of the matching category or collection there. If the store has no match, don't change the tile: list it and ask me.
 4. Keep each component's markup and classes and change only the values inside. Convert the API's fields to the props the component already takes in one small mapping file, not in the components.
 5. Keep the number of items each section shows now: a row of 4 cards shows 4 live products. If fewer come back, show those and don't fill up with samples.
 6. Live photos go in the same box, with the same size, ratio and crop as now. Long names must not break a card: cut them off the way the design already does, or with an ellipsis.
 7. If the API returns something the design has no place for, leave it out. If the design shows something the API doesn't have, leave it as it is and tell me.
 8. Loading, empty and error states keep the section's size and use the existing styles, so nothing jumps. If the API fails, never show the old sample products or prices.
-9. If something new is really needed (a cart, a delivery choice, an error text, a tracking page), ask me first and build it from the website's own components and styles.`;
+9. If something new is really needed that is not in "Missing shop pages", ask me first. Build every new part from the website's own components and styles.`;
 
 const GOAL_TASKS = {
   new: `Build a complete, production-ready online store in this folder.
@@ -200,14 +219,18 @@ Pages:
 9. Content pages from \`pages\` in \`getBootstrap()\`
 
 Use the store's own name, logo and accent colour from \`getBootstrap()\`.`,
-  existing: `Connect the website in this folder to my store. It must look exactly the same afterwards: same design, routes and framework, with live data in the places that show store data.
+  existing: `Connect the website in this folder to my store. What is there now must look exactly the same afterwards: same design, routes and framework, with live data in the places that show store data. Shop pages that are missing get added in the same design, so customers can go from a product to a tracked order.
 
 1. Look at every page and section and sort them into "live data" and "stays hard-coded", following the design rules below.
-2. Before you change files, take screenshots of every page at phone and desktop width if you can. Then show me a short table: section, what is there now, live or hard-coded, and which API call fills it. Wait for my OK.
+2. Before you change files, take screenshots of every page at phone and desktop width if you can. Then show me a short table: section, what is there now, live or hard-coded, and which API call fills it. Under it, list the shop pages from "Missing shop pages" that the website doesn't have and that you will add. Wait for my OK.
 3. In the live sections, replace the sample values with API data inside the existing components. Don't touch the hard-coded sections.
-4. Connect the existing cart and order form to \`previewCart()\`, \`shippingRates()\` and \`checkout()\`. If there is no cart, order form or order tracking page, ask me whether to add one.
-5. Remove only the sample product data that nothing uses any more.
-6. Compare every page with how it looked before, at phone and desktop width. Fix every difference that isn't live data. Check the diff too: stylesheets and hard-coded sections should have no changes, except for the "Powered by MadeMinds" footer line and additions I approved.
+4. Connect the existing cart and order form to \`previewCart()\`, \`shippingRates()\` and \`checkout()\`.
+5. Add every missing shop page, following "Missing shop pages" below.
+6. Remove only the sample product data that nothing uses any more.
+7. Compare every page that was already there with how it looked before, at phone and desktop width. Fix every difference that isn't live data. Check the diff too: stylesheets and hard-coded sections should have no changes, except for the "Powered by MadeMinds" footer line and the links to the new pages.
+8. Walk through the whole shop on a phone-size and a desktop screen: product card, product page, add to cart, cart, checkout form, tracking. Stop before the order is placed.
+
+${MISSING_PAGES}
 
 ${DESIGN_RULES}`,
 };
@@ -250,7 +273,7 @@ const EXISTING_QUALITY = `- The design rules come first. If anything else in thi
 
 /** How each tool should plan its work and where it keeps the API reference for later sessions. */
 function toolInstructions(tool, goalId) {
-  const parts = `"API client" path, ${goalId === "existing" ? '"Design rules", ' : ""}"Responses", "Checkout body" and "Rules"`;
+  const parts = `"API client" path, ${goalId === "existing" ? '"Missing shop pages", "Design rules", ' : ""}"Responses", "Checkout body" and "Rules"`;
   if (!tool.rulesFile) {
     return `- Reply with complete files and their paths, never fragments with "rest of the code here".
 - If your platform manages environment variables itself, tell me where to add the two values.`;
@@ -464,7 +487,7 @@ ${API_REFERENCE}
 
 ## 7. How to work
 - Read the project first, then show the user a short plan before you edit.
-- Save API_URL, the name of the file that has the API client, "Design rules" (for an existing website), "Responses", "Checkout body" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
+- Save API_URL, the name of the file that has the API client, "Missing shop pages" and "Design rules" (for an existing website), "Responses", "Checkout body" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
 - Work in small steps. Run the project's type check, lint and build after each one, if it has them, and fix what you broke before going on.
 - Every API call has a loading, empty and error state in the website's own style.
 - Photos have alt text and load lazily below the fold. No unneeded packages.

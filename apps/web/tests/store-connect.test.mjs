@@ -36,12 +36,14 @@ test("connecting an existing website changes its data, not its design", () => {
     assert.equal(prompt.match(/^### Design rules$/gm).length, 1, tool.id);
     assert.match(prompt, /Stays hard-coded.*hero and banner text and photos, category and collection sections/);
     assert.match(prompt, /only the product cards change/);
+    assert.equal(prompt.match(/^### Missing shop pages$/gm).length, 1, tool.id);
+    for (const page of ["All products", "Product page", "Cart", "Checkout", "Thank-you page", "Order tracking"]) assert.ok(prompt.includes(`. **${page}**: `), page);
     assert.match(prompt, /Wait for my OK/);
     assert.doesNotMatch(prompt, /Use the store's own name, logo and accent colour/);
-    if (tool.rulesFile) assert.match(prompt, /path, "Design rules", "Responses"/, tool.id);
+    if (tool.rulesFile) assert.match(prompt, /path, "Missing shop pages", "Design rules", "Responses"/, tool.id);
   }
   for (const goalId of ["new", "landing"]) {
-    assert.doesNotMatch(buildConnectPrompt({ ...base, goalId }), /Design rules/, goalId);
+    assert.doesNotMatch(buildConnectPrompt({ ...base, goalId }), /Design rules|Missing shop pages/, goalId);
   }
 });
 
@@ -91,7 +93,7 @@ test("the short message brings the address, key and task, and keeps store text o
 test("SKILL.md is complete, the same for every store and holds no key", () => {
   const skill = buildSkillFile();
   assert.match(skill, /^---\nname: connect-mademinds-store\ndescription: .+\n/);
-  for (const part of ["### A. Existing website", "### B. New online store", "### C. One-product page", "#### Design rules", "### Checkout body", "/sdk/commerce.ts", "/sdk/mademinds.js", "idempotencyKey"]) {
+  for (const part of ["### A. Existing website", "### B. New online store", "### C. One-product page", "#### Missing shop pages", "#### Design rules", "### Checkout body", "/sdk/commerce.ts", "/sdk/mademinds.js", "idempotencyKey"]) {
     assert.ok(skill.includes(part), part);
   }
   assert.doesNotMatch(skill, /undefined|\[object Object\]|PRODUCT-SKU|cos_(sfk|live)_[A-Za-z0-9]|https?:\/\//);
