@@ -2425,7 +2425,9 @@ export class StorefrontController {
     @Query("store") storeKey = "",
   ) {
     const ref = String(orderRef || "").trim();
-    if (!ref) throw new BadRequestException("Order number or tracking number is required.");
+    // Customers type "#1001" as well as "1001", and imported orders may be saved either way.
+    const bareRef = ref.replace(/^#\s*/, "").toLowerCase();
+    if (!bareRef) throw new BadRequestException("Order number or tracking number is required.");
 
     return this.dbService.withPlatformScope(async (tx) => {
       let targetStoreId: string | null = null;
@@ -2448,8 +2450,8 @@ export class StorefrontController {
             eq(workspaces.status, "active"),
             targetStoreId ? eq(orders.storeId, targetStoreId) : undefined,
             or(
-              sql`lower(${orders.orderNumber}) = ${ref.toLowerCase()}`,
-              sql`lower(${orders.courierTrackingNumber}) = ${ref.toLowerCase()}`,
+              sql`lower(${orders.orderNumber}) in (${bareRef}, ${`#${bareRef}`})`,
+              sql`lower(${orders.courierTrackingNumber}) = ${bareRef}`,
             ),
           ),
         )

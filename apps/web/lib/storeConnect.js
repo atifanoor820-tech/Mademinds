@@ -147,12 +147,28 @@ const API_REFERENCE = `### Responses
 - \`previewCart()\` → \`{ lines[], subtotalMinor, automaticDiscounts[], discountMinor, coupon { code, valid, message }, shippingMinor, totalMinor, giftCards[], giftCardAppliedMinor, amountDueMinor, codAdvanceMinor }\`. Items need \`variantId\` (or \`productId\` when the product has no variants), not a SKU.
 - \`shippingRates()\` → \`{ source, deliverable, options[{ id, name, priceMinor, isFree, etaLabel, codAvailable }] }\`. When \`source\` is \`"flat"\` there are no options: use \`shippingMinor\` from \`previewCart()\`.
 - \`checkout()\` → \`{ order { orderNumber, status, paymentStatus, totalMinor, codDueMinor, currencyCode }, payment? { payUrl, error? } }\`
-- \`trackOrder()\` → \`{ order { orderNumber, placedAt, orderStatus, paymentStatus, courierProvider, courierTrackingNumber, totalMinor, currencyCode, items[], timeline[{ status, location, description, occurredAt }] } }\`
+- \`trackOrder()\` → \`{ order { orderNumber, placedAt, orderStatus, fulfillmentStatus, paymentMethod, paymentStatus, courierProvider, courierTrackingNumber, courierNormalizedStatus, destinationCity, deliveredAt, subtotalMinor, discountMinor, shippingMinor, totalMinor, codDueMinor, currencyCode, items[{ title, variantLabel, quantity, unitPriceMinor, lineTotalMinor }], timeline[{ id, status, location, description, occurredAt }] } }\`. The timeline runs from oldest to newest
 - \`account.register()\`, \`login()\` and \`resetPassword()\` → \`{ token, expiresAt, account }\`. \`me()\` → \`{ account }\`. \`orders()\` → \`{ orders[] }\`
 
 ### Checkout body
 - Required: \`items[{ variantId, quantity }]\` (\`sku\` also works here), \`customerName\`, \`customerPhone\`, \`city\`, \`addressLine1\`, \`paymentMethod\`, \`idempotencyKey\`
 - Optional: \`customerEmail\`, \`addressLine2\`, \`postalCode\`, \`countryCode\` (2 letters), \`shippingRateId\`, \`couponCode\`, \`giftCardCodes[]\`, \`paymentProvider\`, \`paymentReference\` (bank transfer), \`notes\`, \`landingPageUrl\`, \`utm { source, medium, campaign, content, term, fbclid }\`
+
+### Order tracking page
+Every connected website needs a page where customers follow their order on the website itself. Look for one first (\`track\`, \`tracking\`, \`order-status\`, "Track order", "Where is my order"). If it exists, connect it and keep its look. If it doesn't, build it in the website's own design.
+1. **Address**: \`/track\`, or \`track.html\` on plain HTML. It has one field for the order number or courier tracking number and a "Track order" button. With \`?order=ORDER_NUMBER\` in the address it fills the field and loads the order at once. If the website already uses \`/track/ORDER_NUMBER\`, keep that.
+2. **Data**: only \`trackOrder()\`, called fresh every time. Never sample orders or an invented courier step or delivery date.
+3. **Show**: order number, date, progress, items, total, the amount to pay on delivery when \`codDueMinor\` is above 0, courier and tracking number once they exist, and the timeline with the newest entry first.
+4. **Progress**: Order placed → Confirmed → Shipped → Out for delivery → Delivered. Read both \`courierNormalizedStatus\` and \`orderStatus\` and use the one that is further along, because the courier often updates first:
+   - Placed: \`pending\`, \`awaiting_confirmation\`
+   - Confirmed: \`confirmed\`, \`processing\`, \`ready_to_ship\`, \`pending_booking\`, \`booked\`
+   - Shipped: \`shipped\`, \`picked_up\`, \`in_transit\`, \`manual_delivery\`
+   - Out for delivery: \`out_for_delivery\`
+   - Delivered: \`delivered\`
+   - A clear message in place of the progress steps: \`cancelled\`, \`delivery_failed\`, \`attempted\`, \`on_hold\`, \`exception\`, \`return_requested\`, \`return_in_transit\`, \`out_for_return\`, \`returned\`, \`rto\`
+   - \`unassigned\` means no courier yet: ignore it. For a status that is not listed, show its words without the underscores.
+5. **Not found** (404): say that no order has this number and ask the customer to check it. Keep the field filled in. Any other failure: "Please try again", never "not found".
+6. **Links**: the thank-you page links to the tracking page with the order number filled in, and the footer has a "Track order" link. Connect a "Track order" link or button that is already there instead of adding a second one.
 
 ### Rules
 1. Never calculate or hard-code prices, discounts, delivery fees or stock. Show what the API returns; checkout prices the order again on the server.
@@ -174,7 +190,7 @@ Often the website is only a landing page. Add each of these that isn't there yet
 3. **Cart**: change quantity, remove an item, coupon code, totals from \`previewCart()\`. Keep only variant ids and quantities in the browser, so the cart is still there after a reload.
 4. **Checkout**: name, phone, email, city, address, delivery options from \`shippingRates()\`, payment methods from the store, order summary, "Place order" with \`checkout()\`.
 5. **Thank-you page**: the order number and a link to its tracking page.
-6. **Order tracking**: a field for the order number, then status and courier timeline from \`trackOrder()\`. The link from the thank-you page opens the order directly.
+6. **Order tracking**: a field for the order number, then status and courier timeline from \`trackOrder()\`. Follow "Order tracking page" in the API reference.
 
 How to build and link them:
 - They must look like part of the same website: same header, footer, fonts, colours, buttons, spacing and corners. Reuse its components; where one is missing (a form field, for example), derive it from what is there. No new UI library.
@@ -214,7 +230,7 @@ Pages:
 4. Cart: quantities, coupon code, totals from \`previewCart()\`; keep only variant ids and quantities in the browser
 5. Checkout: contact, address, delivery options, payment method, order summary
 6. Thank-you page with the order number and a tracking link
-7. \`/track/[orderNumber]\`: status and courier timeline
+7. \`/track\`: order number field, status and courier timeline, as described in "Order tracking page"
 8. \`/account\`: sign up, sign in, orders, forgot password, plus \`/account/reset?token=\` and \`/account/verify?token=\`, which the store's emails link to
 9. Content pages from \`pages\` in \`getBootstrap()\`
 
@@ -246,8 +262,9 @@ If this folder already has a project, add the page to it in the same style and l
 3. Reviews from \`product.reviews\`; hide the section when there are none
 4. Order form: size and colour if the product has them, quantity, name, phone, city, address, delivery option, payment method, live total from \`previewCart()\`
 5. Sticky "Order now" button on mobile
-6. Thank-you screen with the order number
-7. Send \`landingPageUrl\` and the \`utm_*\` and \`fbclid\` values from the address with the order, so ad results can be measured`;
+6. Thank-you screen with the order number and a tracking link
+7. Order tracking page, as described in "Order tracking page". If the project already has one, connect that one
+8. Send \`landingPageUrl\` and the \`utm_*\` and \`fbclid\` values from the address with the order, so ad results can be measured`;
 }
 
 /** Required on every connected website, whichever task it is. */
@@ -273,7 +290,7 @@ const EXISTING_QUALITY = `- The design rules come first. If anything else in thi
 
 /** How each tool should plan its work and where it keeps the API reference for later sessions. */
 function toolInstructions(tool, goalId) {
-  const parts = `"API client" path, ${goalId === "existing" ? '"Missing shop pages", "Design rules", ' : ""}"Responses", "Checkout body" and "Rules"`;
+  const parts = `"API client" path, ${goalId === "existing" ? '"Missing shop pages", "Design rules", ' : ""}"Responses", "Checkout body", "Order tracking page" and "Rules"`;
   if (!tool.rulesFile) {
     return `- Reply with complete files and their paths, never fragments with "rest of the code here".
 - If your platform manages environment variables itself, tell me where to add the two values.`;
@@ -353,10 +370,11 @@ ${goalId === "existing" ? EXISTING_QUALITY : NEW_QUALITY}
 1. Load the bootstrap, one product, a cart preview and delivery rates against the live API and check the results on the page.
 2. Do not place an order without asking me first: every successful checkout is a real order that reserves stock and messages the customer.
 3. Check that "Powered by MadeMinds" shows in the footer of every page and that its link works.
-4. Give me a short summary: what you built, how to run it, what you tested, and what is left for me.${
+4. Check the tracking page: an order number that doesn't exist shows the "not found" message, and the thank-you page and footer link to it. If I give you an order number from the dashboard, open it with \`?order=\` and compare the status. Otherwise say in the summary that tracking wasn't tested with a real order.
+5. Give me a short summary: what you built, how to run it, what you tested, and what is left for me.${
     goalId === "landing"
       ? ""
-      : `\n5. Remind me to add the site's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to this website.`
+      : `\n6. Remind me to add the site's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to this website.`
   }
 `;
 }
@@ -487,7 +505,7 @@ ${API_REFERENCE}
 
 ## 7. How to work
 - Read the project first, then show the user a short plan before you edit.
-- Save API_URL, the name of the file that has the API client, "Missing shop pages" and "Design rules" (for an existing website), "Responses", "Checkout body" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
+- Save API_URL, the name of the file that has the API client, "Missing shop pages" and "Design rules" (for an existing website), "Responses", "Checkout body", "Order tracking page" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
 - Work in small steps. Run the project's type check, lint and build after each one, if it has them, and fix what you broke before going on.
 - Every API call has a loading, empty and error state in the website's own style.
 - Photos have alt text and load lazily below the fold. No unneeded packages.
@@ -498,7 +516,8 @@ ${API_REFERENCE}
 1. Load the bootstrap, one product, a cart preview and delivery rates against the live API and check the results on the page.
 2. Do not place an order without asking the user first: every successful checkout is a real order that reserves stock and messages the customer.
 3. Check that "Powered by MadeMinds" shows in the footer of every page and that its link works. The work is not finished without it.
-4. Give the user a short summary in their language: what is live now, what stayed hard-coded, how to run it, what you tested and what is left for them. Report what really happened, including anything that failed.
-5. Remind the user to add the website's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to it.
+4. Check the tracking page: an order number that doesn't exist shows the "not found" message, and the thank-you page and footer link to it. If the user gives you an order number from the dashboard, open it with \`?order=\` and compare the status. Otherwise say in the summary that tracking wasn't tested with a real order.
+5. Give the user a short summary in their language: what is live now, what stayed hard-coded, how to run it, what you tested and what is left for them. Report what really happened, including anything that failed.
+6. Remind the user to add the website's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to it.
 `;
 }
