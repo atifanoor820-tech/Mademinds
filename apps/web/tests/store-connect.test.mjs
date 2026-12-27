@@ -34,7 +34,8 @@ test("connecting an existing website changes its data, not its design", () => {
   for (const tool of AI_TOOLS) {
     const prompt = buildConnectPrompt({ ...base, toolId: tool.id, goalId: "existing" });
     assert.equal(prompt.match(/^### Design rules$/gm).length, 1, tool.id);
-    assert.match(prompt, /Stays hard-coded/);
+    assert.match(prompt, /Stays hard-coded.*hero and banner text and photos, category and collection sections/);
+    assert.match(prompt, /only the product cards change/);
     assert.match(prompt, /Wait for my OK/);
     assert.doesNotMatch(prompt, /Use the store's own name, logo and accent colour/);
     if (tool.rulesFile) assert.match(prompt, /path, "Design rules", "Responses"/, tool.id);

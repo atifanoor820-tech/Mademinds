@@ -81,11 +81,11 @@ export const DEVELOPERS = {
     guide: "See the steps with code",
     live: {
       name: "Becomes live",
-      items: ["Product names, photos and descriptions", "Prices, sale prices and discounts", "Sizes, colours and stock", "Categories, collections and search", "Cart, delivery fee and checkout", "Order tracking and reviews"],
+      items: ["Product names, photos and descriptions", "Prices, sale prices and discounts", "Sizes, colours and stock", "Products on category and search pages", "Cart, delivery fee and checkout", "Order tracking and reviews"],
     },
     same: {
       name: "Stays as you wrote it",
-      items: ["Layout, colours, fonts and animations", "Logo, menu and footer (we add one small “Powered by MadeMinds” line)", "Banners, slogans and hero photos", "About, FAQ and policies", "Your routes and your framework", "Your hosting"],
+      items: ["Layout, colours, fonts and animations", "Logo, menu and footer (we add one small “Powered by MadeMinds” line)", "Hero, banners and slogans, with their photos", "Category sections, with their names and photos", "About, FAQ and policies", "Your routes and your framework", "Your hosting"],
     },
   },
 
