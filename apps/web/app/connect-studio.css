@@ -52,6 +52,9 @@
 .cnPreview summary::-webkit-details-marker, .cnManual summary::-webkit-details-marker { display: none; }
 .cnPreview summary svg, .cnManual summary svg { transition: transform 0.15s; }
 .cnPreview[open] summary svg, .cnManual[open] summary svg { transform: rotate(180deg); }
-.cnPreview pre, .cnManual pre { margin: 10px 0 0; padding: 14px; max-height: 380px; overflow: auto; border-radius: var(--ws-radius-sm); background: #20201e; color: #faf8f4; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cnMessage { margin: 0; }
+.cnPreview .cnNote { margin: 10px 0 8px; }
+.cnPreview pre, .cnManual pre { margin: 10px 0 0; }
+.cnMessage, .cnPreview pre, .cnManual pre { padding: 14px; max-height: 380px; overflow: auto; border-radius: var(--ws-radius-sm); background: #20201e; color: #faf8f4; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cnManual { border-top: 1px solid var(--ws-line); padding-top: 16px; }
 .cnManual .cnActions { margin-top: 10px; }

@@ -88,5 +88,5 @@ export const PUBLIC_ROBOTS = { index: true, follow: true, "max-image-preview": "
 // Marketing pages listed in sitemap.xml.
 export const PUBLIC_PAGES = [
   "/", "/about", "/features", "/how-it-works", "/integrations", "/pricing", "/start", "/themes",
-  "/docs", "/terms", "/privacy", "/refund-policy",
+  "/developers", "/developers/existing-website", "/docs", "/terms", "/privacy", "/refund-policy",
 ];

@@ -25,6 +25,7 @@ export const LANDING_COPY = {
       extraLinks: [
         { href: "/themes", label: "Themes", sub: "Live demos" },
         { href: "/docs", label: "Developer docs", sub: "API & SDK" },
+        { href: "/developers", label: "Developers", sub: "Connect your website" },
       ],
     },
     hero: {
@@ -272,6 +273,7 @@ export const LANDING_COPY = {
       extraLinks: [
         { href: "/themes", label: "القوالب", sub: "عروض مباشرة" },
         { href: "/docs", label: "توثيق المطورين", sub: "API و SDK" },
+        { href: "/developers", label: "المطورون", sub: "اربط موقعك" },
       ],
     },
     hero: {
@@ -516,6 +518,7 @@ export const LANDING_COPY = {
       extraLinks: [
         { href: "/themes", label: "Temas", sub: "Demos en vivo" },
         { href: "/docs", label: "Documentación", sub: "API y SDK" },
+        { href: "/developers", label: "Desarrolladores", sub: "Conecta tu web" },
       ],
     },
     hero: {

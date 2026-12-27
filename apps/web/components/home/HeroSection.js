@@ -6,6 +6,7 @@ import { Check, Leaf, MapPin, Nut, Play } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS } from "./homeContent";
 import { PITCH } from "./pitchCopy";
+import AgentButton from "./AgentButton";
 import { GrassCanvas } from "./Grass";
 import { Lines, WhatsAppIcon } from "./Brand";
 
@@ -77,6 +78,7 @@ export default function HeroSection({ t, lang }) {
             <WhatsAppIcon />
             {c.cta}
           </a>
+          <AgentButton lang={lang} />
           <a href="#demos" className="hm-textlink">
             <Play size={13} strokeWidth={2} aria-hidden="true" />
             {c.demo}

@@ -321,3 +321,139 @@ ${goalId === "existing" ? EXISTING_QUALITY : NEW_QUALITY}
   }
 `;
 }
+
+/** Shown in the message and in SKILL.md, so the AI knows which of the three tasks the merchant picked. */
+const GOAL_LINES = {
+  new: "Build a new online store",
+  existing: "Connect my existing website, keep its design",
+  landing: "Build a one-product page",
+};
+
+export const skillUrl = (baseUrl) => `${cleanBase(baseUrl)}/SKILL.md`;
+
+/**
+ * The short way to connect: the merchant pastes these few lines and the AI reads the rest from /SKILL.md.
+ * For AI tools that cannot open a link, buildConnectPrompt has the same content in one piece.
+ */
+export function buildConnectMessage({ goalId = "existing", baseUrl, storefrontKey, storeName, product = null, notes = "" } = {}) {
+  const extra = String(notes || "").trim().slice(0, 1500);
+  return [
+    `Read ${skillUrl(baseUrl)} and follow it to connect this website to my MadeMinds store.`,
+    "",
+    `Store: ${oneLine(storeName) || "my store"}`,
+    `Storefront key: ${storefrontKey || KEY_PLACEHOLDER}`,
+    `Task: ${GOAL_LINES[goalId] || GOAL_LINES.existing}`,
+    ...(goalId === "landing" && product ? [`Product: ${oneLine(product.title)} (${oneLine(productSku(product), 120)})`] : []),
+    ...(extra ? [`Notes: ${extra}`] : []),
+  ].join("\n");
+}
+
+/** Headings inside a task move down one level when it sits under its own heading in SKILL.md. */
+const deeper = (text) => text.replace(/^###/gm, "####");
+
+/**
+ * The public guide at /SKILL.md. It is the same for every store and holds no key: the merchant's message brings that.
+ * It names no address either, because the AI uses the one it read the file from.
+ */
+export function buildSkillFile() {
+  return `---
+name: connect-mademinds-store
+description: Connect a coded website to a MadeMinds online store, so its products, prices, stock, cart, checkout and order tracking are live. Use when the user gives a MadeMinds storefront key (cos_sfk_...) or asks to connect a website to MadeMinds.
+maintainer: MadeMinds
+---
+
+# Connect a website to a MadeMinds store
+
+MadeMinds handles products, stock, prices, orders, payments and delivery through an API. You work only on the website that uses it. Do not create a database, an admin panel or a backend. Nothing has to be installed and there is no sign-in: one publishable key connects the website.
+
+Read this whole file before you start. If your tool gave you a summary of it, get the full text, for example with \`curl -sL\`.
+
+Below, API_URL means the address you read this file from, without \`/SKILL.md\` (after any redirect). KEY means the user's storefront key.
+
+## 1. Get the key
+
+The key starts with \`cos_sfk_\` and is usually in the user's message. If it isn't there, look for it in the project's env file, then ask: "Open your MadeMinds dashboard, go to Settings → Connect Your Website and copy the message there."
+
+No MadeMinds store yet? The key comes with one. Send the user to API_URL/start and stop here.
+
+If the user gives you a key that starts with \`cos_live_\`, don't use it or save it. That one is secret. Ask for the storefront key.
+
+## 2. Check the connection
+
+Do this before you change any file:
+\`\`\`
+curl -s "API_URL/api/v1/public/connect" -H "X-Storefront-Key: KEY"
+\`\`\`
+- It answers with \`"connected": true\`: tell the user the store's name and how many products it has, then go on.
+- No products: go on, but tell the user that the website stays empty until they add products in the dashboard.
+- 400, 401 or 404: the key is wrong or was replaced. Ask for a new copy and stop.
+- No answer: say so and stop. Don't fill the website with made-up data.
+
+## 3. Choose the task
+
+In the tasks below, "me", "my" and "I" mean the user. Use the task in the user's message. If there is none:
+- The folder has a website: **A. Existing website**.
+- The folder is empty: **B. New online store**.
+- The user wants to sell one product on one page: **C. One-product page**.
+
+### A. Existing website
+${deeper(GOAL_TASKS.existing)}
+
+### B. New online store
+${GOAL_TASKS.new.replace(/I should use the "My existing website" prompt, which keeps the design\./, "task A is the right one, because it keeps the design.")}
+
+### C. One-product page
+${landingTask(null).replace(/^Build a fast.*$/m, "Build a fast, mobile-first landing page that sells the product named in the user's message (`getProduct()` with its SKU). If no product is named, show the list from `getProducts()` and ask which one.")}
+
+## 4. Connect it to the project
+
+Find out what the website is made with and follow that row.
+
+| Website | How to connect |
+| --- | --- |
+| Next.js | Env variables and the API client below. Load products on the server; cart and checkout run in the browser. |
+| React, Vue, Svelte or another Vite project | The same client. Name the variables \`VITE_COMMERCE_API_URL\` and \`VITE_STOREFRONT_KEY\`, and change the first two lines of the client to read them from \`import.meta.env\`. |
+| Nuxt, Astro, SvelteKit, Remix, Angular | The same client. Use the framework's own way to give public variables to the browser. |
+| Plain HTML, PHP, Laravel or WordPress without a build step | The browser script below. No env file is needed. |
+
+### Env variables
+Put these in \`.env.local\` (or this framework's env file) and make sure that file is in \`.gitignore\`:
+\`\`\`
+NEXT_PUBLIC_COMMERCE_API_URL=API_URL
+NEXT_PUBLIC_STOREFRONT_KEY=KEY
+\`\`\`
+Tell the user to add the same two values where the website is hosted (Vercel, Netlify and so on). Without them the published website has no data.
+
+### API client
+Download it to \`lib/commerce.ts\` (or \`src/lib/commerce.ts\`) and read it. Don't write your own and don't invent endpoints:
+\`\`\`
+curl -sL --create-dirs "API_URL/sdk/commerce.ts" -o lib/commerce.ts
+\`\`\`
+If the project doesn't use TypeScript, save it as \`commerce.js\` and remove the types.
+
+### Browser script (no build step)
+Add it once, before the website's own scripts:
+\`\`\`html
+<script src="API_URL/sdk/commerceos.js" data-key="KEY"></script>
+\`\`\`
+\`window.CommerceOS\` then has \`getBootstrap()\`, \`getProduct(slugOrSku)\`, \`search(query)\`, \`getCollections()\`, \`getCollection(handle)\`, \`getPage(handle)\`, \`previewCart(body)\`, \`shippingRates(body)\`, \`checkout(body)\`, \`trackOrder(orderNumber)\` and \`submitReview(body)\`, with the same answers as below. The full product list is \`products\` in \`getBootstrap()\`. \`formatMoney(minor, currency)\` writes a price. Always pass your own \`idempotencyKey\` to \`checkout()\` (rule 3). For a quick order button without a cart, \`<button data-cos-buy="SKU">\` opens a ready-made cash on delivery form; ask the user first, because it has its own look.
+
+## 5. API reference
+${API_REFERENCE}
+
+## 6. How to work
+- Read the project first, then show the user a short plan before you edit.
+- Save API_URL, the name of the file that has the API client, "Design rules" (for an existing website), "Responses", "Checkout body" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
+- Work in small steps. Run the project's type check, lint and build after each one, if it has them, and fix what you broke before going on.
+- Every API call has a loading, empty and error state in the website's own style.
+- Photos have alt text and load lazily below the fold. No unneeded packages.
+- Product pages get their title and description from \`seoTitle\` and \`seoDescription\`, plus product structured data.
+- No invented reviews, countdowns or stock numbers.
+
+## 7. Before you finish
+1. Load the bootstrap, one product, a cart preview and delivery rates against the live API and check the results on the page.
+2. Do not place an order without asking the user first: every successful checkout is a real order that reserves stock and messages the customer.
+3. Give the user a short summary in their language: what is live now, what stayed hard-coded, how to run it, what you tested and what is left for them. Report what really happened, including anything that failed.
+4. Remind the user to add the website's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to it.
+`;
+}

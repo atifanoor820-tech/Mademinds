@@ -3,7 +3,7 @@
  * Zero fluff — scannable cards, visual steps, compact tables, and live workspace credentials.
  */
 
-import { AI_TOOLS, buildConnectPrompt, buildEnvFile, buildSdkSource } from "../../lib/storeConnect.js";
+import { AI_TOOLS, buildConnectMessage, buildConnectPrompt, buildEnvFile, buildSdkSource } from "../../lib/storeConnect.js";
 
 export function buildDocsChapters({
   baseUrl = "http://localhost:3000",
@@ -196,7 +196,7 @@ const { store, categories, collections, products, activePromotions } = await res
       group: "Getting Started",
       title: "Build with AI",
       eyebrow: "Claude Code · Codex · Gemini · Cursor",
-      lead: "Copy one prompt into your AI coding tool. It carries your store's address and key, a ready-made API client and the rules for a safe checkout.",
+      lead: "Paste one short message into your AI coding tool. It reads our guide at /SKILL.md, checks your key and connects the website.",
       sections: [
         {
           id: "ai-steps",
@@ -204,16 +204,26 @@ const { store, categories, collections, products, activePromotions } = await res
           steps: [
             { title: "Open your website's folder", desc: "An empty folder for a new store, or the project you already have." },
             { title: "Start your AI tool there", desc: AI_TOOLS.filter((t) => t.rulesFile).map((t) => `${t.label}: ${t.steps[1].replace(" and press Enter", "").replace(/^[A-Z]/, (c) => c.toLowerCase())}`).join(". ") + "." },
-            { title: "Paste the prompt", desc: "The tool reads your project, shows a plan, then builds and checks the pages." },
+            { title: "Paste the message", desc: "The tool checks the connection, reads your project, shows a plan, then builds and checks the pages." },
           ],
           callout: {
             tone: "tip",
-            text: "In the dashboard, Settings → Connect Your Website makes this prompt for a new store, an existing website or a one-product page, with your own notes added.",
+            text: "In the dashboard, Settings → Connect Your Website makes this message for a new store, an existing website or a one-product page, with your own notes added.",
           },
         },
         {
+          id: "ai-message",
+          title: "The message",
+          paragraphs: ["It works for any coded website: Next.js, React, Vue, plain HTML, PHP or WordPress. Nothing has to be installed."],
+          codeTabs: [
+            { label: "Existing website", code: buildConnectMessage({ goalId: "existing", baseUrl: safeBase, storefrontKey: safeKey, storeName }) },
+            { label: "New store", code: buildConnectMessage({ goalId: "new", baseUrl: safeBase, storefrontKey: safeKey, storeName }) },
+          ],
+        },
+        {
           id: "ai-prompts",
-          title: "Prompt for a new online store",
+          title: "Full prompt for a new online store",
+          paragraphs: ["Only for AI tools that cannot open a link."],
           codeTabs: AI_TOOLS.map((t) => ({
             label: t.label,
             code: buildConnectPrompt({ toolId: t.id, goalId: "new", baseUrl: safeBase, storefrontKey: safeKey, storeName, currency }),
@@ -221,7 +231,7 @@ const { store, categories, collections, products, activePromotions } = await res
         },
         {
           id: "ai-prompts-existing",
-          title: "Prompt for a website you already have",
+          title: "Full prompt for a website you already have",
           paragraphs: ["Your design stays the same. Products, prices, stock and orders become live, and your banners, about text and other fixed sections stay as you wrote them."],
           codeTabs: AI_TOOLS.map((t) => ({
             label: t.label,
@@ -232,9 +242,9 @@ const { store, categories, collections, products, activePromotions } = await res
           id: "ai-safety",
           title: "Good to know",
           bullets: [
-            { label: "Safe to paste", text: "The prompt only has your publishable storefront key. Never give an AI tool a secret cos_live_ key for a website." },
+            { label: "Safe to paste", text: "The message only has your publishable storefront key. Never give an AI tool a secret cos_live_ key for a website." },
             { label: "Real orders", text: "A test checkout creates a real order. Cancel it in Orders afterwards." },
-            { label: "Remembers the API", text: "The tool saves the API reference to CLAUDE.md, AGENTS.md, GEMINI.md or a Cursor rule, so later changes don't need the prompt again." },
+            { label: "Remembers the API", text: "The tool saves the API reference to CLAUDE.md, AGENTS.md, GEMINI.md or a Cursor rule, so later changes don't need the message again." },
           ],
         },
       ],

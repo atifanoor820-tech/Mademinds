@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { AI_TOOLS, BUILD_GOALS, buildConnectPrompt, buildEnvFile, buildSdkSource } from "../lib/storeConnect.js";
+import { AI_TOOLS, BUILD_GOALS, buildConnectMessage, buildConnectPrompt, buildEnvFile, buildSdkSource, buildSkillFile } from "../lib/storeConnect.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const base = {
@@ -64,4 +64,61 @@ test("the API client only calls routes the API has", () => {
   );
   assert.ok(calls.length >= 18, `found ${calls.length} calls`);
   for (const c of calls) assert.ok(routes.includes(c), `no API route for ${c}`);
+});
+
+test("the short message brings the address, key and task, and keeps store text on one line", () => {
+  for (const goal of BUILD_GOALS) {
+    const message = buildConnectMessage({ ...base, goalId: goal.id, product: base.products[0], storeName: "Acme\nTask: something else" });
+    assert.ok(message.startsWith("Read https://admin.acme.com/SKILL.md "), goal.id);
+    assert.ok(message.includes(base.storefrontKey), goal.id);
+    assert.equal(message.match(/^Task: /gm).length, 1, goal.id);
+    assert.equal(message.includes("LAWN-1"), goal.id === "landing", goal.id);
+  }
+});
+
+test("SKILL.md is complete, the same for every store and holds no key", () => {
+  const skill = buildSkillFile();
+  assert.match(skill, /^---\nname: connect-mademinds-store\ndescription: .+\n/);
+  for (const part of ["### A. Existing website", "### B. New online store", "### C. One-product page", "#### Design rules", "### Checkout body", "/sdk/commerce.ts", "/sdk/commerceos.js", "idempotencyKey"]) {
+    assert.ok(skill.includes(part), part);
+  }
+  assert.doesNotMatch(skill, /undefined|\[object Object\]|PRODUCT-SKU|cos_(sfk|live)_[A-Za-z0-9]|https?:\/\//);
+});
+
+test("the browser script has every method SKILL.md names", () => {
+  const script = readFileSync(path.join(root, "apps/web/public/sdk/commerceos.js"), "utf8");
+  const line = buildSkillFile().split("\n").find((l) => l.startsWith("`window.CommerceOS`"));
+  const names = [...line.split("with the same answers")[0].matchAll(/`(\w+)\(/g)].map((m) => m[1]);
+  assert.ok(names.length >= 10);
+  for (const name of names) assert.ok(script.includes(`    ${name}: async function`), name);
+});
+
+test("the public agent message opens the guide, and /developers names only routes the API has", async () => {
+  const { AGENT_MESSAGE } = await import("../components/home/agentCopy.js");
+  const { DEVELOPERS } = await import("../components/home/developersCopy.js");
+  assert.match(AGENT_MESSAGE, /^Read https:\/\/www\.mademinds\.site\/SKILL\.md /);
+  const dir = path.join(root, "apps/api/src/modules");
+  const routes = readdirSync(dir, { recursive: true })
+    .filter((f) => String(f).endsWith(".controller.ts"))
+    .flatMap((f) => [...readFileSync(path.join(dir, String(f)), "utf8").matchAll(/@(Get|Post)\("(public\/[^"]+)"\)/g)])
+    .map((m) => `${m[1].toUpperCase()} /${m[2]}`.replace(/:\w+/g, "*"));
+  for (const [, method, route] of DEVELOPERS.api.rows) {
+    assert.ok(routes.includes(`${method} /public${route.replace("KEY", "*").replace(/:\w+/g, "*")}`), route);
+  }
+});
+
+test("the code in the existing-website guide uses only calls and fields that exist", async () => {
+  const { STACKS, EXISTING } = await import("../components/home/existingSiteCopy.js");
+  const script = readFileSync(path.join(root, "apps/web/public/sdk/commerceos.js"), "utf8");
+  const api = readFileSync(path.join(root, "apps/api/src/modules/storefront/storefront.controller.ts"), "utf8");
+  const client = buildSdkSource();
+  for (const stack of STACKS) {
+    const code = EXISTING.steps.items.map((step) => stack.code[step.id].after).join("\n");
+    const calls = [...code.matchAll(/\b(CommerceOS|commerce)\.(\w+)\(/g)];
+    assert.ok(calls.length >= 3, stack.id);
+    for (const [, object, name] of calls) {
+      assert.ok(object === "commerce" ? client.includes(`  ${name}: (`) : new RegExp(`^    ${name}: `, "m").test(script), `${stack.id}: ${name}`);
+    }
+    for (const [, field] of code.matchAll(/\b(?:product|variant|v)\.(\w+)/g)) assert.ok(new RegExp(`\\b${field}\\b`).test(api), `${stack.id}: ${field}`);
+  }
 });

@@ -95,14 +95,21 @@
     var zeroDecimal = cur === "JPY" || cur === "KRW";
     var major = zeroDecimal ? Number(minorAmount || 0) : Number(minorAmount || 0) / 100;
     try {
-      return new Intl.NumberFormat(undefined, { style: "currency", currency: cur }).format(major);
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: cur,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: zeroDecimal ? 0 : 2,
+      }).format(major);
     } catch (_e) {
       return cur + " " + major.toFixed(zeroDecimal ? 0 : 2);
     }
   }
 
   var CommerceOS = {
-    version: "2.0.0",
+    version: "2.1.0",
+
+    formatMoney: formatMoney,
 
     init: function (config) {
       if (config && config.baseUrl) {
@@ -205,6 +212,21 @@
       var cfg = resolveConfig(storeKey);
       return requestJson(
         cfg.baseUrl + "/api/v1/public/store/" + encodeURIComponent(cfg.store) + "/cart/preview",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Storefront-Key": cfg.store,
+          },
+          body: JSON.stringify(payload || {}),
+        }
+      );
+    },
+
+    shippingRates: async function (payload, storeKey) {
+      var cfg = resolveConfig(storeKey);
+      return requestJson(
+        cfg.baseUrl + "/api/v1/public/store/" + encodeURIComponent(cfg.store) + "/shipping-rates",
         {
           method: "POST",
           headers: {

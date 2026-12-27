@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, ExternalLink, FileCode2, Globe, Loader2, RefreshCw, Sparkles, Store, TriangleAlert } from "lucide-react";
 import { siClaude, siCursor, siGooglegemini } from "simple-icons";
 import { extractApiError } from "../../lib/apiClient";
-import { AI_TOOLS, BUILD_GOALS, buildConnectPrompt, buildEnvFile, productSku } from "../../lib/storeConnect";
+import { AI_TOOLS, BUILD_GOALS, buildConnectMessage, buildConnectPrompt, buildEnvFile, productSku, skillUrl } from "../../lib/storeConnect";
 
 const TOOL_ICONS = { claude: siClaude, gemini: siGooglegemini, cursor: siCursor };
 const GOAL_ICONS = { new: Store, existing: Globe, landing: FileCode2 };
@@ -73,7 +73,7 @@ function Choices({ label, name, options, value, onChange, renderIcon }) {
 }
 
 export default function ConnectStudio({ baseUrl, storefrontKey, storeName, currency, products = [] }) {
-  const [goalId, setGoalId] = useState("new");
+  const [goalId, setGoalId] = useState("existing");
   const [toolId, setToolId] = useState("claude");
   const [productId, setProductId] = useState("");
   const [notes, setNotes] = useState("");
@@ -89,6 +89,8 @@ export default function ConnectStudio({ baseUrl, storefrontKey, storeName, curre
     () => buildConnectPrompt({ toolId, goalId, baseUrl, storefrontKey, storeName, currency, products, product, notes }),
     [toolId, goalId, baseUrl, storefrontKey, storeName, currency, products, product, notes],
   );
+
+  const message = buildConnectMessage({ goalId, baseUrl, storefrontKey, storeName, product, notes });
 
   async function copy(id, text) {
     setCopyError("");
@@ -106,7 +108,7 @@ export default function ConnectStudio({ baseUrl, storefrontKey, storeName, curre
       <header className="cnHead">
         <div>
           <h3 id="cn-title">Connect your website with AI</h3>
-          <p>Copy one prompt into your AI coding tool. It connects products, stock, checkout and order tracking for you.</p>
+          <p>Paste one short message into your AI coding tool. It reads our guide and connects products, stock, checkout and order tracking for you.</p>
         </div>
         <a href="/docs?chapter=build-with-ai#docs" target="_blank" rel="noreferrer" className="shopifyBtnSecondary">
           <ExternalLink size={13} /> Guide
@@ -165,33 +167,46 @@ export default function ConnectStudio({ baseUrl, storefrontKey, storeName, curre
       </div>
 
       <div className="cnStep">
-        <h4>3. Copy the prompt and paste it</h4>
+        <h4>3. Copy the message and paste it</h4>
         <ol className="cnHowTo">
           {tool.steps.map((s) => (
-            <li key={s}>{s}</li>
+            <li key={s}>{s.replace("the prompt", "the message")}</li>
           ))}
         </ol>
+        <pre className="cnMessage" tabIndex={0}>{message}</pre>
         <div className="cnActions">
-          <button type="button" className="shopifyBtnPrimary" disabled={!storefrontKey} onClick={() => copy("prompt", prompt)}>
-            {copied === "prompt" ? <Check size={14} /> : <Copy size={14} />}
-            {copied === "prompt" ? "Copied" : `Copy prompt for ${tool.label}`}
+          <button type="button" className="shopifyBtnPrimary" disabled={!storefrontKey} onClick={() => copy("message", message)}>
+            {copied === "message" ? <Check size={14} /> : <Copy size={14} />}
+            {copied === "message" ? "Copied" : "Copy message"}
           </button>
           {tool.docsUrl && (
             <a href={tool.docsUrl} target="_blank" rel="noreferrer" className="shopifyBtnSecondary">
               <ExternalLink size={13} /> Install {tool.label}
             </a>
           )}
+          <a href={skillUrl(baseUrl)} target="_blank" rel="noreferrer" className="shopifyBtnSecondary">
+            <FileCode2 size={13} /> See the guide
+          </a>
+          {goalId === "existing" && (
+            <a href="/developers/existing-website" target="_blank" rel="noreferrer" className="shopifyBtnSecondary">
+              <Globe size={13} /> How it works, step by step
+            </a>
+          )}
         </div>
         {copyError && <p className="cnWarn" role="alert">{copyError}</p>}
         {isLocal && (
           <p className="cnWarn">
-            The prompt uses {baseUrl}, which only works on this computer. Open the dashboard on its live address before you publish your website.
+            The message uses {baseUrl}, which only works on this computer. Open the dashboard on its live address before you publish your website.
           </p>
         )}
         <details className="cnPreview">
           <summary>
-            <ChevronDown size={14} aria-hidden="true" /> See the prompt
+            <ChevronDown size={14} aria-hidden="true" /> Can your AI not open links? Use the full prompt
           </summary>
+          <p className="cnNote">It has the whole guide in it, so nothing needs to be opened.</p>
+          <button type="button" className="shopifyRowBtn" disabled={!storefrontKey} onClick={() => copy("prompt", prompt)}>
+            {copied === "prompt" ? <Check size={13} /> : <Copy size={13} />} {copied === "prompt" ? "Copied" : "Copy full prompt"}
+          </button>
           <pre tabIndex={0}>{prompt}</pre>
         </details>
       </div>

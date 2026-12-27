@@ -95,7 +95,7 @@ export function HomeFooter({ t, base, home = "" }) {
   const groups = [
     [f.cols.product, [["#how-it-works", t.nav.how], ["#demos", t.nav.demos], ["#why", t.nav.compare], ["#pricing", t.nav.pricing], ["#faq", t.nav.faq]]],
     [f.cols.platform, [["/themes", t.nav.themes], ["/features", l.features], ["/start", t.cta]]],
-    [f.cols.developers, [["/docs", base.header.extraLinks[1].label], ["/developer-docs", l.sdk, true], ["/integrations", base.header.menu.find((m) => m.href === "/integrations").label], ["/login", base.header.signIn, true]]],
+    [f.cols.developers, [["/developers", base.header.extraLinks[2].sub], ["/docs", base.header.extraLinks[1].label], ["/developer-docs", l.sdk, true], ["/integrations", base.header.menu.find((m) => m.href === "/integrations").label], ["/login", base.header.signIn, true]]],
     [f.cols.company, [["/about", l.about]]],
     [l.legal, [["/terms", l.terms], ["/privacy", l.privacy], ["/refund-policy", l.refund]]],
   ];

@@ -7,7 +7,7 @@ import BrandLoader from "../components/BrandLoader";
 // Public, landing-style pages get the centred logo loader; the dashboard keeps its skeleton.
 const PUBLIC_ROUTES = [
   "about", "features", "how-it-works", "integrations", "pricing", "start", "stores", "themes",
-  "login", "signup", "landing", "markaz", "docs", "developer-docs", "platform",
+  "login", "signup", "landing", "markaz", "docs", "developers", "developer-docs", "platform",
   "invite", "pay", "payment", "track", "store", "terms", "privacy", "refund-policy",
 ];
 
