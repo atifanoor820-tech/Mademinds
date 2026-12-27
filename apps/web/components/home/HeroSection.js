@@ -7,7 +7,6 @@ import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS } from "./homeContent";
 import { PITCH } from "./pitchCopy";
 import { GrassCanvas } from "./Grass";
-import HeroShop from "./HeroShop";
 import { Lines, WhatsAppIcon } from "./Brand";
 
 const LIVE_THEMES = [
@@ -93,7 +92,6 @@ export default function HeroSection({ t, lang }) {
         </ul>
       </div>
 
-      <HeroShop t={t} />
       <GrassCanvas heroRef={heroRef} />
       <Marquee caption={t.liveDemos} />
     </section>

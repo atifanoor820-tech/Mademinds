@@ -217,7 +217,8 @@ html[data-theme="dark"] .hm-mode__sun { opacity: 1; transform: none; }
 .hm .hm-header:not([data-scrolled]) .hm-header__cta:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-hover-ink); }
 
 /* ---------- Hero ---------- */
-.hm-hero { position: relative; min-height: 100.2rem; overflow: hidden; background: linear-gradient(var(--h-bg) 45%, var(--h-hero-end)); }
+/* The space under the text is for the grass and the strip of demo names. */
+.hm-hero { position: relative; padding-bottom: 29rem; overflow: hidden; background: linear-gradient(var(--h-bg) 45%, var(--h-hero-end)); }
 .hm-hero::before { content: ""; position: absolute; inset: auto 0 0; height: 80rem; background: radial-gradient(62rem 30rem at 50% 50rem, var(--h-glow), transparent); }
 .hm-hero__copy { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 52.6rem; padding: calc(var(--bar) + 5rem) 2rem 2.4rem; text-align: center; }
 .hm-hero__copy > * { animation: hm-up .8s var(--ease) backwards; }
@@ -257,13 +258,6 @@ html[data-theme="dark"] .hm-marquee :is(a, p) { color: #fff; text-shadow: 0 0 1.
 .hm-ring { width: 2rem; height: 2rem; border: .5rem solid currentColor; border-radius: 50%; }
 
 /* The store builder is a scaled picture of the product, so its small text stays in rem. */
-/* The demo store in the hero */
-.hm-heroshop { position: relative; display: block; width: 92rem; max-width: calc(100% - 4rem); height: 46rem; margin: 0 auto; animation: hm-lift .9s var(--ease) .4s backwards; }
-.hm-heroshop__window, .hm-heroshop__phone { display: block; overflow: hidden; background: #f3eee5; box-shadow: var(--panel-shadow); }
-.hm-heroshop__window { height: 100%; border: 1px solid var(--h-line); border-radius: 1.6rem; }
-.hm-heroshop__window img { display: block; width: 100%; height: auto; }
-.hm-heroshop__phone { position: absolute; top: 5rem; right: -5rem; width: 21rem; height: 42rem; border: .7rem solid #20201e; border-radius: 3rem; }
-.hm-heroshop__phone img { display: block; width: 100%; height: auto; }
 
 .hm-builder { position: relative; width: 98rem; height: 46rem; margin: 0 auto; perspective: 160rem; font-size: 1.15rem; line-height: 1.3; animation: hm-lift .9s var(--ease) .4s backwards; }
 @keyframes hm-lift { from { opacity: 0; transform: translateY(8rem); } }
@@ -882,8 +876,6 @@ html[data-theme="dark"] .hm-work__sides svg { color: var(--peach); }
   .hm-problem__list, .hm-work__sides, .hm-guarantee ul, .hm-honest { grid-template-columns: minmax(0, 1fr); }
   .hm-problem__list, .hm-guarantee ul { gap: 2.4rem; }
   .hm-hero__hills { top: auto; bottom: -10.5rem; }
-  .hm-heroshop { width: 68rem; height: 40rem; }
-  .hm-heroshop__phone { right: -1rem; }
   .hm-builder { width: 74rem; }
   .hm-builder__panel { grid-template-columns: 15rem minmax(0, 1fr); }
   .hm-builder__checks { display: none; }
@@ -965,7 +957,7 @@ html[data-theme="dark"] .hm-work__sides svg { color: var(--peach); }
   .hm h2, .hm-final h2 { font-size: 3.6rem; }
   /* The hero and the bar at the bottom have the same button. */
   .hm .hm-header__side .hm-btn { display: none; }
-  .hm-hero { min-height: 0; }
+  .hm-hero { padding-bottom: 24rem; }
   .hm-hero__copy { min-height: 0; padding-bottom: 4rem; }
   .hm-badge { font-size: 11px; }
   .hm-hero h1 { font-size: 4rem; }
@@ -974,9 +966,6 @@ html[data-theme="dark"] .hm-work__sides svg { color: var(--peach); }
   .hm .hm-hero__actions > * { justify-content: center; width: 100%; min-height: 48px; font-size: 15px; }
   .hm-hero__promises { flex-direction: column; align-items: flex-start; gap: .8rem; text-align: start; }
   .hm-work__sides > div, .hm-guarantee { padding: 2.4rem; }
-  .hm-heroshop { display: flex; justify-content: center; width: 100%; max-width: none; height: 52rem; margin-bottom: 5rem; }
-  .hm-heroshop__window { display: none; }
-  .hm-heroshop__phone { position: relative; top: 0; right: 0; width: 30rem; height: 100%; }
   .hm-builder { width: 42rem; height: 52rem; margin: 0 2rem 9rem; font-size: max(11px, 1.4rem); }
   .hm-builder__panel { grid-template-columns: minmax(0, 1fr); }
   .hm-builder__side, .hm-builder__tips, .hm-tools--zoom, .hm-bar b, .hm-bar > svg { display: none; }
