@@ -153,7 +153,7 @@ export function downloadCsv(kind, rows, report) {
   const csv = [header, ...body].map((line) => line.map(escape).join(",")).join("\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-  link.download = `commerceos-${kind}-${report.period?.from || "all"}-${report.period?.to || "time"}.csv`;
+  link.download = `mademinds-${kind}-${report.period?.from || "all"}-${report.period?.to || "time"}.csv`;
   link.click();
   URL.revokeObjectURL(link.href);
 }

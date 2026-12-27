@@ -790,7 +790,7 @@ export default function BillingSettingsPanel() {
                     <Building2 size={14} color="var(--dash-accent)" /> Transfer Details
                   </div>
                   <div style={{ display: "grid", gap: "4px", color: "var(--dash-ink-2)" }}>
-                    <div><strong>Account Title:</strong> {bankDetails.bankAccountTitle || "CommerceOS Technologies"}</div>
+                    <div><strong>Account Title:</strong> {bankDetails.bankAccountTitle || "MadeMinds"}</div>
                     <div><strong>Bank Name:</strong> {bankDetails.bankName || "Configured in Platform Console"}</div>
                     {bankDetails.accountNumber && (
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>

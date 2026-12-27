@@ -822,7 +822,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
         fulfillmentStatus: result.courierBooked ? "Booked with PostEx" : order.fulfillmentStatus,
         deliveryMethod: result.courierBooked ? "PostEx" : order.deliveryMethod,
         postexBooked: Boolean(result.courierBooked),
-        notes: [order.notes, `${result.courierBooked ? "Courier" : "CommerceOS"} tracking: ${result.trackingNumber}`].filter(Boolean).join("\n"),
+        notes: [order.notes, `${result.courierBooked ? "Courier" : "MadeMinds"} tracking: ${result.trackingNumber}`].filter(Boolean).join("\n"),
       };
     } catch (error) {
       window.alert(error.message || "Unable to save custom order.");
@@ -981,7 +981,7 @@ export default function OrdersWorkspace({ rows, products, pagination, canExport,
       const csv = await response.blob();
       const link = document.createElement("a");
       link.href = URL.createObjectURL(csv);
-      link.download = `commerceos-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.download = `mademinds-orders-${new Date().toISOString().slice(0, 10)}.csv`;
       link.click();
       URL.revokeObjectURL(link.href);
     } catch (exportError) {
@@ -2558,7 +2558,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
       .total b{font-size:18px}
       @media print{button{display:none} main{padding:20px}}
     </style></head><body><main>
-      <header><div><h1>CommerceOS</h1><p>${escapePrintText(subtitle)}</p></div><div><p><b>Order</b> ${escapePrintText(order.id)}</p><p><b>Date</b> ${escapePrintText(order.date || "")}</p><p><b>Status</b> ${escapePrintText(orderStage)}</p></div></header>
+      <header><div><h1>MadeMinds</h1><p>${escapePrintText(subtitle)}</p></div><div><p><b>Order</b> ${escapePrintText(order.id)}</p><p><b>Date</b> ${escapePrintText(order.date || "")}</p><p><b>Status</b> ${escapePrintText(orderStage)}</p></div></header>
       <section class="grid">
         <div class="box"><b>Customer</b><p>${escapePrintText(order.customer)}</p><p>${escapePrintText(order.phone || "No phone saved")}</p></div>
         <div class="box"><b>Delivery</b><p>${escapePrintText(order.address || order.city || "No address saved")}</p><p>${escapePrintText(deliveryMethod)}${tracking ? ` — ${escapePrintText(tracking)}` : ""}</p></div>
@@ -2915,7 +2915,7 @@ function OrderDetailDrawer({ order, catalogProducts = [], onClose, onUpdate, can
                   <h3 style={{ margin: 0, fontSize: "14.5px", fontWeight: 700, color: "var(--dash-ink, #141413)" }}>
                     {isDelivered ? "Fulfilled" : isBooked ? "Ready for Courier Handover" : "Unfulfilled"} ({orderItems.length})
                   </h3>
-                  <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>• CommerceOS Warehouse</span>
+                  <span style={{ fontSize: "12px", color: "var(--dash-muted, #77746d)" }}>• MadeMinds Warehouse</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <button

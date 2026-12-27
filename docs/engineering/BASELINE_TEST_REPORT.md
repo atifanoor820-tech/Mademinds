@@ -1,4 +1,4 @@
-# CommerceOS — Baseline Build, Runtime & Test Report
+# MadeMinds — Baseline Build, Runtime & Test Report
 
 **Execution Date:** 2026-11-21  
 **Host Environment:** Windows · Node.js `v24.18.0` · npm `11.16.0`  

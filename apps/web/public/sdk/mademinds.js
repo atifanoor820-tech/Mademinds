@@ -1,9 +1,9 @@
 /**
- * CommerceOS Universal Storefront & Landing Page SDK v2.0
+ * MadeMinds Universal Storefront & Landing Page SDK v2.0
  * Works in plain HTML, PHP, WordPress, Next.js, React, Angular, Vue, or any browser app.
  *
  * 1-Key Drop-in usage:
- *   <script src="https://your-commerceos.com/sdk/commerceos.js" data-key="cos_sfk_YOUR_KEY"></script>
+ *   <script src="https://your-store-address.com/sdk/mademinds.js" data-key="cos_sfk_YOUR_KEY"></script>
  *   <button data-cos-buy="YOUR-SKU">Order Now (Cash on Delivery)</button>
  */
 (function (global) {
@@ -12,8 +12,8 @@
   var currentScript =
     typeof document !== "undefined"
       ? document.currentScript ||
-        document.querySelector("script[data-key][src*='commerceos']") ||
-        document.querySelector("script[data-store][src*='commerceos']")
+        document.querySelector("script[data-key][src*='/sdk/mademinds'], script[data-key][src*='/sdk/commerceos']") ||
+        document.querySelector("script[data-store][src*='/sdk/mademinds'], script[data-store][src*='/sdk/commerceos']")
       : null;
 
   function inferBaseUrl() {
@@ -67,10 +67,10 @@
   function resolveConfig(overrideStore) {
     var storeKey = String(overrideStore || state.store || "").trim();
     if (!storeKey) {
-      throw new Error("CommerceOS SDK: store slug/ID is required. Pass data-store on <script> or call CommerceOS.init({ store }).");
+      throw new Error("MadeMinds SDK: store slug/ID is required. Pass data-store on <script> or call MadeMinds.init({ store }).");
     }
     if (!state.baseUrl) {
-      throw new Error("CommerceOS SDK: baseUrl is required. Call CommerceOS.init({ baseUrl, store }).");
+      throw new Error("MadeMinds SDK: baseUrl is required. Call MadeMinds.init({ baseUrl, store }).");
     }
     return { baseUrl: state.baseUrl, store: storeKey };
   }
@@ -106,7 +106,7 @@
     }
   }
 
-  var CommerceOS = {
+  var MadeMinds = {
     version: "2.1.0",
 
     formatMoney: formatMoney,
@@ -118,7 +118,7 @@
       if (config && (config.key || config.storefrontKey || config.store)) {
         state.store = String(config.key || config.storefrontKey || config.store).trim();
       }
-      return CommerceOS;
+      return MadeMinds;
     },
 
     getBootstrap: async function (storeKey) {
@@ -322,7 +322,7 @@
     },
 
     trackOrder: async function (orderNumber, storeKey) {
-      if (!state.baseUrl) throw new Error("CommerceOS SDK: baseUrl is not configured.");
+      if (!state.baseUrl) throw new Error("MadeMinds SDK: baseUrl is not configured.");
       var cleanRef = String(orderNumber || "").replace(/^#/, "").trim();
       var sKey = String(storeKey || state.store || "").trim();
       var qs = sKey ? "?store=" + encodeURIComponent(sKey) : "";
@@ -338,7 +338,7 @@
       var cfg = resolveConfig(options.store);
       var skuOrSlug = options.sku || options.slug || options.productId || "";
       if (!skuOrSlug) {
-        throw new Error("CommerceOS.openCheckoutModal requires sku, slug, or productId.");
+        throw new Error("MadeMinds.openCheckoutModal requires sku, slug, or productId.");
       }
 
       var existing = document.getElementById("cos-sdk-modal-root");
@@ -371,7 +371,7 @@
       });
 
       try {
-        var res = await CommerceOS.getProduct(skuOrSlug, cfg.store);
+        var res = await MadeMinds.getProduct(skuOrSlug, cfg.store);
         var product = res.product;
         var storeInfo = res.store || {};
         var currency = product.currencyCode || storeInfo.currencyCode || "USD";
@@ -480,7 +480,7 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "Placing order...";
           try {
-            var orderRes = await CommerceOS.checkout(
+            var orderRes = await MadeMinds.checkout(
               {
                 items: [
                   selectedVariantId
@@ -550,9 +550,11 @@
       var sku = target.getAttribute("data-cos-buy") || "";
       var storeAttr = target.getAttribute("data-cos-store") || "";
       var qtyAttr = Number(target.getAttribute("data-cos-qty") || 1);
-      CommerceOS.openCheckoutModal({ sku: sku, store: storeAttr, quantity: qtyAttr });
+      MadeMinds.openCheckoutModal({ sku: sku, store: storeAttr, quantity: qtyAttr });
     });
   }
 
-  global.CommerceOS = CommerceOS;
+  global.MadeMinds = MadeMinds;
+  // The name before December 2026. Websites that use it must keep working.
+  global.CommerceOS = MadeMinds;
 })(typeof window !== "undefined" ? window : globalThis);

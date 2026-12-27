@@ -1,4 +1,4 @@
-# CommerceOS — API & Database Mapping
+# MadeMinds — API & Database Mapping
 
 **Audit Date:** 2026-11-21  
 **Verified Totals:** **15 Controllers** | **154 HTTP Endpoints** | **59 Application Tables** (+1 `_commerce_os_migrations` tracking table) | **1 SQL View** | **5 BullMQ Queues**

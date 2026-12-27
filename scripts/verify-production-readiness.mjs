@@ -1,5 +1,5 @@
 /**
- * CommerceOS Master Production Readiness, RLS Enforcement & Cross-Tenant Isolation Smoke Suite.
+ * MadeMinds Master Production Readiness, RLS Enforcement & Cross-Tenant Isolation Smoke Suite.
  *
  * Verifies against live local/staging servers (http://localhost:3000 -> http://localhost:4000 -> PostgreSQL):
  * 1. Health & Readiness probes (/api/health, /api/v1/health, /api/v1/health/ready) + baseline security headers
@@ -265,7 +265,7 @@ try {
   assert(superAdminAttempt.status === 403, `Expected 403 on /api/v1/platform/overview for non-superadmin, got ${superAdminAttempt.status}`);
 
   console.log("   -> Cross-tenant isolation & Super-Admin RBAC verified (403 on spoof & 0 leaked rows).");
-  console.log("SUCCESS: CommerceOS Master Production Readiness & E2E Smoke Suite PASSED 100%!");
+  console.log("SUCCESS: MadeMinds Master Production Readiness & E2E Smoke Suite PASSED 100%!");
 } finally {
   for (const wsId of cleanupWorkspaceIds) {
     if (wsId) await sql`DELETE FROM workspaces WHERE id = ${wsId}`;

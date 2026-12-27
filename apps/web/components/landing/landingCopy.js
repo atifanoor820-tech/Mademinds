@@ -80,7 +80,7 @@ export const LANDING_COPY = {
         },
         {
           num: "2",
-          plateLabel: "Unified CommerceOS engine",
+          plateLabel: "Unified MadeMinds engine",
           title: "Verify, pick, pack and dispatch",
           body: "Every order flows into one calm workspace — stock reserves automatically, COD risk checks run, and courier labels print in bulk.",
         },
@@ -246,7 +246,7 @@ export const LANDING_COPY = {
         developers: "Developers",
         company: "Company",
       },
-      rights: "© 2026 MadeMinds CommerceOS. All rights reserved.",
+      rights: "© 2026 MadeMinds. All rights reserved.",
     },
   },
 
@@ -328,7 +328,7 @@ export const LANDING_COPY = {
         },
         {
           num: "٢",
-          plateLabel: "محرك CommerceOS الموحد",
+          plateLabel: "محرك MadeMinds الموحد",
           title: "أكّد، جهّز، غلّف واشحن",
           body: "كل طلب يدخل إلى مساحة عمل هادئة — يُحجز المخزون تلقائيًا، وتُفحص طلبات COD، وتُطبع البوالص دفعة واحدة.",
         },
@@ -491,7 +491,7 @@ export const LANDING_COPY = {
         developers: "المطورون",
         company: "الشركة",
       },
-      rights: "© 2026 MadeMinds CommerceOS. جميع الحقوق محفوظة.",
+      rights: "© 2026 MadeMinds. جميع الحقوق محفوظة.",
     },
   },
 
@@ -573,7 +573,7 @@ export const LANDING_COPY = {
         },
         {
           num: "2",
-          plateLabel: "Motor unificado CommerceOS",
+          plateLabel: "Motor unificado MadeMinds",
           title: "Verifica, empaca y despacha",
           body: "Cada pedido entra a un panel limpio — el stock se reserva solo, el riesgo COD se evalúa y las guías se imprimen en lote.",
         },
@@ -736,7 +736,7 @@ export const LANDING_COPY = {
         developers: "Desarrolladores",
         company: "Empresa",
       },
-      rights: "© 2026 MadeMinds CommerceOS. Todos los derechos reservados.",
+      rights: "© 2026 MadeMinds. Todos los derechos reservados.",
     },
   },
 };

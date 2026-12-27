@@ -69,7 +69,7 @@ export const DEVELOPERS = {
         id: "button",
         label: "With an order button",
         text: "Best for a simple page. Paste two lines of HTML. The button opens a small cash on delivery order form for one product.",
-        code: `<script src="${API}/sdk/commerceos.js" data-key="${KEY}"></script>\n<button data-cos-buy="YOUR-PRODUCT-SKU">Order now</button>`,
+        code: `<script src="${API}/sdk/mademinds.js" data-key="${KEY}"></script>\n<button data-cos-buy="YOUR-PRODUCT-SKU">Order now</button>`,
         link: ["/docs?chapter=quickstart#docs", "See the quickstart"],
       },
     ],
@@ -85,7 +85,7 @@ export const DEVELOPERS = {
     },
     same: {
       name: "Stays as you wrote it",
-      items: ["Layout, colours, fonts and animations", "Logo, menu and footer", "Banners, slogans and hero photos", "About, FAQ and policies", "Your routes and your framework", "Your hosting"],
+      items: ["Layout, colours, fonts and animations", "Logo, menu and footer (we add one small “Powered by MadeMinds” line)", "Banners, slogans and hero photos", "About, FAQ and policies", "Your routes and your framework", "Your hosting"],
     },
   },
 

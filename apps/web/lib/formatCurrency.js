@@ -11,8 +11,8 @@ const SYMBOLS = {
 };
 
 export function getActiveCurrencyCode() {
-  if (typeof window !== "undefined" && window.__COMMERCEOS_CURRENCY__) {
-    return String(window.__COMMERCEOS_CURRENCY__).toUpperCase();
+  if (typeof window !== "undefined" && window.__MADEMINDS_CURRENCY__) {
+    return String(window.__MADEMINDS_CURRENCY__).toUpperCase();
   }
   return "USD";
 }

@@ -1069,7 +1069,7 @@ export default function AdminDashboard({ initialSection = "" }) {
             careInstructions: editingProduct?.careInstructions || existingMeta.careInstructions || "",
             deliveryInfo: editingProduct?.deliveryInfo || existingMeta.deliveryInfo || "",
             instagramVideoUrl: instagramUrl,
-            vendor: brandVal || existingMeta.vendor || activeWorkspace?.name || "CommerceOS",
+            vendor: brandVal || existingMeta.vendor || activeWorkspace?.name || "MadeMinds",
             barcode: barcodeVal || existingMeta.barcode || "",
             weight: weightGramsVal ?? existingMeta.weight ?? "",
             weightUnit: existingMeta.weightUnit || "g",
@@ -1989,7 +1989,7 @@ export default function AdminDashboard({ initialSection = "" }) {
             title="Switch workspace or store"
           >
             <div>{(activeWorkspace?.name || "C").slice(0, 1).toUpperCase()}</div>
-            <span><b>{activeWorkspace?.name || "CommerceOS"}</b><small>{activeStore?.name || "All Stores"}</small></span>
+            <span><b>{activeWorkspace?.name || "MadeMinds"}</b><small>{activeStore?.name || "All Stores"}</small></span>
             <ChevronDown style={{ transform: switcherOpen ? "rotate(180deg)" : "none", transition: "transform 0.15s ease" }} />
           </button>
         </div>

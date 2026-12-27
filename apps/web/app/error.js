@@ -32,8 +32,8 @@ export default function Error({ error, reset }) {
           boxShadow: "0 12px 32px rgba(20, 20, 19, 0.06)",
         }}
       >
-        <img src="/mark.png" alt="CommerceOS" style={{ width: 36, height: 36, margin: "0 auto 14px", display: "block" }} />
-        <p style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#c4511f", margin: "0 0 8px" }}>COMMERCEOS</p>
+        <img src="/mark.png" alt="MadeMinds" style={{ width: 36, height: 36, margin: "0 auto 14px", display: "block" }} />
+        <p style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.1em", color: "#c4511f", margin: "0 0 8px" }}>MADEMINDS</p>
         <h1 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>Something went wrong</h1>
         <p style={{ color: "#65635d", fontSize: 14, lineHeight: 1.55, marginBottom: 22 }}>
           {error?.message || "An unexpected error occurred while rendering this workspace."}

@@ -1,6 +1,6 @@
-# CommerceOS — 1-Key Storefront Connection Guide
+# MadeMinds — 1-Key Storefront Connection Guide
 
-Connect **any external Storefront** (Next.js, React/Vite, Vue/Nuxt, Remix, React Native/Flutter, WordPress, PHP, or plain HTML) to your **CommerceOS Admin** using **just ONE Publishable Storefront Key (`cos_sfk_...`)**.
+Connect **any external Storefront** (Next.js, React/Vite, Vue/Nuxt, Remix, React Native/Flutter, WordPress, PHP, or plain HTML) to your **MadeMinds Admin** using **just ONE Publishable Storefront Key (`cos_sfk_...`)**.
 
 Everything managed in your Admin Dashboard — **products, variants, sizes, colors, color swatches, color-specific images, stock levels, categories, manual & smart collections, customer reviews, custom metafields, automatic discounts, coupons, gift cards, shipping fees, payment instructions, COD Risk Shield, WhatsApp/Email automations, order tracking, and returns** — syncs live to your storefront automatically.
 
@@ -9,7 +9,7 @@ Everything managed in your Admin Dashboard — **products, variants, sizes, colo
 ## 1. Quick Start (2 Minutes)
 
 ### Step 1: Copy Your Storefront Key from Admin
-1. Open your **CommerceOS Admin Dashboard** (`http://localhost:3000` or your production Admin URL).
+1. Open your **MadeMinds Admin Dashboard** (`http://localhost:3000` or your production Admin URL).
 2. Go to **Settings → Storefront Hub** (or **Settings → Custom Store & SDK**).
 3. Under **1-Key Storefront Connection**, click **Copy `.env` Config** (or copy your `cos_sfk_...` key).
 
@@ -706,17 +706,17 @@ export default function ProductDetailClient({ product, store }: { product: any; 
 If you have a plain HTML landing page, WordPress/Elementor site, Webflow page, or PHP template, paste just **2 lines** using your `cos_sfk_...` key:
 
 ```html
-<script src="https://admin.yourbrand.com/sdk/commerceos.js" data-key="cos_sfk_YOUR_KEY"></script>
+<script src="https://admin.yourbrand.com/sdk/mademinds.js" data-key="cos_sfk_YOUR_KEY"></script>
 
 <button data-cos-buy="YOUR-PRODUCT-SKU">Order Now — Cash on Delivery</button>
 ```
 
-You can also call the global `window.CommerceOS` SDK directly in JavaScript:
+You can also call the global `window.MadeMinds` SDK directly in JavaScript:
 ```js
-const { store, products, collections } = await window.CommerceOS.getBootstrap();
-const { product } = await window.CommerceOS.getProduct("3-piece-embroidered-lawn-suit");
-const searchRes = await window.CommerceOS.search({ q: "lawn", sizes: "M,L", inStock: 1 });
-const preview = await window.CommerceOS.previewCart({ items: [{ variantId: product.variants[0].id, quantity: 1 }], couponCode: "WELCOME10" });
+const { store, products, collections } = await window.MadeMinds.getBootstrap();
+const { product } = await window.MadeMinds.getProduct("3-piece-embroidered-lawn-suit");
+const searchRes = await window.MadeMinds.search({ q: "lawn", sizes: "M,L", inStock: 1 });
+const preview = await window.MadeMinds.previewCart({ items: [{ variantId: product.variants[0].id, quantity: 1 }], couponCode: "WELCOME10" });
 ```
 
 ---
@@ -732,4 +732,4 @@ When you need **private backend-to-backend admin operations** (e.g., syncing ERP
    Authorization: Bearer cos_live_xxxxxxxxxxxxxxxxx
    X-Store-Id: <optional-store-uuid>
    ```
-3. For outbound order lifecycle webhooks (`onOrderCreated`, `onOrderDelivered`, `onOrderCancelled`), configure your HTTPS endpoint in **Plugins → Automated Webhook Dispatcher** — CommerceOS signs every delivery with `X-CommerceOS-Signature: sha256=<hmac>`.
+3. For outbound order lifecycle webhooks (`onOrderCreated`, `onOrderDelivered`, `onOrderCancelled`), configure your HTTPS endpoint in **Plugins → Automated Webhook Dispatcher** — MadeMinds signs every delivery with `X-MadeMinds-Signature: sha256=<hmac>`.

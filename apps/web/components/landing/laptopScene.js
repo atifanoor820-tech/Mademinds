@@ -391,7 +391,7 @@ function createStreaksField() {
 }
 
 // ============================================================================
-// Procedural MadeMinds CommerceOS Dashboard Screen Painter
+// Procedural MadeMinds Dashboard Screen Painter
 // ============================================================================
 
 const SCREEN_SIZE = { width: 1550, height: 1000 };

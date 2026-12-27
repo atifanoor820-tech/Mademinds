@@ -77,7 +77,7 @@ test("Phase 12: Self-Service RMA ownership verification, return window eligibili
 
   const token1 = generateDomainVerificationToken("store-123", "Shop.MyBrand.com");
   const token2 = generateDomainVerificationToken("store-123", "https://shop.mybrand.com/");
-  assert.ok(token1.startsWith("commerceos-verify="));
+  assert.ok(token1.startsWith("mademinds-verify="));
   assert.equal(token1, token2);
 });
 

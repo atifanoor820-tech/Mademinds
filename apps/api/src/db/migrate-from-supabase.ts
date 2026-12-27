@@ -1,5 +1,5 @@
 /**
- * One-Time Idempotent Data Migration CLI: Legacy Supabase PostgreSQL -> Standalone CommerceOS PostgreSQL 17
+ * One-Time Idempotent Data Migration CLI: Legacy Supabase PostgreSQL -> Standalone MadeMinds PostgreSQL 17
  *
  * Usage:
  *   LEGACY_SUPABASE_DB_URL="postgresql://..." DATABASE_ADMIN_URL="postgresql://..." \

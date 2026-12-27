@@ -1,15 +1,15 @@
-# CommerceOS — Project Architecture
+# MadeMinds — Project Architecture
 
 **Audit Date:** 2026-11-21  
 **Repository Root:** `d:\admin_com`  
 **Git Branch:** `feat/saas-platform-option-b` *(Warning: large uncommitted working-tree diff replacing legacy single-store Next.js app with the monorepo — see Git & Change Management below)*  
-**Scope Policy:** Standalone multi-tenant, multi-store, multi-currency CommerceOS ERP. **Shopify, WooCommerce, and external commerce-platform sync adapters are strictly OUT OF SCOPE** (preserved read-only where existing dependencies exist; excluded from active roadmap). Courier integrations (including PostEx and Manual) remain IN SCOPE.
+**Scope Policy:** Standalone multi-tenant, multi-store, multi-currency MadeMinds ERP. **Shopify, WooCommerce, and external commerce-platform sync adapters are strictly OUT OF SCOPE** (preserved read-only where existing dependencies exist; excluded from active roadmap). Courier integrations (including PostEx and Manual) remain IN SCOPE.
 
 ---
 
 ## 1. Executive System Overview
 
-CommerceOS is implemented as an **npm workspaces monorepo** following a **Balanced Modular Monolith + Dedicated Background Worker** architecture:
+MadeMinds is implemented as an **npm workspaces monorepo** following a **Balanced Modular Monolith + Dedicated Background Worker** architecture:
 
 | Workspace | Package Name | Runtime / Stack | Files | Lines | Responsibility |
 |---|---|---|---:|---:|---|

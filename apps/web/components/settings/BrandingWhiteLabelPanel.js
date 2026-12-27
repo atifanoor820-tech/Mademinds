@@ -215,7 +215,7 @@ export default function BrandingWhiteLabelPanel() {
   const [domainMeta, setDomainMeta] = useState({
     domainVerificationToken: "",
     domainVerified: false,
-    cnameTarget: "shops.commerceos.app",
+    cnameTarget: "shops.mademinds.site",
   });
   const [form, setForm] = useState({
     brandName: "",
@@ -259,7 +259,7 @@ export default function BrandingWhiteLabelPanel() {
       setDomainMeta({
         domainVerificationToken: b.domainVerificationToken || "",
         domainVerified: Boolean(b.domainVerified),
-        cnameTarget: b.cnameTarget || "shops.commerceos.app",
+        cnameTarget: b.cnameTarget || "shops.mademinds.site",
       });
       const baseLinks = data.portalLinks || { storefrontPath: "", returnsPath: "/returns", trackingPath: "/track" };
       setPortalLinks({
@@ -308,7 +308,7 @@ export default function BrandingWhiteLabelPanel() {
       setDomainMeta({
         domainVerificationToken: b.domainVerificationToken || "",
         domainVerified: Boolean(b.domainVerified),
-        cnameTarget: b.cnameTarget || "shops.commerceos.app",
+        cnameTarget: b.cnameTarget || "shops.mademinds.site",
       });
       setNotice("White-label branding & custom domain settings saved.");
     } catch (err) {
@@ -524,7 +524,7 @@ export default function BrandingWhiteLabelPanel() {
                 checked={form.hidePoweredBy}
                 onChange={(e) => setForm((p) => ({ ...p, hidePoweredBy: e.target.checked }))}
               />
-              Hide &quot;Powered by CommerceOS&quot; badge on customer-facing portals (White-Label mode)
+              Hide &quot;Powered by MadeMinds&quot; badge on customer-facing portals (White-Label mode)
             </span>
             <span
               style={{
@@ -704,7 +704,7 @@ export default function BrandingWhiteLabelPanel() {
                       background: "var(--dash-surface, #ffffff)",
                     }}
                   >
-                    <Sparkles size={10} /> Powered by CommerceOS
+                    <Sparkles size={10} /> Powered by MadeMinds
                   </span>
                 ) : (
                   <span style={{ fontSize: "11px", color: "var(--dash-accent-ink, #c4511f)", fontWeight: 600 }}>
@@ -768,7 +768,7 @@ export default function BrandingWhiteLabelPanel() {
                       </button>
                     </div>
                     <div style={{ fontFamily: "monospace", marginTop: "4px", wordBreak: "break-all", color: "var(--dash-ink-2, #353431)" }}>
-                      Host: <b>_commerceos.{form.customDomain}</b><br />
+                      Host: <b>_mademinds.{form.customDomain}</b><br />
                       Value: <b>{domainMeta.domainVerificationToken}</b>
                     </div>
                   </div>

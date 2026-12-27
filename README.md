@@ -1,4 +1,4 @@
-# CommerceOS — Standalone Multi-Tenant E-Commerce & ERP Platform
+# MadeMinds — Standalone Multi-Tenant E-Commerce & ERP Platform
 
 Independent, multi-tenant, multi-store, multi-currency E-Commerce Operations & ERP platform:
 

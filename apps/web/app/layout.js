@@ -5,7 +5,7 @@ import { TenantProvider } from "../lib/tenantContext";
 
 export const metadata = {
   title: {
-    default: "MadeMinds — CommerceOS E-Commerce Management Platform",
+    default: "MadeMinds — E-Commerce Management Platform",
     template: "%s | MadeMinds",
   },
   description:

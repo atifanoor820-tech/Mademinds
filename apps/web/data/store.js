@@ -1,4 +1,4 @@
-// Reusable category & option helpers for the standalone CommerceOS Admin Dashboard.
+// Reusable category & option helpers for the standalone MadeMinds Admin Dashboard.
 // Contains ZERO hardcoded single-brand products or database-vendor assumptions.
 
 export const categories = ["All", "General", "Apparel", "Accessories", "Featured"];

@@ -144,6 +144,11 @@ export function evaluateReturnEligibility(
   };
 }
 
+const DOMAIN_TOKEN_PREFIX = "mademinds-verify=";
+
+/** The same record under its name before December 2026: domains that already have it must still verify. */
+export const legacyDomainToken = (token: string) => token.replace(DOMAIN_TOKEN_PREFIX, "commerceos-verify=");
+
 /**
  * Deterministic DNS TXT verification record value for white-label custom domains.
  */
@@ -158,5 +163,5 @@ export function generateDomainVerificationToken(storeId: string, customDomain: s
     .update(`commerceos-domain-verify:${storeId}:${cleanDomain}`)
     .digest("hex")
     .slice(0, 24);
-  return `commerceos-verify=${hash}`;
+  return `${DOMAIN_TOKEN_PREFIX}${hash}`;
 }

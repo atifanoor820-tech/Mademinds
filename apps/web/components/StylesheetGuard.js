@@ -68,11 +68,11 @@ export default function StylesheetGuard() {
       // One attempt per missing stylesheet URL so subsequent rebuilds in the
       // same browser tab still auto-recover cleanly without looping.
       if (lastTriedHref === missing) {
-        console.error("CommerceOS: stylesheet did not load:", missing);
+        console.error("MadeMinds: stylesheet did not load:", missing);
         return;
       }
       if (hasTypedInput()) {
-        console.error("CommerceOS: stylesheet did not load, not reloading over typed input:", missing);
+        console.error("MadeMinds: stylesheet did not load, not reloading over typed input:", missing);
         return;
       }
 

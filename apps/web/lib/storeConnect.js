@@ -171,7 +171,7 @@ const DESIGN_RULES = `### Design rules
 The design is finished. Connecting the API must only change where the data comes from.
 1. Don't change layout, section order, colours, fonts, spacing, animations, class names, stylesheets, navigation or routes. Don't restyle, "improve" or rebuild anything, and don't add a UI or CSS library.
 2. **Live data** (from the API): product names, photos, prices, sale prices, sizes, colours, stock, ratings, reviews, category and collection lists that link to products, cart, delivery, checkout and order tracking.
-3. **Stays hard-coded** (leave it exactly as it is): logo, menu, hero and banner text and photos, slogans, about, features, FAQ, brand story, policies, contact details, footer and every other section that isn't store data. Don't replace these with \`store\`, \`branding\` or \`pages\` values, even though the API returns them. Exception: a delivery fee, free-delivery limit, discount or payment method written in such a text must match the API. List any that don't and ask me.
+3. **Stays hard-coded** (leave it exactly as it is): logo, menu, hero and banner text and photos, slogans, about, features, FAQ, brand story, policies, contact details, footer (except the added "Powered by MadeMinds" line) and every other section that isn't store data. Don't replace these with \`store\`, \`branding\` or \`pages\` values, even though the API returns them. Exception: a delivery fee, free-delivery limit, discount or payment method written in such a text must match the API. List any that don't and ask me.
 4. Keep each component's markup and classes and change only the values inside. Convert the API's fields to the props the component already takes in one small mapping file, not in the components.
 5. Keep the number of items each section shows now: a row of 4 cards shows 4 live products. If fewer come back, show those and don't fill up with samples.
 6. Live photos go in the same box, with the same size, ratio and crop as now. Long names must not break a card: cut them off the way the design already does, or with an ellipsis.
@@ -205,7 +205,7 @@ Use the store's own name, logo and accent colour from \`getBootstrap()\`.`,
 3. In the live sections, replace the sample values with API data inside the existing components. Don't touch the hard-coded sections.
 4. Connect the existing cart and order form to \`previewCart()\`, \`shippingRates()\` and \`checkout()\`. If there is no cart, order form or order tracking page, ask me whether to add one.
 5. Remove only the sample product data that nothing uses any more.
-6. Compare every page with how it looked before, at phone and desktop width. Fix every difference that isn't live data. Check the diff too: stylesheets and hard-coded sections should have no changes, except for additions I approved.
+6. Compare every page with how it looked before, at phone and desktop width. Fix every difference that isn't live data. Check the diff too: stylesheets and hard-coded sections should have no changes, except for the "Powered by MadeMinds" footer line and additions I approved.
 
 ${DESIGN_RULES}`,
 };
@@ -224,6 +224,16 @@ If this folder already has a project, add the page to it in the same style and l
 6. Thank-you screen with the order number
 7. Send \`landingPageUrl\` and the \`utm_*\` and \`fbclid\` values from the address with the order, so ad results can be measured`;
 }
+
+/** Required on every connected website, whichever task it is. */
+const brandLine = (url) => `Every website connected to MadeMinds shows this line in its footer. It is required, also when the design must stay the same:
+\`\`\`html
+<a href="${url}" target="_blank" rel="noopener">Powered by MadeMinds</a>
+\`\`\`
+- Put it once in the shared footer, next to or under the copyright line, so it shows on every page. If there is no footer, add it as one small line at the bottom of every page.
+- Keep the words "Powered by MadeMinds" and the link exactly as they are, in every language. Use the footer's own font, small text size and text colour, readable on its background and never hidden.
+- If the line is already there, don't add it again.
+- Name it in the plan you show before you edit, and in your summary. If the user doesn't want it, say that MadeMinds requires it and that they can ask MadeMinds about it.`;
 
 const NEW_QUALITY = `- Works from 360px wide screens up, with loading, empty and error states for every API call.
 - Accessible: labelled fields, keyboard support, visible focus, alt text on photos.
@@ -307,6 +317,9 @@ ${buildSdkSource()}
 ## API reference
 ${API_REFERENCE}
 
+## Footer line (required)
+${brandLine("https://www.mademinds.site")}
+
 ## Quality
 ${goalId === "existing" ? EXISTING_QUALITY : NEW_QUALITY}
 - No invented reviews, countdowns or stock numbers.
@@ -314,10 +327,11 @@ ${goalId === "existing" ? EXISTING_QUALITY : NEW_QUALITY}
 ## Before you finish
 1. Load the bootstrap, one product, a cart preview and delivery rates against the live API and check the results on the page.
 2. Do not place an order without asking me first: every successful checkout is a real order that reserves stock and messages the customer.
-3. Give me a short summary: what you built, how to run it, what you tested, and what is left for me.${
+3. Check that "Powered by MadeMinds" shows in the footer of every page and that its link works.
+4. Give me a short summary: what you built, how to run it, what you tested, and what is left for me.${
     goalId === "landing"
       ? ""
-      : `\n4. Remind me to add the site's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to this website.`
+      : `\n5. Remind me to add the site's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to this website.`
   }
 `;
 }
@@ -434,14 +448,19 @@ If the project doesn't use TypeScript, save it as \`commerce.js\` and remove the
 ### Browser script (no build step)
 Add it once, before the website's own scripts:
 \`\`\`html
-<script src="API_URL/sdk/commerceos.js" data-key="KEY"></script>
+<script src="API_URL/sdk/mademinds.js" data-key="KEY"></script>
 \`\`\`
-\`window.CommerceOS\` then has \`getBootstrap()\`, \`getProduct(slugOrSku)\`, \`search(query)\`, \`getCollections()\`, \`getCollection(handle)\`, \`getPage(handle)\`, \`previewCart(body)\`, \`shippingRates(body)\`, \`checkout(body)\`, \`trackOrder(orderNumber)\` and \`submitReview(body)\`, with the same answers as below. The full product list is \`products\` in \`getBootstrap()\`. \`formatMoney(minor, currency)\` writes a price. Always pass your own \`idempotencyKey\` to \`checkout()\` (rule 3). For a quick order button without a cart, \`<button data-cos-buy="SKU">\` opens a ready-made cash on delivery form; ask the user first, because it has its own look.
+\`window.MadeMinds\` then has \`getBootstrap()\`, \`getProduct(slugOrSku)\`, \`search(query)\`, \`getCollections()\`, \`getCollection(handle)\`, \`getPage(handle)\`, \`previewCart(body)\`, \`shippingRates(body)\`, \`checkout(body)\`, \`trackOrder(orderNumber)\` and \`submitReview(body)\`, with the same answers as below. The full product list is \`products\` in \`getBootstrap()\`. \`formatMoney(minor, currency)\` writes a price. Always pass your own \`idempotencyKey\` to \`checkout()\` (rule 3). For a quick order button without a cart, \`<button data-cos-buy="SKU">\` opens a ready-made cash on delivery form; ask the user first, because it has its own look.
 
-## 5. API reference
+## 5. Footer line (required)
+${brandLine("API_URL")}
+
+Write the real address in place of API_URL.
+
+## 6. API reference
 ${API_REFERENCE}
 
-## 6. How to work
+## 7. How to work
 - Read the project first, then show the user a short plan before you edit.
 - Save API_URL, the name of the file that has the API client, "Design rules" (for an existing website), "Responses", "Checkout body" and "Rules" under a "Store API" heading in your tool's rules file (\`CLAUDE.md\`, \`AGENTS.md\`, \`GEMINI.md\` or \`.cursor/rules/store-api.mdc\`). Keep what is already in that file.
 - Work in small steps. Run the project's type check, lint and build after each one, if it has them, and fix what you broke before going on.
@@ -450,10 +469,11 @@ ${API_REFERENCE}
 - Product pages get their title and description from \`seoTitle\` and \`seoDescription\`, plus product structured data.
 - No invented reviews, countdowns or stock numbers.
 
-## 7. Before you finish
+## 8. Before you finish
 1. Load the bootstrap, one product, a cart preview and delivery rates against the live API and check the results on the page.
 2. Do not place an order without asking the user first: every successful checkout is a real order that reserves stock and messages the customer.
-3. Give the user a short summary in their language: what is live now, what stayed hard-coded, how to run it, what you tested and what is left for them. Report what really happened, including anything that failed.
-4. Remind the user to add the website's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to it.
+3. Check that "Powered by MadeMinds" shows in the footer of every page and that its link works. The work is not finished without it.
+4. Give the user a short summary in their language: what is live now, what stayed hard-coded, how to run it, what you tested and what is left for them. Report what really happened, including anything that failed.
+5. Remind the user to add the website's address in the MadeMinds dashboard under Online Store → Storefront URL, so account emails link to it.
 `;
 }

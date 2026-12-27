@@ -22,7 +22,7 @@ const BUILTIN_AUTOMATION_PLUGINS = [
     hooks: ["onOrderCreated", "onOrderDelivered", "onOrderCancelled"],
     settingsSchema: [
       { key: "webhookUrl", label: "Webhook Endpoint URL (HTTPS)", type: "url", placeholder: "https://hooks.example.com/commerce" },
-      { key: "secretHeader", label: "Signing Secret (X-CommerceOS-Secret)", type: "password", placeholder: "Optional shared secret" },
+      { key: "secretHeader", label: "Signing Secret (X-MadeMinds-Secret)", type: "password", placeholder: "Optional shared secret" },
     ],
   },
   {
@@ -159,7 +159,7 @@ export class PluginsAndEventsController {
         workspaceId: tenant.workspaceId,
         hookName,
         pluginKey,
-        payload: { message: "Test event from CommerceOS", workspaceId: tenant.workspaceId, hookName },
+        payload: { message: "Test event from MadeMinds", workspaceId: tenant.workspaceId, hookName },
       });
 
       if (!job) {
@@ -189,18 +189,22 @@ export class PluginsAndEventsController {
               id: deliveryId,
               event: hookName,
               test: true,
-              source: "CommerceOS",
+              source: "MadeMinds",
               workspaceId: tenant.workspaceId,
               timestamp: new Date().toISOString(),
             });
             const headers: Record<string, string> = {
               "Content-Type": "application/json",
-              "X-CommerceOS-Event": hookName,
-              "X-CommerceOS-Delivery-Id": `${deliveryId}:${pluginKey}`,
+              "X-MadeMinds-Event": hookName,
+              "X-MadeMinds-Delivery-Id": `${deliveryId}:${pluginKey}`,
             };
             if (secret) {
-              headers["X-CommerceOS-Secret"] = secret;
-              headers["X-CommerceOS-Signature"] = `sha256=${createHmac("sha256", secret).update(bodyText).digest("hex")}`;
+              headers["X-MadeMinds-Secret"] = secret;
+              headers["X-MadeMinds-Signature"] = `sha256=${createHmac("sha256", secret).update(bodyText).digest("hex")}`;
+            }
+            // The same headers under their name before December 2026, for receivers that still read them.
+            for (const [name, value] of Object.entries(headers)) {
+              if (name.startsWith("X-MadeMinds-")) headers[name.replace("MadeMinds", "CommerceOS")] = value;
             }
             const res = await fetch(targetUrl, {
               method: "POST",

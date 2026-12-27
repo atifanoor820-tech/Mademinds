@@ -173,7 +173,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
           <div class="stitchingSlipCard">
             <div class="slipHeader">
               <div>
-                <span class="brandName">COMMERCEOS</span>
+                <span class="brandName">MADEMINDS</span>
                 <span class="slipBadge">STITCHING SLIP</span>
               </div>
               <div class="orderIdBlock">
@@ -210,7 +210,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
             }
 
             <div class="slipFooter">
-              <span>CommerceOS Production · ${escapeHtml(order.id)}</span>
+              <span>MadeMinds Production · ${escapeHtml(order.id)}</span>
               <span>Printed: ${new Date().toLocaleString("en-PK", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</span>
             </div>
           </div>
@@ -260,7 +260,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
       <div class="manifestContainer">
         <header class="manifestHeader">
           <div>
-            <h1>COMMERCEOS</h1>
+            <h1>MADEMINDS</h1>
             <p>🧵 DAILY PRODUCTION CUTTING &amp; STITCHING BATCH SHEET</p>
           </div>
           <div style="text-align:right;">
@@ -342,7 +342,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
       <div class="manifestContainer">
         <header class="manifestHeader">
           <div>
-            <h1>CommerceOS</h1>
+            <h1>MadeMinds</h1>
             <p>Dispatch Manifest &amp; Courier Handover Sheet</p>
           </div>
           <div style="text-align:right;">
@@ -429,7 +429,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
         <div class="orderPage ${orderIndex < orders.length - 1 ? "pageBreak" : ""}">
           <header class="orderHeader">
             <div>
-              <h1>CommerceOS</h1>
+              <h1>MadeMinds</h1>
               <p style="margin:2px 0 0 0;font-size:12px;color:#64748b;">Official Store</p>
               <p style="margin:4px 0 0 0;font-size:12px;color:#166534;font-weight:bold;letter-spacing:0.05em;">${isCompact ? "📦 WAREHOUSE PACKING SLIP" : "📄 CUSTOMER INVOICE / ORDER RECEIPT"}</p>
             </div>
@@ -522,7 +522,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
           }
 
           <footer class="orderFooter">
-            <p>Thank you for choosing CommerceOS! For any support or inquiries, visit <b>store.example.com</b></p>
+            <p>Thank you for choosing MadeMinds! For any support or inquiries, visit <b>store.example.com</b></p>
             <p style="font-size:10px;color:#94a3b8;margin-top:4px;">Invoice generated on ${new Date().toLocaleString("en-PK")}</p>
           </footer>
         </div>
@@ -536,7 +536,7 @@ export function generateBulkOrdersPdf({ orders = [], type = "stitching" }) {
     <html>
       <head>
         <meta charset="utf-8" />
-        <title>${type === "stitching" ? "Stitching Production Slips" : type === "batch_sheet" ? "Cutting Batch Sheet" : type === "manifest" ? "Dispatch Manifest" : "Invoices"} (${orders.length} Orders) - CommerceOS</title>
+        <title>${type === "stitching" ? "Stitching Production Slips" : type === "batch_sheet" ? "Cutting Batch Sheet" : type === "manifest" ? "Dispatch Manifest" : "Invoices"} (${orders.length} Orders) - MadeMinds</title>
         <style>
           @page { size: A4; margin: 10mm 12mm; }
           * { box-sizing: border-box; }

@@ -1020,7 +1020,7 @@ export class Phase3AnalyticsAndFinanceController {
         }))
         .sort((a, b) => b.placedRevenue - a.placedRevenue);
 
-      // Build per-campaign rows combining logged Ad Spend + Meta metrics + matched CommerceOS orders
+      // Build per-campaign rows combining logged Ad Spend + Meta metrics + matched MadeMinds orders
       let totalImpressions = 0;
       let totalLinkClicks = 0;
       let totalLpViews = 0;
@@ -2223,7 +2223,7 @@ export class Phase3AnalyticsAndFinanceController {
 
     const secret = generateBase32Secret(20); // 160-bit RFC 4226 secret
     const encrypted = this.crypto.encryptJson({ secret });
-    const issuer = encodeURIComponent("CommerceOS");
+    const issuer = encodeURIComponent("MadeMinds");
     const label = encodeURIComponent(tenant.email || "admin");
     const otpauthUrl = `otpauth://totp/${issuer}:${label}?secret=${secret}&issuer=${issuer}&algorithm=SHA1&digits=6&period=30`;
 

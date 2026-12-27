@@ -32,7 +32,7 @@ function withTenantHeaders(init = {}) {
 }
 
 /**
- * Safely extracts a human-readable error message from CommerceOS API or proxy JSON responses,
+ * Safely extracts a human-readable error message from MadeMinds API or proxy JSON responses,
  * preventing `[object Object]` when structured `{ error: { message, code } }` objects are returned.
  */
 export function extractApiError(payload, fallback = "Request failed.") {
@@ -54,7 +54,7 @@ export function extractApiError(payload, fallback = "Request failed.") {
 }
 
 /**
- * Primary typed fetch client for CommerceOS `/api/v1/*` routes.
+ * Primary typed fetch client for MadeMinds `/api/v1/*` routes.
  * Automatically attaches active Workspace & Store isolation headers and credentials.
  */
 export async function apiFetch(path, init = {}) {

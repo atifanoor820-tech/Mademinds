@@ -762,7 +762,7 @@ export class WorkspacesController {
         inviteUrl,
         roleName: roleRow.name,
         to: email,
-        subject: `You are invited to join ${tenant.workspaceName} on CommerceOS`,
+        subject: `You are invited to join ${tenant.workspaceName} on MadeMinds`,
         text: `Open this link to accept your invitation (expires in 7 days): ${inviteUrl}`,
       });
 

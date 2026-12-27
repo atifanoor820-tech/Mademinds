@@ -1,4 +1,4 @@
-# CommerceOS — Phase 6 Quality Assurance & Verification Report
+# MadeMinds — Phase 6 Quality Assurance & Verification Report
 
 **Execution Date:** 2026-11-21  
 **Host Environment:** Windows · Node.js `v24.18.0` · npm `11.16.0`  

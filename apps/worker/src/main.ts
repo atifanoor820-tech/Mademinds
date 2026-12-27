@@ -242,7 +242,7 @@ async function bootstrapWorker() {
       healthPort: healthServer.port || null,
       errorMonitoring: errorReporter.isEnabled(),
     },
-    "CommerceOS BullMQ Worker online",
+    "MadeMinds BullMQ Worker online",
   );
 
   const shutdown = async (signal: string, exitCode = 0) => {

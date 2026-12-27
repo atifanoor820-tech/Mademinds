@@ -89,7 +89,7 @@ export const STACKS = [
     code: {
       key: {
         after: `<!-- Once, before your own scripts -->
-<script src="${API}/sdk/commerceos.js" data-key="${KEY}"></script>`,
+<script src="${API}/sdk/mademinds.js" data-key="${KEY}"></script>`,
       },
       products: {
         before: `<div id="products">
@@ -111,14 +111,14 @@ export const STACKS = [
 </template>
 
 <script>
-  CommerceOS.getBootstrap().then(({ products }) => {
+  MadeMinds.getBootstrap().then(({ products }) => {
     for (const product of products) {
       const card = document.getElementById("card").content.cloneNode(true);
       if (product.primaryImage) card.querySelector("img").src = product.primaryImage;
       card.querySelector("img").alt = product.title;
       card.querySelector("h3").textContent = product.title;
       card.querySelector(".price").textContent =
-        CommerceOS.formatMoney(product.priceMinor, product.currencyCode);
+        MadeMinds.formatMoney(product.priceMinor, product.currencyCode);
       document.getElementById("products").append(card);
     }
   });
@@ -140,9 +140,9 @@ export const STACKS = [
       ? { variantId: variant.id, quantity: 1 }
       : { productId: product.id, quantity: 1 });
 
-    const cart = await CommerceOS.previewCart({ items });
+    const cart = await MadeMinds.previewCart({ items });
     document.getElementById("total").textContent =
-      "Total: " + CommerceOS.formatMoney(cart.totalMinor, product.currencyCode);
+      "Total: " + MadeMinds.formatMoney(cart.totalMinor, product.currencyCode);
   }
 </script>`,
       },
@@ -172,7 +172,7 @@ export const STACKS = [
     const form = new FormData(event.target);
     const message = document.getElementById("message");
     try {
-      const { order, payment } = await CommerceOS.checkout({
+      const { order, payment } = await MadeMinds.checkout({
         items,
         customerName: form.get("name"),
         customerPhone: form.get("phone"),
@@ -314,7 +314,7 @@ export const EXISTING = {
 
   agent: {
     title: "The easy way: let your agent do it",
-    text: "Open your website's folder in Claude Code, Codex, Gemini or Cursor and paste this message with your key. It does the steps below for you, shows you a plan first and leaves your design alone.",
+    text: "Open your website's folder in Claude Code, Codex, Gemini or Cursor and paste this message with your key. It does the steps below for you, shows you a plan first and leaves your design alone. The one thing it adds is a small “Powered by MadeMinds” line in your footer.",
     message: `Read ${API}/SKILL.md and follow it to connect this website to my MadeMinds store.\n\nStorefront key: ${KEY}\nTask: Connect my existing website, keep its design`,
     note: "In your dashboard, Settings → Connect Your Website has this message with your own key already in it.",
   },
@@ -345,6 +345,7 @@ export const EXISTING = {
   live: {
     title: "Go live",
     items: [
+      "Add the line “Powered by MadeMinds” to your footer, with a link to www.mademinds.site. Every connected website shows it.",
       "Upload the website to your own hosting, as you always do.",
       "For React and Next.js, add the two values from step 1 to your hosting's environment variables too.",
       "In the dashboard, write your website's address under Online Store → Storefront URL, so emails to customers link to it.",

@@ -209,7 +209,7 @@ test("processCourierSync updates order/fulfillment, inserts shipment_events on c
   assert.equal(shipmentEventCount, 1);
 });
 
-test("processOutboundWebhook fans out multiple plugins, signs headers with X-CommerceOS-Secret + HMAC-SHA256, and prevents duplicate retry delivery", async () => {
+test("processOutboundWebhook fans out multiple plugins, signs headers with X-MadeMinds-Secret + HMAC-SHA256, and prevents duplicate retry delivery", async () => {
   const { sql, queries } = createMockSql((text) => {
     if (text.startsWith("SELECT set_config")) return [];
     if (text.includes("FROM installed_plugins")) {
@@ -296,11 +296,14 @@ test("processOutboundWebhook fans out multiple plugins, signs headers with X-Com
 
   assert.equal(deliveredCalls.length, 1);
   assert.equal(deliveredCalls[0].url, "https://hooks.example.com/b");
-  assert.equal(deliveredCalls[0].headers["X-CommerceOS-Event"], "onOrderCreated");
-  assert.equal(deliveredCalls[0].headers["X-CommerceOS-Delivery-Id"], "evt-100:slack-hook");
-  assert.equal(deliveredCalls[0].headers["X-CommerceOS-Secret"], "sec-beta");
+  assert.equal(deliveredCalls[0].headers["X-MadeMinds-Event"], "onOrderCreated");
+  assert.equal(deliveredCalls[0].headers["X-MadeMinds-Delivery-Id"], "evt-100:slack-hook");
+  assert.equal(deliveredCalls[0].headers["X-MadeMinds-Secret"], "sec-beta");
   const expectedSig = `sha256=${createHmac("sha256", "sec-beta").update(deliveredCalls[0].body).digest("hex")}`;
+  assert.equal(deliveredCalls[0].headers["X-MadeMinds-Signature"], expectedSig);
+  // Receivers that read the old header names keep working.
   assert.equal(deliveredCalls[0].headers["X-CommerceOS-Signature"], expectedSig);
+  assert.equal(deliveredCalls[0].headers["X-CommerceOS-Event"], "onOrderCreated");
   assert.ok(queries.some((q) => q.text.includes("INSERT INTO webhook_deliveries")));
 });
 

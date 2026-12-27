@@ -911,7 +911,7 @@ export default function PluginsWorkspace({ currentAdminUser }) {
                       }
                     />
                     <small className="pluginFieldHelp">
-                      Whenever an order event triggers, CommerceOS will automatically POST the full order payload here.
+                      Whenever an order event triggers, MadeMinds will automatically POST the full order payload here.
                     </small>
                   </div>
 

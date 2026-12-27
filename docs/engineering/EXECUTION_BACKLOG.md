@@ -1,7 +1,7 @@
-# CommerceOS — Master Execution Backlog (Phases 1–7)
+# MadeMinds — Master Execution Backlog (Phases 1–7)
 
 **Audit Date:** 2026-11-21  
-**Scope Enforcement:** **Shopify integration, WooCommerce integration, and external commerce-platform sync/import/export are permanently REMOVED from this backlog.** All tasks focus exclusively on making native, standalone CommerceOS (including PostEx and Manual courier operations) secure, reliable, tested, and production-ready.
+**Scope Enforcement:** **Shopify integration, WooCommerce integration, and external commerce-platform sync/import/export are permanently REMOVED from this backlog.** All tasks focus exclusively on making native, standalone MadeMinds (including PostEx and Manual courier operations) secure, reliable, tested, and production-ready.
 
 ---
 
@@ -55,7 +55,7 @@
 
 ---
 
-## PHASE 4 — Core CommerceOS Business Modules *(COMPLETED)*
+## PHASE 4 — Core MadeMinds Business Modules *(COMPLETED)*
 *Goal: Fix all data-integrity, concurrency, accounting, and workflow bugs across all 10 native ERP modules.*
 
 | ID | Priority | Status | Module | Task | Acceptance Criteria |
@@ -78,7 +78,7 @@
 |---|---|---|---|---|---|
 | **P5-01** | **P0** | **DONE** | **Complete `notification.created` (plus `courier.synced`, `settlement.synced`, `order.*`) SSE & User-Scoped Delivery** | `packages/shared/src/contracts/events.ts`, `apps/api/src/modules/realtime/realtime.controller.ts`, `apps/api/src/modules/analytics/phase3-analytics.controller.ts`, `apps/api/src/modules/couriers/couriers.controller.ts`, `apps/api/src/modules/finance/finance.controller.ts`, `apps/web/lib/tenantContext.js`, `apps/web/components/shell/NotificationsAndSecurityDrawer.js`, `apps/web/components/AdminDashboard.js`, `apps/api/src/phase5-realtime.test.ts` | Added `userId` isolation & stream-destruction safety on `/api/v1/stream`, `team` vs `personal` notification scopes, post-commit SSE publishes across courier/settlement endpoints, auto-dismissing `notification.created` toast banner in `NotificationsAndSecurityDrawer.js`, and `subscribeRealtime` debounced refresh including `courier.synced`/`settlement.synced` in `AdminDashboard.js`. |
 | **P5-02** | **P0** | **DONE** | **Generate Persistent `shipment_events`, Update `order_fulfillments` & Fulfill Delivery Stock in Worker & API** | `apps/worker/src/processors/worker-handlers.ts`, `apps/api/src/modules/couriers/couriers.controller.ts`, `apps/worker/src/phase5-worker.test.ts` | Worker `processCourierSync` (with SSRF-validated custom `api_base_url`), manual `couriers/operations`, `resolveShipmentException`, and `POST /api/v1/webhooks/courier/:provider/:accountId` insert deduplicated `shipment_events`, sync `order_fulfillments` + canonical `orders` statuses/COGS, deduct unfulfilled delivery stock, emit `courier.synced`/`inventory.updated` SSE events, and enqueue `onOrderDelivered` webhooks. |
-| **P5-03** | **P1** | **DONE** | **Fix Notification Email Worker, Outbound Webhook Idempotency & Maintenance Cleanup** | `apps/worker/src/processors/worker-handlers.ts`, `apps/worker/src/main.ts`, `apps/worker/src/nodemailer.d.ts`, `apps/api/src/modules/orders/orders.controller.ts`, `apps/api/src/modules/plugins/plugins-events.controller.ts`, `apps/worker/package.json`, `package.json` | Pooled SMTP transporter supporting `password_reset`, `team_invitation`, `order_confirmation`, and generic emails; DNS-resolving SSRF guard + `redirect: "manual"` + `X-CommerceOS-Secret` & HMAC `X-CommerceOS-Signature` headers + multi-plugin BullMQ fan-out & retry deduplication; parameterized `make_interval` maintenance sweep across all 7 tables; exponential backoff defaults, Pino job telemetry, and bounded graceful shutdown. |
+| **P5-03** | **P1** | **DONE** | **Fix Notification Email Worker, Outbound Webhook Idempotency & Maintenance Cleanup** | `apps/worker/src/processors/worker-handlers.ts`, `apps/worker/src/main.ts`, `apps/worker/src/nodemailer.d.ts`, `apps/api/src/modules/orders/orders.controller.ts`, `apps/api/src/modules/plugins/plugins-events.controller.ts`, `apps/worker/package.json`, `package.json` | Pooled SMTP transporter supporting `password_reset`, `team_invitation`, `order_confirmation`, and generic emails; DNS-resolving SSRF guard + `redirect: "manual"` + `X-MadeMinds-Secret` & HMAC `X-MadeMinds-Signature` headers + multi-plugin BullMQ fan-out & retry deduplication; parameterized `make_interval` maintenance sweep across all 7 tables; exponential backoff defaults, Pino job telemetry, and bounded graceful shutdown. |
 
 ---
 

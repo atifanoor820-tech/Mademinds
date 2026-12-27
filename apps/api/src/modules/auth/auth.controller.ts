@@ -1218,7 +1218,7 @@ export class AuthController {
           const pwd = String(input.password || "");
           if (!pwd || !(await this.crypto.verifyPasswordAsync(pwd, user.passwordHash))) {
             throw new UnauthorizedException(
-              "Existing account detected. Please enter your current CommerceOS password to accept this invitation.",
+              "Existing account detected. Please enter your current MadeMinds password to accept this invitation.",
             );
           }
 

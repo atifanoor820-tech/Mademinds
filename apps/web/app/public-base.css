@@ -148,7 +148,7 @@ a {
 }
 
 .hero::after {
-  content: "COMMERCEOS / EDIT 01";
+  content: "MADEMINDS / EDIT 01";
   position: absolute;
   z-index: 3;
   right: clamp(.55rem, 2vw, 1.625rem);

@@ -254,7 +254,7 @@ test("Next.js /api/health liveness endpoint and next.config.mjs baseline securit
   assert.equal(headerMap["Permissions-Policy"], "camera=(), microphone=(), geolocation=()");
 });
 
-test("Luxury CommerceOS Landing Page on / and Workspace Dashboard on /workspace wire real order creation, workspace launch & 2FA auth", () => {
+test("Luxury MadeMinds Landing Page on / and Workspace Dashboard on /workspace wire real order creation, workspace launch & 2FA auth", () => {
   const landingSrc = readFileSync(path.join(webRoot, "components/home/HomePage.js"), "utf8");
   const homePageSrc = readFileSync(path.join(webRoot, "app/page.js"), "utf8");
   const workspacePageSrc = readFileSync(path.join(webRoot, "app/workspace/page.js"), "utf8");

@@ -195,7 +195,7 @@ export class HealthController {
     return {
       success: true,
       workspaceId: tenant.workspaceId,
-      architecture: "CommerceOS Modular Monolith — NestJS (Fastify) + PostgreSQL 17 (RLS) + Drizzle + Valkey/BullMQ + R2",
+      architecture: "MadeMinds Modular Monolith — NestJS (Fastify) + PostgreSQL 17 (RLS) + Drizzle + Valkey/BullMQ + R2",
       timestamp: new Date().toISOString(),
       summary: {
         status: failed > 0 ? "error" : warnings > 0 ? "warning" : "ok",

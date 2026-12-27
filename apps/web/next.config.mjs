@@ -17,6 +17,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // The browser script's address before December 2026. Connected websites still load it from there.
+  async rewrites() {
+    return [{ source: "/sdk/commerceos.js", destination: "/sdk/mademinds.js" }];
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },
@@ -47,7 +51,7 @@ const nextConfig = {
       // Pictures, videos and theme files in /public: browsers keep them a day, then show the old copy while they check
       // for a new one.
       {
-        source: "/:dir(home|themes|partners|store-assets|projects)/:file+",
+        source: "/:dir(home|flags|themes|partners|store-assets|projects)/:file+",
         headers: staticHeaders,
       },
       { source: "/theme-runtime/:theme/assets/:file+", headers: staticHeaders },

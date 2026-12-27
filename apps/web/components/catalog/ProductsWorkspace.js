@@ -332,7 +332,7 @@ export default function ProductsWorkspace({
       .join("\n");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    link.download = `commerceos-products-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `mademinds-products-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(link.href);
   }
@@ -2340,9 +2340,9 @@ export function ProductEditorModal({
                 <h3 className="shopifyCardTitle">Search Engine (SEO)</h3>
                 <div className="shopifySeoPreview">
                   <span className="seoUrl">https://store.example.com › product › ...</span>
-                  <b className="seoTitle">{editingProduct?.name || "Product Title — CommerceOS"}</b>
+                  <b className="seoTitle">{editingProduct?.name || "Product Title — MadeMinds"}</b>
                   <p className="seoDesc">
-                    {editingProduct?.seoDescription || "Manage multi-channel catalog listings across your CommerceOS store."}
+                    {editingProduct?.seoDescription || "Manage multi-channel catalog listings across your MadeMinds store."}
                   </p>
                 </div>
                 <div className="shopifyField">

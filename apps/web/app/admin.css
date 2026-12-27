@@ -415,7 +415,7 @@ a {
 }
 
 .hero::after {
-  content: "COMMERCEOS / EDIT 01";
+  content: "MADEMINDS / EDIT 01";
   position: absolute;
   z-index: 3;
   right: clamp(.55rem, 2vw, 1.625rem);
@@ -18516,7 +18516,7 @@ html {
   text-decoration: underline;
 }
 
-@keyframes commerceosBackdropFadeIn {
+@keyframes mademindsBackdropFadeIn {
   from {
     opacity: 0;
   }
@@ -18526,7 +18526,7 @@ html {
   }
 }
 
-@keyframes commerceosSearchSlideDown {
+@keyframes mademindsSearchSlideDown {
   from {
     opacity: 0;
     transform: translateY(-12px);
@@ -18538,21 +18538,21 @@ html {
   }
 }
 
-.commerceosSearchPill.isFocused {
+.mademindsSearchPill.isFocused {
   border-color: #c4511f;
   box-shadow: 0 0 0 3.5px rgba(196, 81, 31, 0.14), 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
-.commerceosSearchPill.isFocused .commerceosSearchPillIcon {
+.mademindsSearchPill.isFocused .mademindsSearchPillIcon {
   color: var(--adm-accent-ink, #c4511f);
 }
 
-.commerceosSearchResultItem.isSelected {
+.mademindsSearchResultItem.isSelected {
   background: var(--adm-surface-2, #faf8f4);
   border-left-color: #c4511f;
 }
 
-.commerceosSearchViewAllBtn.isSelected {
+.mademindsSearchViewAllBtn.isSelected {
   background: #c4511f;
   color: #ffffff;
   border-color: #c4511f;
@@ -18569,7 +18569,7 @@ html {
 }
 
 @media (max-width: 900px) {
-@keyframes commerceosMobileSearchSlide {
+@keyframes mademindsMobileSearchSlide {
     from {
       opacity: 0;
       transform: translateY(-16px);
@@ -26303,7 +26303,7 @@ html {
 
 
 /* ============================================================================
-   CommerceOS Standalone SaaS Layout Overrides (Clean Brand)
+   MadeMinds Standalone SaaS Layout Overrides (Clean Brand)
    ============================================================================ */
 .adminSidebar {
   z-index: 50 !important;

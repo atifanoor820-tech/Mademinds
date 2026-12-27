@@ -209,11 +209,11 @@ async function bootstrap() {
       release: env.APP_RELEASE || undefined,
       errorMonitoring: errorReporter.isEnabled(),
     },
-    "CommerceOS API listening on Fastify",
+    "MadeMinds API listening on Fastify",
   );
 }
 
 bootstrap().catch((err) => {
-  console.error("Failed to start CommerceOS API:", err);
+  console.error("Failed to start MadeMinds API:", err);
   process.exit(1);
 });

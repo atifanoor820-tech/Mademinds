@@ -161,7 +161,7 @@ html[data-dash-theme="light"] body:has(.mz-bridge) {
 }
 
 .mz-bridge .sform__field input,
-.mz-bridge .sform__field select,
+.mz-bridge .sform__field .mm-fieldbtn,
 .mz-bridge .sform__field textarea {
   background: color-mix(in srgb, var(--mm-bg) 70%, transparent);
   color: var(--mm-fg);
@@ -169,7 +169,7 @@ html[data-dash-theme="light"] body:has(.mz-bridge) {
 }
 
 .mz-bridge .sform__field input:focus,
-.mz-bridge .sform__field select:focus,
+.mz-bridge .sform__field .mm-fieldbtn:focus,
 .mz-bridge .sform__field textarea:focus {
   border-color: var(--mm-accent);
 }

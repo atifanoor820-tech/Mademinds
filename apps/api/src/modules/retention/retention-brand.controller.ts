@@ -38,6 +38,7 @@ import {
   DEFAULT_LOYALTY_PROGRAM,
   evaluateReturnEligibility,
   generateDomainVerificationToken,
+  legacyDomainToken,
   verifyOrderContactOwnership,
 } from "./loyalty-engine";
 
@@ -857,7 +858,7 @@ export class RetentionBrandController {
         domainVerificationToken: verificationToken,
         domainVerified: Boolean(branding.domainVerified && customDomain),
         domainVerifiedAt: branding.domainVerifiedAt || null,
-        cnameTarget: process.env.PLATFORM_CNAME_TARGET || "shops.commerceos.app",
+        cnameTarget: process.env.PLATFORM_CNAME_TARGET || "shops.mademinds.site",
         emailSenderName: String(branding.emailSenderName || store.name),
         replyToEmail: String(branding.replyToEmail || settings.supportEmail || ""),
         invoiceFooter: String(branding.invoiceFooter || "Thank you for shopping with us."),
@@ -958,7 +959,7 @@ export class RetentionBrandController {
         logoUrl: updated.savedStore.logoUrl || "",
         customDomain: nextDomain,
         domainVerificationToken: verificationToken,
-        cnameTarget: process.env.PLATFORM_CNAME_TARGET || "shops.commerceos.app",
+        cnameTarget: process.env.PLATFORM_CNAME_TARGET || "shops.mademinds.site",
       },
     };
   }
@@ -973,15 +974,18 @@ export class RetentionBrandController {
     }
 
     const expectedToken = generateDomainVerificationToken(store.id, customDomain);
-    const cnameTarget = process.env.PLATFORM_CNAME_TARGET || "shops.commerceos.app";
+    const cnameTarget = process.env.PLATFORM_CNAME_TARGET || "shops.mademinds.site";
     let txtMatched = false;
     let cnameMatched = false;
 
     try {
-      const txtRecords = await resolveTxt(`_commerceos.${customDomain}`).catch(() =>
-        resolveTxt(customDomain).catch(() => [] as string[][]),
+      const found = await Promise.all(
+        [`_mademinds.${customDomain}`, `_commerceos.${customDomain}`, customDomain].map((host) =>
+          resolveTxt(host).catch(() => [] as string[][]),
+        ),
       );
-      txtMatched = txtRecords.some((chunks) => chunks.join("").includes(expectedToken));
+      const tokens = [expectedToken, legacyDomainToken(expectedToken)];
+      txtMatched = found.flat().some((chunks) => tokens.some((token) => chunks.join("").includes(token)));
     } catch {
       txtMatched = false;
     }
@@ -1021,7 +1025,7 @@ export class RetentionBrandController {
       verified,
       txtMatched,
       cnameMatched,
-      expectedTxtHost: `_commerceos.${customDomain}`,
+      expectedTxtHost: `_mademinds.${customDomain}`,
       expectedTxtValue: expectedToken,
       expectedCnameTarget: cnameTarget,
       message: verified

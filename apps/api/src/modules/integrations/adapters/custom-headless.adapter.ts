@@ -16,7 +16,7 @@ import { CryptoService } from "../../../common/crypto.service";
 /**
  * Standardized adapter for custom-built websites and headless storefronts.
  * Merchants can connect any custom e-commerce site using our Scoped API Keys
- * plus signed bidirectional webhooks (`X-CommerceOS-Signature: sha256=...`).
+ * plus signed bidirectional webhooks (`X-MadeMinds-Signature: sha256=...`).
  */
 @Injectable()
 export class CustomHeadlessAdapter implements CommercePlatformAdapter {
@@ -48,13 +48,13 @@ export class CustomHeadlessAdapter implements CommercePlatformAdapter {
         type: "secret",
         required: true,
         placeholder: "Any long random string",
-        help: "Sign each request body with HMAC-SHA256 (hex) and send it as X-CommerceOS-Signature.",
+        help: "Sign each request body with HMAC-SHA256 (hex) and send it as X-MadeMinds-Signature.",
       },
     ],
     steps: [
       "Choose a long random webhook secret and paste it below, then click Verify & connect.",
       "From your backend, POST events to the webhook URL shown after connecting.",
-      "Send headers X-CommerceOS-Topic (e.g. order.created), X-Idempotency-Key and X-CommerceOS-Signature.",
+      "Send headers X-MadeMinds-Topic (e.g. order.created), X-Idempotency-Key and X-MadeMinds-Signature.",
       "For reads and order creation, generate a scoped API key below or use the public storefront SDK.",
     ],
     webhookTopics: ["order.created", "order.updated", "order.cancelled", "product.upserted", "product.deleted", "inventory.updated", "customer.upserted", "refund.created"],
@@ -82,7 +82,7 @@ export class CustomHeadlessAdapter implements CommercePlatformAdapter {
     headers: Record<string, string | undefined>,
     secret: string,
   ): boolean {
-    const sig = headers["x-commerceos-signature"] || headers["x-signature"];
+    const sig = headers["x-mademinds-signature"] || headers["x-commerceos-signature"] || headers["x-signature"];
     return this.crypto.verifyHmacSha256(rawBody, secret, sig, "hex");
   }
 
@@ -117,7 +117,7 @@ export class CustomHeadlessAdapter implements CommercePlatformAdapter {
     payload: unknown,
   ): CanonicalWebhookEvent {
     const obj = (payload && typeof payload === "object" ? payload : {}) as Record<string, unknown>;
-    const topic = String(headers["x-commerceos-topic"] || obj.topic || "unknown") as CanonicalWebhookEvent["topic"];
+    const topic = String(headers["x-mademinds-topic"] || headers["x-commerceos-topic"] || obj.topic || "unknown") as CanonicalWebhookEvent["topic"];
     return {
       topic,
       idempotencyKey: String(headers["x-idempotency-key"] || obj.eventId || `custom-${Date.now()}`),

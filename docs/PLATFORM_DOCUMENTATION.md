@@ -1,6 +1,6 @@
-# CommerceOS — Official Platform & Developer Documentation
+# MadeMinds — Official Platform & Developer Documentation
 
-Welcome to the official technical documentation for **CommerceOS** — an independent, multi-tenant, multi-store, multi-currency **Headless E-Commerce & ERP Platform**.
+Welcome to the official technical documentation for **MadeMinds** — an independent, multi-tenant, multi-store, multi-currency **Headless E-Commerce & ERP Platform**.
 
 > **Interactive Web Documentation:** When running the web app (`npm run dev:web`), open **`http://localhost:3000/docs`** (or click **Documentation** in the Admin Sidebar) for an interactive Stripe/Vercel-style documentation portal with instant search, multi-language code tabs, live API testing, and auto-injected workspace keys.
 
@@ -25,11 +25,11 @@ Welcome to the official technical documentation for **CommerceOS** — an indepe
 
 ## 1. Introduction & Architecture
 
-CommerceOS combines a full-featured **Retail & D2C Operations ERP** with a high-speed **Headless Storefront API** inside a single TypeScript monorepo:
+MadeMinds combines a full-featured **Retail & D2C Operations ERP** with a high-speed **Headless Storefront API** inside a single TypeScript monorepo:
 
 | Workspace | Stack | Responsibility |
 | :--- | :--- | :--- |
-| **`apps/web`** | Next.js 15 / React 19 | Multi-workspace Admin Dashboard, Interactive `/docs` Portal, Customer `/track`, `/returns`, `/pay/[token]` portals, Universal `/sdk/commerceos.js`, and same-origin `/api/v1/*` proxy |
+| **`apps/web`** | Next.js 15 / React 19 | Multi-workspace Admin Dashboard, Interactive `/docs` Portal, Customer `/track`, `/returns`, `/pay/[token]` portals, Universal `/sdk/mademinds.js`, and same-origin `/api/v1/*` proxy |
 | **`apps/api`** | NestJS 11 + Fastify 5 + Drizzle ORM | High-throughput REST API, PostgreSQL 17 `FORCE ROW LEVEL SECURITY`, AES-256-GCM credential encryption, Jev COD Risk Shield, SSE real-time streams |
 | **`apps/worker`** | BullMQ + Valkey/Redis | Scheduled PostEx/courier tracking sweeps, outbound signed webhooks (SSRF-protected), transactional emails, commerce sync |
 | **`packages/shared`** | TypeScript | Canonical RBAC permissions, minor-unit money math, order state machine, courier & commerce adapter contracts |
@@ -180,7 +180,7 @@ curl -X GET "https://admin.yourbrand.com/api/v1/orders?page=1&limit=25" \
 
 ## 11. Webhooks & HMAC Signature Verification
 
-Outbound webhooks configured in **Admin → Apps & Plugins** include `X-CommerceOS-Event`, `X-CommerceOS-Delivery-Id`, and `X-CommerceOS-Signature: sha256=<hex_hmac>`. Verify signatures using `crypto.timingSafeEqual` against the raw request body before processing events.
+Outbound webhooks configured in **Admin → Apps & Plugins** include `X-MadeMinds-Event`, `X-MadeMinds-Delivery-Id`, and `X-MadeMinds-Signature: sha256=<hex_hmac>`. Verify signatures using `crypto.timingSafeEqual` against the raw request body before processing events.
 
 ---
 

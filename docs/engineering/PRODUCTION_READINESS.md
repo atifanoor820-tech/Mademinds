@@ -1,4 +1,4 @@
-# CommerceOS — Phase 7 Production Readiness & Operations Runbook
+# MadeMinds — Phase 7 Production Readiness & Operations Runbook
 
 **Platform Scope:** Standalone Multi-Tenant E-Commerce & ERP Platform (`packages/shared`, `apps/api`, `apps/worker`, `apps/web`)  
 **Stack:** Node.js 22 · Next.js 15.5 · NestJS 11 / Fastify 5 · Drizzle ORM · PostgreSQL 17 · Valkey 8 / BullMQ 5 · Cloudflare R2 · Nodemailer · Pino  
@@ -29,7 +29,7 @@ All environment variables are documented in [`.env.example`](file:///d:/admin_co
 
 ## 2. Database Deployment & `NOBYPASSRLS` Role Separation
 
-CommerceOS enforces PostgreSQL `ENABLE` + `FORCE ROW LEVEL SECURITY` across all 60 application tables (including `workspaces`, `users`, `sessions`, `auth_challenges`).
+MadeMinds enforces PostgreSQL `ENABLE` + `FORCE ROW LEVEL SECURITY` across all 60 application tables (including `workspaces`, `users`, `sessions`, `auth_challenges`).
 
 ### 2.1 Role Separation Model
 - **`DATABASE_ADMIN_URL` (`commerce_admin` / Neon owner):** Used **only** by CLI migrations (`npm run db:migrate:prod`) and backup/restore scripts (`backup-postgres.sh`, `restore-postgres.sh`).

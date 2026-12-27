@@ -67,8 +67,8 @@ export function TenantProvider({ children }) {
       const resolvedCurrency =
         data.activeStore?.currencyCode || data.activeWorkspace?.defaultCurrency || "USD";
       if (typeof window !== "undefined") {
-        window.__COMMERCEOS_CURRENCY__ = resolvedCurrency;
-        window.__COMMERCEOS_WORKSPACE_NAME__ = data.activeWorkspace?.name || "CommerceOS";
+        window.__MADEMINDS_CURRENCY__ = resolvedCurrency;
+        window.__MADEMINDS_WORKSPACE_NAME__ = data.activeWorkspace?.name || "MadeMinds";
       }
       setActiveTenantHeaders({
         workspaceId: data.activeWorkspace?.id || "",

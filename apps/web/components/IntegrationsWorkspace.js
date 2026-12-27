@@ -48,7 +48,7 @@ function buildFrameworkSnippet({
   const secretKeyPlaceholder = revealedKey || "cos_live_YOUR_SCOPED_API_KEY";
 
   if (framework === "rest_api") {
-    return `# COMMERCEOS 1-KEY STOREFRONT API REFERENCE (${workspaceName || safeStore})
+    return `# MADEMINDS 1-KEY STOREFRONT API REFERENCE (${workspaceName || safeStore})
 # API Base URL: ${safeBase}
 # Publishable Storefront Key: ${safeSfk}
 # Unique Store Slug: ${safeStore}
@@ -112,7 +112,7 @@ POST ${safeBase}/api/v1/orders`;
 
   if (framework === "html") {
     return `<!-- 1. Paste before </body> on ANY HTML, WordPress, Webflow, or PHP page -->
-<script src="${safeBase}/sdk/commerceos.js" data-key="${safeSfk}"></script>
+<script src="${safeBase}/sdk/mademinds.js" data-key="${safeSfk}"></script>
 
 <!-- 2. Any element with data-cos-buy opens the Express COD Checkout Modal -->
 <button
@@ -124,9 +124,9 @@ POST ${safeBase}/api/v1/orders`;
 
 <!-- Optional: Full Storefront JS SDK (bootstrap, catalog, single product, search, checkout, tracking) -->
 <script>
-  // window.CommerceOS.getBootstrap().then(({ store, products, collections }) => console.log(store, products));
-  // window.CommerceOS.getProduct("${safeSku}").then(({ product }) => console.log(product));
-  // window.CommerceOS.trackOrder("ORD-1001").then(console.log);
+  // window.MadeMinds.getBootstrap().then(({ store, products, collections }) => console.log(store, products));
+  // window.MadeMinds.getProduct("${safeSku}").then(({ product }) => console.log(product));
+  // window.MadeMinds.trackOrder("ORD-1001").then(console.log);
 </script>`;
   }
 
@@ -184,7 +184,7 @@ export default function LandingPage() {
   }
 
   if (framework === "react") {
-    return `// src/lib/commerceos.js (Works in Vite, Create React App, Remix, Expo Web)
+    return `// src/lib/mademinds.js (Works in Vite, Create React App, Remix, Expo Web)
 const BASE_URL = "${safeBase}";
 const STORE_SLUG = "${safeStore}";
 
@@ -216,7 +216,7 @@ export async function placeLandingPageOrder({ name, phone, city, address, sku = 
   }
 
   if (framework === "angular") {
-    return `// src/app/services/commerceos.service.ts (Angular 16 / 17 / 18 / 19)
+    return `// src/app/services/mademinds.service.ts (Angular 16 / 17 / 18 / 19)
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -230,7 +230,7 @@ export interface CodCheckoutInput {
 }
 
 @Injectable({ providedIn: 'root' })
-export class CommerceOsService {
+export class MadeMindsService {
   private http = inject(HttpClient);
   private readonly baseUrl = '${safeBase}/api/v1/public/store/${safeStore}';
 
@@ -254,16 +254,16 @@ export class CommerceOsService {
 
   return `<?php
 /**
- * CommerceOS PHP / Laravel / WordPress Connector
+ * MadeMinds PHP / Laravel / WordPress Connector
  * Supports BOTH Public Storefront Checkout AND Server-to-Server Scoped Key API.
  */
-define('COMMERCEOS_BASE', '${safeBase}');
-define('COMMERCEOS_STORE', '${safeStore}');
-define('COMMERCEOS_API_KEY', '${secretKeyPlaceholder}'); // Optional for server-only /api/v1/orders
+define('MADEMINDS_BASE', '${safeBase}');
+define('MADEMINDS_STORE', '${safeStore}');
+define('MADEMINDS_API_KEY', '${secretKeyPlaceholder}'); // Optional for server-only /api/v1/orders
 
 // 1. Fetch store catalog & variants
-function commerceos_get_catalog(): array {
-    $ch = curl_init(COMMERCEOS_BASE . '/api/v1/public/store/' . urlencode(COMMERCEOS_STORE) . '/catalog');
+function mademinds_get_catalog(): array {
+    $ch = curl_init(MADEMINDS_BASE . '/api/v1/public/store/' . urlencode(MADEMINDS_STORE) . '/catalog');
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12]);
     $raw = curl_exec($ch);
     curl_close($ch);
@@ -271,7 +271,7 @@ function commerceos_get_catalog(): array {
 }
 
 // 2. Submit COD order from any PHP landing page form (auto-reserves stock + runs Jev COD Risk Shield)
-function commerceos_place_cod_order(array $customer, string $sku = '${safeSku}', int $qty = 1): array {
+function mademinds_place_cod_order(array $customer, string $sku = '${safeSku}', int $qty = 1): array {
     $payload = json_encode([
         'items' => [['sku' => $sku, 'quantity' => $qty]],
         'customerName' => $customer['name'],
@@ -282,7 +282,7 @@ function commerceos_place_cod_order(array $customer, string $sku = '${safeSku}',
         'sourceChannel' => 'php',
     ]);
 
-    $ch = curl_init(COMMERCEOS_BASE . '/api/v1/public/store/' . urlencode(COMMERCEOS_STORE) . '/checkout');
+    $ch = curl_init(MADEMINDS_BASE . '/api/v1/public/store/' . urlencode(MADEMINDS_STORE) . '/checkout');
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $payload,
@@ -496,18 +496,18 @@ export default function IntegrationsWorkspace() {
     }
 
     try {
-      if (typeof window !== "undefined" && !window.CommerceOS) {
+      if (typeof window !== "undefined" && !window.MadeMinds) {
         await new Promise((resolve, reject) => {
           const s = document.createElement("script");
-          s.src = "/sdk/commerceos.js";
+          s.src = "/sdk/mademinds.js";
           s.setAttribute("data-store", activeStoreSlug);
           s.onload = resolve;
-          s.onerror = () => reject(new Error("Failed to load /sdk/commerceos.js"));
+          s.onerror = () => reject(new Error("Failed to load /sdk/mademinds.js"));
           document.body.appendChild(s);
         });
       }
-      window.CommerceOS.init({ baseUrl, store: activeStoreSlug });
-      await window.CommerceOS.openCheckoutModal({ sku: targetSku, store: activeStoreSlug });
+      window.MadeMinds.init({ baseUrl, store: activeStoreSlug });
+      await window.MadeMinds.openCheckoutModal({ sku: targetSku, store: activeStoreSlug });
     } catch (err) {
       setStatusTone("error");
       setStatusMessage(err?.message || "Unable to open SDK checkout preview.");

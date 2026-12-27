@@ -1,5 +1,5 @@
 /**
- * Minimal, razor-sharp enterprise documentation chapters for CommerceOS.
+ * Minimal, razor-sharp enterprise documentation chapters for MadeMinds.
  * Zero fluff — scannable cards, visual steps, compact tables, and live workspace credentials.
  */
 
@@ -353,7 +353,7 @@ else location.href = \`/track/\${res.order.orderNumber}\`; // your own tracking 
             },
             {
               label: "2-Line HTML Widget",
-              code: `<script src="${safeBase}/sdk/commerceos.js" data-key="${safeKey}"></script>
+              code: `<script src="${safeBase}/sdk/mademinds.js" data-key="${safeKey}"></script>
 
 <button data-cos-buy="${safeSku}">Order Now — Cash on Delivery</button>`,
             },
@@ -631,8 +631,8 @@ if (res.payment?.payUrl) {
 
 export async function POST(req: Request) {
   const raw = await req.text();
-  const sig = req.headers.get("x-commerceos-signature") || "";
-  const expected = "sha256=" + createHmac("sha256", process.env.COMMERCEOS_WEBHOOK_SECRET!).update(raw).digest("hex");
+  const sig = req.headers.get("x-mademinds-signature") || "";
+  const expected = "sha256=" + createHmac("sha256", process.env.MADEMINDS_WEBHOOK_SECRET!).update(raw).digest("hex");
 
   if (sig.length !== expected.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
     return Response.json({ error: "Invalid signature" }, { status: 401 });

@@ -126,7 +126,9 @@ export class BillingController {
       stripeConfigured,
       bankTransferEnabled: row?.bankTransferEnabled ?? true,
       bankDetails: {
-        bankAccountTitle: row?.bankAccountTitle || "CommerceOS Technologies",
+        // "CommerceOS Technologies" is the database's own default, not a title somebody entered.
+        bankAccountTitle:
+          row?.bankAccountTitle && row.bankAccountTitle !== "CommerceOS Technologies" ? row.bankAccountTitle : "MadeMinds",
         bankName: row?.bankName || "Meezan Bank / Commercial Bank",
         accountNumber: row?.accountNumber || "",
         iban: row?.iban || "",

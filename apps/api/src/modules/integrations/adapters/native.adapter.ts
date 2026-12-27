@@ -13,7 +13,7 @@ import {
 } from "@commerce-os/shared";
 
 /**
- * Built-in adapter for businesses operating directly inside CommerceOS
+ * Built-in adapter for businesses operating directly inside MadeMinds
  * (social commerce, WhatsApp/Instagram orders, wholesale, or custom direct sales)
  * without an external Shopify or WooCommerce storefront.
  */
@@ -31,7 +31,7 @@ export class NativeDirectStoreAdapter implements CommercePlatformAdapter {
     webhooks: false,
   };
   readonly setup: IntegrationSetupGuide = {
-    tagline: "Sell directly from CommerceOS — WhatsApp, Instagram, wholesale or the hosted storefront.",
+    tagline: "Sell directly from MadeMinds — WhatsApp, Instagram, wholesale or the hosted storefront.",
     domain: null,
     credentialFields: [],
     steps: ["No external credentials needed. Click Connect to mark this store as a direct-operations store."],

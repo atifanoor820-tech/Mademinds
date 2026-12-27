@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CommerceOS Verified PostgreSQL Restore Script
+# MadeMinds Verified PostgreSQL Restore Script
 # Usage:
 #   ./scripts/ops/restore-postgres.sh \
 #     --backup-file=./backups/postgres/commerceos_commerce_os_20261121T120000Z.dump.enc \

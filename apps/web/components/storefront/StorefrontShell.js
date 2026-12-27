@@ -414,7 +414,7 @@ export default function StorefrontShell({ slug, store, pages = [], title = "", p
                 fontWeight: 600,
               }}
             >
-              <Sparkles size={11} color={accent} /> Powered by CommerceOS
+              <Sparkles size={11} color={accent} /> Powered by MadeMinds
             </span>
           )}
         </div>

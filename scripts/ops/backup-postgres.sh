@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CommerceOS Automated Encrypted PostgreSQL Backup Script
+# MadeMinds Automated Encrypted PostgreSQL Backup Script
 # Usage:
 #   DATABASE_ADMIN_URL="postgresql://..." BACKUP_ENCRYPTION_KEY="..." ./scripts/ops/backup-postgres.sh
 

@@ -73,7 +73,7 @@ export default function MessagingAutomationsPanel() {
   });
 
   // Test message form
-  const [testForm, setTestForm] = useState({ channel: "whatsapp", recipient: "", body: "Hello from CommerceOS!" });
+  const [testForm, setTestForm] = useState({ channel: "whatsapp", recipient: "", body: "Hello from MadeMinds!" });
 
   // Automation form
   const [autoForm, setAutoForm] = useState({

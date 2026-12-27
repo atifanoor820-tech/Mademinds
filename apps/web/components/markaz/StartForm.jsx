@@ -119,10 +119,10 @@ export default function StartForm() {
             <form className="sform" onSubmit={submit} noValidate>
               {field("name", s.name, { autoComplete: "name" })}
               {field("phone", s.phone, { type: "tel", inputMode: "tel", dir: "ltr", autoComplete: "tel", placeholder: quote && !quote.localPayments ? "+971 50 123 4567" : "0300 1234567" })}
-              <label className="sform__field">
-                <span>{pricing.country}</span>
+              <div className="sform__field">
+                <span aria-hidden="true">{pricing.country}</span>
                 <CountryField lang={lang} />
-              </label>
+              </div>
               {field("sells", s.sells, { placeholder: s.sellsPh })}
               <fieldset className="sform__plans">
                 <legend>{s.plan}</legend>

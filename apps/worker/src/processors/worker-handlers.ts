@@ -636,7 +636,7 @@ export async function processOutboundWebhook(job: Job, deps: WorkerDeps) {
     const bodyText = JSON.stringify({
       id: resolvedEventId,
       event: hookName,
-      source: "CommerceOS",
+      source: "MadeMinds",
       workspaceId,
       timestamp: new Date().toISOString(),
       data: payload,
@@ -644,12 +644,16 @@ export async function processOutboundWebhook(job: Job, deps: WorkerDeps) {
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      "X-CommerceOS-Event": hookName,
-      "X-CommerceOS-Delivery-Id": deliveryId,
+      "X-MadeMinds-Event": hookName,
+      "X-MadeMinds-Delivery-Id": deliveryId,
     };
     if (secret) {
-      headers["X-CommerceOS-Secret"] = secret;
-      headers["X-CommerceOS-Signature"] = `sha256=${createHmac("sha256", secret).update(bodyText).digest("hex")}`;
+      headers["X-MadeMinds-Secret"] = secret;
+      headers["X-MadeMinds-Signature"] = `sha256=${createHmac("sha256", secret).update(bodyText).digest("hex")}`;
+    }
+    // The same headers under their name before December 2026, for receivers that still read them.
+    for (const [name, value] of Object.entries(headers)) {
+      if (name.startsWith("X-MadeMinds-")) headers[name.replace("MadeMinds", "CommerceOS")] = value;
     }
 
     let response: Response;
@@ -757,7 +761,7 @@ function buildNotificationEmail(
   data: Record<string, unknown>,
 ): { template: string; subject: string; text: string; html: string } {
   const explicitTemplate = String(data.template || "").trim();
-  const workspaceName = String(data.workspaceName || "CommerceOS");
+  const workspaceName = String(data.workspaceName || "MadeMinds");
 
   if (explicitTemplate === "password_reset" || jobName === "password-reset-email") {
     const name = String(data.name || "there");
@@ -774,7 +778,7 @@ function buildNotificationEmail(
   if (explicitTemplate === "team_invitation" || jobName === "team-invitation-email") {
     const roleName = String(data.roleName || "Team Member");
     const inviteUrl = String(data.inviteUrl || "");
-    const subject = String(data.subject || `You are invited to join ${workspaceName} on CommerceOS`);
+    const subject = String(data.subject || `You are invited to join ${workspaceName} on MadeMinds`);
     const text = String(
       data.text ||
         `You have been invited to join ${workspaceName} as ${roleName}. Open this link to accept your invitation (expires in 7 days): ${inviteUrl}`,
@@ -873,9 +877,9 @@ async function sendNotificationEmail(job: Job, deps: WorkerDeps) {
     return { skipped: true, template: email.template };
   }
 
-  const workspaceName = String(data.workspaceName || "CommerceOS");
+  const workspaceName = String(data.workspaceName || "MadeMinds");
   await transporter.sendMail({
-    ...storeMailFields(data, process.env.SMTP_FROM || `"${workspaceName}" <${process.env.SMTP_USER || "noreply@commerceos.local"}>`),
+    ...storeMailFields(data, process.env.SMTP_FROM || `"${workspaceName}" <${process.env.SMTP_USER || "noreply@mademinds.local"}>`),
     to,
     subject: email.subject,
     text: email.text,

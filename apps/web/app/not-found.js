@@ -31,7 +31,7 @@ export default function NotFound() {
         <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: "#c4511f", margin: "0 0 8px" }}>404</p>
         <h1 style={{ margin: "0 0 10px", fontSize: 24, fontWeight: 700, letterSpacing: "-0.02em" }}>Page not found</h1>
         <p style={{ color: "#65635d", fontSize: 14, lineHeight: 1.55, marginBottom: 22 }}>
-          This route does not exist in your CommerceOS workspace.
+          This route does not exist in your MadeMinds workspace.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
           <a

@@ -123,7 +123,7 @@ export class LeopardsCourierAdapter implements CourierProviderAdapter {
       booked_packet_order_id: req.orderNumber,
       origin_city: String(ctx.settings?.originCity || "self"),
       destination_city: req.destinationCity,
-      shipment_name_eng: String(ctx.settings?.shipperName || "CommerceOS Merchant"),
+      shipment_name_eng: String(ctx.settings?.shipperName || "MadeMinds Merchant"),
       shipment_email: String(ctx.settings?.shipperEmail || ""),
       shipment_phone: String(ctx.settings?.shipperPhone || ""),
       shipment_address: String(ctx.pickupAddressCode || ctx.settings?.shipperAddress || ""),

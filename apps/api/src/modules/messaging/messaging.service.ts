@@ -294,9 +294,11 @@ export class MessagingService {
           });
           const headers: Record<string, string> = { "Content-Type": "application/json" };
           if (creds.webhookSecret) {
-            headers["X-CommerceOS-Signature"] = createHmac("sha256", creds.webhookSecret)
+            headers["X-MadeMinds-Signature"] = createHmac("sha256", creds.webhookSecret)
               .update(serialized)
               .digest("hex");
+            // Header name before December 2026, for receivers that still read it.
+            headers["X-CommerceOS-Signature"] = headers["X-MadeMinds-Signature"];
           }
           const res = await fetch(safeUrl.toString(), {
             method: "POST",
@@ -438,7 +440,7 @@ export class MessagingService {
           messagingAccountId: rule.messagingAccountId,
           channel,
           recipient,
-          subject: `${rule.name} — ${params.variables.store_name || "CommerceOS"}`,
+          subject: `${rule.name} — ${params.variables.store_name || "MadeMinds"}`,
           body: rendered,
           interactiveCodOrderNumber:
             params.triggerEvent === "order_placed_cod" && params.variables.order_number

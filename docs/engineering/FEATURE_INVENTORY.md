@@ -1,4 +1,4 @@
-# CommerceOS — Feature Inventory & Readiness Matrix
+# MadeMinds — Feature Inventory & Readiness Matrix
 
 **Audit Date:** 2026-11-21  
 **Status Legend:**
@@ -8,7 +8,7 @@
 - **Missing** — Feature is absent from backend, database, and/or frontend.
 - **Broken** — Feature has a critical functional defect, security flaw, or unreachable UI preventing safe production use.
 - **Duplicated** — Multiple overlapping endpoints or UI workspaces implement the same capability inconsistently.
-- **Deprecated / Out of Scope** — Legacy or explicitly excluded from active CommerceOS roadmap.
+- **Deprecated / Out of Scope** — Legacy or explicitly excluded from active MadeMinds roadmap.
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. Core CommerceOS Business Modules
+## 2. Core MadeMinds Business Modules
 
 ### 2.1 Catalog (`CatalogController`, `ProductsWorkspace.js`, `CategoriesWorkspace.js`)
 | Feature | Classification | Notes |
@@ -129,7 +129,7 @@
 | Workspace, Store, Team, Roles, API Keys & Audit Settings | **Complete and verified** | Fixed in Phases 2 & 4: Added dedicated **API Keys** tab to `SettingsWorkspace.js` (`/settings`); enforced `maxMembers`, `storeIds` ownership validation, last-owner deletion guard, and SQL-level `listAuditLogs` filtering. |
 | System Health Diagnostics | **Complete and verified** | Fixed in Phase 1: Live `getRlsDiagnostics()` verifies PostgreSQL RLS & runtime security state. |
 | Guided Onboarding & Notifications Drawer | **Complete and verified** | `GET/POST /api/v1/notifications`, `GET /api/v1/security/onboarding` | `NotificationsAndSecurityDrawer.js`, `AdminDashboard.js` | Fixed in Phases 2, 3 & 5: Mounted in `.adminTopActions`, supports `team`/`personal` notification scopes + user-filtered SSE dispatch (`phase5-realtime.test.ts`), and renders auto-dismissing live toasts + live unread counts on `notification.created`. |
-| Plugins & Outbound Webhooks | **Complete and verified** | Fixed in Phases 4 & 5: Worker `processOutboundWebhook` fans out 1 BullMQ job per plugin (with `completedPluginKeys` retry deduplication), validates DNS + `redirect: "manual"`, signs `X-CommerceOS-Secret` + HMAC `X-CommerceOS-Signature`, and enqueues `onOrderCreated`/`onOrderDelivered`/`onOrderCancelled` across API & Worker (`phase5-worker.test.ts`). |
+| Plugins & Outbound Webhooks | **Complete and verified** | Fixed in Phases 4 & 5: Worker `processOutboundWebhook` fans out 1 BullMQ job per plugin (with `completedPluginKeys` retry deduplication), validates DNS + `redirect: "manual"`, signs `X-MadeMinds-Secret` + HMAC `X-MadeMinds-Signature`, and enqueues `onOrderCreated`/`onOrderDelivered`/`onOrderCancelled` across API & Worker (`phase5-worker.test.ts`). |
 | Meta Pixel & CAPI Events | **Complete and verified** | Fixed in Phases 2 & 4: Store isolation enforced; external Meta Graph API `fetch` in `POST /api/v1/events/test` moved outside `withTenant` DB transaction. |
 | Realtime SSE Stream | **Complete and verified** | `RealtimeController`, `RedisService` | `tenantContext.js`, `NotificationsAndSecurityDrawer.js`, `AdminDashboard.js` | Fixed in Phases 1–5: `tenantContext.js` subscribes to all 10 `RealtimeEventType` events (`subscribeRealtime`); Redis refcounting prevents cross-tab drops; `/api/v1/stream` isolates `storeId`, `allowedStoreIds`, and `userId` (`phase5-realtime.test.ts`) with destroyed-stream write guards; `AdminDashboard.js` debounces refreshes on order/catalog/inventory/courier/settlement SSE events. |
 
@@ -143,4 +143,4 @@
 | **WooCommerce Adapter & Sync** | **Out of Scope (Removed from Backlog)** | `apps/api/src/modules/integrations/adapters/woocommerce.adapter.ts`, `IntegrationsWorkspace.js` | Do NOT implement or extend. Preserve existing files/schema until dependencies are cleanly decoupled. |
 | **External Commerce Sync Worker (`commerce-sync`)** | **Out of Scope (Stub)** | `processCommerceSync` in `worker-handlers.ts`, `POST /api/v1/webhooks/commerce/:platform/:storeId` | Do NOT implement external platform sync. |
 | **Legacy Dead Frontend Code in `AdminDashboard.js`** | **Removed (Phase 3)** | ~1,330 lines of unused components (`DashboardHome`, `ExecutiveAnalyticsSuite`, `CustomersPanel`, `demoOrders`, duplicate `AdminLoadingShell`) + orphaned `WorkspaceBar.js` | Removed in Phase 3 while extracting `CategoriesWorkspace.js`, `ProductsWorkspace.js`, `OrdersWorkspace.js`, `InventoryWorkspace.js`, `CourierWorkspace.js`, `VariantInventoryDrawer.js`, `AdminSharedUi.js`, and `orderPrintTemplates.js`. |
-| **Legacy Supabase Migration Script** | **Deprecated / Incomplete** | `apps/api/src/db/migrate-from-supabase.ts`, `.env.local` | Incomplete (skips items/categories/customers/finance). Not needed for standalone CommerceOS runtime. |
+| **Legacy Supabase Migration Script** | **Deprecated / Incomplete** | `apps/api/src/db/migrate-from-supabase.ts`, `.env.local` | Incomplete (skips items/categories/customers/finance). Not needed for standalone MadeMinds runtime. |

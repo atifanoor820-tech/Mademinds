@@ -1325,7 +1325,7 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
               <input
                 type="text"
                 maxLength={60}
-                placeholder={name ? `${name} | CommerceOS Online Store` : "Category Title for Search Engines"}
+                placeholder={name ? `${name} | MadeMinds Online Store` : "Category Title for Search Engines"}
                 value={seoTitle}
                 onChange={(e) => setSeoTitle(e.target.value)}
               />
@@ -1337,7 +1337,7 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
                 rows={2}
                 maxLength={160}
                 placeholder={
-                  description || "Explore curated collections on CommerceOS with fast delivery."
+                  description || "Explore curated collections on MadeMinds with fast delivery."
                 }
                 value={seoDescription}
                 onChange={(e) => setSeoDescription(e.target.value)}
@@ -1348,11 +1348,11 @@ export function CategoryEditModal({ category, mainCategories = [], onClose, onSa
             <div className="shopifyGooglePreview">
               <span className="shopifyGoogleUrl">{liveUrl}</span>
               <span className="shopifyGoogleTitle">
-                {seoTitle || (name ? `${name} | CommerceOS` : "Collection Title | CommerceOS")}
+                {seoTitle || (name ? `${name} | MadeMinds` : "Collection Title | MadeMinds")}
               </span>
               <span className="shopifyGoogleDesc">
                 {seoDescription ||
-                  (description ? description.slice(0, 150) : "Explore curated collections on CommerceOS with fast delivery.")}
+                  (description ? description.slice(0, 150) : "Explore curated collections on MadeMinds with fast delivery.")}
               </span>
             </div>
           </div>
