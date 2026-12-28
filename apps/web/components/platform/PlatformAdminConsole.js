@@ -18,6 +18,7 @@ import {
   Settings,
   ShieldAlert,
   Sparkles,
+  Users,
   X,
   XCircle,
 } from "lucide-react";
@@ -27,6 +28,8 @@ import { useTenant } from "../../lib/tenantContext";
 import SpotlightCard from "../reactbits/SpotlightCard";
 import CountUp from "../reactbits/CountUp";
 import MarketplaceReview from "./MarketplaceReview";
+import PlatformUsers from "./PlatformUsers";
+import Pill from "./StatusPill";
 
 /** "starter" is what Launch was called before. */
 const planCodeOf = (ws) => {
@@ -36,40 +39,6 @@ const planCodeOf = (ws) => {
 
 function formatMinor(minor, curr = "USD") {
   return formatTenantMoney(Number(minor || 0) / 100, curr);
-}
-
-function Pill({ status }) {
-  const styles = {
-    active: { bg: "var(--dash-ok-bg, #edf1ea)", color: "var(--dash-ok, #5c6e54)", border: "var(--dash-border-strong, #dee5db)" },
-    paid: { bg: "var(--dash-ok-bg, #edf1ea)", color: "var(--dash-ok, #5c6e54)", border: "var(--dash-border-strong, #dee5db)" },
-    trialing: { bg: "var(--dash-accent-soft, #fdf3ee)", color: "var(--dash-accent-ink, #9a3d15)", border: "#e9a47f" },
-    under_review: { bg: "var(--dash-accent-soft, #fbf1eb)", color: "var(--dash-accent-ink, #9a3d15)", border: "var(--dash-border, #f7e3d7)" },
-    pending: { bg: "var(--dash-surface-2, #faf8f4)", color: "var(--dash-muted, #5c4b43)", border: "var(--dash-border-strong, #dccab8)" },
-    suspended: { bg: "var(--dash-danger-bg, #fff1f2)", color: "var(--dash-danger, #be123c)", border: "#fecdd3" },
-    rejected: { bg: "var(--dash-danger-bg, #fff1f2)", color: "var(--dash-danger, #be123c)", border: "#fecdd3" },
-    past_due: { bg: "var(--dash-danger-bg, #fff1f2)", color: "var(--dash-danger, #be123c)", border: "#fecdd3" },
-    cancelled: { bg: "var(--dash-surface-2, #faf8f4)", color: "var(--dash-muted, #74635a)", border: "var(--dash-border-strong, #dccab8)" },
-  };
-  const s = styles[String(status || "").toLowerCase()] || styles.pending;
-  return (
-    <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "2px 9px",
-        borderRadius: "999px",
-        fontSize: "11.5px",
-        fontWeight: 650,
-        background: s.bg,
-        color: s.color,
-        border: `1px solid ${s.border}`,
-        textTransform: "capitalize",
-        whiteSpace: "nowrap",
-      }}
-    >
-      {String(status || "unknown").replaceAll("_", " ")}
-    </span>
-  );
 }
 
 function UsageBar({ used = 0, max = 1, label }) {
@@ -105,7 +74,7 @@ export default function PlatformAdminConsole() {
   useEffect(() => {
     setDashTheme(document.documentElement.getAttribute("data-dash-theme") === "light" ? "light" : "dark");
   }, []);
-  const [tab, setTab] = useState("workspaces"); // "workspaces" | "invoices" | "plans" | "themes" | "settings"
+  const [tab, setTab] = useState("workspaces"); // "workspaces" | "users" | "invoices" | "plans" | "themes" | "settings"
   const [overview, setOverview] = useState(null);
   const [workspaces, setWorkspaces] = useState([]);
   const [invoices, setInvoices] = useState([]);
@@ -545,6 +514,7 @@ export default function PlatformAdminConsole() {
         <div className="wsSubTabBar">
           {[
             { id: "workspaces", label: `Workspaces & Subscriptions (${workspaces.length})`, icon: Building2 },
+            { id: "users", label: `Users${overview ? ` (${overview.totalUsers ?? 0})` : ""}`, icon: Users },
             {
               id: "invoices",
               label: `Payments & Bank Approvals${overview?.pendingBankTransfers ? ` (${overview.pendingBankTransfers} Pending)` : ""}`,
@@ -570,6 +540,16 @@ export default function PlatformAdminConsole() {
         </div>
 
         {tab === "themes" && <MarketplaceReview />}
+
+        {tab === "users" && (
+          <PlatformUsers
+            onOpenWorkspace={(ws) => {
+              setWsStatus("all");
+              setWsSearch(ws.slug);
+              setTab("workspaces");
+            }}
+          />
+        )}
 
         {/* TAB 1: BRAND WORKSPACES */}
         {tab === "workspaces" && (

@@ -132,6 +132,10 @@ test("Phase 8 / BillingController & PlatformAdminController routes, RBAC & Super
     (err: unknown) => err instanceof ForbiddenException,
   );
   await assert.rejects(
+    () => platformCtrl.listAllUsers(regularOwnerTenant),
+    (err: unknown) => err instanceof ForbiddenException,
+  );
+  await assert.rejects(
     () => platformCtrl.reviewBankTransferInvoice(regularOwnerTenant, "inv-1", { action: "approve" }),
     (err: unknown) => err instanceof ForbiddenException,
   );

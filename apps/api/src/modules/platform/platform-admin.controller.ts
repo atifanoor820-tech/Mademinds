@@ -9,7 +9,7 @@ import {
   Post,
   Query,
 } from "@nestjs/common";
-import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { computeNextPeriodEnd, getSaasPlan, planMonthlyUsdMinor } from "@commerce-os/shared";
 import { activatePlan } from "../../common/plan-limits";
@@ -21,6 +21,7 @@ import {
   notifications,
   orders,
   platformBillingSettings,
+  roles,
   stores,
   subscriptions,
   users,
@@ -60,6 +61,8 @@ const UpdatePlatformBillingSettingsSchema = z.object({
   cardGatewayEnabled: z.boolean().optional(),
   bankTransferEnabled: z.boolean().optional(),
 });
+
+const USERS_PAGE_SIZE = 50;
 
 function assertPlatformSuperAdmin(tenant: TenantContext): void {
   if (!tenant?.isPlatformSuperAdmin) {
@@ -217,6 +220,97 @@ export class PlatformAdminController {
         });
 
       return { success: true, workspaces: filtered };
+    });
+  }
+
+  /** Everyone who has an account, with the workspaces they are in and what those pay for. Never returns password or 2FA data. */
+  @Get("users")
+  async listAllUsers(
+    @CurrentTenant() tenant: TenantContext,
+    @Query("search") search = "",
+    @Query("plan") plan = "all",
+    @Query("page") pageParam = "1",
+  ) {
+    assertPlatformSuperAdmin(tenant);
+
+    const page = Math.min(Math.max(Math.trunc(Number(pageParam)) || 1, 1), 100_000);
+    const q = String(search || "").trim().toLowerCase().slice(0, 120);
+    const like = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+    // "starter" is what Launch was called before.
+    const planCodes = plan === "launch" ? ["launch", "starter"] : [String(plan)];
+
+    return this.dbService.withPlatformScope(async (tx) => {
+      const inWorkspace = (condition: ReturnType<typeof sql>) => sql`exists (
+        select 1 from ${workspaceMembers}
+        join ${workspaces} on ${workspaces.id} = ${workspaceMembers.workspaceId}
+        left join ${subscriptions} on ${subscriptions.workspaceId} = ${workspaces.id}
+        where ${workspaceMembers.userId} = ${users.id} and ${condition}
+      )`;
+      const where = and(
+        q
+          ? sql`(lower(${users.name}) like ${like} or lower(${users.email}) like ${like} or ${inWorkspace(sql`lower(${workspaces.name}) like ${like}`)})`
+          : undefined,
+        plan && plan !== "all"
+          ? inWorkspace(inArray(sql`coalesce(${subscriptions.planCode}, ${workspaces.planTier})`, planCodes))
+          : undefined,
+      );
+
+      const [[totalRow], userRows] = await Promise.all([
+        tx.select({ count: sql<number>`count(*)::int` }).from(users).where(where),
+        tx
+          .select({
+            id: users.id,
+            name: users.name,
+            email: users.email,
+            status: users.status,
+            isPlatformSuperAdmin: users.isPlatformSuperAdmin,
+            lastLoginAt: users.lastLoginAt,
+            createdAt: users.createdAt,
+          })
+          .from(users)
+          .where(where)
+          .orderBy(desc(users.createdAt), desc(users.id))
+          .limit(USERS_PAGE_SIZE)
+          .offset((page - 1) * USERS_PAGE_SIZE),
+      ]);
+
+      const memberships = userRows.length
+        ? await tx
+            .select({
+              userId: workspaceMembers.userId,
+              workspaceId: workspaces.id,
+              name: workspaces.name,
+              slug: workspaces.slug,
+              status: workspaces.status,
+              roleName: roles.name,
+              memberStatus: workspaceMembers.status,
+              planTier: workspaces.planTier,
+              planCode: subscriptions.planCode,
+              subscriptionStatus: subscriptions.status,
+              billingCycle: subscriptions.billingCycle,
+              trialEndsAt: subscriptions.trialEndsAt,
+              currentPeriodEnd: subscriptions.currentPeriodEnd,
+            })
+            .from(workspaceMembers)
+            .innerJoin(workspaces, eq(workspaces.id, workspaceMembers.workspaceId))
+            .innerJoin(roles, eq(roles.id, workspaceMembers.roleId))
+            .leftJoin(subscriptions, eq(subscriptions.workspaceId, workspaces.id))
+            .where(inArray(workspaceMembers.userId, userRows.map((u) => u.id)))
+            .orderBy(workspaceMembers.createdAt)
+        : [];
+
+      return {
+        success: true,
+        total: Number(totalRow?.count || 0),
+        page,
+        pageSize: USERS_PAGE_SIZE,
+        users: userRows.map((user) => ({
+          ...user,
+          workspaces: memberships
+            .filter((m) => m.userId === user.id)
+            .map(({ userId: _userId, planTier, planCode, ...m }) => ({ ...m, planCode: planCode || planTier })),
+        })),
+      };
     });
   }
 
