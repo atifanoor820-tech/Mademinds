@@ -164,12 +164,12 @@
    {
     "key": "hintDesktop",
     "label": "Hero: hint (computer)",
-    "default": "Hover a kurti · click to look closer"
+    "default": "Hover a piece · click to look closer"
    },
    {
     "key": "hintMobile",
     "label": "Hero: hint (phone)",
-    "default": "Tap a kurti to turn it · tap again to look closer"
+    "default": "Tap a piece to turn it · tap again to look closer"
    },
    {
     "key": "wheelTitle",
@@ -179,7 +179,7 @@
    {
     "key": "wheelSmall",
     "label": "Product wheel: small text",
-    "default": "Aylin Kurti"
+    "default": "Aylin"
    },
    {
     "key": "quoteLine1",
@@ -194,7 +194,7 @@
    {
     "key": "quoteText",
     "label": "Brand quote: text",
-    "default": "Breathable cotton, honest stitching and lace finished by hand — kurtis made for long Lahore summers and every beautiful moment in between."
+    "default": "Breathable cotton, honest stitching and lace finished by hand — clothes made for long Lahore summers and every beautiful moment in between."
    },
    {
     "key": "lookbookSmall",
@@ -235,7 +235,7 @@
    {
     "key": "slide1Text",
     "label": "Slider 1: text",
-    "default": "Pure Pakistani cotton kurtis & co-ord sets, now live.",
+    "default": "Pure Pakistani cotton outfits & co-ord sets, now live.",
     "reload": true
    },
    {

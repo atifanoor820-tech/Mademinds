@@ -168,3 +168,11 @@ test("nobody sees the platform's old name, and websites that still use it keep w
   assert.match(readFileSync(path.join(root, "apps/web/public/sdk/mademinds.js"), "utf8"), /global\.CommerceOS = MadeMinds;/);
   assert.match(readFileSync(path.join(root, "apps/web/next.config.mjs"), "utf8"), /source: "\/sdk\/commerceos\.js", destination: "\/sdk\/mademinds\.js"/);
 });
+
+test("no product category is filled in for the merchant, so a connected website shows only the store's own", () => {
+  for (const file of ["AdminDashboard.js", "ArticlePriceCalculator.js", "catalog/ProductsWorkspace.js", "inventory/InventoryWorkspace.js"]) {
+    const code = readFileSync(path.join(root, "apps/web/components", file), "utf8");
+    assert.doesNotMatch(code, /kurti/i, file);
+    assert.doesNotMatch(code, /(setProductCategory|setArticleCategory|setNewCategory)\("[^"]|newProductCategory: "[^"]/, file);
+  }
+});

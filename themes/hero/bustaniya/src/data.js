@@ -41,7 +41,7 @@ export const NAV = window.MM
     ]
   : [
       { label: 'Home', href: '#top' },
-      { label: 'Kurtis', href: '#rail' },
+      { label: 'Collection', href: '#rail' },
       { label: 'Colours', href: '#colours' },
       { label: 'Co-ord Sets', href: '#coords' },
       { label: 'New Arrivals', href: '#rack' },
@@ -55,7 +55,7 @@ const photo = (key, demo) => (window.MM && window.MM.image(key)) || demo;
 const KURTI_PRICE = 4899;
 const KURTI_COMPARE = 5600;
 const colour = (slug, name, swatch) => ({
-  name: `Aylin Kurti — ${name}`,
+  name: `Aylin — ${name}`,
   short: name,
   swatch,
   price: KURTI_PRICE,
@@ -100,7 +100,7 @@ export const COORDS = MM ? live(12, 2) : [
 ];
 
 export const SLIDES = [
-  { title: 'Season ’26', text: 'Pure Pakistani cotton kurtis & co-ord sets, now live.', img: 'hero-desktop.webp', mobile: 'hero-mobile.webp' },
+  { title: 'Season ’26', text: 'Pure Pakistani cotton outfits & co-ord sets, now live.', img: 'hero-desktop.webp', mobile: 'hero-mobile.webp' },
   { title: 'Aylin', text: 'Hand-finished lace on breathable cotton — made for every beautiful moment.', img: 'aylin-set.webp', mobile: 'aylin-set.webp' },
 ].map((s, i) => {
   const n = `slide${i + 1}`;

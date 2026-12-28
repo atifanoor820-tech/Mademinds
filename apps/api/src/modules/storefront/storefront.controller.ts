@@ -319,6 +319,12 @@ export function getStorePublicSlug(store: { slug: string }, workspace: { slug: s
   return store.slug === "primary-store" ? workspace.slug : store.slug;
 }
 
+/** The dashboard saves "Uncategorized" for a product without a category; shoppers never see that as a category. */
+function realCategory(value: unknown): string {
+  const name = String(value || "").trim();
+  return name.toLowerCase() === "uncategorized" ? "" : name;
+}
+
 function maskCustomerFirstName(fullName?: string | null): string {
   const first = String(fullName || "Customer").trim().split(/\s+/)[0] || "Customer";
   return first.length <= 2 ? first : `${first.slice(0, 2)}${"•".repeat(Math.min(6, first.length - 2))}`;
@@ -1347,7 +1353,7 @@ export class StorefrontController {
           const text = translator.apply("product", p.id, { title: p.title, description: p.description || "", seoTitle: p.seoTitle || "", seoDescription: p.seoDescription || "" });
           const attrs = (p.attributes || {}) as Record<string, unknown>;
           const catObj = p.primaryCategoryId ? catById.get(p.primaryCategoryId) : undefined;
-          const categoryName = catObj ? translator.apply("category", catObj.id, { name: catObj.name }).name : String(attrs.category || "");
+          const categoryName = catObj ? translator.apply("category", catObj.id, { name: catObj.name }).name : realCategory(attrs.category);
 
           const mergedTags = [
             ...new Map(
@@ -1442,8 +1448,8 @@ export class StorefrontController {
             categoryId: p.primaryCategoryId,
             category: categoryName,
             categorySlug: catObj?.slug || "",
-            categories: Array.isArray(attrs.categories) && attrs.categories.length
-              ? attrs.categories.map(String)
+            categories: Array.isArray(attrs.categories) && attrs.categories.some(realCategory)
+              ? attrs.categories.map(realCategory).filter(Boolean)
               : categoryName
                 ? [categoryName]
                 : [],

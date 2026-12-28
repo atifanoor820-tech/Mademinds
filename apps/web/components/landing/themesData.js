@@ -20,7 +20,7 @@ export const THEMES = [
     url: "https://heros-kd3z.vercel.app/bustaniya/",
     domain: "bustaniya · demo store",
     category: "fashion",
-    blurb: "Elegant kurti storefront with colour variants, lookbook gallery and quick-view cart.",
+    blurb: "Elegant fashion storefront with colour variants, lookbook gallery and quick-view cart.",
     tags: ["Colour variants", "Lookbook", "COD checkout"],
     swatches: ["#2c2420", "#efe6da", "#b8875a"],
     palette: { background: "#fcfaf5", text: "#183d29", accent: "#d81b60" },

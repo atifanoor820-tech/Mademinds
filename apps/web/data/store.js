@@ -6,7 +6,7 @@ const categoryMetaSeparator = "||";
 
 export const categoryDetails = {};
 
-export const DEFAULT_KURTI_BOTTOM_OPTIONS = [];
+export const DEFAULT_BOTTOM_OPTIONS = [];
 export const DEFAULT_COORD_BOTTOM_OPTIONS = [];
 export const DEFAULT_SUIT_3PC_OPTIONS = [];
 

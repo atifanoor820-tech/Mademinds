@@ -9,7 +9,7 @@ import {
 import { hasPermission } from "@commerce-os/shared";
 import {
   categories as fallbackCategoryNames, categoryDetails, categoryToSlug, normalizeCategory,
-  DEFAULT_KURTI_BOTTOM_OPTIONS, DEFAULT_COORD_BOTTOM_OPTIONS, DEFAULT_SUIT_3PC_OPTIONS
+  DEFAULT_BOTTOM_OPTIONS, DEFAULT_COORD_BOTTOM_OPTIONS, DEFAULT_SUIT_3PC_OPTIONS
 } from "../data/store";
 import { detectColorsFromText, getColorHex } from "../data/variantOptions";
 import FinanceWorkspace from "./FinanceWorkspace";
@@ -282,7 +282,7 @@ export default function AdminDashboard({ initialSection = "" }) {
   const [enableBottomOptions, setEnableBottomOptions] = useState(false);
   const [newBottomName, setNewBottomName] = useState("");
   const [newBottomDelta, setNewBottomDelta] = useState(0);
-  const [productCategory, setProductCategory] = useState("Kurtis");
+  const [productCategory, setProductCategory] = useState("");
   const [additionalCategories, setAdditionalCategories] = useState([]);
   const [categoryPrices, setCategoryPrices] = useState({});
   const [sizeSearch, setSizeSearch] = useState("");
@@ -646,7 +646,7 @@ export default function AdminDashboard({ initialSection = "" }) {
 
   function openNewProductForm() {
     setEditingProduct(null);
-    setProductCategory("Kurtis");
+    setProductCategory("");
     setAdditionalCategories([]);
     setCategoryPrices({});
     setSelectedSizes(["XS", "S", "M", "L", "XL"]);
@@ -656,7 +656,7 @@ export default function AdminDashboard({ initialSection = "" }) {
     setProductAiDetecting(false);
     setProductAiResult(null);
     setEnableBottomOptions(true);
-    setBottomOptions(DEFAULT_KURTI_BOTTOM_OPTIONS);
+    setBottomOptions(DEFAULT_BOTTOM_OPTIONS);
     setNewBottomName("");
     setNewBottomDelta(0);
     setProductMedia([]);
@@ -677,7 +677,7 @@ export default function AdminDashboard({ initialSection = "" }) {
     if (!product) return;
     try {
       setEditingProduct(product);
-      const primaryCat = product.category || "Kurtis";
+      const primaryCat = product.category === "Uncategorized" ? "" : product.category || "";
       setProductCategory(primaryCat);
       const existingCats = Array.isArray(product.categories)
         ? product.categories
@@ -976,7 +976,7 @@ export default function AdminDashboard({ initialSection = "" }) {
       const cleanAdditional = additionalCategories
         .map((c) => String(c || "").trim())
         .filter((c) => c && normalizeCategory(c).toLowerCase() !== normalizeCategory(categoryVal).toLowerCase());
-      const allCategories = [categoryVal, ...cleanAdditional];
+      const allCategories = [categoryVal, ...cleanAdditional].filter(Boolean);
       const cleanCategoryPrices = {};
       Object.entries(categoryPrices || {}).forEach(([cat, pr]) => {
         if (Number(pr) > 0 && allCategories.some((c) => normalizeCategory(c).toLowerCase() === normalizeCategory(cat).toLowerCase())) {
@@ -1415,7 +1415,7 @@ export default function AdminDashboard({ initialSection = "" }) {
   function closeProductForm() {
     setShowProductForm(false);
     setEditingProduct(null);
-    setProductCategory("Kurtis");
+    setProductCategory("");
     setProductMedia([]);
     setProductImageUrl("");
     setMediaError("");
@@ -1553,7 +1553,7 @@ export default function AdminDashboard({ initialSection = "" }) {
     setProductPrice(calcData.price);
     setCostPerItem(calcData.costPerItem);
     setCostBreakdown(calcData.costBreakdown);
-    setProductCategory(calcData.category || "Kurtis");
+    setProductCategory(calcData.category || "");
     setTimeout(() => {
       const nameInput = document.querySelector('input[name="name"]');
       if (nameInput) nameInput.value = calcData.name || "";
@@ -1678,7 +1678,7 @@ export default function AdminDashboard({ initialSection = "" }) {
   );
   const canAccessActive = canUseAdminArea(currentAdminUser, navPermissionMap[active]);
   const mainCategoryOptions = catalogCategories.filter((category) => !category.parentSlug && category.status !== "Archived");
-  const activeCategoryRecord = mainCategoryOptions.find((category) => category.name === productCategory) || mainCategoryOptions[0];
+  const activeCategoryRecord = mainCategoryOptions.find((category) => category.name === productCategory);
   const productSubcategoryOptions = activeCategoryRecord
     ? catalogCategories.filter((category) => category.parentSlug === activeCategoryRecord.slug && category.status !== "Archived")
     : [];
@@ -2204,6 +2204,7 @@ export default function AdminDashboard({ initialSection = "" }) {
           {canAccessActive && active === "Price Calculator" && (
             <ArticlePriceCalculator
               products={products}
+              categories={mainCategoryOptions}
               onApplyToProduct={handleApplyCalculatorPricing}
             />
           )}
@@ -2493,6 +2494,7 @@ export default function AdminDashboard({ initialSection = "" }) {
             <ArticlePriceCalculator
               isOpenAsModal
               products={products}
+              categories={mainCategoryOptions}
               onClose={() => {
                 setShowPriceCalcModal(false);
                 setPriceCalcTargetProduct(null);

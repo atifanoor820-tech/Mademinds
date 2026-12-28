@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import {
   DEFAULT_COORD_BOTTOM_OPTIONS,
-  DEFAULT_KURTI_BOTTOM_OPTIONS,
+  DEFAULT_BOTTOM_OPTIONS,
   DEFAULT_SUIT_3PC_OPTIONS,
   normalizeCategory,
 } from "../../data/store";
@@ -86,7 +86,7 @@ function randomSkuSuffix(length = 4) {
   return out;
 }
 
-/** "Black Cotton Kurti" + "7Q4M" -> "BCK-7Q4M"; no title -> "SKU-7Q4M". */
+/** "Black Cotton Kit" + "7Q4M" -> "BCK-7Q4M"; no title -> "SKU-7Q4M". */
 function buildSku(title, suffix) {
   const words = String(title || "")
     .toUpperCase()
@@ -1900,7 +1900,7 @@ export function ProductEditorModal({
                               const checked = e.target.checked;
                               setEnableBottomOptions(checked);
                               if (checked && (!bottomOptions || !bottomOptions.length)) {
-                                setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_KURTI_BOTTOM_OPTIONS);
+                                setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_BOTTOM_OPTIONS);
                               }
                             }}
                             style={{ width: "16px", height: "16px", accentColor: "var(--dash-accent)" }}
@@ -1919,7 +1919,7 @@ export function ProductEditorModal({
                               </div>
                               <button
                                 type="button"
-                                onClick={() => setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_KURTI_BOTTOM_OPTIONS)}
+                                onClick={() => setBottomOptions(isCoordCategory ? DEFAULT_COORD_BOTTOM_OPTIONS : isSuit3pcCategory ? DEFAULT_SUIT_3PC_OPTIONS : DEFAULT_BOTTOM_OPTIONS)}
                                 style={{ fontSize: "11px", color: "var(--dash-accent-ink)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline", fontWeight: 600 }}
                               >
                                 Reset to Category Defaults
@@ -2162,13 +2162,9 @@ export function ProductEditorModal({
                       setProductCategory(newPrimary);
                       setAdditionalCategories((prev) => prev.filter((c) => normalizeCategory(c).toLowerCase() !== normalizeCategory(newPrimary).toLowerCase()));
                       const isCoord = newPrimary.toLowerCase().includes("coord") || newPrimary.toLowerCase().includes("co-ord");
-                      const isKurti = newPrimary.toLowerCase().includes("kurti");
                       const isSuit3pc = newPrimary.toLowerCase().includes("3 piece") || newPrimary.toLowerCase().includes("suit");
                       if (isCoord && (!bottomOptions.length || bottomOptions.some((o) => o.name === "Shirt Only" || o.name === "With Plazo"))) {
                         setBottomOptions(DEFAULT_COORD_BOTTOM_OPTIONS);
-                        setEnableBottomOptions(true);
-                      } else if (isKurti && (!bottomOptions.length || bottomOptions.some((o) => o.name === "Complete 2-Piece Set"))) {
-                        setBottomOptions(DEFAULT_KURTI_BOTTOM_OPTIONS);
                         setEnableBottomOptions(true);
                       } else if (isSuit3pc && (!bottomOptions.length || bottomOptions.some((o) => o.name === "Shirt Only" || o.name === "Complete 2-Piece Set"))) {
                         setBottomOptions(DEFAULT_SUIT_3PC_OPTIONS);
@@ -2176,6 +2172,10 @@ export function ProductEditorModal({
                       }
                     }}
                   >
+                    <option value="">No category</option>
+                    {productCategory && !mainCategoryOptions.some((cat) => cat.name === productCategory) && (
+                      <option value={productCategory}>{productCategory}</option>
+                    )}
                     {mainCategoryOptions.map((cat) => (
                       <option key={cat.slug} value={cat.name}>
                         {cat.name}

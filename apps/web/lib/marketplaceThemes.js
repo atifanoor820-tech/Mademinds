@@ -27,7 +27,7 @@ export const MARKET_THEMES = [
     id: "noor",
     name: "Noor",
     category: "fashion",
-    description: "Ivory and deep green with elegant lettering, for lawn, kurtis and formal wear.",
+    description: "Ivory and deep green with elegant lettering, for lawn, ready-to-wear and formal wear.",
     values: {
       storeTheme: { id: "bustaniya", colors: { background: "#fbf7ef", text: "#1f3a2d", accent: "#8a5a22" } },
       storeDesign: { headingFont: "cormorant", bodyFont: "manrope", buttonShape: "square" },

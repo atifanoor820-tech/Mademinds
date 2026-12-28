@@ -100,7 +100,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
   const [newSku, setNewSku] = useState("");
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
-  const [newCategory, setNewCategory] = useState("Kurtis");
+  const [newCategory, setNewCategory] = useState("");
   const [newImage, setNewImage] = useState("");
 
   // Costs for single batch
@@ -122,7 +122,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
     newProductName: "",
     newProductArticleNumber: "",
     newProductPrice: "",
-    newProductCategory: "Kurtis",
+    newProductCategory: "",
     newProductImage: "",
     directCostBreakdown: emptyCosts(),
   });
@@ -193,7 +193,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
               newProductName: newName.trim(),
               newProductArticleNumber: newSku.trim(),
               newProductPrice: Math.max(0, Number(newPrice || 0)),
-              newProductCategory: newCategory.trim() || "Kurtis",
+              newProductCategory: newCategory.trim(),
               newProductImage: newImage.trim(),
             }
           : {}),
@@ -349,7 +349,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                       <input
                         value={newCategory}
                         onChange={(e) => setNewCategory(e.target.value)}
-                        placeholder="Kurtis, Co-ord Sets, etc."
+                        placeholder="e.g. Shirts"
                       />
                     </label>
                   </div>
@@ -598,7 +598,7 @@ function ProductionBatchModal({ isOpen, onClose, onSubmit, products = [], saving
                             <input
                               value={item.newProductCategory}
                               onChange={(e) => updateMultiItem(item.key, { newProductCategory: e.target.value })}
-                              placeholder="Kurtis"
+                              placeholder="e.g. Shirts"
                             />
                           </label>
                         </div>

@@ -87,7 +87,7 @@ export default function StoreAiDialog({ bootstrap, slots, currentTheme, onResult
           maxLength={1500}
           value={brief}
           onChange={setBrief}
-          placeholder="Ladies kurti brand in Lahore. Cotton kurtis for daily and office wear, Rs. 3,000 to 6,000. Soft, elegant look."
+          placeholder="Ladies clothing brand in Lahore. Cotton outfits for daily and office wear, Rs. 3,000 to 6,000. Soft, elegant look."
         />
         <SelectField label="Store language" value={language} onChange={setLanguage} options={LANGUAGES} />
         {currentTheme && <Toggle label="Keep my current theme" checked={keepTheme} onChange={setKeepTheme} />}

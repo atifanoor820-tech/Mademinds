@@ -5,10 +5,9 @@ import { Check, Copy, Plus, Printer, RotateCcw, Trash2, X } from "lucide-react";
 import { getCurrencySymbol } from "../lib/formatCurrency";
 
 const PRESET_TEMPLATES = {
-  kurti_1pc: {
-    id: "kurti_1pc",
-    name: "Kurti (1pc)",
-    category: "Kurtis",
+  shirt_1pc: {
+    id: "shirt_1pc",
+    name: "Shirt (1pc)",
     fabricItems: [
       { id: "fab-1", label: "Shirt fabric (lawn / cotton)", meters: 2.5, ratePerMeter: 450 },
     ],
@@ -34,7 +33,6 @@ const PRESET_TEMPLATES = {
   coord_2pc: {
     id: "coord_2pc",
     name: "Co-ord (2pc)",
-    category: "Co-ord Sets",
     fabricItems: [
       { id: "fab-1", label: "Top & trouser fabric", meters: 4.5, ratePerMeter: 450 },
     ],
@@ -60,7 +58,6 @@ const PRESET_TEMPLATES = {
   suit_3pc: {
     id: "suit_3pc",
     name: "3-Piece Suit",
-    category: "3 Piece Suits",
     fabricItems: [
       { id: "fab-1", label: "Shirt fabric", meters: 2.75, ratePerMeter: 550 },
       { id: "fab-2", label: "Trouser fabric", meters: 2.25, ratePerMeter: 420 },
@@ -90,7 +87,6 @@ const PRESET_TEMPLATES = {
   bottom_1pc: {
     id: "bottom_1pc",
     name: "Trousers",
-    category: "Bottoms",
     fabricItems: [
       { id: "fab-1", label: "Trouser fabric (cambric / cotton)", meters: 2.25, ratePerMeter: 400 },
     ],
@@ -114,7 +110,6 @@ const PRESET_TEMPLATES = {
   luxury_pret: {
     id: "luxury_pret",
     name: "Formal / Pret",
-    category: "Formals",
     fabricItems: [
       { id: "fab-1", label: "Base silk / organza", meters: 3.0, ratePerMeter: 850 },
       { id: "fab-2", label: "Lining / slip", meters: 2.5, ratePerMeter: 300 },
@@ -141,7 +136,6 @@ const PRESET_TEMPLATES = {
   blank: {
     id: "blank",
     name: "Blank",
-    category: "Kurtis",
     fabricItems: [{ id: "fab-1", label: "Primary material / wholesale unit", meters: 1, ratePerMeter: 0 }],
     trims: [],
     labour: [],
@@ -155,8 +149,12 @@ const PRESET_TEMPLATES = {
   },
 };
 
+/** The API answers "Uncategorized" for a product without a category; that is not a category to save. */
+const realCategory = (name) => (name && name !== "Uncategorized" ? name : "");
+
 export default function ArticlePriceCalculator({
   products = [],
+  categories = [],
   onApplyToProduct,
   isOpenAsModal = false,
   onClose,
@@ -164,10 +162,10 @@ export default function ArticlePriceCalculator({
 }) {
   const sym = getCurrencySymbol();
 
-  const [selectedPreset, setSelectedPreset] = useState(() => (initialProduct ? "" : "kurti_1pc"));
+  const [selectedPreset, setSelectedPreset] = useState(() => (initialProduct ? "" : "shirt_1pc"));
   const [selectedProductId, setSelectedProductId] = useState(() => (initialProduct?.id ? String(initialProduct.id) : ""));
   const [articleName, setArticleName] = useState(() => initialProduct?.name || "");
-  const [articleCategory, setArticleCategory] = useState(() => initialProduct?.category || "Kurtis");
+  const [articleCategory, setArticleCategory] = useState(() => realCategory(initialProduct?.category));
 
   const [fabricItems, setFabricItems] = useState(() => {
     const bd = initialProduct?.costBreakdown || initialProduct?.cost_breakdown || {};
@@ -176,28 +174,28 @@ export default function ArticlePriceCalculator({
     if (Number(initialProduct?.costTotalPkr || 0) > 0 && !bd.stitching && !bd.embellishment) {
       return [{ id: "fab-1", label: "Saved unit cost", meters: 1, ratePerMeter: Number(initialProduct.costTotalPkr) }];
     }
-    return PRESET_TEMPLATES.kurti_1pc.fabricItems.map((i) => ({ ...i }));
+    return PRESET_TEMPLATES.shirt_1pc.fabricItems.map((i) => ({ ...i }));
   });
 
   const [trims, setTrims] = useState(() => {
     const bd = initialProduct?.costBreakdown || initialProduct?.cost_breakdown || {};
     if (Number(bd.embellishment || 0) > 0) return [{ id: "trim-1", label: "Trims & accessories", amount: Number(bd.embellishment) }];
     if (initialProduct) return [];
-    return PRESET_TEMPLATES.kurti_1pc.trims.map((i) => ({ ...i }));
+    return PRESET_TEMPLATES.shirt_1pc.trims.map((i) => ({ ...i }));
   });
 
   const [labour, setLabour] = useState(() => {
     const bd = initialProduct?.costBreakdown || initialProduct?.cost_breakdown || {};
     if (Number(bd.stitching || 0) > 0) return [{ id: "lab-1", label: "Stitching & labor", amount: Number(bd.stitching) }];
     if (initialProduct) return [];
-    return PRESET_TEMPLATES.kurti_1pc.labour.map((i) => ({ ...i }));
+    return PRESET_TEMPLATES.shirt_1pc.labour.map((i) => ({ ...i }));
   });
 
   const [packaging, setPackaging] = useState(() => {
     const bd = initialProduct?.costBreakdown || initialProduct?.cost_breakdown || {};
     if (Number(bd.packaging || 0) > 0) return [{ id: "pkg-1", label: "Packaging", amount: Number(bd.packaging) }];
     if (initialProduct) return [];
-    return PRESET_TEMPLATES.kurti_1pc.packaging.map((i) => ({ ...i }));
+    return PRESET_TEMPLATES.shirt_1pc.packaging.map((i) => ({ ...i }));
   });
 
   const [commercial, setCommercial] = useState(() => {
@@ -205,7 +203,7 @@ export default function ArticlePriceCalculator({
     const savedComm = Number(bd.commercial || bd.other || 0);
     if (savedComm > 0) return [{ id: "com-1", label: "Fulfillment, ads & RTO buffer", amount: savedComm }];
     if (initialProduct) return [];
-    return PRESET_TEMPLATES.kurti_1pc.commercial.map((i) => ({ ...i }));
+    return PRESET_TEMPLATES.shirt_1pc.commercial.map((i) => ({ ...i }));
   });
 
   const [pricingMode, setPricingMode] = useState(() => (initialProduct?.price > 0 ? "manual_price" : "target_margin"));
@@ -220,7 +218,6 @@ export default function ArticlePriceCalculator({
     const preset = PRESET_TEMPLATES[presetKey];
     if (!preset) return;
     setSelectedPreset(presetKey);
-    setArticleCategory(preset.category);
     setFabricItems(preset.fabricItems.map((item) => ({ ...item })));
     setTrims(preset.trims.map((item) => ({ ...item })));
     setLabour(preset.labour.map((item) => ({ ...item })));
@@ -235,7 +232,7 @@ export default function ArticlePriceCalculator({
     if (!productId) {
       setSelectedProductId("");
       setArticleName("");
-      handleSelectPreset("kurti_1pc");
+      handleSelectPreset("shirt_1pc");
       return;
     }
     const prod = products.find((p) => String(p.id) === String(productId));
@@ -244,7 +241,7 @@ export default function ArticlePriceCalculator({
     setSelectedProductId(String(prod.id));
     setSelectedPreset("");
     setArticleName(prod.name || "");
-    setArticleCategory(prod.category || "Kurtis");
+    setArticleCategory(realCategory(prod.category));
 
     const bd = prod.costBreakdown || prod.cost_breakdown || {};
     const hasSavedBreakdown =
@@ -288,10 +285,10 @@ export default function ArticlePriceCalculator({
       else if (cat.includes("3") || cat.includes("suit")) handleSelectPreset("suit_3pc");
       else if (cat.includes("bottom") || cat.includes("trouser")) handleSelectPreset("bottom_1pc");
       else if (cat.includes("formal") || cat.includes("pret")) handleSelectPreset("luxury_pret");
-      else handleSelectPreset("kurti_1pc");
+      else handleSelectPreset("shirt_1pc");
       setSelectedProductId(String(prod.id));
       setArticleName(prod.name || "");
-      setArticleCategory(prod.category || "Kurtis");
+      setArticleCategory(realCategory(prod.category));
     }
 
     if (Number(prod.price || 0) > 0) {
@@ -370,7 +367,7 @@ export default function ArticlePriceCalculator({
   function handleCopySummary() {
     const lines = [
       `Margin Breakdown${articleName ? ` — ${articleName}` : ""}`,
-      `Category: ${articleCategory}`,
+      ...(articleCategory ? [`Category: ${articleCategory}`] : []),
       `Production COGS: ${fmt(totalManufacturingCost)} (Fabric ${fmt(totalFabricCost)}, Trims ${fmt(totalTrimsCost)}, Labor ${fmt(totalLabourCost)}, Packaging ${fmt(totalPackagingCost)})`,
       `Fulfillment, Ads & RTO: ${fmt(totalCommercialCost)}`,
       `Total Landed Cost: ${fmt(totalLandedCost)}`,
@@ -558,7 +555,7 @@ export default function ArticlePriceCalculator({
                 className="shopifyInput"
                 value={articleName}
                 onChange={(e) => setArticleName(e.target.value)}
-                placeholder="e.g. Lawn Embroidered Kurti"
+                placeholder="e.g. Embroidered lawn shirt"
               />
             </label>
             <label className="mcField">
@@ -568,12 +565,11 @@ export default function ArticlePriceCalculator({
                 value={articleCategory}
                 onChange={(e) => setArticleCategory(e.target.value)}
               >
-                <option value="Kurtis">Kurtis</option>
-                <option value="Co-ord Sets">Co-ord Sets</option>
-                <option value="3 Piece Suits">3 Piece Suits</option>
-                <option value="Bottoms">Bottoms</option>
-                <option value="Formals">Formals</option>
-                <option value="Custom Order">Custom / Other</option>
+                <option value="">No category</option>
+                {articleCategory && !categories.some((c) => c.name === articleCategory) && <option value={articleCategory}>{articleCategory}</option>}
+                {categories.map((c) => (
+                  <option key={c.slug} value={c.name}>{c.name}</option>
+                ))}
               </select>
             </label>
           </div>

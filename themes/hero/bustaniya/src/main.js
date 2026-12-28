@@ -46,7 +46,7 @@ if (window.MM) {
 }
 
 // ---------- Announcement bar (a merchant's own messages are filled in by the bridge) ----------
-const msgs = window.MM ? [] : ['Free delivery across Pakistan on orders over Rs. 5,000', 'Aylin Kurti — now in eight colours', '10% off your first order', 'Pure Pakistani cotton'];
+const msgs = window.MM ? [] : ['Free delivery across Pakistan on orders over Rs. 5,000', 'Aylin — now in eight colours', '10% off your first order', 'Pure Pakistani cotton'];
 if (msgs.length) document.getElementById('announce').innerHTML = [...msgs, ...msgs].map((m) => `<span>${m}</span>`).join('');
 
 // ---------- Header ----------
