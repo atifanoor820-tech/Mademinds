@@ -1,26 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Check, Handshake, KeyRound, MonitorPlay, SearchX, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Check, KeyRound, MonitorPlay, Search, ShieldCheck, Sparkles, Store } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
-import { Lines, Tag } from "./Brand";
+import { Lines } from "./Brand";
+import { BUDDY } from "./buddyCopy";
+import Mascot, { Say } from "./Mascot";
 import { PITCH } from "./pitchCopy";
+
+function ProblemView({ kind, p }) {
+  if (kind === 0) {
+    return (
+      <div className="hm-miss__search">
+        <p><Search size={14} strokeWidth={2.2} />{p.search}</p>
+        {p.others.map((name) => <span key={name}><i /><b>{name}</b></span>)}
+        <span data-you=""><i /><b>{p.you}</b><em>{p.missing}</em></span>
+      </div>
+    );
+  }
+  if (kind === 1) {
+    return <ul className="hm-miss__asks">{p.asks.map((ask) => <li key={ask}><i>?</i>{ask}</li>)}</ul>;
+  }
+  return <div className="hm-miss__chat">{p.chat.map((line) => <p key={line}>{line}</p>)}</div>;
+}
 
 /** Three everyday problems of a shop that is not online. */
 export function Problem({ lang }) {
   const c = PITCH[lang].problem;
+  const b = BUDDY[lang];
   return (
-    <section id="problem" className="hm-section hm-problem" aria-labelledby="problem-title">
-      <Tag icon={SearchX}>{c.tag}</Tag>
-      <div className="hm-split rise">
-        <h2 id="problem-title">
-          <Lines lines={c.title} />
-        </h2>
-        <p>{c.lead}</p>
+    <section id="problem" className="hm-section" aria-labelledby="problem-title">
+      <div className="hm-miss__top rise">
+        <div className="hm-head hm-head--start">
+          <h2 id="problem-title">
+            <Lines lines={c.title} />
+          </h2>
+          <p>{c.lead}</p>
+        </div>
+        <div className="hm-miss__bud" aria-hidden="true">
+          <Say>{b.problemSay}</Say>
+          <Mascot small />
+        </div>
       </div>
-      <ul className="hm-problem__list">
+      <ul className="hm-miss">
         {c.items.map((item, i) => (
           <li key={item.title} className="rise" style={{ "--d": i }}>
+            <div className="hm-miss__view" aria-hidden="true">
+              <ProblemView kind={i} p={b.problem} />
+            </div>
             <h3>{item.title}</h3>
             <p>{item.body}</p>
           </li>
@@ -34,26 +61,26 @@ export function Problem({ lang }) {
 export function WhoDoesWhat({ lang }) {
   const c = PITCH[lang].work;
   return (
-    <section id="work" className="hm-section hm-work" aria-labelledby="work-title">
-      <Tag icon={Handshake}>{c.tag}</Tag>
-      <div className="hm-split rise">
+    <section id="work" className="hm-section" aria-labelledby="work-title">
+      <div className="hm-duo rise">
         <h2 id="work-title">{c.title}</h2>
         <p>{c.lead}</p>
-      </div>
-      <div className="hm-work__sides rise">
-        {[[c.us, c.usItems], [c.you, c.youItems]].map(([title, items]) => (
-          <div key={title}>
-            <h3>{title}</h3>
-            <ul>
-              {items.map((item) => (
-                <li key={item}>
-                  <Check size={17} strokeWidth={2.4} aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          {[[c.us, c.usItems, Sparkles], [c.you, c.youItems, Store]].map(([title, items, Mark]) => (
+            <div key={title}>
+              <i><Mark size={18} strokeWidth={1.8} aria-hidden="true" /></i>
+              <h3>{title}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>
+                    <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

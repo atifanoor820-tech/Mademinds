@@ -1,82 +1,133 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ASSETS } from "./homeContent";
+import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
 import { PITCH } from "./pitchCopy";
-import { GrassImage } from "./Grass";
-import { clamp, pointerShift, prefersReducedMotion } from "./hooks";
+import { BUDDY } from "./buddyCopy";
+import Mascot, { Say } from "./Mascot";
+import { prefersReducedMotion } from "./hooks";
 
-const WAVE = "M0 60C120 60 130 20 220 20S360 100 500 100S640 20 760 20S900 96 1040 96S1200 60 1300 60";
-const DROP = "M20 0C20 130 60 140 60 250S20 380 20 500S60 640 60 750S20 880 20 1000";
+const STAY = 6500; // ms on each step while nobody has picked one
+
+function Screen({ s }) {
+  return (
+    <div className="hm-screen">
+      <small dir="auto">{s.label}</small>
+      {s.title ? (
+        <div className="hm-screen__note">
+          <b>{s.title}</b>
+          <p>{s.body}</p>
+          <ul>{s.chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>
+        </div>
+      ) : null}
+      {s.list ? (
+        <ul className="hm-screen__list" data-done={s.done || undefined}>
+          {s.list.map((item, i) => (
+            <li key={item} style={{ "--i": i }}>
+              <i><Check size={12} strokeWidth={3} aria-hidden="true" /></i>
+              {item}
+              {s.done ? null : <span />}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {s.chat ? <div className="hm-screen__chat">{s.chat.map((line) => <p key={line}>{line}</p>)}</div> : null}
+    </div>
+  );
+}
 
 export default function HowItWorks({ lang }) {
   const c = PITCH[lang].steps;
-  const gridRef = useRef(null);
+  const b = BUDDY[lang];
+  const last = c.items.length - 1;
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const stopped = useRef(false);
+  const ref = useRef(null);
+  const tabs = useRef([]);
 
-  // The connector draws itself as the section scrolls by; each number rises when the line gets to it.
+  // The steps play on their own while the panel is on screen, until someone picks a step.
   useEffect(() => {
-    const grid = gridRef.current;
-    const cols = [...grid.querySelectorAll("li")];
-    const set = (drawn) => {
-      grid.style.setProperty("--drawn", drawn.toFixed(4));
-      cols.forEach((col, i) => drawn > (i + 0.12) / cols.length && col.setAttribute("data-on", ""));
-    };
-    if (prefersReducedMotion()) {
-      set(1);
-      return undefined;
-    }
-    let raf = 0;
-    let most = 0;
-    const read = () => {
-      raf = 0;
-      const box = grid.getBoundingClientRect();
-      const view = window.innerHeight;
-      // A tall (stacked) section is followed all the way down.
-      const from = view * 0.85;
-      const to = Math.max(view * 0.45, from - box.height);
-      const travel = box.height > view * 0.6 ? box.height : from - to;
-      most = Math.max(most, clamp((from - box.top) / travel));
-      set(most);
-    };
-    const onScroll = () => {
-      raf ||= requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    if (prefersReducedMotion()) return undefined;
+    const io = new IntersectionObserver(([entry]) => setPlaying(entry.isIntersecting && !stopped.current), { threshold: 0.4 });
+    io.observe(ref.current);
+    return () => io.disconnect();
   }, []);
+  useEffect(() => {
+    if (!playing) return undefined;
+    const id = setTimeout(() => setActive((v) => (v + 1) % (last + 1)), STAY);
+    return () => clearTimeout(id);
+  }, [playing, active, last]);
+
+  const stop = () => {
+    stopped.current = true;
+    setPlaying(false);
+  };
+  const pick = (i) => {
+    stop();
+    setActive(i);
+  };
+  const onKey = (event) => {
+    const rtl = lang === "ar" ? -1 : 1;
+    const step = { ArrowRight: rtl, ArrowLeft: -rtl }[event.key];
+    const next = event.key === "Home" ? 0 : event.key === "End" ? last : step ? (active + step + last + 1) % (last + 1) : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    pick(next);
+    tabs.current[next].focus();
+  };
 
   return (
-    <section id="how-it-works" className="hm-how" aria-labelledby="how-title" {...pointerShift}>
+    <section id="how-it-works" className="hm-flow" aria-labelledby="how-title">
       <div className="hm-section">
-        <h2 id="how-title" className="rise">{c.title}</h2>
-        <p className="hm-how__note rise">{c.note}</p>
-        <ol ref={gridRef} className="hm-how__grid">
-          {[["wide", "0 0 1300 120", WAVE], ["tall", "0 0 80 1000", DROP]].map(([name, box, d]) => (
-            <svg key={name} className={`hm-how__line hm-how__line--${name}`} viewBox={box} preserveAspectRatio="none" aria-hidden="true">
-              <mask id={`hm-how-${name}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="1340" height="1040">
-                <path d={d} pathLength="1" className="hm-how__reveal" />
-              </mask>
-              <path d={d} mask={`url(#hm-how-${name})`} className="hm-how__dash" vectorEffect="non-scaling-stroke" />
-            </svg>
-          ))}
-          {c.items.map((item) => (
-            <li key={item.name}>
-              <h3>
-                <span className="hm-how__num">{item.day}</span>
-                {item.name}
-              </h3>
-              <p>{item.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="hm-head rise">
+          <h2 id="how-title">{c.title}</h2>
+          <p>{c.note}</p>
+        </div>
+        <div ref={ref} className="hm-flow__panel rise" onPointerEnter={(e) => e.pointerType === "mouse" && setPlaying(false)} onPointerLeave={(e) => e.pointerType === "mouse" && setPlaying(!stopped.current && !prefersReducedMotion())} onFocus={stop}>
+          <div className="hm-flow__line" aria-hidden="true"><i style={{ width: `${((active + 1) / (last + 1)) * 100}%` }} /></div>
+          <div className="hm-flow__tabs" role="tablist" aria-labelledby="how-title" onKeyDown={onKey}>
+            {c.items.map((item, i) => (
+              <button
+                key={item.name}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`step-tab-${i}`}
+                aria-controls={`step-${i}`}
+                aria-selected={i === active}
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => pick(i)}
+              >
+                <b>0{i + 1}</b>
+                <span>{item.name}</span>
+              </button>
+            ))}
+          </div>
+          {/* All steps share one grid cell, so the panel keeps the height of the tallest. */}
+          <div className="hm-flow__steps">
+            {c.items.map((item, i) => (
+              <div key={item.name} id={`step-${i}`} role="tabpanel" aria-labelledby={`step-tab-${i}`} data-on={i === active || undefined}>
+                <div className="hm-flow__text">
+                  <small>{b.step} 0{i + 1} · {item.day}</small>
+                  <h3>{item.name}</h3>
+                  <p>{item.body}</p>
+                  <div className="hm-flow__bud">
+                    <Mascot small mood={i > 1 ? "happy" : "open"} wave={i === 2} />
+                    <Say side="start">{b.stepSay[i]}</Say>
+                  </div>
+                </div>
+                <div className="hm-flow__view">
+                  <em>{b.example}</em>
+                  <Screen s={b.steps[i]} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <GrassImage src={ASSETS.CARD_GRASS} className="hm-grass--strip" />
     </section>
   );
 }

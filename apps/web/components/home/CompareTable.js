@@ -14,7 +14,7 @@ export default function CompareTable({ lang, base }) {
   const away = (i) => (i === rival ? undefined : "");
   return (
     <section id="why" className="hm-section hm-compare" aria-labelledby="compare-title">
-      <div className="hm-split rise">
+      <div className="hm-head rise">
         <h2 id="compare-title">{c.title}</h2>
         <p>{c.lead}</p>
       </div>

@@ -2,17 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Wallet } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { pricingCopy } from "../pricing/pricingCopy";
 import CountrySelect from "../pricing/CountrySelect";
 import PaySteps from "../pricing/PaySteps";
 import { Amount } from "../pricing/RegionalPlans";
 import { usePricing } from "../../lib/usePricing";
-import { ASSETS, fill } from "./homeContent";
-import { GrassImage } from "./Grass";
-import { Tag } from "./Brand";
+import { fill } from "./homeContent";
 import { Guarantee } from "./Pitch";
-import { pointerShift } from "./hooks";
 
 const PLANS = ["launch", "growth", "scale"];
 /** The existing plan limits: 300 orders on Launch, 1,500 on Growth, no limit on Scale. */
@@ -50,11 +47,9 @@ export default function PricingPlans({ t, lang }) {
   const amount = fill(p.orders, { n: `${orders.toLocaleString("en-US")}${orders === 3000 ? "+" : ""}` });
 
   return (
-    <section id="pricing" className="hm-pricing" aria-labelledby="pricing-title" {...pointerShift}>
-      <GrassImage src={ASSETS.CARD_HILL} className="hm-grass--pricing" />
+    <section id="pricing" className="hm-pricing" aria-labelledby="pricing-title">
       <div className="hm-section">
-        <Tag icon={Wallet}>{p.tag}</Tag>
-        <div className="hm-split rise">
+        <div className="hm-head rise">
           <h2 id="pricing-title">{p.title}</h2>
           <p>{p.lead}</p>
         </div>

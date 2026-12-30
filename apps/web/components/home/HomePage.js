@@ -1,8 +1,10 @@
 "use client";
 
 import PageShell from "./PageShell";
+import "../../app/home-buddy.css"; // after home.css, which comes with PageShell
 import HeroSection from "./HeroSection";
 import StoreDemos from "./StoreDemos";
+import Benefits from "./Benefits";
 import HowItWorks from "./HowItWorks";
 import CroSlider from "./CroSlider";
 import CompareTable from "./CompareTable";
@@ -20,11 +22,12 @@ export const COMMERCE_LANDING_ENDPOINTS = {
 
 export default function HomePage() {
   return (
-    <PageShell>
+    <PageShell look="buddy">
       {({ t, base, lang }) => (
         <>
-          <HeroSection t={t} lang={lang} />
+          <HeroSection lang={lang} />
           <Problem lang={lang} />
+          <Benefits lang={lang} />
           <HowItWorks lang={lang} />
           <StoreDemos t={t} lang={lang} />
           <WhoDoesWhat lang={lang} />

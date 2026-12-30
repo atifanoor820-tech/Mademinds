@@ -32,9 +32,10 @@ const store = (key, value) => {
 /**
  * Header, footer, light/dark mode and language of the grass design. The page itself is `children({ t, base, lang })`, and
  * its first section needs id="stage" (the phone button bar appears once that has scrolled away).
+ * `look="buddy"` is the design of the home page (app/home-buddy.css).
  * `home` is the path of the home page when this is another page ("/"), so that links like #pricing still work.
  */
-export default function PageShell({ home = "", children }) {
+export default function PageShell({ home = "", look = "", children }) {
   const pageRef = useRef(null);
   const [theme, setTheme] = useState("light");
   const [lang, setLang] = useState("en");
@@ -90,7 +91,7 @@ export default function PageShell({ home = "", children }) {
   const base = LANDING_COPY[lang];
 
   return (
-    <div ref={pageRef} className="hm" lang={lang} dir={base.dir}>
+    <div ref={pageRef} className={look ? `hm hm--${look}` : "hm"} lang={lang} dir={base.dir}>
       <HomeHeader theme={theme} toggleTheme={toggleTheme} lang={lang} setLang={chooseLang} t={t} base={base} home={home} />
       <main id="main-content">{children({ t, base, lang })}</main>
       <HomeFooter t={t} base={base} home={home} />

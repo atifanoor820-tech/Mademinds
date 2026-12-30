@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Play } from "lucide-react";
+import { Check } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS, CONTENT, DEMOS, fill } from "./homeContent";
 import { PITCH } from "./pitchCopy";
-import { GrassImage } from "./Grass";
-import { Lines, Tag, WhatsAppIcon } from "./Brand";
+import { Lines, WhatsAppIcon } from "./Brand";
 import { clamp, isTouch, pointerShift, useFrameLoop, useReducedMotion, useSeen } from "./hooks";
 
 const LOOP = 22; // seconds for a page to scroll down and back up
@@ -282,8 +281,7 @@ export default function StoreDemos({ t, lang }) {
 
   return (
     <section id="demos" className="hm-section hm-demos" aria-labelledby="demos-title">
-      <Tag icon={Play}>{d.tag}</Tag>
-      <div className="hm-split rise">
+      <div className="hm-head rise">
         <h2 id="demos-title">
           <Lines lines={d.title} />
         </h2>
@@ -331,7 +329,6 @@ export default function StoreDemos({ t, lang }) {
             if (event.pointerType === "touch" && event.target.closest("[data-frame]")) scroll.current.finger = true;
           }}
         >
-          <GrassImage src={ASSETS.CARD_HILL} className="hm-grass--demo" />
           <div className="hm-demo__frames" dir="ltr" aria-hidden="true">
             <div className="hm-laptop">
               <div className="hm-laptop__lid">

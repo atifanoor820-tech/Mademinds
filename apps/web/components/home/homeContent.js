@@ -9,7 +9,6 @@ import { THEMES } from "../landing/themesData";
  */
 export const ASSETS = {
   LOGO: "/mark.webp",
-  HILLS_WIND: "/home/hills_wind.mp4",
   HILLS_STILL: "/home/hills_still.webp",
   CARD_HILL: "/home/card_hill.webp",
   CARD_GRASS: "/home/card_grass.webp",

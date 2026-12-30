@@ -8,9 +8,10 @@ import FaqList from "@/components/shared/FaqList";
 import { SITE_INFO, verifiedRegistrations, whatsappDisplay, whatsappLink } from "../../lib/siteInfo";
 import { ASSETS, CONTENT } from "./homeContent";
 import { PITCH } from "./pitchCopy";
-import { GrassImage } from "./Grass";
+import { BUDDY } from "./buddyCopy";
+import Mascot, { Say } from "./Mascot";
 import { Logo, Star, WhatsAppIcon } from "./Brand";
-import { pointerShift, useSeen } from "./hooks";
+import { useSeen } from "./hooks";
 
 /** Real customers only (ASSETS.REVIEWS). Hidden until there are some. */
 export function Reviews({ base }) {
@@ -40,24 +41,28 @@ export function Faq({ t, base, lang }) {
   const items = [0, 1, 3, 4].map((i) => faq[i]);
   return (
     <section id="faq" className="hm-section hm-faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" className="rise">{base.faq.title}</h2>
-      <div className="hm-faq__grid">
-        <div>
-          <FaqList id="home" items={items} />
-          <Link href="/pricing#faq" className="hm-textlink">
-            {faqAll}
-            <ArrowRight size={15} className="hm-flip" aria-hidden="true" />
-          </Link>
+      <div className="hm-faq__side">
+        <h2 id="faq-title" className="rise">{base.faq.title}</h2>
+        <div className="hm-faq__bud" aria-hidden="true">
+          <Mascot small mood="happy" wear="headset" />
+          <Say side="start">{BUDDY[lang].faqSay}</Say>
         </div>
         {CONTENT.WHATSAPP_URL ? (
-          <aside className="hm-faq__help">
+          <div className="hm-faq__ask">
             <p>{t.faq.unsure}</p>
-            <a href={CONTENT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hm-btn">
+            <a href={CONTENT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--line">
               <WhatsAppIcon />
               {t.faq.ask}
             </a>
-          </aside>
+          </div>
         ) : null}
+      </div>
+      <div>
+        <FaqList id="home" items={items} />
+        <Link href="/pricing#faq" className="hm-textlink">
+          {faqAll}
+          <ArrowRight size={15} className="hm-flip" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -67,19 +72,22 @@ export function Faq({ t, base, lang }) {
 export function FinalCta({ t, lang }) {
   const c = PITCH[lang].final;
   return (
-    <section id="get-started" className="hm-final" aria-labelledby="final-title" {...pointerShift}>
-      <div className="hm-final__copy">
+    <section id="get-started" className="hm-section" aria-labelledby="final-title">
+      <div className="hm-bye">
+        <div className="hm-bye__bud" aria-hidden="true">
+          <Say side="bottom">{BUDDY[lang].finalSay}</Say>
+          <Mascot small mood="happy" wear="flag" wave />
+        </div>
         <h2 id="final-title" className="rise">{c.title}</h2>
         <p className="rise">{c.sub}</p>
-        <div className="hm-final__actions rise">
-          <a href={whatsappLink(c.message)} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--white">
+        <div className="hm-bye__actions rise">
+          <a href={whatsappLink(c.message)} target="_blank" rel="noopener noreferrer" className="hm-btn">
             <WhatsAppIcon />
             {c.cta}
           </a>
-          <Link href="/start" className="hm-btn hm-btn--clear">{t.cta}</Link>
+          <Link href="/start" className="hm-btn hm-btn--line">{t.cta}</Link>
         </div>
       </div>
-      <GrassImage src={ASSETS.HILLS_STILL} className="hm-grass--final" />
     </section>
   );
 }
