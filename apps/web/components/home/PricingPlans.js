@@ -6,7 +6,8 @@ import { ArrowRight, Check } from "lucide-react";
 import { pricingCopy } from "../pricing/pricingCopy";
 import CountrySelect from "../pricing/CountrySelect";
 import PaySteps from "../pricing/PaySteps";
-import { Amount } from "../pricing/RegionalPlans";
+import { Amount, FreeOnAll, FreeStart } from "../pricing/RegionalPlans";
+import { SITE_INFO } from "../../lib/siteInfo";
 import { usePricing } from "../../lib/usePricing";
 import { fill } from "./homeContent";
 import { Guarantee } from "./Pitch";
@@ -56,13 +57,15 @@ export default function PricingPlans({ t, lang }) {
 
         <CountrySelect lang={lang} className="hm-pricing__market rise" />
         <div className="hm-pricing__controls rise">
-          <div className="hm-billing">
-            <button type="button" role="switch" aria-checked={yearly} aria-label={p.billing} onClick={() => setYearly((v) => !v)}>
-              <span>{p.monthly}</span>
-              <span>{p.yearly}</span>
-            </button>
-            <p>{plans.yearlyBadge}</p>
-          </div>
+          {SITE_INFO.annualOffer ? (
+            <div className="hm-billing">
+              <button type="button" role="switch" aria-checked={yearly} aria-label={p.billing} onClick={() => setYearly((v) => !v)}>
+                <span>{p.monthly}</span>
+                <span>{p.yearly}</span>
+              </button>
+              <p>{plans.yearlyBadge}</p>
+            </div>
+          ) : null}
           <div className="hm-orders">
             <label htmlFor="hm-orders">{p.question}</label>
             <input
@@ -111,17 +114,26 @@ export default function PricingPlans({ t, lang }) {
                           {yearly ? (
                             <p className="hm-plan__monthly">{fill(plans.save, { price: price.saving })}</p>
                           ) : (
-                            <p className="hm-plan__price hm-plan__price--plus">
-                              <bdi>+ <Roll value={price.monthly} /></bdi>
-                              <span>{plans.perMonth}</span>
-                            </p>
+                            <>
+                              <p className="hm-plan__price hm-plan__price--plus">
+                                <bdi>+ <Roll value={quote.zero} /></bdi>
+                                <span>{plans.perMonth}</span>
+                              </p>
+                              <FreeStart price={price} copy={plans} />
+                            </>
                           )}
-                          <PaySteps price={price} yearly={yearly} copy={plans} Amount={Amount} />
+                          <PaySteps price={price} zero={quote.zero} yearly={yearly} copy={plans} Amount={Amount} />
                         </>
                       ) : null}
                     </div>
                   )}
                   <ul>
+                    {plan.highlights?.map((feature) => (
+                      <li key={feature}>
+                        <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+                        <strong>{feature}</strong>
+                      </li>
+                    ))}
                     {plan.features.map((feature) => (
                       <li key={feature}>
                         <Check size={16} strokeWidth={2.4} aria-hidden="true" />
@@ -138,6 +150,7 @@ export default function PricingPlans({ t, lang }) {
             );
           })}
         </div>
+        <FreeOnAll copy={plans} />
         <p className="hm-plans__tax">{plans.tax}</p>
         <Guarantee lang={lang} />
         <div className="hm-center">

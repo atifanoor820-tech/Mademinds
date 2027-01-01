@@ -263,3 +263,45 @@ dialog.mm-flags p:not(:empty) {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* No monthly fee for the first 3 months or 30 orders */
+.mm-freebanner {
+  margin: 0 0 24px;
+  padding: 20px 24px;
+  border: 1px solid #c4511f;
+  border-radius: 20px;
+  background: color-mix(in srgb, #c4511f 9%, transparent);
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.mm-freestart {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.mm-freestart p { margin: 0; }
+
+.mm-freestart b {
+  display: inline-block;
+  margin-inline-end: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #c4511f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mm-freeall {
+  margin: 28px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}

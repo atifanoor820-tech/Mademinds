@@ -73,6 +73,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/stores", destination: "/themes", permanent: true },
+      // Old addresses that search engines still list.
+      { source: "/refund-cancellation", destination: "/refund-policy", statusCode: 301 },
+      { source: "/demo", destination: "/themes", statusCode: 301 },
       {
         source: "/admin",
         destination: "/workspace",

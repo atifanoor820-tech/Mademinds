@@ -80,6 +80,7 @@ export function FinalCta({ t, lang }) {
         </div>
         <h2 id="final-title" className="rise">{c.title}</h2>
         <p className="rise">{c.sub}</p>
+        <p className="hm-bye__urgency rise">{c.urgency}</p>
         <div className="hm-bye__actions rise">
           <a href={whatsappLink(c.message)} target="_blank" rel="noopener noreferrer" className="hm-btn">
             <WhatsAppIcon />
@@ -102,9 +103,8 @@ export function HomeFooter({ t, base, home = "" }) {
 
   const groups = [
     [f.cols.product, [["#how-it-works", t.nav.how], ["#demos", t.nav.demos], ["#why", t.nav.compare], ["#pricing", t.nav.pricing], ["#faq", t.nav.faq]]],
-    [f.cols.platform, [["/themes", t.nav.themes], ["/features", l.features], ["/start", t.cta]]],
-    [f.cols.developers, [["/developers", base.header.extraLinks[2].sub], ["/docs", base.header.extraLinks[1].label], ["/developer-docs", l.sdk, true], ["/integrations", base.header.menu.find((m) => m.href === "/integrations").label], ["/login", base.header.signIn, true]]],
-    [f.cols.company, [["/about", l.about]]],
+    [f.cols.platform, [["/themes", t.nav.themes], ["/features", l.features], ["/integrations", base.header.menu.find((m) => m.href === "/integrations").label], ["/start", t.cta]]],
+    [f.cols.company, [["/about", l.about], ["/login", base.header.signIn, true]]],
     [l.legal, [["/terms", l.terms], ["/privacy", l.privacy], ["/refund-policy", l.refund]]],
   ];
 
@@ -180,6 +180,7 @@ export function HomeFooter({ t, base, home = "" }) {
 
         <div className="hm-footer__legal">
           <p>{f.rights}</p>
+          <p><Link href="/developers">{f.cols.developers}</Link></p>
           {company.registrationNo || company.address ? (
             <p>
               {company.registrationNo ? `Company registration no. ${company.registrationNo}. ` : ""}

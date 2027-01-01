@@ -22,11 +22,12 @@ test("the country comes from the IP headers first, then the time zone", () => {
 });
 
 test("Pakistan payment steps match the offer", () => {
-  const { plans, currency } = quoteForCountry("PK");
+  const { plans, currency, zero } = quoteForCountry("PK");
+  assert.equal(zero, "Rs 0");
   assert.equal(currency, "PKR");
-  assert.deepEqual(plans.launch, { setup: "Rs 14,990", monthly: "Rs 2,499", annual: "Rs 39,990", saving: "Rs 4,988", firstYear: "Rs 44,978", monthlyStart: "Rs 7,495", monthlyLaunch: "Rs 9,994", annualStart: "Rs 19,995", annualLaunch: "Rs 19,995" });
-  assert.deepEqual([plans.growth.monthlyStart, plans.growth.monthlyLaunch, plans.growth.firstYear, plans.growth.saving], ["Rs 14,995", "Rs 18,494", "Rs 71,978", "Rs 6,988"]);
-  assert.deepEqual([plans.scale.monthlyStart, plans.scale.monthlyLaunch, plans.scale.firstYear, plans.scale.saving], ["Rs 24,995", "Rs 30,994", "Rs 1,21,978", "Rs 11,988"]);
+  assert.deepEqual(plans.launch, { setup: "Rs 14,990", monthly: "Rs 2,499", annual: "Rs 39,990", saving: "Rs 4,988", firstYear: "Rs 44,978", monthlyStart: "Rs 7,495", monthlyLaunch: "Rs 7,495", freeSaving: "Rs 7,497", annualStart: "Rs 19,995", annualLaunch: "Rs 19,995" });
+  assert.deepEqual([plans.growth.monthlyStart, plans.growth.monthlyLaunch, plans.growth.firstYear, plans.growth.saving], ["Rs 14,995", "Rs 14,995", "Rs 71,978", "Rs 6,988"]);
+  assert.deepEqual([plans.scale.monthlyStart, plans.scale.monthlyLaunch, plans.scale.firstYear, plans.scale.saving], ["Rs 24,995", "Rs 24,995", "Rs 1,21,978", "Rs 11,988"]);
 });
 
 test("an annual bundle costs setup plus ten months' fees", () => {

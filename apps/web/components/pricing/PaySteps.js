@@ -1,7 +1,7 @@
 import "../../app/pricing-shared.css";
 
 /** What the visitor pays and when, so nobody has to work it out. */
-export default function PaySteps({ price, yearly, copy: c, Amount }) {
+export default function PaySteps({ price, zero, yearly, copy: c, Amount }) {
   const steps = yearly
     ? [
         [c.start, c.halfBundle, price?.annualStart],
@@ -10,7 +10,8 @@ export default function PaySteps({ price, yearly, copy: c, Amount }) {
       ]
     : [
         [c.start, c.halfSetup, price?.monthlyStart],
-        [c.launch, c.halfPlusMonth, price?.monthlyLaunch],
+        [c.launch, c.otherHalf, price?.monthlyLaunch],
+        [c.freeStep, "", zero],
         [c.after, "", price?.monthly],
       ];
   return (

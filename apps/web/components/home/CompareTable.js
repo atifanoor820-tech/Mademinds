@@ -3,27 +3,43 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
+import { usePricing } from "../../lib/usePricing";
 import { Logo, WhatsAppIcon } from "./Brand";
+import { fill } from "./homeContent";
 import { PITCH } from "./pitchCopy";
 
+/** MadeMinds, freelancers and Shopify on the five points that matter most, right under the hero. */
+export function QuickCompare({ lang, base }) {
+  const c = PITCH[lang].quick;
+  const { quote } = usePricing();
+  const prices = quote && { zero: quote.zero, monthly: quote.plans.launch.monthly };
+  const rows = c.rows.map(([label, us, ...others]) => [label, !us.includes("{zero}") ? us : prices ? fill(us, prices) : c.costWait, ...others]);
+  return <Table id="vs" copy={{ ...c, rows }} base={base} />;
+}
+
 export default function CompareTable({ lang, base }) {
-  const c = PITCH[lang].compare;
+  return <Table id="why" copy={PITCH[lang].compare} base={base} />;
+}
+
+/** Without `copy.cta` there is no button under the table. */
+function Table({ id, copy: c, base }) {
+  const title = `${id}-title`;
   // On phones every line is a card (the roles keep it a table for screen readers).
   // Phones show MadeMinds next to one other choice at a time; wider screens show all of them.
   const [rival, setRival] = useState(0);
   const away = (i) => (i === rival ? undefined : "");
   return (
-    <section id="why" className="hm-section hm-compare" aria-labelledby="compare-title">
+    <section id={id} className="hm-section hm-compare" aria-labelledby={title}>
       <div className="hm-head rise">
-        <h2 id="compare-title">{c.title}</h2>
+        <h2 id={title}>{c.title}</h2>
         <p>{c.lead}</p>
       </div>
-      <div className="hm-compare__pick" role="group" aria-labelledby="compare-title">
+      <div className="hm-compare__pick" role="group" aria-labelledby={title}>
         {c.others.map((name, i) => (
           <button key={name} type="button" aria-pressed={i === rival} onClick={() => setRival(i)}>{name}</button>
         ))}
       </div>
-      <div className="hm-compare__scroll" role="region" aria-labelledby="compare-title" tabIndex={0}>
+      <div className="hm-compare__scroll" role="region" aria-labelledby={title} tabIndex={0}>
         <table role="table">
           <thead role="rowgroup">
             <tr role="row">
@@ -55,10 +71,12 @@ export default function CompareTable({ lang, base }) {
         </table>
       </div>
       <div className="hm-compare__foot">
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hm-btn">
-          <WhatsAppIcon />
-          {c.cta}
-        </a>
+        {c.cta ? (
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hm-btn">
+            <WhatsAppIcon />
+            {c.cta}
+          </a>
+        ) : null}
         <p>{c.note}</p>
       </div>
     </section>

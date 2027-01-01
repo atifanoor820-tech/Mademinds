@@ -32,6 +32,16 @@
         "3001"
       ],
       "port": 3001
+    },
+    {
+      "name": "web-built",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--workspace=@commerce-os/web"
+      ],
+      "port": 3000
     }
   ]
 }

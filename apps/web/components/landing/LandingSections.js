@@ -1079,22 +1079,15 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
                 <ul className="mm-footer-col-list">
                   <li><Link href="/themes">{copy.header.extraLinks[0].label}</Link></li>
                   <li><Link href="/features">Features</Link></li>
-                  <li><Link href="/start">{copy.header.launch}</Link></li>
-                </ul>
-              </div>
-              <div>
-                <p className="mm-footer-col-title">{f.cols.developers}</p>
-                <ul className="mm-footer-col-list">
-                  <li><Link href="/docs">{copy.header.extraLinks[1].label}</Link></li>
-                  <li><AppLink href="/developer-docs">Storefront SDK</AppLink></li>
                   <li><Link href="/integrations">{label("/integrations")}</Link></li>
-                  <li><AppLink href="/login">{copy.header.signIn}</AppLink></li>
+                  <li><Link href="/start">{copy.header.launch}</Link></li>
                 </ul>
               </div>
               <div>
                 <p className="mm-footer-col-title">{f.cols.company}</p>
                 <ul className="mm-footer-col-list">
                   <li><Link href="/about">About</Link></li>
+                  <li><AppLink href="/login">{copy.header.signIn}</AppLink></li>
                 </ul>
               </div>
               <div>
@@ -1156,6 +1149,7 @@ export function LandingFooter({ theme = "dark", copy = LANDING_COPY.en, anchorBa
 
           <div className="mm-footer-bottom">
             <p className="mm-footer-copy">{f.rights}</p>
+            <p className="mm-footer-copy"><Link href="/developers">{f.cols.developers}</Link></p>
             {SITE_INFO.company.registrationNo || SITE_INFO.company.address ? (
               <p className="mm-footer-copy">
                 {SITE_INFO.company.registrationNo ? `Company registration no. ${SITE_INFO.company.registrationNo}. ` : ""}

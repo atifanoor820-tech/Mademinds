@@ -24,8 +24,6 @@ export const LANDING_COPY = {
       ],
       extraLinks: [
         { href: "/themes", label: "Themes", sub: "Live demos" },
-        { href: "/docs", label: "Developer docs", sub: "API & SDK" },
-        { href: "/developers", label: "Developers", sub: "Connect your website" },
       ],
     },
     hero: {
@@ -172,7 +170,7 @@ export const LANDING_COPY = {
         },
         {
           q: "What do I pay, and when?",
-          a: "One setup fee, then a monthly fee. You pay 50% of the setup fee to start. The other 50% and your first month are due at launch. After that the monthly fee is paid in advance each month, or you can take the annual bundle: setup plus 12 months for the price of 10. Prices are shown in your local currency.",
+          a: "One setup fee, then a monthly fee. You pay 50% of the setup fee to start. The remaining 50% is due when your store goes live. The monthly fee starts only after 3 months or 30 orders, whichever comes first, and is then paid in advance each month. Prices are shown in your local currency.",
           sources: [
             { label: "Pricing breakdown", href: "/pricing" },
             { label: "Start store", href: "/start" },
@@ -212,7 +210,7 @@ export const LANDING_COPY = {
         },
         {
           q: "What if I change my mind after launching?",
-          a: "You can try a demo admin panel free for 7 days before you pay. If you're not happy in the first 30 days after launch, cancel the monthly plan and take a full export of your data. The setup fee is non-refundable because the work is already done.",
+          a: "You can try a demo admin panel free for 7 days before you pay. If you're not happy during your free launch period (3 months or 30 orders), cancel any time and take a full CSV export of your data. The setup fee is non-refundable because the work is already done.",
           sources: [
             { label: "Refund policy", href: "/refund-policy" },
             { label: "Start your store", href: "/start" },
@@ -246,7 +244,7 @@ export const LANDING_COPY = {
         developers: "Developers",
         company: "Company",
       },
-      rights: "© 2026 MadeMinds. All rights reserved.",
+      rights: "© 2027 MadeMinds. All rights reserved.",
     },
   },
 
@@ -272,8 +270,6 @@ export const LANDING_COPY = {
       ],
       extraLinks: [
         { href: "/themes", label: "القوالب", sub: "عروض مباشرة" },
-        { href: "/docs", label: "توثيق المطورين", sub: "API و SDK" },
-        { href: "/developers", label: "المطورون", sub: "اربط موقعك" },
       ],
     },
     hero: {
@@ -420,7 +416,7 @@ export const LANDING_COPY = {
         },
         {
           q: "كم أدفع، ومتى؟",
-          a: "رسوم إعداد مرة واحدة ثم رسوم شهرية. تدفع 50% من رسوم الإعداد للبدء، والنصف الآخر مع الشهر الأول عند الإطلاق. بعد ذلك تُدفع الرسوم الشهرية مقدمًا كل شهر، أو تختار الباقة السنوية: الإعداد و12 شهرًا بسعر 10 أشهر. تظهر الأسعار بعملتك المحلية.",
+          a: "رسوم إعداد مرة واحدة ثم رسوم شهرية. تدفع 50% من رسوم الإعداد للبدء، والـ50% الباقية عند إطلاق متجرك. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا، أيهما أقرب، ثم تُدفع مقدمًا كل شهر. تظهر الأسعار بعملتك المحلية.",
           sources: [
             { label: "تفاصيل الأسعار", href: "/pricing" },
             { label: "ابدأ متجرك", href: "/start" },
@@ -460,7 +456,7 @@ export const LANDING_COPY = {
         },
         {
           q: "ماذا لو غيّرت رأيي بعد الإطلاق؟",
-          a: "يمكنك تجربة لوحة تحكم تجريبية مجانًا لمدة 7 أيام قبل الدفع. وإن لم تكن راضيًا خلال أول 30 يومًا بعد الإطلاق، فألغِ الباقة الشهرية وخذ نسخة كاملة من بياناتك. رسوم الإعداد غير مستردة لأن العمل قد أُنجز.",
+          a: "يمكنك تجربة لوحة تحكم تجريبية مجانًا لمدة 7 أيام قبل الدفع. وإن لم تكن راضيًا خلال فترة الإطلاق المجانية (3 أشهر أو 30 طلبًا)، فألغِ في أي وقت وخذ نسخة CSV كاملة من بياناتك. رسوم الإعداد غير مستردة لأن العمل قد أُنجز.",
           sources: [{ label: "سياسة الاسترداد", href: "/refund-policy" }],
         },
       ],
@@ -491,7 +487,7 @@ export const LANDING_COPY = {
         developers: "المطورون",
         company: "الشركة",
       },
-      rights: "© 2026 MadeMinds. جميع الحقوق محفوظة.",
+      rights: "© 2027 MadeMinds. جميع الحقوق محفوظة.",
     },
   },
 
@@ -517,8 +513,6 @@ export const LANDING_COPY = {
       ],
       extraLinks: [
         { href: "/themes", label: "Temas", sub: "Demos en vivo" },
-        { href: "/docs", label: "Documentación", sub: "API y SDK" },
-        { href: "/developers", label: "Desarrolladores", sub: "Conecta tu web" },
       ],
     },
     hero: {
@@ -665,7 +659,7 @@ export const LANDING_COPY = {
         },
         {
           q: "¿Qué pago y cuándo?",
-          a: "Un pago inicial y después una cuota mensual. Pagas el 50% del pago inicial para empezar; el otro 50% y el primer mes se pagan al publicar. Después la cuota se paga por adelantado cada mes, o puedes elegir el paquete anual: pago inicial y 12 meses al precio de 10. Los precios se muestran en tu moneda local.",
+          a: "Un pago inicial y después una cuota mensual. Pagas el 50% del pago inicial para empezar; el 50% restante se paga cuando tu tienda sale en línea. La cuota mensual empieza solo después de 3 meses o 30 pedidos, lo que ocurra primero, y se paga por adelantado cada mes. Los precios se muestran en tu moneda local.",
           sources: [
             { label: "Detalle de precios", href: "/pricing" },
             { label: "Crear tienda", href: "/start" },
@@ -705,7 +699,7 @@ export const LANDING_COPY = {
         },
         {
           q: "¿Qué pasa si cambio de opinión después de lanzar?",
-          a: "Puedes probar gratis un panel de demostración durante 7 días antes de pagar. Si no te convence en los 30 días tras el lanzamiento, cancela el plan mensual y llévate todos tus datos. El pago inicial no es reembolsable porque el trabajo ya está hecho.",
+          a: "Puedes probar gratis un panel de demostración durante 7 días antes de pagar. Si no te convence durante el periodo de lanzamiento gratis (3 meses o 30 pedidos), cancela cuando quieras y llévate todos tus datos en CSV. El pago inicial no es reembolsable porque el trabajo ya está hecho.",
           sources: [{ label: "Política de reembolso", href: "/refund-policy" }],
         },
       ],
@@ -736,7 +730,7 @@ export const LANDING_COPY = {
         developers: "Desarrolladores",
         company: "Empresa",
       },
-      rights: "© 2026 MadeMinds. Todos los derechos reservados.",
+      rights: "© 2027 MadeMinds. Todos los derechos reservados.",
     },
   },
 };

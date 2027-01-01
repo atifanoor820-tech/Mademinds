@@ -151,5 +151,5 @@ export const DEVELOPERS = {
     ],
   },
 
-  final: { title: "Connect your website today", text: "Give your agent one message, or talk to us and we help you connect it.", start: "Get a demo call" },
+  final: { title: "Connect your website today", text: "Follow the docs, or talk to us and we help you connect it.", start: "Get a demo call" },
 };

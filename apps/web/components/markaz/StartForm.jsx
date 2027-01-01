@@ -166,7 +166,7 @@ export default function StartForm() {
                 <>
                   <b><Amount value={price?.setup} /></b>
                   <span>{pricing.setup}</span>
-                  <em>{price ? fill(pricing.plusMonthly, { price: price.monthly }) : null}</em>
+                  <em>{price ? fill(pricing.plusMonthly, { zero: quote.zero, price: price.monthly }) : null}</em>
                 </>
               )}
             </div>

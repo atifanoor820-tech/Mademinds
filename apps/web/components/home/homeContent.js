@@ -16,8 +16,6 @@ export const ASSETS = {
   BEFORE_SHOT: "",
   AFTER_SHOT: "",
   DEMO_PRODUCT: "/home/demo-product.webp",
-  // Small photos for the drawn "typical store page" in the Store demos section.
-  PLAIN_PRODUCTS: ["/home/demos/plain-1.webp", "/home/demos/plain-2.webp"],
   // Real stores built on MadeMinds, with their permission: [{ name: "Store", src: "/clients/store.svg" }]
   CLIENT_LOGOS: [],
   // Real customers only: [{ name: "", store: "", city: "", quote: "", stat: "" }]
@@ -41,7 +39,7 @@ export const CONTENT = {
 /*
  * The Store demos section: one tab per store, real stores only. The pictures are full-page screenshots of the live demos,
  * taken with scripts/shoot-demo-pages.mjs. Empty slots: no screenshot = the theme's name on ivory, no beforeShot = a drawn
- * typical store page, no scrollVideo = the screenshot scrolls, no liveUrl = no "Open live demo" button.
+ * typical store page (plainStores.js), no scrollVideo = the screenshot scrolls, no liveUrl = no "Open live demo" button.
  * The type and the three points shown beside a store are in HOME_COPY, under demos.stores.<id>.
  */
 export const DEMOS = ["meva", "bustaniya", "holey", "vitrine"].map((id) => {
@@ -141,7 +139,7 @@ export const HOME_COPY = {
     pricing: {
       tag: "Pricing",
       title: "One setup fee. One small monthly fee.",
-      lead: "50% of the setup fee to start, the rest at launch. We take no percentage of your sales. Taxes excluded.",
+      lead: "50% of the setup fee to start, remaining 50% when your store goes live. Monthly fee starts ONLY after 3 months or 30 orders. We take no percentage of your sales. Taxes excluded.",
       monthly: "Monthly",
       yearly: "Annual",
       billing: "Pay annually",
@@ -155,7 +153,7 @@ export const HOME_COPY = {
       ask: "Ask us on WhatsApp",
     },
     blurb: "We build online stores for shops that are not online yet, and look after them every month.",
-    footer: { legal: "Legal", terms: "Terms of service", privacy: "Privacy policy", refund: "Refund policy", contact: "Contact us", email: "Email", features: "Features", about: "About", sdk: "Storefront SDK" },
+    footer: { legal: "Legal", terms: "Terms of service", privacy: "Privacy policy", refund: "Refund policy", contact: "Contact us", email: "Email", features: "Features", about: "About" },
   },
 
   ar: {
@@ -238,7 +236,7 @@ export const HOME_COPY = {
     pricing: {
       tag: "الأسعار",
       title: "رسوم إعداد واحدة. ورسوم شهرية بسيطة.",
-      lead: "50% من رسوم الإعداد للبدء والباقي عند الإطلاق. لا نأخذ أي نسبة من مبيعاتك. الأسعار لا تشمل الضرائب.",
+      lead: "50% من رسوم الإعداد للبدء، والـ50% الباقية عند إطلاق متجرك. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا. لا نأخذ أي نسبة من مبيعاتك. الأسعار لا تشمل الضرائب.",
       monthly: "شهري",
       yearly: "سنوي",
       billing: "الدفع سنويًا",
@@ -252,7 +250,7 @@ export const HOME_COPY = {
       ask: "اسألنا على واتساب",
     },
     blurb: "نبني متاجر إلكترونية للمحلات التي ليست على الإنترنت بعد، ونعتني بها كل شهر.",
-    footer: { legal: "قانوني", terms: "شروط الخدمة", privacy: "سياسة الخصوصية", refund: "سياسة الاسترداد", contact: "تواصل معنا", email: "البريد", features: "المزايا", about: "من نحن", sdk: "Storefront SDK" },
+    footer: { legal: "قانوني", terms: "شروط الخدمة", privacy: "سياسة الخصوصية", refund: "سياسة الاسترداد", contact: "تواصل معنا", email: "البريد", features: "المزايا", about: "من نحن" },
   },
 
   es: {
@@ -335,7 +333,7 @@ export const HOME_COPY = {
     pricing: {
       tag: "Precios",
       title: "Un pago inicial. Una pequeña cuota mensual.",
-      lead: "50% del pago inicial para empezar y el resto al publicar. No cobramos porcentaje de tus ventas. Impuestos no incluidos.",
+      lead: "50% del pago inicial para empezar y el 50% restante cuando tu tienda salga en línea. La cuota mensual empieza SOLO después de 3 meses o 30 pedidos. No cobramos porcentaje de tus ventas. Impuestos no incluidos.",
       monthly: "Mensual",
       yearly: "Anual",
       billing: "Pagar el año",
@@ -349,7 +347,7 @@ export const HOME_COPY = {
       ask: "Pregúntanos por WhatsApp",
     },
     blurb: "Construimos tiendas online para negocios que aún no están en internet y las cuidamos cada mes.",
-    footer: { legal: "Legal", terms: "Términos del servicio", privacy: "Política de privacidad", refund: "Política de reembolso", contact: "Contacto", email: "Email", features: "Funciones", about: "Nosotros", sdk: "Storefront SDK" },
+    footer: { legal: "Legal", terms: "Términos del servicio", privacy: "Política de privacidad", refund: "Política de reembolso", contact: "Contacto", email: "Email", features: "Funciones", about: "Nosotros" },
   },
 };
 

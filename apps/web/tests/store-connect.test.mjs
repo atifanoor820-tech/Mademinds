@@ -127,9 +127,8 @@ test("the browser script has every method SKILL.md names", () => {
 });
 
 test("the public agent message opens the guide, and /developers names only routes the API has", async () => {
-  const { AGENT_MESSAGE } = await import("../components/home/agentCopy.js");
   const { DEVELOPERS } = await import("../components/home/developersCopy.js");
-  assert.match(AGENT_MESSAGE, /^Read https:\/\/www\.mademinds\.site\/SKILL\.md /);
+  assert.match(DEVELOPERS.connect.ways[0].code, /^Read https:\/\/www\.mademinds\.site\/SKILL\.md /);
   const dir = path.join(root, "apps/api/src/modules");
   const routes = readdirSync(dir, { recursive: true })
     .filter((f) => String(f).endsWith(".controller.ts"))

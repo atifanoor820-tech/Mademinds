@@ -33,7 +33,7 @@ function Before() {
   }
   return (
     <div className="hm-old">
-      <p className="hm-old__nav">my store <span>home | shop | about | contact | blog</span></p>
+      <p className="hm-old__nav">Rawal Kurta House <span>home | shop | about | contact | blog</span></p>
       <div className="hm-old__body">
         <Photo className="hm-old__photo" />
         <div className="hm-old__text">

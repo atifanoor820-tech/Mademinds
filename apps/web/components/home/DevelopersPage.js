@@ -9,7 +9,7 @@ import { DEVELOPERS as D } from "./developersCopy";
 import { GrassImage } from "./Grass";
 import { Lines } from "./Brand";
 import { pointerShift } from "./hooks";
-import AgentButton, { CopyBlock } from "./AgentButton";
+import CopyBlock from "./CopyBlock";
 import PageShell from "./PageShell";
 
 export function Block({ id, title, text, children }) {
@@ -81,7 +81,7 @@ export function DevNav({ sections }) {
   );
 }
 
-function Developers({ lang }) {
+function Developers() {
   return (
     <>
       <section id="stage" className="hm-tphero hm-devhero" aria-labelledby="dev-title" {...pointerShift}>
@@ -92,8 +92,7 @@ function Developers({ lang }) {
         <h1 id="dev-title"><Lines lines={D.title} /></h1>
         <p className="hm-tphero__sub">{D.sub}</p>
         <div className="hm-devhero__actions">
-          <AgentButton lang={lang} more={false} className="hm-btn" />
-          <Link href="/docs" className="hm-btn hm-btn--line">
+          <Link href="/docs" className="hm-btn">
             <BookOpen size={15} strokeWidth={1.8} aria-hidden="true" />
             {D.docs}
           </Link>
@@ -209,7 +208,7 @@ function Developers({ lang }) {
           <h2 id="dev-final">{D.final.title}</h2>
           <p>{D.final.text}</p>
           <div className="hm-final__actions">
-            <AgentButton lang={lang} more={false} className="hm-btn hm-btn--white" />
+            <Link href="/docs" className="hm-btn hm-btn--white">{D.docs}</Link>
             <Link href="/start" className="hm-btn hm-btn--clear">{D.final.start}</Link>
           </div>
         </div>
@@ -221,5 +220,5 @@ function Developers({ lang }) {
 
 /** The page is in English, so its text stays left to right when the header and footer are in Arabic. */
 export default function DevelopersPage() {
-  return <PageShell home="/">{() => <div lang="en" dir="ltr"><Developers lang="en" /></div>}</PageShell>;
+  return <PageShell home="/">{() => <div lang="en" dir="ltr"><Developers /></div>}</PageShell>;
 }

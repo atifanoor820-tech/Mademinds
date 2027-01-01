@@ -34,8 +34,9 @@ export const SITE_INFO = {
   // The one launch-time claim used across the site.
   launchTime: "5–7 working days",
 
-  // Days after launch in which a client can cancel the monthly plan with no commitment.
-  tryDays: 30,
+  // The annual bundle is not offered while plans start with a free launch period: paying monthly then costs less in the
+  // first year, so the bundle's "You save" would be wrong. True brings the switch back on the home page and /pricing.
+  annualOffer: false,
 
   // The real team. Put photos in /public/team/ and set `photo: "/team/name.jpg"`.
   // Members without a name are not shown.

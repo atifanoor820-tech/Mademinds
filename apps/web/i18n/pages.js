@@ -55,7 +55,7 @@ const pages = {
       start: {
         eyebrow: "Get started",
         title: "Tell us about your business.",
-        lead: "Our team will contact you within a day. You pay 50% of the setup fee to start, and the rest at launch.",
+        lead: "Our team will contact you within a day. You pay 50% of the setup fee to start, and the remaining 50% when your store goes live.",
         name: "Your name",
         email: "Email",
         phone: "WhatsApp number",
@@ -74,7 +74,7 @@ const pages = {
         sideItems: [
           "A store specialist reviews your brief and messages you.",
           "You pay 50% of the setup fee and send your content.",
-          "Your store goes live in 5–7 working days. The other 50% and your first month are due at launch.",
+          "Your store goes live in 5–7 working days. The remaining 50% is due then. Your monthly fee starts only after 3 months or 30 orders.",
         ],
         privacy: "We only use these details to contact you about your store.",
       },
@@ -135,7 +135,7 @@ const pages = {
       start: {
         eyebrow: "Empezar",
         title: "Cuéntanos sobre tu negocio.",
-        lead: "Nuestro equipo te contactará en un día. Pagas el 50% del pago inicial para empezar y el resto al publicar.",
+        lead: "Nuestro equipo te contactará en un día. Pagas el 50% del pago inicial para empezar y el 50% restante cuando tu tienda salga en línea.",
         name: "Tu nombre",
         email: "Correo electrónico",
         phone: "Número de WhatsApp",
@@ -154,7 +154,7 @@ const pages = {
         sideItems: [
           "Un especialista revisa tu brief y te escribe.",
           "Pagas el 50% del pago inicial y envías tu contenido.",
-          "Tu tienda se publica en 5–7 días laborables. El otro 50% y el primer mes se pagan al publicar.",
+          "Tu tienda se publica en 5–7 días laborables. El 50% restante se paga entonces. La cuota mensual empieza solo después de 3 meses o 30 pedidos.",
         ],
         privacy: "Solo usamos estos datos para contactarte sobre tu tienda.",
       },
@@ -234,7 +234,7 @@ const pages = {
         sideItems: [
           "يراجع أحد المختصين طلبك ويراسلك.",
           "تدفع 50% من رسوم الإعداد وترسل المحتوى.",
-          "يُطلق متجرك خلال 5–7 أيام عمل، ويُدفع النصف الآخر مع الشهر الأول عند الإطلاق.",
+          "يُطلق متجرك خلال 5–7 أيام عمل، وتُدفع الـ50% الباقية عند الإطلاق. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا.",
         ],
         privacy: "نستخدم هذه البيانات فقط للتواصل معك بشأن متجرك.",
       },
@@ -314,7 +314,7 @@ const pages = {
         sideItems: [
           "ایک اسٹور ماہر آپ کا بریف دیکھ کر آپ کو پیغام کرے گا۔",
           "آپ سیٹ اپ فیس کا 50% ادا کر کے اپنا مواد بھیجتے ہیں۔",
-          "اسٹور 5 سے 7 ورکنگ ڈے میں لائیو۔ باقی 50% اور پہلا مہینہ لانچ پر۔",
+          "اسٹور 5 سے 7 ورکنگ ڈے میں لائیو۔ باقی 50% لائیو ہونے پر۔ ماہانہ فیس صرف 3 مہینے یا 30 آرڈرز کے بعد۔",
         ],
         privacy: "ہم یہ معلومات صرف آپ کے اسٹور کے بارے میں رابطے کے لیے استعمال کرتے ہیں۔",
       },
@@ -394,7 +394,7 @@ const pages = {
         sideItems: [
           "एक स्टोर विशेषज्ञ आपका ब्रीफ़ देखकर आपको मैसेज करेगा।",
           "आप सेटअप फ़ीस का 50% चुकाकर अपना कंटेंट भेजते हैं।",
-          "स्टोर 5 से 7 कार्य-दिवस में लाइव। बाकी 50% और पहला महीना लॉन्च पर।",
+          "स्टोर 5 से 7 कार्य-दिवस में लाइव। बाकी 50% लाइव होने पर। मासिक फ़ीस सिर्फ़ 3 महीने या 30 ऑर्डर के बाद।",
         ],
         privacy: "हम ये जानकारी सिर्फ़ आपके स्टोर के बारे में संपर्क के लिए इस्तेमाल करते हैं।",
       },

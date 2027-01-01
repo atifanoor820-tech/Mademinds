@@ -76,7 +76,7 @@ html[data-theme="dark"] .hm--buddy {
 .hm-hello__copy > :nth-child(3) { animation-delay: .14s; }
 .hm-hello__copy > :nth-child(4) { animation-delay: .21s; }
 .hm-hello__copy > :nth-child(5) { animation-delay: .28s; }
-.hm-hello h1 { margin-top: 2rem; font-size: 6.4rem; line-height: 1.1; }
+.hm-hello h1 { max-width: 104rem; margin-top: 2rem; font-size: 5.2rem; line-height: 1.12; text-wrap: balance; }
 .hm-tint { padding-bottom: .12em; background: var(--tint); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hm-hello__sub { max-width: max(62rem, 520px); margin-top: 1.4rem !important; color: var(--h-ink-2); font-size: max(16px, 1.7rem); text-wrap: pretty; }
 .hm-hello__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 2.6rem; }
@@ -275,6 +275,7 @@ html[data-theme="dark"] .hm-bye { background-color: #272724; }
 .hm-bye__bud .hm-bud { width: 21rem; }
 .hm-bye h2 { max-width: 76rem; margin-top: 2.4rem; }
 .hm-bye > p { max-width: 58rem; margin-top: 1.8rem; color: var(--h-ink-2); font-size: max(16px, 1.75rem); text-wrap: pretty; }
+.hm-bye .hm-bye__urgency { color: var(--h-ink); font-weight: 600; }
 .hm-bye__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: 3rem; }
 
 /* ---------- Smaller screens ---------- */
@@ -297,12 +298,12 @@ html[data-theme="dark"] .hm-bye { background-color: #272724; }
   .hm--buddy h2 { font-size: 3.4rem; }
   .hm-head { margin-bottom: 3.6rem; }
   .hm-hello__copy { padding-top: calc(var(--bar) + 2.4rem); }
-  .hm-hello h1 { margin-top: 1.6rem; font-size: 4.1rem; }
+  .hm-hello h1 { margin-top: 1.6rem; font-size: 3.4rem; }
   .hm-hello__actions { flex-direction: column; gap: .9rem; width: 100%; }
   .hm--buddy .hm-hello__actions > .hm-btn { width: 100%; min-height: 48px; font-size: 15px; }
-  .hm-hello__promises { flex-direction: column; align-items: flex-start; gap: .8rem; }
+  .hm-hello__promises { flex-direction: column; align-items: flex-start; gap: .8rem; text-align: start; }
   .hm-hello__stage > div { width: 32rem; margin-top: 2.4rem; }
-  .hm-hello__stage .hm-say { position: relative; inset: auto; margin-bottom: 1rem; }
+  .hm-hello__stage .hm-say { position: relative; inset: auto; inset-inline-end: auto; margin-bottom: 1rem; }
   .hm-hello__stage .hm-say::after { top: auto; bottom: -.4rem; inset-inline-end: calc(50% - .6rem); }
   .hm-miss__top { flex-direction: column; align-items: flex-start; gap: 0; }
   .hm-miss__top .hm-head { padding-bottom: 2.4rem; }

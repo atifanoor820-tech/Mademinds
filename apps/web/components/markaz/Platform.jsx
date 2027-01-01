@@ -69,7 +69,7 @@ function Builder() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo("kurtaWoman", 720, 360)} alt="Woman wearing an embroidered kurta" loading="lazy" />
               <div>
-                <p>Summer Lawn &apos;26</p>
+                <p>Summer Lawn &apos;27</p>
                 <span>Shop the edit</span>
               </div>
               <i className="bld__sel" />

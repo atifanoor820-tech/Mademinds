@@ -16,7 +16,7 @@ const service = {
       lead: "Other platforms hand you a builder and wish you luck. We hand you a finished store.",
       items: [
         { title: "Share your business", body: "Fill a 5-minute brief — what you sell, your brand and your markets. Send product photos and prices." },
-        { title: "Pay half to start", body: "50% of the setup fee starts the build. The rest and your first month are due at launch." },
+        { title: "Pay half to start", body: "50% of the setup fee starts the build. The remaining 50% is due when your store goes live. Your monthly fee starts only after 3 months or 30 orders." },
         { title: "Our team builds it", body: "Designers set up your theme, upload products and connect payments, shipping and tax for your country." },
         { title: "Review and go live", body: "You approve the store, we launch it on your domain and walk you through the dashboard." },
       ],
@@ -64,7 +64,7 @@ const service = {
       lead: "Otras plataformas te dan un editor y te desean suerte. Nosotros te entregamos una tienda terminada.",
       items: [
         { title: "Cuéntanos tu negocio", body: "Rellena un formulario de 5 minutos — qué vendes, tu marca y tus mercados. Envía fotos y precios." },
-        { title: "Paga la mitad para empezar", body: "Con el 50% del pago inicial empezamos. El resto y el primer mes se pagan al publicar." },
+        { title: "Paga la mitad para empezar", body: "Con el 50% del pago inicial empezamos. El 50% restante se paga cuando tu tienda sale en línea. La cuota mensual empieza solo después de 3 meses o 30 pedidos." },
         { title: "Nuestro equipo la construye", body: "Diseñamos tu tienda, subimos tus productos y conectamos pagos, envíos e impuestos de tu país." },
         { title: "Revisa y publica", body: "Apruebas la tienda, la lanzamos en tu dominio y te enseñamos a usar el panel." },
       ],
@@ -112,7 +112,7 @@ const service = {
       lead: "المنصات الأخرى تعطيك أداة بناء وتتمنى لك التوفيق. نحن نسلّمك متجرًا جاهزًا.",
       items: [
         { title: "شاركنا تفاصيل نشاطك", body: "املأ نموذجًا في 5 دقائق — ماذا تبيع وعلامتك وأسواقك. أرسل صور المنتجات والأسعار." },
-        { title: "ادفع النصف للبدء", body: "نبدأ البناء بعد 50% من رسوم الإعداد، والباقي مع الشهر الأول عند الإطلاق." },
+        { title: "ادفع النصف للبدء", body: "نبدأ البناء بعد 50% من رسوم الإعداد، والـ50% الباقية عند إطلاق متجرك. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا." },
         { title: "فريقنا يبني المتجر", body: "يصمم فريقنا القالب، ويرفع المنتجات، ويربط الدفع والشحن والضرائب لبلدك." },
         { title: "راجع وانطلق", body: "توافق على المتجر، فنطلقه على نطاقك ونشرح لك لوحة التحكم." },
       ],
@@ -160,7 +160,7 @@ const service = {
       lead: "دوسرے پلیٹ فارم آپ کو بلڈر تھما کر گڈ لک کہہ دیتے ہیں۔ ہم آپ کو تیار اسٹور دیتے ہیں۔",
       items: [
         { title: "اپنے کاروبار کا بتائیں", body: "5 منٹ کا فارم بھریں — آپ کیا بیچتے ہیں، برانڈ اور مارکیٹس۔ پروڈکٹ کی تصاویر اور قیمتیں بھیجیں۔" },
-        { title: "آدھی رقم سے شروع کریں", body: "سیٹ اپ فیس کے 50% سے کام شروع۔ باقی رقم اور پہلا مہینہ لانچ پر۔" },
+        { title: "آدھی رقم سے شروع کریں", body: "سیٹ اپ فیس کے 50% سے کام شروع۔ باقی 50% لائیو ہونے پر۔ ماہانہ فیس صرف 3 مہینے یا 30 آرڈرز کے بعد۔" },
         { title: "ہماری ٹیم اسٹور بناتی ہے", body: "ڈیزائنرز تھیم سیٹ کرتے، پروڈکٹس اپلوڈ کرتے اور آپ کے ملک کی ادائیگی، شپنگ اور ٹیکس جوڑتے ہیں۔" },
         { title: "دیکھیں اور لائیو ہوں", body: "آپ اسٹور منظور کریں، ہم اسے آپ کے ڈومین پر لانچ کر کے ڈیش بورڈ سمجھا دیتے ہیں۔" },
       ],
@@ -208,7 +208,7 @@ const service = {
       lead: "दूसरे प्लेटफ़ॉर्म आपको बिल्डर थमाकर शुभकामनाएँ दे देते हैं। हम आपको तैयार स्टोर देते हैं।",
       items: [
         { title: "अपने बिज़नेस के बारे में बताएँ", body: "5 मिनट का फ़ॉर्म भरें — आप क्या बेचते हैं, ब्रांड और बाज़ार। प्रोडक्ट फ़ोटो और कीमतें भेजें।" },
-        { title: "आधी रकम से शुरू करें", body: "सेटअप फ़ीस के 50% से काम शुरू। बाकी रकम और पहला महीना लॉन्च पर।" },
+        { title: "आधी रकम से शुरू करें", body: "सेटअप फ़ीस के 50% से काम शुरू। बाकी 50% लाइव होने पर। मासिक फ़ीस सिर्फ़ 3 महीने या 30 ऑर्डर के बाद।" },
         { title: "हमारी टीम स्टोर बनाती है", body: "डिज़ाइनर थीम सेट करते हैं, प्रोडक्ट्स अपलोड करते हैं और आपके देश के पेमेंट, शिपिंग और टैक्स जोड़ते हैं।" },
         { title: "देखें और लाइव हों", body: "आप स्टोर अप्रूव करें, हम उसे आपके डोमेन पर लॉन्च करके डैशबोर्ड समझा देते हैं।" },
       ],

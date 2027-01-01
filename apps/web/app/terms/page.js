@@ -38,18 +38,16 @@ export default function TermsPage() {
           are on our <Link href="/pricing">pricing page</Link>, in the currency of your country.
         </li>
         <li>
-          <strong>Paying monthly:</strong> 50% of the setup fee is due to start. The other 50% and your first month are due at
-          launch. After that the monthly fee is paid in advance each month.
+          <strong>Paying monthly:</strong> 50% of the setup fee is due to start, and the remaining 50% when your store goes live.
+          There is no monthly fee for the first 3 months after launch or your first 30 orders, whichever comes first (the
+          &quot;free launch period&quot;). After that the monthly fee is paid in advance each month.
         </li>
         <li>
           <strong>How to pay:</strong> in Pakistan by bank transfer, JazzCash or Easypaisa. In other countries by Payoneer
           invoice, with a card or bank transfer.
         </li>
         <li>
-          <strong>Annual bundle:</strong> setup and 12 months together, paid 50% to start and 50% at launch.
-        </li>
-        <li>
-          <strong>Commitment:</strong> the minimum term is 6 months, starting on day {SITE_INFO.tryDays + 1} after launch.
+          <strong>Commitment:</strong> none during the free launch period. Once the monthly fee starts, the minimum term is 6 months.
         </li>
         <li>
           <strong>Price changes:</strong> your monthly fee is fixed in your agreement. We give at least 30 days&apos; notice of any
@@ -64,13 +62,13 @@ export default function TermsPage() {
           charge their own fees under their own terms, and those payments go to them directly.
         </li>
         <li>Prices exclude any applicable taxes.</li>
-        <li>Orders placed before 20 December 2026 keep the price and terms that applied when you paid.</li>
+        <li>Orders placed before 1 January 2027 keep the price and terms that applied when you paid.</li>
       </ul>
 
       <h2>4. Refunds</h2>
       <p>
-        The setup fee is non-refundable. In the first {SITE_INFO.tryDays} days after launch you can cancel the monthly plan with no
-        further commitment. The details are in our <Link href="/refund-policy">refund policy</Link>.
+        The setup fee is non-refundable. During the free launch period you can cancel at any time with no further
+        commitment. The details are in our <Link href="/refund-policy">refund policy</Link>.
       </p>
 
       <h2>5. Your store and your content</h2>
@@ -104,7 +102,10 @@ export default function TermsPage() {
 
       <h2>8. Ending the service</h2>
       <ul>
-        <li>After the minimum term you can stop using MadeMinds at any time. You can export your data whenever you like.</li>
+        <li>
+          During the free launch period, and after the minimum term, you can stop using MadeMinds at any time. You can export your data
+          whenever you like.
+        </li>
         <li>
           We may suspend or close an account that breaks these terms or the law, or doesn&apos;t pay. Where possible we&apos;ll
           warn you first and give you time to export your data.

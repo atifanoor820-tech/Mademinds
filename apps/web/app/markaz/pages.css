@@ -580,6 +580,8 @@
 .sform-side__chat a, .mm-benefits__demo { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .mm-benefits__demo { display: inline-block; margin-top: 12px; padding-block: 8px; }
 .mm-benefits { margin-bottom: 72px; }
+.mm-pillars .about__value { border-color: var(--mm-accent); background: color-mix(in srgb, var(--mm-accent) 9%, var(--mm-card)); }
+.mm-pillars .about__vicon { background: var(--mm-accent); color: #fff; }
 .mm-honest { margin-block: 72px; }
 .mm-honest h2 { max-width: 20ch; }
 .mm-honest p { max-width: 62ch; margin-top: 16px; font-size: 18px; line-height: 1.6; }

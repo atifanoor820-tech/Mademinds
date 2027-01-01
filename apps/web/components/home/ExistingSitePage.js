@@ -6,15 +6,12 @@ import { ArrowRight, Check, Globe } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
 import { ASSETS } from "./homeContent";
 import { EXISTING as E, STACKS } from "./existingSiteCopy";
-import { AGENT_COPY } from "./agentCopy";
 import { GrassImage } from "./Grass";
 import { Lines, WhatsAppIcon } from "./Brand";
 import { pointerShift } from "./hooks";
-import { CopyBlock } from "./AgentButton";
+import CopyBlock from "./CopyBlock";
 import { Block, DevNav, Table } from "./DevelopersPage";
 import PageShell from "./PageShell";
-
-const { failed } = AGENT_COPY.en;
 
 function SampleCard({ label, name, price, old, live }) {
   return (
@@ -80,7 +77,7 @@ function Steps() {
                   <h4>{E.steps.after}</h4>
                 </>
               ) : null}
-              <CopyBlock key={stackId} text={code.after} failed={failed} />
+              <CopyBlock key={stackId} text={code.after} />
             </li>
           );
         })}
@@ -127,7 +124,7 @@ export default function ExistingSitePage() {
                 <Idea />
               </Block>
               <Block id="agent" title={E.agent.title} text={E.agent.text}>
-                <CopyBlock text={E.agent.message} failed={failed} />
+                <CopyBlock text={E.agent.message} />
                 <p>{E.agent.note}</p>
               </Block>
               <Block id="steps" title={E.steps.title} text={E.steps.text}>

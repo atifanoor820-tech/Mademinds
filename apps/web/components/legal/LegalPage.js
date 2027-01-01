@@ -11,7 +11,7 @@ const LEGAL_LINKS = [
 ];
 
 /** The three legal pages describe the same service, so they are reviewed and dated together. */
-export const LEGAL_UPDATED = "26 December 2026";
+export const LEGAL_UPDATED = "1 January 2027";
 
 /** How to reach us, used at the end of every legal page. */
 export function ContactLines() {

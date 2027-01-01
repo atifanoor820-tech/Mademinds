@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
-import { ASSETS, CONTENT, DEMOS, fill } from "./homeContent";
+import { CONTENT, DEMOS, fill } from "./homeContent";
 import { PITCH } from "./pitchCopy";
+import { PLAIN_STORES } from "./plainStores";
 import { Lines, WhatsAppIcon } from "./Brand";
 import { clamp, isTouch, pointerShift, useFrameLoop, useReducedMotion, useSeen } from "./hooks";
 
@@ -20,26 +21,27 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const easeInverse = (p) => (p < 0.5 ? Math.cbrt(p / 4) : 1 - Math.cbrt((1 - p) / 4));
 
 /** An ordinary default-template shop, for demos without their own "before" picture. Not a real store. */
-function PlainStore() {
+function PlainStore({ id }) {
+  const shop = PLAIN_STORES[id];
   return (
     <div className="hm-plain" data-page="">
       <p className="hm-plain__head">
-        <b>MY STORE</b>
+        <b>{shop.name}</b>
         <span>Home &nbsp; Shop &nbsp; About us &nbsp; Contact</span>
         <span>Cart (0)</span>
       </p>
       <p className="hm-plain__title">All products</p>
       <div className="hm-plain__grid">
-        {Array.from({ length: 16 }, (_, i) => (
-          <div key={i}>
-            <i style={{ backgroundImage: `url(${ASSETS.PLAIN_PRODUCTS[i % ASSETS.PLAIN_PRODUCTS.length]})`, backgroundPosition: `${(i * 29) % 100}% ${(i * 53) % 100}%` }} />
-            <p>Product name {i + 1}</p>
-            <p>Rs {(1500 + ((i * 370) % 2600)).toLocaleString("en-US")}</p>
+        {shop.products.map(([picture, name, price]) => (
+          <div key={picture}>
+            <i style={{ backgroundImage: `url(/home/demos/plain/${picture}.webp)` }} />
+            <p>{name}</p>
+            <p>Rs {price.toLocaleString("en-US")}</p>
             <span>Add to cart</span>
           </div>
         ))}
       </div>
-      <p className="hm-plain__foot">Copyright my store. All rights reserved.</p>
+      <p className="hm-plain__foot">© 2027 {shop.name}, {shop.city}. All rights reserved.</p>
     </div>
   );
 }
@@ -51,7 +53,7 @@ function Pages({ demo, shot, video, live, example, leaving }) {
   return (
     <div className="hm-demo__pages" data-leaving={leaving || undefined}>
       <div className="hm-demo__layer" tabIndex={-1}>
-        {demo.beforeShot ? picture(demo.beforeShot) : <PlainStore />}
+        {demo.beforeShot ? picture(demo.beforeShot) : <PlainStore id={demo.id} />}
       </div>
       {demo.beforeShot ? null : <span className="hm-demo__example">{example}</span>}
       <div className="hm-demo__layer hm-demo__layer--after" tabIndex={-1}>

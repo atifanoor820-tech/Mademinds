@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Leaf, MapPin, Nut } from "lucide-react";
 import { whatsappLink } from "../../lib/siteInfo";
-import { ASSETS } from "./homeContent";
+import { usePricing } from "../../lib/usePricing";
+import { ASSETS, fill } from "./homeContent";
 import { PITCH } from "./pitchCopy";
 import { BUDDY } from "./buddyCopy";
-import AgentButton from "./AgentButton";
 import Mascot, { Say } from "./Mascot";
 import { WhatsAppIcon } from "./Brand";
 
@@ -71,6 +71,9 @@ function Strip({ c }) {
 export default function HeroSection({ lang }) {
   const c = PITCH[lang].hero;
   const b = BUDDY[lang];
+  const { quote } = usePricing();
+  // The amount and its currency stay on one line.
+  const zero = (quote?.zero || "Rs 0").replace(" ", "\u00a0");
   const [said, setSaid] = useState(0);
   const [happy, setHappy] = useState(false);
   const timer = useRef(0);
@@ -96,7 +99,7 @@ export default function HeroSection({ lang }) {
           </p>
           <h1 id="hero-title">
             <span className="hm-line">{c.title[0]}</span>{" "}
-            <span className="hm-line hm-tint">{c.title[1]}</span>
+            <span className="hm-line hm-tint">{fill(c.title[1], { zero })}</span>
           </h1>
           <p className="hm-hello__sub">{c.sub}</p>
           <div className="hm-hello__actions">
@@ -108,7 +111,7 @@ export default function HeroSection({ lang }) {
               {b.how}
               <ArrowRight size={15} className="hm-flip" aria-hidden="true" />
             </a>
-            <AgentButton lang={lang} />
+            <a href={whatsappLink(c.audit.message)} target="_blank" rel="noopener noreferrer" className="hm-btn hm-btn--line">{c.audit.cta}</a>
           </div>
           <ul className="hm-hello__promises">
             {c.promises.map((promise) => (

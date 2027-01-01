@@ -1,18 +1,42 @@
 /*
  * The sales story of the home page, in the customer's words: the problem, how an online identity turns into orders, who does
- * what, the comparison, the guarantee and the questions people ask before paying.
+ * what, the comparisons, the guarantee and the questions people ask before paying.
  * Only write what is true today. Prices are never written here: they come from lib/pricing.js for the visitor's country.
- * Compare rows are [label, MadeMinds, page only, one-time website, Shopify].
+ * Compare rows are [label, MadeMinds, page only, one-time website, Shopify]; quick rows are [label, MadeMinds, freelancers, Shopify].
  */
 export const PITCH = {
   en: {
     hero: {
       badge: "For small businesses in Pakistan",
-      title: ["Your shop is invisible online.", "We give it an online identity."],
-      sub: "We build your online store for you, live in 5–7 working days, so customers can find you and order. One setup fee and a small monthly fee. You run your shop, we look after its online side.",
+      title: ["High-Converting Online Stores Built in 5–7 Days —", "Pay {zero}/mo Until Your First 30 Orders."],
+      sub: "We don’t just design websites. We examine your brand, write conversion-focused copy (CRO), and connect our pre-built plug-and-play admin panel in 1–2 clicks. 0% sales commission, no paid Shopify apps needed.",
       cta: "Message us your business + city",
       demo: "See a demo store",
-      promises: ["Free 7-day demo admin", "Late because of us? First month free", "Domain in your name"],
+      audit: { cta: "Get Free CRO Audit", message: "Hello MadeMinds, please do a free CRO audit for my brand.\nStore link or Instagram: \nCity: " },
+      promises: ["5–7 Working Days Live (Late? First Paid Month Free)", "First 3 Months or 30 Orders FREE", "Domain & Data in Your Name", "0% Sales Commission"],
+    },
+    // {zero} and {monthly} are filled in from the visitor's own prices; `costWait` shows until those arrive.
+    quick: {
+      title: "MadeMinds vs. Freelancers vs. Shopify",
+      lead: "The five things that decide what your store costs you and how soon it sells.",
+      note: "A general comparison, January 2027. What a freelancer includes varies. Shopify is a trademark of Shopify Inc.; MadeMinds is not affiliated with it.",
+      others: ["Freelancers", "Shopify"],
+      costWait: "Free for 3 months or 30 orders, then one small flat fee. No paid apps",
+      rows: [
+        ["Delivery time", "5–7 working days. Late? First paid month free", "Varies, often no fixed date", "As long as it takes you to build it"],
+        ["CRO & brand copywriting", "CRO layout on every plan, full brand copywriting from Growth", "Usually extra, or you write it", "You write it, or hire someone"],
+        ["Monthly cost", "{zero} for 3 months or 30 orders, then from {monthly}/month. No paid apps", "Hosting, plus a charge for most changes", "Monthly plan, often billed in USD, plus paid apps"],
+        ["Sales commission", "0%", "Usually none", "Up to 2% on online payments taken without Shopify Payments"],
+        ["Admin panel", "Plug & play, connected in 1–2 clicks", "Depends on the person", "Ready-made, extra features through apps"],
+      ],
+    },
+    pillars: {
+      title: "What makes a MadeMinds store different",
+      items: [
+        { title: "Brand Examination & Conversion Copywriting (CRO)", body: "We audit your brand, audience, and products to write headlines, descriptions, and trust sections built to convert visitors into buyers." },
+        { title: "Pre-Built Plug & Play Admin Panel (1–2 Clicks)", body: "Battle-tested admin dashboard connected to your storefront in 1–2 clicks — zero plugin bugs, zero delays." },
+        { title: "All-in-One Stack (No Paid Apps Needed)", body: "One-page checkout, COD confirmation flow, abandoned-cart recovery, upsells, Meta Pixel, and local payment/courier integrations included in one flat plan." },
+      ],
     },
     sticky: { whatsapp: "Chat on WhatsApp", demo: "See a demo", start: "Get a demo call" },
     final: {
@@ -20,6 +44,7 @@ export const PITCH = {
       sub: "Send your shop name and city on WhatsApp. We check Google, Instagram and Facebook, and tell you what a new customer finds. It is free, and there is nothing to buy first.",
       cta: "Get my free identity check",
       message: "Hello MadeMinds, please do a free online identity check.\nShop name: \nCity: ",
+      urgency: "We onboard only 5 CRO + Custom Copy brands per month to keep every store tailored and high-converting.",
     },
     like: { cta: "I want one like this for my shop", message: "Hello MadeMinds, I want a store like the {name} demo for my shop.\nMy business: \nMy city: " },
     croNote: "You don't have to know any of this. We build it in.",
@@ -27,7 +52,7 @@ export const PITCH = {
       start: { title: "Get a free demo call.", lead: "Tell us three things on WhatsApp. We show you a demo store for your kind of shop, then you decide. No payment now." },
       platform: { title: "What your shop gets from being online.", lead: "Customers find you, order without a long chat, and come back. We set it up and you run it from one screen." },
       about: { title: "We give offline shops an online identity.", lead: "Good shops lose customers every day because nobody can find them online. We build that missing part and look after it." },
-      pricing: { title: "One setup fee. One small monthly fee.", lead: "50% of the setup fee to start, the rest at launch. We take no percentage of your sales." },
+      pricing: { title: "One setup fee. One small monthly fee.", lead: "50% of the setup fee to start, remaining 50% when your store goes live. Monthly fee starts ONLY after 3 months or 30 orders. We take no percentage of your sales." },
     },
     start: {
       name: "Your name",
@@ -48,7 +73,7 @@ export const PITCH = {
       or: "Prefer to just talk?",
       chat: "Chat on WhatsApp",
       next: "What happens next",
-      steps: ["We reply on WhatsApp and agree a time for your demo call.", "You try a demo admin panel free for 7 days.", "Happy with it? Pay 50% of the setup fee, send your content, and go live in 5–7 working days."],
+      steps: ["We reply on WhatsApp and agree a time for your demo call.", "You try a demo admin panel free for 7 days.", "Happy with it? Pay 50% of the setup fee, send your content, and go live in 5–7 working days. The remaining 50% is due when your store goes live."],
     },
     benefits: {
       title: "Four things that change for your shop",
@@ -115,17 +140,17 @@ export const PITCH = {
         ["Your own domain", "Yes, in your name", "No", "Ask whose name it is in", "Yes, you buy and connect it"],
         ["Product upload", "We upload the first 30 to 300", "You post each one", "Depends on the deal", "You add every product"],
         ["Help when stuck", "A person on WhatsApp", "Platform help pages", "If they pick up", "Help center and chat"],
-        ["What you pay", "Setup fee + small monthly fee", "Free, plus your time", "One-time fee, changes extra", "Monthly plan, build not included"],
+        ["What you pay", "Setup fee, then a small monthly fee after 3 months or 30 orders", "Free, plus your time", "One-time fee, changes extra", "Monthly plan, build not included"],
       ],
     },
     guarantee: {
       title: "Our promise, in writing",
       items: [
         { title: "Try it before you pay", body: "After the demo call, use a demo admin panel free for 7 days." },
-        { title: "Late because of us? First month free", body: "If your store isn't live within 7 working days of us getting your content, and it's our fault." },
+        { title: "Late because of us? First paid month free", body: "If your store isn't live within 7 working days of us getting your content, and it's our fault." },
         { title: "It belongs to you", body: "The domain is in your name. Export products, orders and customers any time." },
       ],
-      small: "The setup fee is non-refundable once work is done. You can cancel the monthly plan in the first 30 days after launch; after that the minimum is 6 months.",
+      small: "The setup fee is non-refundable once work is done. Cancel any time in your free launch period, take a full CSV export and owe nothing more. Once the monthly fee starts, the plan term is at least 6 months.",
       link: "Read the refund policy",
     },
     honest: {
@@ -137,23 +162,46 @@ export const PITCH = {
     faqAll: "See all questions",
     faq: [
       { q: "Will my sales go up? Do you guarantee it?", a: "No, and be careful with anyone who does. Sales also depend on your product, price and how many people see it. What we do is give you a proper place to be found and ordered from, show you where visitors leave, and keep improving it." },
-      { q: "Why is there a monthly fee as well?", a: "The setup fee pays for building your store. The monthly fee covers hosting, security, backups, support on WhatsApp and small changes, so the store doesn't get left behind after launch. We take no percentage of your sales." },
-      { q: "What do I pay, and when?", a: "50% of the setup fee to start. The other 50% and your first month are due at launch. After that you pay monthly in advance, or take the yearly bundle: setup plus 12 months for the price of 10. In Pakistan you can pay by bank transfer, JazzCash or Easypaisa." },
+      { q: "Why is there a monthly fee as well?", a: "The setup fee pays for building your store. The monthly fee starts only after 3 months or 30 orders, and covers hosting, security, backups, support on WhatsApp and small changes, so the store doesn't get left behind after launch. We take no percentage of your sales." },
+      { q: "What do I pay, and when?", a: "50% of the setup fee to start. The remaining 50% is due when your store goes live. Your monthly fee starts only after 3 months or 30 orders, whichever comes first, and is then paid in advance each month. In Pakistan you can pay by bank transfer, JazzCash or Easypaisa." },
       { q: "Who manages the store after launch?", a: "You handle orders from one simple screen, and we train you on it. We look after the technical side and make small changes for you every month. How many depends on your plan." },
       { q: "What do I need to give you?", a: "Product photos, names, prices and sizes or weights, your logo if you have one, and your delivery and exchange rules. The 5–7 working days start when we have your content. Photography, logo design and ads are quoted separately." },
       { q: "Whose name is the domain in?", a: "Yours. You can also export your products, orders and customers at any time." },
-      { q: "What if I want to cancel?", a: "In the first 30 days after launch you can cancel the monthly plan and take a full export of your data. After that the minimum is 6 months. The setup fee is non-refundable, because that work is already done." },
+      { q: "What if I want to cancel?", a: "During your free launch period (the first 3 months or 30 orders) you can cancel any time, take a full CSV export of your data and owe nothing more. Once the monthly fee starts, the plan term is at least 6 months. The setup fee is non-refundable, because that work is already done." },
     ],
   },
 
   ar: {
     hero: {
       badge: "للأعمال الصغيرة في باكستان",
-      title: ["متجرك غير مرئي على الإنترنت.", "نحن نمنحه هوية رقمية."],
-      sub: "نبني متجرك الإلكتروني بالكامل خلال 5–7 أيام عمل، ليجدك العملاء ويطلبوا منك. رسوم إعداد مرة واحدة ورسوم شهرية بسيطة. أنت تدير متجرك، ونحن نعتني بجانبه الرقمي.",
+      title: ["متاجر إلكترونية عالية التحويل خلال 5–7 أيام —", "وادفع {zero} شهريًا حتى أول 30 طلبًا."],
+      sub: "لا نصمم المواقع فقط. ندرس علامتك، ونكتب نصوصًا تركّز على التحويل (CRO)، ونربط لوحة التحكم الجاهزة بنقرة أو نقرتين. عمولة مبيعات 0%، ودون تطبيقات Shopify مدفوعة.",
       cta: "أرسل لنا نشاطك ومدينتك",
       demo: "شاهد متجرًا تجريبيًا",
-      promises: ["لوحة تجريبية مجانية 7 أيام", "تأخرنا بسببنا؟ الشهر الأول مجاني", "النطاق باسمك"],
+      audit: { cta: "احصل على فحص CRO مجاني", message: "السلام عليكم MadeMinds، أريد فحص CRO مجانيًا لعلامتي.\nرابط المتجر أو إنستغرام: \nالمدينة: " },
+      promises: ["مباشر خلال 5–7 أيام عمل (تأخرنا؟ أول شهر مدفوع مجاني)", "أول 3 أشهر أو 30 طلبًا مجانًا", "النطاق والبيانات باسمك", "عمولة مبيعات 0%"],
+    },
+    quick: {
+      title: "MadeMinds مقابل المستقلين وShopify",
+      lead: "خمسة أمور تحدد كم يكلفك متجرك ومتى يبدأ البيع.",
+      note: "مقارنة عامة، يناير 2027. يختلف ما يقدمه المستقل. Shopify علامة تجارية لشركة Shopify Inc.، ولا ترتبط MadeMinds بها.",
+      others: ["المستقلون", "Shopify"],
+      costWait: "مجانًا 3 أشهر أو 30 طلبًا، ثم رسوم ثابتة بسيطة. دون تطبيقات مدفوعة",
+      rows: [
+        ["مدة التسليم", "5–7 أيام عمل. تأخرنا؟ أول شهر مدفوع مجاني", "تختلف، وغالبًا دون موعد محدد", "بقدر ما تحتاجه لبنائه بنفسك"],
+        ["CRO وكتابة نصوص العلامة", "تصميم CRO في كل الباقات، وكتابة كاملة للعلامة من باقة Growth", "إضافي عادةً، أو تكتبها أنت", "تكتبها أنت أو توظف من يكتبها"],
+        ["التكلفة الشهرية", "{zero} لمدة 3 أشهر أو 30 طلبًا، ثم من {monthly} شهريًا. دون تطبيقات مدفوعة", "الاستضافة، مع رسوم لمعظم التعديلات", "باقة شهرية غالبًا بالدولار، مع تطبيقات مدفوعة"],
+        ["عمولة المبيعات", "0%", "لا توجد عادةً", "حتى 2% على المدفوعات الإلكترونية دون Shopify Payments"],
+        ["لوحة التحكم", "جاهزة، تُربط بنقرة أو نقرتين", "حسب الشخص", "جاهزة، والميزات الإضافية عبر التطبيقات"],
+      ],
+    },
+    pillars: {
+      title: "ما الذي يميز متجر MadeMinds",
+      items: [
+        { title: "دراسة العلامة وكتابة نصوص تحوّل الزوار (CRO)", body: "ندرس علامتك وجمهورك ومنتجاتك لنكتب عناوين وأوصافًا وأقسام ثقة تحوّل الزوار إلى مشترين." },
+        { title: "لوحة تحكم جاهزة للتشغيل (نقرة أو نقرتان)", body: "لوحة تحكم مجرّبة تُربط بمتجرك بنقرة أو نقرتين، دون أخطاء إضافات ودون تأخير." },
+        { title: "كل شيء في باقة واحدة (دون تطبيقات مدفوعة)", body: "دفع في صفحة واحدة، وتأكيد طلبات الدفع عند الاستلام، واستعادة السلات المتروكة، وعروض إضافية، وMeta Pixel، وربط الدفع والشحن المحلي في باقة ثابتة واحدة." },
+      ],
     },
     sticky: { whatsapp: "تحدث معنا على واتساب", demo: "شاهد العرض", start: "اطلب مكالمة عرض" },
     final: {
@@ -161,6 +209,7 @@ export const PITCH = {
       sub: "أرسل اسم متجرك ومدينتك على واتساب. نفحص Google وإنستغرام وفيسبوك ونخبرك بما يجده العميل الجديد. مجانًا، ودون شراء أي شيء أولًا.",
       cta: "اطلب الفحص المجاني",
       message: "السلام عليكم MadeMinds، أريد فحصًا مجانيًا لهويتي على الإنترنت.\nاسم المتجر: \nالمدينة: ",
+      urgency: "نستقبل 5 علامات فقط شهريًا لخدمة CRO والنصوص المخصصة، ليبقى كل متجر مصممًا لصاحبه وعالي التحويل.",
     },
     like: { cta: "أريد متجرًا مثل هذا", message: "السلام عليكم MadeMinds، أريد متجرًا مثل عرض {name}.\nنشاطي: \nمدينتي: " },
     croNote: "لا تحتاج إلى معرفة أي من هذا. نحن نبنيه لك.",
@@ -168,7 +217,7 @@ export const PITCH = {
       start: { title: "احصل على مكالمة عرض مجانية.", lead: "أخبرنا بثلاثة أشياء على واتساب. نعرض لك متجرًا تجريبيًا لنوع نشاطك، ثم تقرر. لا دفع الآن." },
       platform: { title: "ما الذي يكسبه متجرك على الإنترنت.", lead: "يجدك العملاء ويطلبون دون محادثات طويلة ثم يعودون. نحن نُعدّه وأنت تديره من شاشة واحدة." },
       about: { title: "نمنح المتاجر التقليدية هوية على الإنترنت.", lead: "متاجر جيدة تخسر عملاء كل يوم لأن أحدًا لا يجدها على الإنترنت. نبني هذا الجزء الناقص ونعتني به." },
-      pricing: { title: "رسوم إعداد واحدة. ورسوم شهرية بسيطة.", lead: "50% من رسوم الإعداد للبدء والباقي عند الإطلاق. لا نأخذ أي نسبة من مبيعاتك." },
+      pricing: { title: "رسوم إعداد واحدة. ورسوم شهرية بسيطة.", lead: "50% من رسوم الإعداد للبدء، والـ50% الباقية عند إطلاق متجرك. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا. لا نأخذ أي نسبة من مبيعاتك." },
     },
     start: {
       name: "اسمك",
@@ -189,7 +238,7 @@ export const PITCH = {
       or: "تفضل التحدث مباشرة؟",
       chat: "تواصل عبر واتساب",
       next: "ماذا يحدث بعد ذلك",
-      steps: ["نرد عليك على واتساب ونتفق على موعد مكالمة العرض.", "تجرّب لوحة تجريبية مجانًا لمدة 7 أيام.", "أعجبتك؟ ادفع 50% من رسوم الإعداد وأرسل المحتوى، وينطلق متجرك خلال 5–7 أيام عمل."],
+      steps: ["نرد عليك على واتساب ونتفق على موعد مكالمة العرض.", "تجرّب لوحة تجريبية مجانًا لمدة 7 أيام.", "أعجبتك؟ ادفع 50% من رسوم الإعداد وأرسل المحتوى، وينطلق متجرك خلال 5–7 أيام عمل. تُدفع الـ50% الباقية عند الإطلاق."],
     },
     benefits: {
       title: "أربعة أشياء تتغير في متجرك",
@@ -250,17 +299,17 @@ export const PITCH = {
         ["نطاقك الخاص", "نعم، باسمك", "لا", "اسأل باسم من سُجّل", "نعم، تشتريه وتربطه"],
         ["رفع المنتجات", "نرفع أول 30 إلى 300", "تنشر كل منتج", "حسب الاتفاق", "تضيف كل منتج"],
         ["المساعدة", "شخص على واتساب", "صفحات مساعدة المنصة", "إن ردّ عليك", "مركز مساعدة ومحادثة"],
-        ["ما تدفعه", "رسوم إعداد + رسوم شهرية بسيطة", "مجاني، مع وقتك", "رسوم لمرة واحدة، والتعديلات إضافية", "باقة شهرية لا تشمل البناء"],
+        ["ما تدفعه", "رسوم إعداد، ثم رسوم شهرية بسيطة بعد 3 أشهر أو 30 طلبًا", "مجاني، مع وقتك", "رسوم لمرة واحدة، والتعديلات إضافية", "باقة شهرية لا تشمل البناء"],
       ],
     },
     guarantee: {
       title: "وعدنا، مكتوبًا",
       items: [
         { title: "جرّب قبل أن تدفع", body: "بعد مكالمة العرض، استخدم لوحة تجريبية مجانًا لمدة 7 أيام." },
-        { title: "تأخرنا بسببنا؟ الشهر الأول مجاني", body: "إذا لم يُطلق متجرك خلال 7 أيام عمل من استلام المحتوى وكان السبب منا." },
+        { title: "تأخرنا بسببنا؟ أول شهر مدفوع مجاني", body: "إذا لم يُطلق متجرك خلال 7 أيام عمل من استلام المحتوى وكان السبب منا." },
         { title: "المتجر ملكك", body: "النطاق باسمك، ويمكنك تصدير المنتجات والطلبات والعملاء في أي وقت." },
       ],
-      small: "رسوم الإعداد غير قابلة للاسترداد بعد إنجاز العمل. يمكنك إلغاء الاشتراك الشهري خلال أول 30 يومًا بعد الإطلاق، وبعدها الحد الأدنى 6 أشهر.",
+      small: "رسوم الإعداد غير قابلة للاسترداد بعد إنجاز العمل. ألغِ في أي وقت خلال فترة الإطلاق المجانية وخذ بياناتك كاملة بصيغة CSV دون أي مبلغ إضافي. وبعد بدء الرسوم الشهرية تكون مدة الباقة 6 أشهر على الأقل.",
       link: "اقرأ سياسة الاسترداد",
     },
     honest: {
@@ -272,23 +321,46 @@ export const PITCH = {
     faqAll: "كل الأسئلة",
     faq: [
       { q: "هل تضمنون زيادة المبيعات؟", a: "لا، واحذر ممن يضمنها. المبيعات تعتمد أيضًا على منتجك وسعرك وعدد من يراه. ما نقدمه هو مكان مناسب يجدك فيه الناس ويطلبون منه، ونوضح لك أين يغادر الزوار ونواصل التحسين." },
-      { q: "لماذا توجد رسوم شهرية أيضًا؟", a: "رسوم الإعداد مقابل بناء المتجر. أما الشهرية فتغطي الاستضافة والأمان والنسخ الاحتياطي والدعم على واتساب والتعديلات الصغيرة. لا نأخذ أي نسبة من مبيعاتك." },
-      { q: "ماذا أدفع ومتى؟", a: "50% من رسوم الإعداد للبدء، والباقي مع الشهر الأول عند الإطلاق. بعد ذلك تدفع شهريًا مقدمًا، أو تختار الباقة السنوية: الإعداد و12 شهرًا بسعر 10." },
+      { q: "لماذا توجد رسوم شهرية أيضًا؟", a: "رسوم الإعداد مقابل بناء المتجر. أما الشهرية فتبدأ فقط بعد 3 أشهر أو 30 طلبًا، وتغطي الاستضافة والأمان والنسخ الاحتياطي والدعم على واتساب والتعديلات الصغيرة. لا نأخذ أي نسبة من مبيعاتك." },
+      { q: "ماذا أدفع ومتى؟", a: "50% من رسوم الإعداد للبدء، والـ50% الباقية عند إطلاق متجرك. تبدأ الرسوم الشهرية فقط بعد 3 أشهر أو 30 طلبًا، أيهما أقرب، ثم تُدفع مقدمًا كل شهر." },
       { q: "من يدير المتجر بعد الإطلاق؟", a: "أنت تدير الطلبات من شاشة بسيطة ندربك عليها، ونحن نتولى الجانب التقني وننفذ تعديلات صغيرة كل شهر حسب باقتك." },
       { q: "ماذا تحتاجون مني؟", a: "صور المنتجات وأسماؤها وأسعارها ومقاساتها أو أوزانها، وشعارك إن وُجد، وقواعد التوصيل والاستبدال. تبدأ أيام العمل 5–7 عند استلام المحتوى. التصوير وتصميم الشعار والإعلانات تُسعّر منفصلة." },
       { q: "باسم من يُسجَّل النطاق؟", a: "باسمك. ويمكنك تصدير منتجاتك وطلباتك وعملائك في أي وقت." },
-      { q: "ماذا لو أردت الإلغاء؟", a: "خلال أول 30 يومًا بعد الإطلاق يمكنك إلغاء الاشتراك الشهري وأخذ نسخة كاملة من بياناتك. بعد ذلك الحد الأدنى 6 أشهر. رسوم الإعداد غير قابلة للاسترداد لأن العمل أُنجز." },
+      { q: "ماذا لو أردت الإلغاء؟", a: "خلال فترة الإطلاق المجانية (أول 3 أشهر أو 30 طلبًا) يمكنك الإلغاء في أي وقت وأخذ بياناتك كاملة بصيغة CSV دون أي مبلغ إضافي. وبعد بدء الرسوم الشهرية تكون مدة الباقة 6 أشهر على الأقل. رسوم الإعداد غير قابلة للاسترداد لأن العمل أُنجز." },
     ],
   },
 
   es: {
     hero: {
       badge: "Para pequeños negocios de Pakistán",
-      title: ["Tu tienda es invisible en internet.", "Le damos una identidad online."],
-      sub: "Construimos tu tienda online por ti, lista en 5–7 días laborables, para que te encuentren y te compren. Un pago inicial y una pequeña cuota mensual. Tú llevas tu tienda; nosotros cuidamos su parte online.",
+      title: ["Tiendas online que convierten, listas en 5–7 días:", "paga {zero}/mes hasta tus primeros 30 pedidos."],
+      sub: "No solo diseñamos webs. Examinamos tu marca, escribimos textos pensados para convertir (CRO) y conectamos nuestro panel ya construido en 1–2 clics. 0% de comisión por ventas y sin apps de pago de Shopify.",
       cta: "Escríbenos tu negocio y ciudad",
       demo: "Ver una tienda demo",
-      promises: ["Panel de prueba gratis 7 días", "¿Tarde por nuestra culpa? Primer mes gratis", "Dominio a tu nombre"],
+      audit: { cta: "Auditoría CRO gratis", message: "Hola MadeMinds, quiero una auditoría CRO gratis de mi marca.\nTienda o Instagram: \nCiudad: " },
+      promises: ["En línea en 5–7 días laborables (¿tarde? primer mes de pago gratis)", "Primeros 3 meses o 30 pedidos GRATIS", "Dominio y datos a tu nombre", "0% de comisión por ventas"],
+    },
+    quick: {
+      title: "MadeMinds frente a freelances y Shopify",
+      lead: "Las cinco cosas que deciden cuánto te cuesta tu tienda y cuándo empieza a vender.",
+      note: "Comparación general, enero de 2027. Lo que incluye un freelance varía. Shopify es una marca de Shopify Inc.; MadeMinds no está afiliado.",
+      others: ["Freelances", "Shopify"],
+      costWait: "Gratis 3 meses o 30 pedidos, después una pequeña cuota fija. Sin apps de pago",
+      rows: [
+        ["Plazo de entrega", "5–7 días laborables. ¿Tarde? Primer mes de pago gratis", "Varía, a menudo sin fecha fija", "Lo que tardes en construirla"],
+        ["CRO y textos de marca", "Diseño CRO en todos los planes, textos de marca completos desde Growth", "Suele ser un extra, o los escribes tú", "Los escribes tú o contratas a alguien"],
+        ["Coste mensual", "{zero} durante 3 meses o 30 pedidos, después desde {monthly}/mes. Sin apps de pago", "Alojamiento, más un cargo por casi cada cambio", "Plan mensual, a menudo en USD, más apps de pago"],
+        ["Comisión por ventas", "0%", "Normalmente ninguna", "Hasta un 2% en pagos online sin Shopify Payments"],
+        ["Panel de gestión", "Listo para usar, conectado en 1–2 clics", "Depende de la persona", "Ya hecho, funciones extra mediante apps"],
+      ],
+    },
+    pillars: {
+      title: "Qué hace diferente a una tienda MadeMinds",
+      items: [
+        { title: "Examen de marca y textos que convierten (CRO)", body: "Auditamos tu marca, tu público y tus productos para escribir titulares, descripciones y secciones de confianza que convierten visitas en compradores." },
+        { title: "Panel de gestión listo para usar (1–2 clics)", body: "Un panel probado y conectado a tu tienda en 1–2 clics: sin fallos de plugins y sin retrasos." },
+        { title: "Todo en uno (sin apps de pago)", body: "Checkout en una página, confirmación de contra reembolso, recuperación de carritos, ventas adicionales, Meta Pixel e integraciones locales de pago y envío en un solo plan fijo." },
+      ],
     },
     sticky: { whatsapp: "Hablar por WhatsApp", demo: "Ver demo", start: "Pedir una demo" },
     final: {
@@ -296,6 +368,7 @@ export const PITCH = {
       sub: "Envía el nombre de tu tienda y tu ciudad por WhatsApp. Miramos Google, Instagram y Facebook y te contamos qué encuentra un cliente nuevo. Es gratis y no hay que comprar nada antes.",
       cta: "Quiero mi revisión gratis",
       message: "Hola MadeMinds, quiero una revisión gratis de mi identidad online.\nTienda: \nCiudad: ",
+      urgency: "Solo aceptamos 5 marcas al mes con CRO y textos a medida, para que cada tienda sea única y convierta.",
     },
     like: { cta: "Quiero una así para mi tienda", message: "Hola MadeMinds, quiero una tienda como la demo {name}.\nMi negocio: \nMi ciudad: " },
     croNote: "No tienes que saber nada de esto. Lo incluimos nosotros.",
@@ -303,7 +376,7 @@ export const PITCH = {
       start: { title: "Pide una demo gratis.", lead: "Cuéntanos tres cosas por WhatsApp. Te enseñamos una tienda demo para tu tipo de negocio y tú decides. Sin pagar ahora." },
       platform: { title: "Lo que gana tu tienda al estar en internet.", lead: "Te encuentran, piden sin largas conversaciones y vuelven. Nosotros lo preparamos y tú lo llevas desde una pantalla." },
       about: { title: "Damos una identidad online a tiendas físicas.", lead: "Buenas tiendas pierden clientes cada día porque nadie las encuentra en internet. Construimos esa parte que falta y la cuidamos." },
-      pricing: { title: "Un pago inicial. Una pequeña cuota mensual.", lead: "50% del pago inicial para empezar y el resto al publicar. No cobramos ningún porcentaje de tus ventas." },
+      pricing: { title: "Un pago inicial. Una pequeña cuota mensual.", lead: "50% del pago inicial para empezar y el 50% restante cuando tu tienda salga en línea. La cuota mensual empieza SOLO después de 3 meses o 30 pedidos. No cobramos ningún porcentaje de tus ventas." },
     },
     start: {
       name: "Tu nombre",
@@ -324,7 +397,7 @@ export const PITCH = {
       or: "¿Prefieres hablar?",
       chat: "Hablar por WhatsApp",
       next: "Qué pasa después",
-      steps: ["Respondemos por WhatsApp y acordamos la hora de la demo.", "Pruebas un panel de demostración gratis durante 7 días.", "¿Te convence? Paga el 50% del pago inicial, envía tu contenido y publica en 5–7 días laborables."],
+      steps: ["Respondemos por WhatsApp y acordamos la hora de la demo.", "Pruebas un panel de demostración gratis durante 7 días.", "¿Te convence? Paga el 50% del pago inicial, envía tu contenido y publica en 5–7 días laborables. El 50% restante se paga cuando tu tienda sale en línea."],
     },
     benefits: {
       title: "Cuatro cosas que cambian en tu tienda",
@@ -385,17 +458,17 @@ export const PITCH = {
         ["Dominio propio", "Sí, a tu nombre", "No", "Pregunta a nombre de quién está", "Sí, lo compras y conectas tú"],
         ["Carga de productos", "Subimos los primeros 30 a 300", "Publicas cada uno", "Depende del acuerdo", "Añades cada producto"],
         ["Ayuda", "Una persona por WhatsApp", "Páginas de ayuda", "Si contesta", "Centro de ayuda y chat"],
-        ["Lo que pagas", "Pago inicial + pequeña cuota mensual", "Gratis, más tu tiempo", "Pago único, cambios aparte", "Plan mensual, sin construcción"],
+        ["Lo que pagas", "Pago inicial y una pequeña cuota mensual después de 3 meses o 30 pedidos", "Gratis, más tu tiempo", "Pago único, cambios aparte", "Plan mensual, sin construcción"],
       ],
     },
     guarantee: {
       title: "Nuestra promesa, por escrito",
       items: [
         { title: "Prueba antes de pagar", body: "Tras la llamada de demo, usa un panel de prueba gratis durante 7 días." },
-        { title: "¿Tarde por nuestra culpa? Primer mes gratis", body: "Si tu tienda no está en línea 7 días laborables después de recibir tu contenido, por culpa nuestra." },
+        { title: "¿Tarde por nuestra culpa? Primer mes de pago gratis", body: "Si tu tienda no está en línea 7 días laborables después de recibir tu contenido, por culpa nuestra." },
         { title: "Es tuya", body: "El dominio está a tu nombre. Exporta productos, pedidos y clientes cuando quieras." },
       ],
-      small: "El pago inicial no es reembolsable una vez hecho el trabajo. Puedes cancelar el plan mensual en los 30 días tras el lanzamiento; después, el mínimo es de 6 meses.",
+      small: "El pago inicial no es reembolsable una vez hecho el trabajo. Cancela cuando quieras durante el periodo de lanzamiento gratis, llévate tus datos en CSV y no debes nada más. Cuando empieza la cuota mensual, el plan dura al menos 6 meses.",
       link: "Leer la política de reembolso",
     },
     honest: {
@@ -407,12 +480,12 @@ export const PITCH = {
     faqAll: "Ver todas las preguntas",
     faq: [
       { q: "¿Garantizáis que venderé más?", a: "No, y desconfía de quien lo haga. Las ventas dependen también de tu producto, tu precio y cuánta gente lo ve. Te damos un lugar donde encontrarte y pedirte, te mostramos dónde se van las visitas y seguimos mejorándolo." },
-      { q: "¿Por qué hay también una cuota mensual?", a: "El pago inicial cubre la construcción. La cuota cubre alojamiento, seguridad, copias, soporte por WhatsApp y pequeños cambios. No cobramos ningún porcentaje de tus ventas." },
-      { q: "¿Qué pago y cuándo?", a: "El 50% del pago inicial para empezar. El otro 50% y el primer mes, al publicar. Después pagas cada mes por adelantado, o el paquete anual: inicial más 12 meses al precio de 10." },
+      { q: "¿Por qué hay también una cuota mensual?", a: "El pago inicial cubre la construcción. La cuota empieza solo después de 3 meses o 30 pedidos y cubre alojamiento, seguridad, copias, soporte por WhatsApp y pequeños cambios. No cobramos ningún porcentaje de tus ventas." },
+      { q: "¿Qué pago y cuándo?", a: "El 50% del pago inicial para empezar. El 50% restante, cuando tu tienda sale en línea. La cuota mensual empieza solo después de 3 meses o 30 pedidos, lo que ocurra primero, y se paga cada mes por adelantado." },
       { q: "¿Quién gestiona la tienda después?", a: "Tú llevas los pedidos desde una pantalla sencilla, y te enseñamos a usarla. Nosotros llevamos la parte técnica y hacemos pequeños cambios cada mes, según tu plan." },
       { q: "¿Qué tengo que daros?", a: "Fotos, nombres, precios y tallas o pesos de los productos, tu logo si tienes, y tus reglas de envío y cambios. Los 5–7 días laborables empiezan cuando tenemos el contenido. Fotografía, logo y anuncios se presupuestan aparte." },
       { q: "¿A nombre de quién está el dominio?", a: "Al tuyo. También puedes exportar productos, pedidos y clientes cuando quieras." },
-      { q: "¿Y si quiero cancelar?", a: "En los 30 días tras el lanzamiento puedes cancelar el plan mensual y llevarte todos tus datos. Después, el mínimo es de 6 meses. El pago inicial no es reembolsable porque el trabajo ya está hecho." },
+      { q: "¿Y si quiero cancelar?", a: "Durante el periodo de lanzamiento gratis (primeros 3 meses o 30 pedidos) puedes cancelar cuando quieras, llevarte todos tus datos en CSV y no debes nada más. Cuando empieza la cuota mensual, el plan dura al menos 6 meses. El pago inicial no es reembolsable porque el trabajo ya está hecho." },
     ],
   },
 };

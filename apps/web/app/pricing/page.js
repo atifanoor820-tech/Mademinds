@@ -8,7 +8,7 @@ import Pricing from "@/components/markaz/Pricing";
 import Faq from "@/components/markaz/Faq";
 import PricingSeed from "@/components/pricing/PricingSeed";
 
-export const metadata = { title: "Pricing", description: "Launch, Growth and Scale plans: one setup fee and a small monthly fee, with the store build, hosting and admin panel included.", robots: PUBLIC_ROBOTS };
+export const metadata = { title: "Pricing", description: "Launch, Growth and Scale plans: pay only the setup fee to launch. No monthly fee for the first 3 months or 30 orders, whichever comes first.", robots: PUBLIC_ROBOTS };
 
 // The prices are in the HTML: the country in the link (?country=SA), else the visitor's own pick, else their location, else US dollars.
 export default async function PricingPage({ searchParams }) {

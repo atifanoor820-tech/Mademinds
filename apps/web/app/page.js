@@ -4,9 +4,9 @@ import { HEAD_SCRIPT } from "../components/home/homeHead";
 import PlainPrices from "../components/pricing/PlainPrices";
 import { PUBLIC_ROBOTS } from "../lib/siteInfo";
 
-const title = "MadeMinds — Online Store & Identity for Pakistani Small Businesses";
+const title = "MadeMinds — High-Converting Online Stores Built in 5–7 Days";
 const description =
-  "We build your online store for you, live in 5–7 working days, so customers can find you and order with cash on delivery. One setup fee and a small monthly fee.";
+  "We examine your brand, write conversion-focused copy and launch your store in 5–7 working days. No monthly fee for the first 3 months or 30 orders. 0% sales commission.";
 
 export const metadata = {
   metadataBase: new URL("https://www.mademinds.site"),

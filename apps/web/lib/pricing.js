@@ -80,6 +80,9 @@ export function countryFromRequest(headers, timezone) {
   return cleanCountry(headers.get("cf-ipcountry")) || cleanCountry(headers.get("x-vercel-ip-country")) || countryForTimezone(timezone);
 }
 
+/** Every plan starts with this many months (or 30 orders, whichever comes first) without the monthly fee. */
+export const FREE_MONTHS = 3;
+
 export function formatMoney(amount, { symbol, locale }) {
   return `${symbol}${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`;
 }
@@ -100,9 +103,11 @@ export function quoteForCountry(country) {
       annual: money(annual),
       saving: money(firstYear - annual),
       firstYear: money(firstYear),
-      // 50% of the setup fee to start; the rest plus the first month at launch.
+      // The most a client can save in the free launch period.
+      freeSaving: money(monthly * FREE_MONTHS),
+      // 50% of the setup fee to start, the rest when the store goes live. No monthly fee is due at launch.
       monthlyStart: money(half(setup)),
-      monthlyLaunch: money(setup - half(setup) + monthly),
+      monthlyLaunch: money(setup - half(setup)),
       annualStart: money(half(annual)),
       annualLaunch: money(annual - half(annual)),
     };
@@ -112,6 +117,7 @@ export function quoteForCountry(country) {
     region,
     currency: market.currency,
     localPayments: region === "PK",
+    zero: money(0),
     plans,
     addons: ADDONS.map((a) => ({ id: a.id, per: a.per || "", from: Boolean(a.from), price: money(addonAmount(a, region)) })),
   };

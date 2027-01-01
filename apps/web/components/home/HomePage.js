@@ -7,7 +7,7 @@ import StoreDemos from "./StoreDemos";
 import Benefits from "./Benefits";
 import HowItWorks from "./HowItWorks";
 import CroSlider from "./CroSlider";
-import CompareTable from "./CompareTable";
+import CompareTable, { QuickCompare } from "./CompareTable";
 import PricingPlans from "./PricingPlans";
 import { Honest, Problem, WhoDoesWhat } from "./Pitch";
 import { Faq, FinalCta, Reviews } from "./Closing";
@@ -26,6 +26,7 @@ export default function HomePage() {
       {({ t, base, lang }) => (
         <>
           <HeroSection lang={lang} />
+          <QuickCompare lang={lang} base={base} />
           <Problem lang={lang} />
           <Benefits lang={lang} />
           <HowItWorks lang={lang} />
